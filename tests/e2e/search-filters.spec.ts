@@ -79,5 +79,8 @@ test.describe("自然語検索とフィルター", () => {
     await expect(
       page.getByRole("button", { name: "検索キーワードをクリア" }),
     ).toBeVisible();
+    await page.getByRole("button", { name: "すべてクリア", exact: true }).click();
+    await expect(page.locator(".empty-result")).toHaveCount(0);
+    await expect(page.locator(".result-count")).toContainText("100件中 100件");
   });
 });
