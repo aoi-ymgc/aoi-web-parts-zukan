@@ -1,6 +1,6 @@
 import { createConceptMatcher } from "./search-language.ts";
 
-type LexicalDocument = { name: string; nameJa: string; aliases: readonly string[]; description: string; example?: string };
+type LexicalDocument = { name: string; nameJa: string; aliases: readonly string[]; description: string };
 type Posting = { id: number; weight: number; inName: boolean };
 
 const stopwords = new Set([
@@ -30,7 +30,7 @@ function ngrams(text: string) {
   return result;
 }
 
-export function createLexicalSearch(documents: readonly LexicalDocument[], normalize: (text: string) => string, includeExamples: boolean) {
+export function createLexicalSearch(documents: readonly LexicalDocument[], normalize: (text: string) => string) {
   const pending = new Map<string, Posting[]>();
   const concepts = createConceptMatcher(normalize);
 
@@ -39,10 +39,9 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
     return { words: terms(content), grams: ngrams(content), concepts: concepts.expand(content) };
   }
 
-  const weightsByField = includeExamples ? [3, 2, 1, .85] : [3, 2, 1];
-  const fields = documents.map(({ name, nameJa, aliases, description, example }) => [
+  const weightsByField = [3, 2, 1];
+  const fields = documents.map(({ name, nameJa, aliases, description }) => [
     features(normalize(name + " " + nameJa)), features(normalize(aliases.join(" "))), features(normalize(description)),
-    ...(includeExamples ? [features(normalize(example ?? ""))] : []),
   ]);
   const averageWords = weightsByField.map((_, field) =>
     fields.reduce((sum, row) => sum + row[field].words.size, 0) / Math.max(1, fields.length));

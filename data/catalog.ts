@@ -81,8 +81,8 @@ export function inCategory(part: CatalogPart, category: string) {
   return category === "すべて" || part.category === category || part.topics.some((topic) => topic === category);
 }
 
-export const searchDocuments = partCatalog.map(({ slug, name, nameJa, description, topics, aliases, javascriptRequired, entry }) => ({
-  slug, name, nameJa, description, topics, aliases, javascriptRequired, example: entry?.example,
+export const searchDocuments = partCatalog.map(({ slug, name, nameJa, description, topics, aliases, javascriptRequired }) => ({
+  slug, name, nameJa, description, topics, aliases, javascriptRequired,
 }));
 export const categoryCounts = Object.fromEntries(categoryList.map((category) => [
   category, partCatalog.filter((part) => inCategory(part, category)).length,

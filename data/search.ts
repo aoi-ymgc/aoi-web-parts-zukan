@@ -2,15 +2,12 @@ import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts"
 import { semanticRoutes } from "./semantic-routes.ts";
 import { createLexicalSearch } from "./search-lexical.ts";
 import { beginnerPhrases, suggestionGroups } from "./search-phrases.ts";
-import trainingFeatures from "./search-training.generated.json" with { type: "json" };
-import { learnQueryFeatures } from "./search-training.ts";
 
 type Document = {
   slug: string;
   name: string;
   nameJa: string;
   description: string;
-  example?: string;
   topics: readonly string[];
   aliases: readonly string[];
   javascriptRequired?: boolean;
@@ -19,7 +16,7 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
 export type Suggestion = { label: string; slug: string; name: string };
 type Evidence = { id: number; reason: string; score: number };
-type Ranking = "corrected" | "lexical" | "hybrid" | "hybrid-context" | "hybrid-trained";
+type Ranking = "corrected" | "lexical" | "hybrid";
 
 export const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase("ja-JP")
   .replace(/[ァ-ヶ]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 96))
@@ -127,21 +124,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const rowsWithAliases = documents.map((doc) => ({
     ...doc, aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? [])],
   }));
-  const lexical = ranking === "corrected" ? undefined :
-    createLexicalSearch(rowsWithAliases, normalize, ranking === "hybrid-context");
+  const lexical = ranking === "corrected" ? undefined : createLexicalSearch(rowsWithAliases, normalize);
   const ids = new Map(documents.map((doc, index) => [doc.slug, index]));
-  const learned = new Map<string, Array<[number, number]>>();
-  if (ranking === "hybrid-trained") {
-    for (const [slug, features] of Object.entries(trainingFeatures)) {
-      const id = ids.get(slug);
-      if (id === undefined) continue;
-      for (const [feature, weight] of features as [string, number][]) {
-        const postings = learned.get(feature) ?? [];
-        postings.push([id, weight]);
-        learned.set(feature, postings);
-      }
-    }
-  }
   const semantic = semanticRoutes.flatMap(([slug, reason, fields]) => {
     const id = ids.get(slug);
     return id === undefined ? [] : [{ id, reason, cues: fields.map(compileSearchCue) }];
@@ -369,31 +353,6 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           (issue && row.doc.topics.includes("エラー・トラブル解決") ? 8 : 0) +
           (conditionMatch ? 7 : 0) + (subjectMatch ? 6 : 0) - (conflict ? 19 : 0));
         offer(id, score, hit.text.length ? "一致する語句「" + hit.text.join("・") + "」" : "近い言い回し");
-      }
-    }
-    if (learned.size && query.length >= 6) {
-      const matches = new Map<number, Array<[string, number]>>();
-      for (const feature of learnQueryFeatures(query)) {
-        for (const [id, weight] of learned.get(feature) ?? []) {
-          const list = matches.get(id) ?? [];
-          list.push([feature, weight]);
-          matches.set(id, list);
-        }
-      }
-      for (const [id, features] of matches) {
-        const distinct: Array<{ start: number; end: number; weight: number }> = [];
-        for (const [word, weight] of features.sort((a, b) => b[0].length - a[0].length || b[1] - a[1])) {
-          const start = query.indexOf(word);
-          const end = start + word.length;
-          if (!distinct.some((item) => item.start < end && start < item.end)) distinct.push({ start, end, weight });
-        }
-        const prior = hits.get(id);
-        const weight = distinct.reduce((sum, item) => sum + item.weight, 0);
-        const coverage = distinct.reduce((sum, item) => sum + item.end - item.start, 0) / query.length;
-        if (distinct.length >= 2 && weight >= 3 && coverage >= .15 && (!conceal || rows[id].meanings.has("hide"))) {
-          const score = Math.max(prior?.score ?? 0, 59) + Math.min(29, 3.6 * weight + 15 * coverage);
-          offer(id, Math.min(117, score), prior?.reason ?? "目的に近い言い回し");
-        }
       }
     }
     if (stopScroll) {

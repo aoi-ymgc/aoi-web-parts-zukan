@@ -11,7 +11,7 @@ const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
 const final = args.includes("--final");
 const ranking = option("--ranking");
-assert(!ranking || ["corrected", "lexical", "hybrid", "hybrid-context", "hybrid-trained"].includes(ranking), "Unknown ranking experiment");
+assert(!ranking || ["corrected", "lexical", "hybrid"].includes(ranking), "Unknown ranking experiment");
 const { cases: sourceCases, digest } = final
   ? await import("../tests/search/v23-final.mjs")
   : { cases: corpus, digest: sha256 };
