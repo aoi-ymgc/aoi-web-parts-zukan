@@ -24,8 +24,14 @@ const escape = (value) => value.replaceAll("&", "&amp;").replaceAll('"', "&quot;
 const filters = process.argv.slice(2);
 const selected = filters.length ? samples.filter((sample) => filters.includes(sample.id)) : samples;
 const report = [];
+const widths = process.env.ZUKAN_SAMPLE_WIDTHS
+  ? [...new Set(process.env.ZUKAN_SAMPLE_WIDTHS.split(",").map(Number))]
+  : [355, 700];
+if (!widths.every((width) => Number.isInteger(width) && width >= 240 && width <= 1920)) {
+  throw new Error("Invalid sample viewport width");
+}
 try {
-  for (const width of [355, 700]) {
+  for (const width of widths) {
     const destination = directory + "/" + width;
     await mkdir(destination, { recursive: true });
     const context = await browser.newContext({ viewport: { width, height: 335 }, reducedMotion: "reduce" });
@@ -44,16 +50,17 @@ try {
       await page.setContent('<body style="margin:0"><iframe aria-label="Sample" sandbox="allow-scripts" style="width:100%;height:331px;border:0" srcdoc="' + escape(source) + '"></iframe>', { waitUntil: "load" });
       const frame = page.frames()[1];
       await frame.locator("body").waitFor();
-      const result = frame.locator("output:is(#example-result,#result)").first();
+      const outputSelector = "output:is(#example-result,#result), p[data-" + item.id + "] > output";
+      const result = frame.locator(outputSelector).first();
       const expectsOutput = item.expected && await result.count();
       if (expectsOutput) {
         await result.filter({ hasText: /\S/ }).waitFor({ timeout: 1500 }).catch(() => {});
       }
-      const rendered = await frame.evaluate(() => ({
+      const rendered = await frame.evaluate((selector) => ({
         overflow: document.documentElement.scrollWidth > innerWidth || document.body.scrollWidth > innerWidth,
-        output: document.querySelector("output:is(#example-result,#result)")?.textContent ?? null,
+        output: document.querySelector(selector)?.textContent ?? null,
         heading: document.querySelector("h1,h2,h3")?.textContent ?? null,
-      }));
+      }), outputSelector);
       const path = destination + "/" + item.id + ".png";
       await page.locator("iframe").screenshot({ path, animations: "disabled", timeout: 8000 });
       report.push({ width, id: item.id, ...rendered, errors: [...failures], requests: [...requests],
@@ -76,6 +83,7 @@ try {
   await writeFile(directory + "/report.json", JSON.stringify(report, null, 2) + "\n");
   const flagged = report.filter((row) => row.overflow || row.errors.length || row.requests.length || row.outputMatches === false);
   console.log(JSON.stringify({ browser: browser.version(), samples: selected.length, renders: report.length, flagged }, null, 2));
+  if (flagged.length) process.exitCode = 1;
 } finally {
   await browser.close();
 }

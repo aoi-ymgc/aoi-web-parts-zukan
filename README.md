@@ -1,38 +1,49 @@
 # Webパーツ図鑑
 
-やりたい見た目・動き・困っている症状から検索できるWeb制作の逆引き辞典。ブラウザ内の辞書とインデックスを使います。運用にはReact、vinext、Vite、Cloudflare Workersを使い、サンプルは基本的にHTML、CSS、Vanilla JavaScriptで作成しています。
+やりたい見た目や動き、困っている症状、コードの断片から探せるWeb制作の逆引き辞典です。検索と入力候補はブラウザ内の辞書を使います。運用にはReact、vinext、Vite、Cloudflare Workersを使用し、実行可能な見本は原則としてHTML、CSS、Vanilla JavaScriptで作成しています。
+
+[Webパーツ図鑑を開く](https://aoi-web-parts-zukan.aoiroymgc.workers.dev/)
 
 ## 開発
 
-Node.js 22.13以上とnpmを使用します。
+Node.jsとnpmを使います。以下のコマンドはNode.js 22.18以降を想定しています。スクリプトはNode.jsの型除去機能を使います。Node.js 22.13〜22.17を使う場合は `--experimental-strip-types` を有効にしてください。 [Node.jsの変更記録](https://nodejs.org/en/blog/release/v22.18.0)
 
 ```sh
 npm ci
+npx --no-install playwright install chromium
 npm run dev
+```
+
+Playwrightは既定でポート3162を使用します。手元で起動したビルド済みWorkerや検証用プレビューに対して実行する場合は、`PLAYWRIGHT_BASE_URL` を指定します。ローカルWorker、評価、検証用プレビュー、本番更新、切り戻しの手順は[運用ガイド](docs/v2.2-operations.md)にあります。
+
+## 検証
+
+```sh
 npm run validate:catalog
 npm run test:search
-npm run bench:search
 npm run lint
 npm run typecheck
 npm run build
-npx playwright install chromium
 npm run test:e2e
 ```
 
-Playwrightは既定でローカルポート3162を使用します。既存のサーバーを検証する場合は `PLAYWRIGHT_BASE_URL` を指定します。配信に近いローカル検証では、ビルド後に `npx wrangler dev --config dist/server/wrangler.json --port 3163 --local` を起動し、そのURLを指定します。WindowsでlocalhostがIPv6だけで待ち受けている場合は `http://[::1]:3162` を指定できます。
+- 掲載データと検索フレーズの棚卸しは `node scripts/audit-catalog.mjs` を使います。登録総数、正規化後の重複除外数、共有辞書を確認できます。
+- 独立評価は辞書・検索実装を確定したあとに `node scripts/evaluate-v22-holdout.mjs` で集計します。現在のセットの構成だけを確認する場合は `--manifest` を付けます。
+- 実データと負荷用データの処理時間、索引の生成時間、メモリは `node --expose-gc scripts/benchmark-search.mjs` で測定できます。
+- `node scripts/render-samples.mjs` でサンプル、`node scripts/capture-evidence.mjs` で本体画面と通信の記録を保存します。保存先は `ZUKAN_EVIDENCE_DIR` で指定できます。
 
-`npm run validate:catalog` は識別子、スキーマ、関連先、出典URL形式とJavaScript構文を確認します。 `npm run test:search` は名称、辞書到達、独立して作成した曖昧表現、誤記、サジェスト、対象外の語を別々に出力します。 `node --expose-gc scripts/benchmark-search.mjs` でメモリを含む性能を測れます。 `node scripts/capture-evidence.mjs` で `outputs/quality` にキャプチャと通信記録を保存します。
+データ編集後は `npm run generate:catalog` で一覧と検索用の要約を再生成します。`npm run dev`、`npm run typecheck`、`npm run build` の実行前にも自動生成されます。詳細本文とサンプルは詳細を開いたときにブラウザが読み込みます。
+
+`npm run verify` はデータ、検索回帰、Lint、型、ビルドを順に検証します。参照先は `npm run test:references`、描画と予想出力は `npm run test:samples`、未登録の最終評価は `npm run test:search:independent -- --gate` で確認します。
 
 ## 構成
 
 | 場所 | 内容 |
 | --- | --- |
-| `app/` | 一覧、詳細、プレビュー、運営方針 |
-| `data/` | スキーマ、既存メタデータ、技術別の追加記事、検索辞書とインデックス |
-| `samples/` | 既存サンプル、隔離プレビュー |
-| `worker.ts`、`public/_headers` | Workerと静的ファイルの配信ヘッダー |
-| `scripts/`、`tests/` | データの検査、検索評価、測定、ブラウザ回帰 |
+| `app/`、`components/` | 一覧、検索入力、詳細、プレビュー、運営方針 |
+| `data/` | 記事スキーマ、技術別の掲載データ、検索辞書、索引の作成 |
+| `samples/` | 既存サンプル、実務向けの別版、隔離プレビュー |
+| `worker.ts`、`public/_headers` | Worker応答と静的ファイルの配信ヘッダー |
+| `scripts/`、`tests/` | データ検査、検索評価、計測、ブラウザ回帰 |
 
-[追加・修正ガイド](docs/editorial-guide.md)と[検収・バックログ・公開手順](docs/v2-release-review.md)を参照してください。
-
-V2.1の変更・評価結果は [リリース検証](docs/v2.1-release-review.md) を参照してください。
+[追加・修正ガイド](docs/editorial-guide.md) · [検証と配信の運用](docs/v2.2-operations.md) · [V2.1のリリース検証](docs/v2.1-release-review.md)
