@@ -96,9 +96,8 @@ test("フォームのエラー一覧は該当の入力欄へフォーカスを�
   await expect(summary.getByRole("link")).toHaveCount(2);
   await summary.getByRole("link").first().press("Enter");
   await expect(frame.locator("input").first()).toBeFocused();
-  const inputs = frame.locator("input");
-  await inputs.nth(0).fill("受付");
-  await inputs.nth(1).fill("staff@example.test");
+  await frame.getByRole("textbox", { name: "連絡用のメール" }).fill("staff@example.test");
+  await frame.getByRole("textbox", { name: "相談の件名" }).fill("受付");
   await verify.click();
   await expect(summary).toBeHidden();
   await expect(frame.locator("[data-result]")).toContainText("入力内容を確認しました");

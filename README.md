@@ -47,3 +47,5 @@ npm run test:e2e
 | `scripts/`、`tests/` | データ検査、検索評価、計測、ブラウザ回帰 |
 
 [追加・修正ガイド](docs/editorial-guide.md) · [検証と配信の運用](docs/v2.2-operations.md) · [V2.1のリリース検証](docs/v2.1-release-review.md)
+
+V2.2の独立検索評価、検証用URLと本番判断は [V2.2公開候補の検証](docs/v2.2-release-review.md) を参照してください。
