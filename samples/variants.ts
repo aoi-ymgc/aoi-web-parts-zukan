@@ -165,34 +165,34 @@ document.querySelectorAll(".visit-form").forEach((form) => {
   const error = form.querySelector(".visit-error");
   const status = form.querySelector(".visit-feedback");
 
-email.addEventListener("input", () => {
-  email.removeAttribute("aria-invalid");
-  error.textContent = "";
-  status.textContent = "";
-});
+  email.addEventListener("input", () => {
+    email.removeAttribute("aria-invalid");
+    error.textContent = "";
+    status.textContent = "";
+  });
 
-function confirmEmail() {
-  if (!email.validity.valid) {
-    email.setAttribute("aria-invalid", "true");
-    error.textContent = email.validity.valueMissing
-      ? "メールアドレスを入力してください。"
-      : "メールアドレスを name@example.com の形式で入力してください。";
-    email.focus();
-    return;
+  function confirmEmail() {
+    if (!email.validity.valid) {
+      email.setAttribute("aria-invalid", "true");
+      error.textContent = email.validity.valueMissing
+        ? "メールアドレスを入力してください。"
+        : "メールアドレスを name@example.com の形式で入力してください。";
+      email.focus();
+      return;
+    }
+    status.textContent = "このメールアドレスで入力内容を確認できました。例のデータは送信されません。";
   }
-  status.textContent = "このメールアドレスで入力内容を確認できました。例のデータは送信されません。";
-}
 
-form.querySelector("button").addEventListener("click", confirmEmail);
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
-  confirmEmail();
-});
-email.addEventListener("keydown", (event) => {
-  if (event.key !== "Enter" || event.isComposing) return;
-  event.preventDefault();
-  confirmEmail();
-});
+  form.querySelector("button").addEventListener("click", confirmEmail);
+  form.addEventListener("submit", (event) => {
+    event.preventDefault();
+    confirmEmail();
+  });
+  email.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" || event.isComposing) return;
+    event.preventDefault();
+    confirmEmail();
+  });
 });`,
     } },
   ],

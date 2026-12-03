@@ -75,8 +75,8 @@ try {
         const bytes = await readFile(destination + "/" + id + ".png");
         return '<figure><img alt="" src="data:image/png;base64,' + bytes.toString("base64") + '"><figcaption>' + escape(id) + '</figcaption></figure>';
       }));
-      await sheet.setContent('<style>body{margin:12px;display:grid;grid-template-columns:repeat(6,1fr);gap:10px;font:13px system-ui;background:#eef1ee}figure{margin:0;background:white;border:1px solid #c8d0c8;min-width:0}img{width:100%;height:190px;object-fit:contain;object-position:top}figcaption{padding:4px 8px;overflow-wrap:anywhere}</style>' + items.join(""));
-      await sheet.screenshot({ path: directory + "/contact-" + width + "-" + String(1 + offset / 24).padStart(2, "0") + ".png", fullPage: true });
+      await sheet.setContent('<style>body{margin:12px;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));align-content:start;gap:10px;font:13px system-ui;background:#eef1ee}figure{margin:0;background:white;border:1px solid #c8d0c8;min-width:0}img{display:block;width:100%;height:190px;object-fit:contain;object-position:top}figcaption{padding:4px 8px;overflow-wrap:anywhere}</style>' + items.join(""));
+      await sheet.locator("body").screenshot({ path: directory + "/contact-" + width + "-" + String(1 + offset / 24).padStart(2, "0") + ".png" });
     }
     await sheet.close();
   }

@@ -57,6 +57,7 @@ try {
       await combination.waitFor();
       await combination.screenshot({ path: directory + "/" + name + "-combination.png", animations: "disabled" });
     }
+    await search.blur();
     await page.goto(url + "/#parts/css-image-overlay");
     await page.locator(".detail-heading h2").filter({ hasText: "画像の上に文字を重ねる" }).waitFor();
     await page.locator(".playground-frame").waitFor();

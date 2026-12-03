@@ -1,0 +1,306 @@
+[
+  {
+    "name": "wide",
+    "viewport": {
+      "width": 1920,
+      "height": 1080
+    },
+    "readyMs": 520,
+    "firstSuggestionsMs": 860,
+    "initialResources": {
+      "transfers": 10,
+      "bytes": 335017
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 43,
+      "domContentLoadedMs": 322,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "readyMs": 522,
+    "firstSuggestionsMs": 833,
+    "initialResources": {
+      "transfers": 10,
+      "bytes": 335017
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 15,
+      "domContentLoadedMs": 310,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "laptop",
+    "viewport": {
+      "width": 1280,
+      "height": 900
+    },
+    "readyMs": 586,
+    "firstSuggestionsMs": 840,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 371244
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 16,
+      "domContentLoadedMs": 364,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "desktop-1024",
+    "viewport": {
+      "width": 1024,
+      "height": 768
+    },
+    "readyMs": 492,
+    "firstSuggestionsMs": 831,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 371244
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 31,
+      "domContentLoadedMs": 298,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "tablet",
+    "viewport": {
+      "width": 768,
+      "height": 1024
+    },
+    "readyMs": 478,
+    "firstSuggestionsMs": 843,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 371244
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 32,
+      "domContentLoadedMs": 131,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "readyMs": 515,
+    "firstSuggestionsMs": 862,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 371244
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 21,
+      "domContentLoadedMs": 321,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile-360",
+    "viewport": {
+      "width": 360,
+      "height": 780
+    },
+    "readyMs": 460,
+    "firstSuggestionsMs": 830,
+    "initialResources": {
+      "transfers": 10,
+      "bytes": 335017
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 17,
+      "domContentLoadedMs": 74,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "compact",
+    "viewport": {
+      "width": 320,
+      "height": 740
+    },
+    "readyMs": 484,
+    "firstSuggestionsMs": 832,
+    "initialResources": {
+      "transfers": 10,
+      "bytes": 335017
+    },
+    "cpuSlowdown": 1,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3165/",
+      "http://127.0.0.1:3165/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3165/_next/static/chunks/B_1mQSrQ.js",
+      "http://127.0.0.1:3165/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3165/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3165/_next/static/chunks/Dtwl0JNb.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3165/_next/static/chunks/By22UGGV.js",
+      "http://127.0.0.1:3165/_next/static/chunks/B7X1DRPC.js",
+      "http://127.0.0.1:3165/favicon.svg",
+      "http://127.0.0.1:3165/_next/static/workers/731ada5b-DjQSxPRH.js",
+      "http://127.0.0.1:3165/_next/static/chunks/BImd-P2m.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 50,
+      "domContentLoadedMs": 107,
+      "documentTransferBytes": 8442,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  }
+]
