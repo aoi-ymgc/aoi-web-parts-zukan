@@ -49,3 +49,5 @@ npm run test:e2e
 [追加・修正ガイド](docs/editorial-guide.md) · [検証と配信の運用](docs/v2.2-operations.md) · [V2.1のリリース検証](docs/v2.1-release-review.md)
 
 V2.2の独立検索評価、検証用URLと本番判断は [V2.2公開候補の検証](docs/v2.2-release-review.md) を参照してください。
+
+V2.3の検索方式、3版の比較、再開手順と公開判定は [V2.3検索改善の検収](docs/v2.3-release-review.md) にあります。検索評価の入力は `tests/search/`、再計測は `scripts/compare-v23-search.mjs` です。現行本番はV2.1.2です。
