@@ -98,7 +98,7 @@ body { background: var(--paper); font-family: system-ui, "BIZ UDPGothic", "Yu Go
 .about-band a { text-decoration: underline; text-underline-offset: 3px; }
 @media (max-width: 900px) {
   .container { width: calc(100% - 36px); }
-  .hero .hero-inner { grid-template-columns: 1fr; gap: 16px; padding-block: 24px; }
+  .hero .hero-inner { grid-template-columns: minmax(0, 1fr); gap: 16px; padding-block: 24px; }
   .catalog-layout { grid-template-columns: 1fr; gap: 16px; }
   #parts .filter-panel { padding: 0 0 8px; border-inline-end: 0; border-block-end: 1px solid var(--catalog-line); }
   #parts .topic-buttons { grid-template-columns: repeat(auto-fit,minmax(min(135px,100%),1fr)); }
