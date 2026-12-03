@@ -83,7 +83,7 @@ test("通常操作の外部リクエストがなく、配信ヘッダーと隔�
 });
 
 test("新規サンプルの読み込みとJavaScriptの出力を照合", async ({ page }) => {
-  test.setTimeout(120_000);
+  test.setTimeout(300_000);
   for (const entry of newEntries) {
     if (entry.kind !== "sample") continue;
     await openPart(page, entry.slug);

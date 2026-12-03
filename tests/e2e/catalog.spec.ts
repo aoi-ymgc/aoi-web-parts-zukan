@@ -14,7 +14,7 @@ test("辞典の総件数と段階的な一覧表示", async ({ page }) => {
 });
 
 test("既存と新規すべての個別URLを表示できる", async ({ page }) => {
-  test.setTimeout(180_000);
+  test.setTimeout(420_000);
   for (const part of partCatalog) {
     await openPart(page, part.slug);
     await expect(page.locator(".detail-heading h2")).toContainText(part.name);

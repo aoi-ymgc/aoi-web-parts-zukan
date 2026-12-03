@@ -16,6 +16,8 @@ npm run dev
 
 Playwrightは既定でポート3162を使用します。手元で起動したビルド済みWorkerや検証用プレビューに対して実行する場合は、`PLAYWRIGHT_BASE_URL` を指定します。ローカルWorker、評価、検証用プレビュー、本番更新、切り戻しの手順は[運用ガイド](docs/v2.2-operations.md)にあります。
 
+Codex Cloudでは[V2.3からの引き継ぎとLinuxでの検証手順](docs/codex-cloud.md)を参照してください。Playwrightのブラウザをダウンロードできない環境では、`PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH` にインストール済みChromiumの実行ファイルを指定できます。
+
 ## 検証
 
 ```sh

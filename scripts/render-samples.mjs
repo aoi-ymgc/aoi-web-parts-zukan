@@ -6,7 +6,7 @@ import { createSafePreviewDocument } from "../samples/preview.ts";
 import { variants, variantCode } from "../samples/variants.ts";
 
 const directory = process.env.ZUKAN_EVIDENCE_DIR ?? "outputs/quality/samples";
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
 const samples = partCatalog.flatMap((part) => {
   if (!part.entry) return [{ id: part.slug, source: getLegacySample(part), legacy: true }];
   if (part.entry.kind === "sample") return [{ id: part.slug, source: compiled(part.entry.code), legacy: false, expected: part.entry.expected }];

@@ -4,7 +4,7 @@ import { chromium } from "playwright";
 const url = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3162").origin;
 const directory = process.env.ZUKAN_EVIDENCE_DIR ?? "outputs/quality";
 await fs.mkdir(directory, { recursive: true });
-const browser = await chromium.launch();
+const browser = await chromium.launch({ executablePath: process.env.PLAYWRIGHT_CHROMIUM_EXECUTABLE_PATH });
 const metrics = [];
 const slowdown = Number(process.env.ZUKAN_CPU_THROTTLE ?? 1);
 const viewports = [["wide", { width: 1920, height: 1080 }], ["desktop", { width: 1440, height: 1000 }], ["laptop", { width: 1280, height: 900 }], ["desktop-1024", { width: 1024, height: 768 }], ["tablet", { width: 768, height: 1024 }], ["mobile", { width: 390, height: 844 }], ["mobile-360", { width: 360, height: 780 }], ["compact", { width: 320, height: 740 }]];
