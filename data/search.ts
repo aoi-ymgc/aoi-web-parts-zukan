@@ -1,4 +1,4 @@
-import { intentGroups, preferredSuggestions } from "./dictionary.ts";
+import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts";
 import { semanticRoutes } from "./semantic-routes.ts";
 
 type Document = {
@@ -46,6 +46,8 @@ function keywords(text: string) {
   return [...new Set(segments.filter((word) => word.length >= 2 && !ignore.has(word)))];
 }
 
+const navigationIntent = /(?:右|左)クリック|こんてきすと|詳細メニュー/u;
+
 // Bounded Damerau-Levenshtein for short technical names and aliases.
 function typoDistance(query: string, word: string) {
   const limit = query.length >= 12 ? 2 : 1;
@@ -77,6 +79,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const exact = new Map<string, Evidence[]>();
   const prefix = new Map<string, Evidence[]>();
   const ngrams = new Map<string, Set<number>>();
+  const termIndex = new Map<string, Set<number>>();
   const intents = new Map<string, Set<number>>();
   const rulesByPhrase = new Map<string, number[]>();
   const typoBuckets = new Map<number, Set<string>>();
@@ -107,6 +110,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       if (!word || words.has(word)) return;
       words.add(word);
       const hit = { id, score, reason: raw };
+      if (offset < row.names.length) {
+        for (const method of raw.matchAll(/\b([a-z][a-z\d]{2,})\(\)/gi)) {
+          const key = normalize(method[1]);
+          addEvidence(exact, key, { id, reason: method[1], score: 137 });
+          if (!typoBuckets.has(key.length)) typoBuckets.set(key.length, new Set());
+          typoBuckets.get(key.length)?.add(key);
+        }
+      }
       addEvidence(exact, word, hit);
       if (word.length >= 3 && word.length <= 36 && (offset < row.names.length || !word.includes(" "))) {
         if (!typoBuckets.has(word.length)) typoBuckets.set(word.length, new Set());
@@ -119,6 +130,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
     });
     grams(row.text).forEach((gram) => addPosting(ngrams, gram, id));
+    row.terms.forEach((term) => addPosting(termIndex, term, id));
     row.meanings.forEach((intent) => addPosting(intents, intent, id));
   });
 
@@ -141,7 +153,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   ].flatMap(([label, slug]) => {
     const id = ids.get(slug);
     if (id === undefined || !label) return [];
-    return [{ label, slug, name: rows[id].doc.nameJa, key: normalize(label) }];
+    const formal = rows[id].names.includes(label);
+    const editorial = preferredSuggestions.some(([phrase, target]) => phrase === label && target === slug);
+    return [{ label, slug, name: rows[id].doc.nameJa, key: normalize(label), formal, editorial }];
   });
   const suggestionPrefixes = new Map<string, typeof suggestions>();
   for (const option of suggestions) {
@@ -179,6 +193,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (query.length >= 2) {
       const queryGrams = grams(query);
       const terms = keywords(query);
+      const termWeight = new Map(terms.map((word) => [word, Math.log1p(rows.length / (termIndex.get(word)?.size ?? rows.length))]));
+      const availableWeight = [...termWeight.values()].reduce((sum, weight) => sum + weight, 0);
       const queryIntents = signals(query);
       const candidates = new Map<number, number>();
       for (const gram of queryGrams) {
@@ -190,12 +206,18 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       for (const [id, count] of candidates) {
         if (!admitted(id) || (hits.get(id)?.score ?? 0) >= 118) continue;
         const row = rows[id];
+        if (row.doc.slug === "context-menu" && !navigationIntent.test(query) && !query.includes("context")) continue;
         const matchingTerms = terms.filter((word) => row.terms.has(word) || row.text.includes(word));
         const coverage = count / Math.max(1, queryGrams.size);
         const meaningCount = queryIntents.filter((intent) => row.meanings.has(intent)).length;
         const intentConflict = Number(queryIntents.includes("broken") && !row.doc.topics.includes("エラー・トラブル解決"));
         const contains = row.fields.find((field) => normalize(field).includes(query));
         const wordMatch = matchingTerms.length >= 2 && matchingTerms.length === terms.length;
+        const matchedWeight = matchingTerms.reduce((sum, word) => sum + (termWeight.get(word) ?? 0), 0);
+        if (matchingTerms.length >= 2 && matchedWeight >= 4.2 && coverage >= 0.23) {
+          const score = 43 + 36 * matchedWeight / Math.max(1, availableWeight) + 15 * coverage - 10 * intentConflict;
+          offer(id, score, "「" + matchingTerms.join("」「") + "」が一致");
+        }
         if (contains) offer(id, 74 + Math.min(18, query.length) - intentConflict * 12, "「" + contains + "」の一部と一致");
         if (wordMatch) offer(id, 55 + 8 * meaningCount + 14 * coverage - 12 * intentConflict, "「" + matchingTerms.join("」「") + "」が一致");
         if (meaningCount >= 2 && (coverage >= 0.16 || meaningCount === queryIntents.length)) {
@@ -220,38 +242,44 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
     }
     const ordered = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
-    const threshold = Math.min(76, Math.max(47, (ordered[0]?.score ?? 0) * 0.48));
+    const highest = ordered[0]?.score ?? 0;
+    const threshold = highest >= 108 ? 76 : Math.max(47, highest * 0.55);
     return ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
       .map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason }));
   }
 
   function suggest(input: string, allowed?: ReadonlySet<string>, limit = 6): Suggestion[] {
-    const query = normalize(input).slice(0, 160);
+    const inputKey = normalize(input).slice(0, 160);
+    const query = knownTypos[inputKey] ?? inputKey;
     if (!query) return [];
     const collected = new Map<string, Suggestion>();
-    for (const option of suggestionPrefixes.get(query.slice(0, 3)) ?? []) {
-      if (option.key.startsWith(query) && (!allowed || allowed.has(option.slug))) {
-        if (!collected.has(option.key)) collected.set(option.key, option);
-        if (collected.size === limit) break;
+    const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug));
+    const add = (label: string, slug: string, name: string) => {
+      const key = normalize(label);
+      if (collected.size < limit && !collected.has(key)) collected.set(key, { label, slug, name });
+    };
+    const editorOptions = suggestionPrefixes.get(query.slice(0, 3)) ?? [];
+    for (const option of editorOptions) {
+      if (option.editorial && option.key.startsWith(query) && admitted(option.slug) &&
+          (!knownTypos[inputKey] || !/消える|切り替え/.test(option.label))) {
+        add(option.label, option.slug, option.name);
       }
     }
-    if (query.length >= 2) {
-      for (const [label, slug] of preferredSuggestions) {
-        if (collected.size >= limit) break;
-        const key = normalize(label);
-        const id = ids.get(slug);
-        if (id !== undefined && key.includes(query) && !collected.has(key) && (!allowed || allowed.has(slug))) {
-          collected.set(key, { label, slug, name: rows[id].doc.nameJa });
-        }
-      }
+    if (collected.size >= 2) return [...collected.values()];
+    const seenSlugs = new Set([...collected.values()].map((option) => option.slug));
+    const prefixMatches = editorOptions.filter((option) => option.key.startsWith(query) && admitted(option.slug));
+    prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || a.key.length - b.key.length);
+    for (const option of prefixMatches) {
+      if (collected.size >= limit) break;
+      if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;
+      add(option.label, option.slug, option.name);
+      seenSlugs.add(option.slug);
     }
-    if (collected.size < limit && query.length >= 2) {
+    if (!collected.size && query.length >= 2) {
       for (const hit of search(query, allowed, limit)) {
+        if (hit.score < 96) continue;
         const doc = rows[ids.get(hit.slug)!].doc;
-        if (![...collected.values()].some((option) => option.slug === doc.slug)) {
-          collected.set(normalize(doc.nameJa), { label: doc.nameJa, slug: doc.slug, name: doc.name });
-        }
-        if (collected.size === limit) break;
+        add(doc.nameJa, doc.slug, doc.name);
       }
     }
     return [...collected.values()];

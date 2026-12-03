@@ -3,15 +3,18 @@
 import { memo, useEffect, useMemo, useRef, useState } from "react";
 import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, legacySearchIntents, searchDocuments, inCategory, type CatalogPart } from "../data/catalog";
 import { getLegacySample } from "../samples/legacy";
-import { createSafePreviewDocument, legacyPreviewCss } from "../samples/preview";
+import { createSafePreviewDocument, createStandaloneDocument } from "../samples/preview";
 import { createSearch, normalize } from "../data/search";
+import { variants, variantCode } from "../samples/variants";
 import { SearchBox } from "../components/search-box";
+import { MethodComparison } from "../components/method-comparison";
 import { EntryNotes, StaticExample } from "../components/entry-notes";
 import type { Code } from "../data/schema";
 
 // 公開前のため外部Portfolioへの導線だけを一時停止しています。
 const SHOW_PORTFOLIO_LINK = false;
 const FAVORITES_STORAGE_KEY = "web-parts-zukan:favorites";
+const FAVORITES_PREFERENCE_KEY = "web-parts-zukan:save-favorites";
 
 const splitCode = (source: string) => {
   const css = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
@@ -26,8 +29,8 @@ const splitCode = (source: string) => {
     .trim();
   return { html, css, javascript };
 };
-const joinCode = (code: Code, baseCss = "") => {
-  const css = [baseCss, code.css].filter(Boolean).join("\n\n").replace(/<\/style/gi, "<\\/style");
+const joinCode = (code: Code) => {
+  const css = code.css.replace(/<\/style/gi, "<\\/style");
   const javascript = code.javascript.replace(/<\/script/gi, "<\\/script");
   return [code.html, css && "<style>\n" + css + "\n</style>",
     javascript && "<script>\n" + javascript + "\n</script>"].filter(Boolean).join("\n\n");
@@ -54,17 +57,14 @@ function highlighted(code: string) {
 }
 
 function SectionTitle({
-  eyebrow,
   title,
   text,
 }: {
-  eyebrow: string;
   title: string;
   text?: string;
 }) {
   return (
     <div className="section-heading">
-      <p>{eyebrow}</p>
       <h2>{title}</h2>
       {text && <span>{text}</span>}
     </div>
@@ -115,11 +115,15 @@ const PartPreview = memo(function PartPreview({ part }: { part: CatalogPart }) {
 
 export default function Home() {
   const [query, setQuery] = useState("");
+  const [showPreviews, setShowPreviews] = useState(false);
+  const [detailOpen, setDetailOpen] = useState(false);
+  const [wrapCode, setWrapCode] = useState(false);
   const [category, setCategory] = useState("すべて");
   const [levelFilter, setLevelFilter] = useState("すべて");
   const [javascriptFilter, setJavascriptFilter] = useState<
     "すべて" | "使用" | "不要"
   >("すべて");
+  const [mobileFilters, setMobileFilters] = useState(false);
   const [favoritesOnly, setFavoritesOnly] = useState(false);
   const [selectedSlug, setSelectedSlug] = useState("accordion");
   const [activeCodeTab, setActiveCodeTab] = useState<
@@ -127,22 +131,29 @@ export default function Home() {
   >("html");
   const [codeSections, setCodeSections] = useState(() => getCode(catalogBySlug.get("accordion") ?? partCatalog[0]));
   const [previewVersion, setPreviewVersion] = useState(0);
+  const [variantIndex, setVariantIndex] = useState(-1);
+  const [adjustmentValue, setAdjustmentValue] = useState("");
   const [editing, setEditing] = useState(false);
   const [narrowPreview, setNarrowPreview] = useState(false);
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const [routeReady, setRouteReady] = useState(false);
   const toastTimer = useRef<number>(0);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [saveFavorites, setSaveFavorites] = useState(true);
   const [favorites, setFavorites] = useState<string[]>([]);
   const [toast, setToast] = useState("");
   const favoritesRestored = useRef(false);
   const codeTabs = ["html", "css", "javascript"] as const;
   const selectedPart = catalogBySlug.get(selectedSlug) ?? partCatalog[0];
-  const defaultCodeSections = useMemo(() => getCode(selectedPart), [selectedPart]);
+  const sampleVariants = variants[selectedPart.slug];
+  const selectedVariant = sampleVariants?.[variantIndex];
+  const adjustment = selectedVariant?.adjustment;
+  const defaultCodeSections = useMemo(() => selectedVariant ? variantCode(selectedVariant, adjustmentValue) : getCode(selectedPart), [selectedPart, selectedVariant, adjustmentValue]);
   const activeCode = editing ? codeSections : defaultCodeSections;
+  const legacySample = !selectedPart.entry && !selectedVariant;
   const previewDocument = useMemo(
-    () => createSafePreviewDocument(joinCode(activeCode), !selectedPart.entry),
-    [activeCode, selectedPart.entry],
+    () => createSafePreviewDocument(joinCode(defaultCodeSections), legacySample),
+    [defaultCodeSections, legacySample],
   );
   useEffect(() => {
     const updateMetadata = () => {
@@ -178,6 +189,12 @@ export default function Home() {
   useEffect(() => {
     const restoreFavorites = () => {
       try {
+        const persist = window.localStorage.getItem(FAVORITES_PREFERENCE_KEY) !== "off";
+        setSaveFavorites(persist);
+        if (!persist) {
+          favoritesRestored.current = true;
+          return;
+        }
         const saved = JSON.parse(
           window.localStorage.getItem(FAVORITES_STORAGE_KEY) ?? "[]",
         );
@@ -196,7 +213,7 @@ export default function Home() {
     };
     const frame = window.requestAnimationFrame(restoreFavorites);
     const syncFavorites = (event: StorageEvent) => {
-      if (event.key === FAVORITES_STORAGE_KEY) restoreFavorites();
+      if (event.key === FAVORITES_STORAGE_KEY || event.key === FAVORITES_PREFERENCE_KEY) restoreFavorites();
     };
     window.addEventListener("storage", syncFavorites);
     return () => {
@@ -207,20 +224,23 @@ export default function Home() {
   useEffect(() => {
     if (!favoritesRestored.current) return;
     try {
-      if (favorites.length) window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
+      if (saveFavorites && favorites.length) window.localStorage.setItem(FAVORITES_STORAGE_KEY, JSON.stringify(favorites));
       else window.localStorage.removeItem(FAVORITES_STORAGE_KEY);
     } catch {
       /* 保存できない環境では現在の画面内でのみ保持します。 */
     }
-  }, [favorites]);
+  }, [favorites, saveFavorites]);
   useEffect(() => {
     const syncRoute = () => {
       const hash = window.location.hash;
       const slug = hash.match(/^#parts\/([a-z0-9-]+)$/i)?.[1];
       const part = slug ? catalogBySlug.get(slug.toLowerCase()) : undefined;
+      setDetailOpen(Boolean(part));
       if (part) {
         setSelectedSlug(part.slug);
         setCodeSections(getCode(part));
+        setVariantIndex(-1);
+        setAdjustmentValue("");
         setActiveCodeTab("html");
         setEditing(false);
         setPreviewVersion((current) => current + 1);
@@ -263,10 +283,14 @@ export default function Home() {
   }, [listHash, routeReady]);
 
   const goToResults = () => {
+    setDetailOpen(false);
+    setEditing(false);
     if (!/^#parts(?:\?|$)/.test(window.location.hash)) window.history.pushState(null, "", listHash);
-    const resultsTitle = document.getElementById("parts-title");
-    resultsTitle?.scrollIntoView({ block: "start" });
-    resultsTitle?.focus({ preventScroll: true });
+    window.requestAnimationFrame(() => {
+      const resultsTitle = document.getElementById("parts-title");
+      resultsTitle?.scrollIntoView({ block: "start" });
+      resultsTitle?.focus({ preventScroll: true });
+    });
   };
 
   const changeQuery = (value: string) => {
@@ -277,6 +301,15 @@ export default function Home() {
     changeQuery(value);
     goToResults();
   };
+  const changeFavoritePersistence = (enabled: boolean) => {
+    setSaveFavorites(enabled);
+    try {
+      if (enabled) window.localStorage.removeItem(FAVORITES_PREFERENCE_KEY);
+      else window.localStorage.setItem(FAVORITES_PREFERENCE_KEY, "off");
+    } catch {
+      /* ストレージが使えない場合は画面内だけで切り替えます。 */
+    }
+  };
   const toggleFavorite = (name: string) =>
     setFavorites((current) =>
       current.includes(name)
@@ -286,8 +319,11 @@ export default function Home() {
   const showDetails = (slug: string) => {
     const nextPart = catalogBySlug.get(slug);
     if (!nextPart) return;
+    setDetailOpen(true);
     setSelectedSlug(nextPart.slug);
     setCodeSections(getCode(nextPart));
+    setVariantIndex(-1);
+    setAdjustmentValue("");
     setEditing(false);
     setActiveCodeTab("html");
     setPreviewVersion((current) => current + 1);
@@ -394,9 +430,12 @@ export default function Home() {
       <main id="top">
         <section className="hero">
           <div className="container hero-inner">
+            <div className="intro-copy">
             <p className="hero-series">Web制作の逆引き辞典</p>
             <h1>Webパーツ図鑑</h1>
             <p className="hero-lead">作りたい見た目や動き、困っている症状から探せます。</p>
+            </div>
+            <div className="intro-search">
             <SearchBox query={query} suggestions={suggestions} onQuery={changeQuery} onSearch={goToResults} />
             <div className="name-finder" aria-label="検索例">
               <b>検索例</b>
@@ -404,15 +443,15 @@ export default function Home() {
                 <button key={label} type="button" onClick={() => searchExample(label)}>{label}</button>
               ))}
             </div>
+            </div>
           </div>
         </section>
-        <section id="parts" className="section soft-section">
-          <div className="container">
-            <div className="catalog-heading">
-              <h2 id="parts-title" tabIndex={-1}>{query ? "検索結果" : "技術を探す"}</h2>
-              <p className="result-count" aria-live="polite"><b>{filtered.length.toLocaleString("ja-JP")}</b> 件 <span>／ 全 {partCatalog.length.toLocaleString("ja-JP")} 件</span></p>
-            </div>
-            <div className="filter-panel">
+        <section id="parts" className="section soft-section" hidden={detailOpen}>
+          <div className="container catalog-layout">
+            <aside className="filter-panel" aria-label="カテゴリと絞り込み">
+              <p className="catalog-sidebar-title">カテゴリ</p>
+              <button className="catalog-filter-toggle" type="button" aria-expanded={mobileFilters} aria-controls="catalog-filters" onClick={() => setMobileFilters((open) => !open)}>カテゴリと絞り込み{category === "すべて" ? "" : "（" + category + "）"}</button>
+              <div id="catalog-filters" className={mobileFilters ? "catalog-filters is-open" : "catalog-filters"}>
               <div className="filter-group topic-buttons" aria-label="技術カテゴリ">
                 {categoryList.map((item) => (
                   <button key={item} type="button" aria-pressed={category === item}
@@ -422,6 +461,7 @@ export default function Home() {
                   </button>
                 ))}
               </div>
+              <button className="saved-filter" type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly((current) => !current); setVisibleCount(pageSize); }}>お気に入りのみ</button>
               <details className="catalog-refinements">
                 <summary>絞り込み</summary>
                 <div className="filter-group">
@@ -459,16 +499,15 @@ export default function Home() {
                     {item}
                   </button>
                 ))}
-                <button
-                  className={favoritesOnly ? "active" : ""}
-                  type="button"
-                  aria-pressed={favoritesOnly}
-                  onClick={() => setFavoritesOnly((current) => !current)}
-                >
-                  ★ お気に入りのみ
-                </button>
               </div>
               </details>
+              </div>
+            </aside>
+            <div className="catalog-main">
+            <div className="catalog-heading">
+              <h2 id="parts-title" tabIndex={-1}>{query ? "検索結果" : "技術を探す"}</h2>
+              <p className="result-count" aria-live="polite"><b>{filtered.length.toLocaleString("ja-JP")}</b> 件 <span>／ 全 {partCatalog.length.toLocaleString("ja-JP")} 件</span></p>
+              {!query && <button className="view-toggle" type="button" aria-pressed={showPreviews} onClick={() => setShowPreviews((value) => !value)}>プレビュー付き</button>}
             </div>
             {activeFilters.length > 0 && (
               <div className="active-filters" aria-label="適用中のフィルター">
@@ -491,7 +530,7 @@ export default function Home() {
                 </button>
               </div>
             )}
-            <div className={query ? "parts-grid has-query" : "parts-grid"} data-app-ready={routeReady} data-parts-total={partCatalog.length}>
+            <div className={showPreviews && !query ? "parts-grid preview-grid" : "parts-grid has-query"} data-app-ready={routeReady} data-parts-total={partCatalog.length}>
               {filtered.slice(0, visibleCount).map((part) => (
                 <article
                   className="part-card"
@@ -499,7 +538,6 @@ export default function Home() {
                   key={part.slug}
                 >
                   <div className="card-top">
-                    <span className="part-icon">{part.icon}</span>
                     <button
                       className="favorite"
                       aria-label={
@@ -515,22 +553,26 @@ export default function Home() {
                   </div>
                   <div className="card-copy">
                     <p>{part.category}</p>
-                    <h3>{part.name}</h3>
-                    <strong className="part-ja-name">{part.nameJa}</strong>
+                    <h3>{part.nameJa === part.name ? part.name : <>{part.nameJa} <small>{part.name}</small></>}</h3>
                     <span>{part.description}</span>
                     {matchReasons.has(part.slug) && <span className="match-reason">{matchReasons.get(part.slug)}</span>}
                   </div>
-                  {!query && !part.entry && <div className="card-preview"><PartPreview part={part} /></div>}
+                  {showPreviews && !query && !part.entry && <div className="card-preview"><PartPreview part={part} /></div>}
                   <div className="card-footer">
                     <span className={`level level-${part.level}`}>
                       {part.level}
                     </span>
-                    <button
+                    <a
                       className="code-link"
-                      onClick={() => showDetails(part.slug)}
+                      href={`#parts/${part.slug}`}
+                      onClick={(event) => {
+                        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                        event.preventDefault();
+                        showDetails(part.slug);
+                      }}
                     >
-                      詳細を見る <b>→</b>
-                    </button>
+                      詳細を見る <b aria-hidden="true">→</b>
+                    </a>
                   </div>
                 </article>
               ))}
@@ -543,6 +585,7 @@ export default function Home() {
                     ? "お気に入りに登録したパーツはまだありません。☆を押して登録できます。"
                     : `「${query}」に一致するパーツは見つかりませんでした。`}
                 </p>
+                {!favoritesOnly && !favoriteSearch && <p>カテゴリを「すべて」に戻すか、対象や動きを短い言葉で探せます。</p>}
                 {!favoritesOnly && <div className="suggestion-links">
                   {alternatives.map((option) => (
                     <button key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>
@@ -550,9 +593,10 @@ export default function Home() {
                 </div>}
               </div>
             )}
+            </div>
           </div>
         </section>
-        <section id="preview" className="section detail-section" data-detail-slug={selectedPart.slug}>
+        <section id="preview" className="section detail-section" hidden={!detailOpen} data-detail-slug={selectedPart.slug}>
           <div className="container">
             <p className="detail-breadcrumb">
               <a href={listHash} onClick={(event) => { event.preventDefault(); goToResults(); }}>← 一覧へ戻る</a>
@@ -561,12 +605,13 @@ export default function Home() {
             <div className="detail-heading">
               <div>
                 <h2 id="detail-title" tabIndex={-1}>
-                  {selectedPart.name}
-                  <span>{selectedPart.nameJa}</span>
+                  {selectedPart.nameJa}
+                  {selectedPart.nameJa !== selectedPart.name && <span>{selectedPart.name}</span>}
                 </h2>
                 <p>{selectedPart.description}</p>
               </div>
               <div className="detail-actions">
+                <button className="share-link" type="button" aria-pressed={favorites.includes(selectedPart.name)} onClick={() => toggleFavorite(selectedPart.name)}>{favorites.includes(selectedPart.name) ? "保存済み" : "お気に入りに追加"}</button>
                 <span className={`level level-${selectedPart.level}`}>
                   {selectedPart.level}
                 </span>
@@ -584,12 +629,27 @@ export default function Home() {
                 </button>
               </div>
             </div>
+            {sampleVariants && <div className="variant-controls">
+              <label htmlFor="sample-variant">サンプル</label><select id="sample-variant" value={variantIndex} onChange={(event) => {
+                setVariantIndex(Number(event.target.value));
+                setAdjustmentValue("");
+                setEditing(false);
+                setActiveCodeTab("html");
+              }}>
+                <option value={-1}>基本例</option>
+                {sampleVariants.map((variant, index) => <option value={index} key={variant.label}>{variant.label}</option>)}
+              </select>
+              {adjustment && <><label htmlFor="sample-adjustment">{adjustment.label}</label><select id="sample-adjustment" value={adjustmentValue || adjustment.options[0]} onChange={(event) => {
+                setAdjustmentValue(event.target.value);
+                setEditing(false);
+              }}>{adjustment.options.map((value) => <option key={value}>{value}</option>)}</select></>}
+            </div>}
             {selectedPart.entry && selectedPart.entry.kind !== "sample" ? (
               <StaticExample entry={selectedPart.entry} />
-            ) : <>
+            ) : <div className="sample-workspace">
             <div className="interactive-panel">
               <div className="panel-label preview-toolbar">
-                <span>{editing ? "編集結果のライブプレビュー" : "動作サンプル"}</span>
+                <span>動作サンプル</span>
                 <button type="button" aria-pressed={narrowPreview} onClick={() => setNarrowPreview((value) => !value)}>狭い画面</button>
               </div>
               <iframe
@@ -601,25 +661,28 @@ export default function Home() {
                 loading="lazy"
                 srcDoc={routeReady ? previewDocument : undefined}
               />
+              {selectedPart.entry?.kind === "sample" && <p className="expected-result"><strong>確認できること</strong> {selectedPart.entry.expected}</p>}
             </div>
-            {selectedPart.entry?.kind === "sample" && <p className="expected-result"><strong>確認できること</strong> {selectedPart.entry.expected}</p>}
             <div className="code-preview">
               <div className="code-toolbar">
                 <span>{selectedPart.name} のサンプルコード</span>
                 <div>
-                  <button type="button" aria-pressed={editing} onClick={() => setEditing((value) => !value)}>{editing ? "編集を終了" : "編集する"}</button>
+                  <button type="button" aria-pressed={editing} onClick={() => {
+                    if (!editing) setCodeSections(defaultCodeSections);
+                    setEditing(!editing);
+                  }}>{editing ? "編集を終了" : "編集する"}</button>
                   <button
                     type="button"
                     aria-label="プレビューを初期状態に戻す（編集したコードは残ります）"
                     onClick={() => setPreviewVersion((current) => current + 1)}
                   >
-                    Previewを初期状態に戻す
+                    プレビューをリセット
                   </button>
                   <button
                     type="button"
                     onClick={() =>
                       copyText(
-                        joinCode(activeCode, selectedPart.entry ? "" : legacyPreviewCss),
+                        createStandaloneDocument(joinCode(activeCode), legacySample),
                         "すべてのコードをコピーしました",
                       )
                     }
@@ -680,6 +743,7 @@ export default function Home() {
                 ))}
               </div>
               <div className="code-tab-actions">
+                <button type="button" aria-pressed={wrapCode} onClick={() => setWrapCode((value) => !value)}>折り返し</button>
                 <button
                   type="button"
                   onClick={() =>
@@ -718,24 +782,22 @@ export default function Home() {
               >
                 {editing ? <>
                   <label className="code-editor-label" htmlFor="code-editor">
-                    {codeLanguage[activeCodeTab]}を編集するとプレビューに反映されます。業務コードや機密情報は入力しないでください。
+                    {codeLanguage[activeCodeTab]}のコピー用下書き。画面を離れると消去されます。
                   </label>
                   <textarea id="code-editor" className="code-editor" value={codeSections[activeCodeTab]}
                     onChange={(event) => setCodeSections((current) => ({ ...current, [activeCodeTab]: event.target.value }))}
                     spellCheck={false} wrap="off" />
                 </> : <p className="code-editor-label">
-                  {activeCodeTab === "html" ? "HTMLファイルの body に記述します。" : activeCodeTab === "css" ? "スタイルシートまたは style 要素に記述します。" : "デモのHTMLより後ろ、または defer 付きの外部ファイルに記述します。"}
+                  {activeCodeTab === "html" ? "HTMLファイルの body に記述します。" : activeCodeTab === "css" ? "スタイルシートまたは style 要素に記述します。共通の表示設定付きで使う場合は「すべてコピー」を選びます。" : "デモのHTMLより後ろ、または defer 付きの外部ファイルに記述します。"}
                 </p>}
-                <pre className="syntax-preview" aria-label="シンタックスハイライト表示" tabIndex={0}><code>
-                  {activeCode[activeCodeTab] ? highlighted(activeCode[activeCodeTab]) : "この例では " + codeLanguage[activeCodeTab] + " を使用しません。"}
+                <pre className={wrapCode ? "syntax-preview code-wrapped" : "syntax-preview"} aria-label="シンタックスハイライト表示" tabIndex={0}><code>
+                  {activeCode[activeCodeTab] ? activeCode[activeCodeTab].split("\n").map((line, index) => <span className="code-line" key={index}><span aria-hidden="true" className="line-number">{index + 1}</span><span>{highlighted(line)}</span></span>) : "この例では " + codeLanguage[activeCodeTab] + " を使用しません。"}
                 </code></pre>
               </div>
             </div>
-            </>}
-            {selectedPart.entry && <EntryNotes entry={selectedPart.entry} />}
-            {selectedPart.slug === "accordion" && <div className="entry-notes">
-              <div><h3>開閉方法を選ぶ</h3><p>FAQを開閉するだけなら <button type="button" className="inline-link" onClick={() => showDetails("html-details")}>details と summary</button> が短く、キーボード操作もブラウザが扱います。複雑な状態連携を行う場合は、この例のようにボタンとJavaScriptを組み合わせます。jQueryの既存サイトでは <button type="button" className="inline-link" onClick={() => showDetails("term-jquery-slide")}>slideToggle()</button> が使われることもあります。</p></div>
             </div>}
+            {selectedPart.entry && <EntryNotes entry={selectedPart.entry} />}
+            <MethodComparison slug={selectedPart.slug} onOpen={showDetails} />
             <div className="detail-learning-grid">
               {!selectedPart.entry && <div>
                 <h3>どんなパーツ？</h3>
@@ -770,7 +832,7 @@ export default function Home() {
                 {selectedPart.related.length > 0 && <h3>関連技術</h3>}
                 <div className="related-parts">
                   {selectedPart.related.map((slug) => {
-                    const part = partCatalog.find((item) => item.slug === slug);
+                    const part = catalogBySlug.get(slug);
                     return (
                       part && (
                         <button key={slug} onClick={() => showDetails(slug)}>
@@ -785,21 +847,19 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="learn" className="section">
+        <section id="learn" className="section" hidden={detailOpen}>
           <div className="container">
             <SectionTitle
-              eyebrow="START HERE"
               title="まず覚えたいWebパーツ"
               text="まずはよく使う12種類から。名前と使いどころを一緒に覚えられます。"
             />
             <ol className="learn-list">
-              {learnPartSlugs.map((slug, index) => {
-                const part = partCatalog.find((item) => item.slug === slug);
+              {learnPartSlugs.map((slug) => {
+                const part = catalogBySlug.get(slug);
                 return (
                   part && (
                     <li key={part.slug}>
                       <button onClick={() => showDetails(part.slug)}>
-                        <span>{String(index + 1).padStart(2, "0")}</span>
                         <strong>{part.name}</strong>
                         <small>
                           {part.nameJa} / {part.description}
@@ -816,7 +876,6 @@ export default function Home() {
               aria-labelledby="wireframe-maker-heading"
             >
               <div>
-                <p>NEXT STEP</p>
                 <h3 id="wireframe-maker-heading">
                   次はページ全体の構成を考えてみる
                 </h3>
@@ -834,13 +893,14 @@ export default function Home() {
             </aside>
           </div>
         </section>
-        <section id="about" className="about-band">
+        <section id="about" className="about-band" hidden={detailOpen}>
           <div className="container">
             <h2>この図鑑について</h2>
             <p>掲載済みの技術とサンプルを、ブラウザ内で検索できます。サイトに生成AIや広告、独自のアクセス解析は組み込んでいません。</p>
             <p>検索条件をURLに反映する場合は # 以降に記録します。お気に入りは登録したときにこのブラウザへ保存されます。サーバー側の標準ログはホスティング事業者の運用に従います。</p>
             <p>サンプルは隔離フレームで開きます。外部リファレンスはリンクを選択すると開きます。</p>
             <p><a href="/policy">運営方針とデータの取り扱い →</a></p>
+            <label className="save-preference"><input type="checkbox" checked={saveFavorites} onChange={(event) => changeFavoritePersistence(event.target.checked)} /> お気に入りをこの端末に保存する</label>
             <button type="button" className="clear-saved" disabled={!favorites.length} onClick={() => setFavorites([])}>お気に入りをすべて削除</button>
           </div>
         </section>

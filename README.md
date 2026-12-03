@@ -34,3 +34,5 @@ Playwrightは既定でローカルポート3162を使用します。既存のサ
 | `scripts/`、`tests/` | データの検査、検索評価、測定、ブラウザ回帰 |
 
 [追加・修正ガイド](docs/editorial-guide.md)と[検収・バックログ・公開手順](docs/v2-release-review.md)を参照してください。
+
+V2.1の変更・評価結果は [リリース検証](docs/v2.1-release-review.md) を参照してください。

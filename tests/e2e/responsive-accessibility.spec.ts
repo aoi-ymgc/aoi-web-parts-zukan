@@ -45,11 +45,7 @@ test("アイコンボタンとコードタブはアクセス可能な名前と�
   page,
 }) => {
   await openPart(page, "accordion");
-  await expect(
-    page.getByRole("button", {
-      name: /Accordion のプレビューを初期状態に戻す/,
-    }),
-  ).toBeVisible();
+  await expect(page.getByRole("button", { name: /プレビューを初期状態に戻す/ })).toBeVisible();
   await expect(
     page.getByRole("button", { name: "リンクをコピー" }),
   ).toBeVisible();

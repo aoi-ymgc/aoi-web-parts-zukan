@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import "./reference.css";
 
 const publicUrl = "https://aoi-web-parts-zukan.aoiroymgc.workers.dev/";
 const title = "Webパーツ図鑑｜Web制作の逆引き辞典";

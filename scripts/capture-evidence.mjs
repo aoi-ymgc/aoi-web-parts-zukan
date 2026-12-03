@@ -2,12 +2,12 @@ import fs from "node:fs/promises";
 import { chromium } from "playwright";
 
 const url = new URL(process.env.PLAYWRIGHT_BASE_URL ?? "http://localhost:3162").origin;
-const directory = "outputs/quality";
+const directory = process.env.ZUKAN_EVIDENCE_DIR ?? "outputs/quality";
 await fs.mkdir(directory, { recursive: true });
 const browser = await chromium.launch();
 const metrics = [];
 try {
-  for (const [name, viewport] of [["desktop", { width: 1440, height: 1000 }], ["mobile", { width: 390, height: 844 }]]) {
+  for (const [name, viewport] of [["wide", { width: 1920, height: 1080 }], ["desktop", { width: 1440, height: 1000 }], ["laptop", { width: 1280, height: 900 }], ["tablet", { width: 768, height: 1024 }], ["mobile", { width: 390, height: 844 }], ["compact", { width: 320, height: 740 }]]) {
     const context = await browser.newContext({ viewport, deviceScaleFactor: 1 });
     const page = await context.newPage();
     const requests = new Set();

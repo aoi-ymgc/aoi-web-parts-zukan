@@ -60,3 +60,16 @@ test.describe("詳細URL・共有・お気に入り", () => {
       .click();
   });
 });
+
+test("端末保存を停止すると今開いている間だけお気に入りを使える", async ({ page }) => {
+  await openPart(page, "accordion");
+  await page.getByRole("button", { name: "お気に入りに追加", exact: true }).click();
+  await page.goto("/#about");
+  await waitForApp(page);
+  await page.getByRole("checkbox", { name: "お気に入りをこの端末に保存する" }).uncheck();
+  await expect.poll(() => page.evaluate(() => localStorage.getItem("web-parts-zukan:favorites"))).toBeNull();
+  await page.goto("/#parts/accordion");
+  await expect(page.getByRole("button", { name: "保存済み", exact: true })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole("button", { name: "お気に入りに追加", exact: true })).toBeVisible();
+});

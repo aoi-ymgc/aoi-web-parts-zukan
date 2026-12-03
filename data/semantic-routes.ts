@@ -1,3 +1,5 @@
+import { practiceIntents } from "./practice-intents.ts";
+
 /** Conjunctive cues are stored as reviewable rules. Each slot must match. */
 export const semanticRoutes = [
   [
@@ -8,6 +10,7 @@ export const semanticRoutes = [
       "開|閉|展開|たた|隠|見え|出て"
     ]
   ],
+  ["accordion", "押して説明を開閉", ["押|クリック|タップ", "下に|開く|折りたた", "下に|説明|詳細|答え"]],
   [
     "html-details",
     "HTMLだけで開閉",
@@ -29,8 +32,8 @@ export const semanticRoutes = [
     "css-sticky",
     "スクロールへの追従",
     [
-      "見出し|ヘッダー|上部|上に|スクロール",
-      "ついて|張り付|貼り付|追従|固定|流しても"
+      "見出し|ヘッダー|上部|上に|スクロール|目次",
+      "ついて|張り付|貼り付|追従|固定|流しても|残[るっす]"
     ]
   ],
   [
@@ -47,7 +50,7 @@ export const semanticRoutes = [
     "スクロール中に現れる演出",
     [
       "読み|読んで|読[む進]|スクロール|画面の中|画面内|視界|下の方",
-      "徐々|ゆっくり|ふわ|浮|フェード|現れ|出て|表示"
+      "徐々|ゆっくり|ふわ|じんわり|浮|フェード|現れ|出て|表示"
     ]
   ],
   [
@@ -64,7 +67,7 @@ export const semanticRoutes = [
     "長い文字の省略",
     [
       "文字|文章|見出し|タイトル|文言|長文",
-      "省略|点|三点|…。|…|入りきら|切る"
+      "省略|点々|点点|三点|…|入りきら|切る"
     ]
   ],
   [
@@ -80,7 +83,7 @@ export const semanticRoutes = [
     "画面幅で表示を切り替える",
     [
       "スマホ|携帯|モバイル|PC|狭い|小さい画面|デスクトップ",
-      "隠|消|だけ表示|だけ補足|非表示|出さない"
+      "隠|消|だけ表示|だけ補足|非表示|出さない|外[すしれ]|消[すしえ]"
     ]
   ],
   [
@@ -88,7 +91,7 @@ export const semanticRoutes = [
     "画像を同じ枠で切り抜く",
     [
       "画像|写真|サムネ|商品写真",
-      "同じ|比率|比|正方形|大きさをそろ|トリミング|切り抜"
+      "同じ|比率|比|正方形|大きさをそろ|トリミング|切り抜|覆[うっ]|埋め"
     ]
   ],
   [
@@ -195,7 +198,7 @@ export const semanticRoutes = [
     "枠と余白を幅に含める",
     [
       "枠線|border|内側|padding",
-      "幅|横幅",
+      "幅|横幅|[0-9]+px",
       "含|計算|込"
     ]
   ],
@@ -543,4 +546,6 @@ export const semanticRoutes = [
       "開閉|開く|閉じる|ゆっくり|スライド"
     ]
   ]
+,
+  ...practiceIntents,
 ] as const;

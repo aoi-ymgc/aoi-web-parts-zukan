@@ -18,6 +18,7 @@ const worker = {
   async fetch(...args: Parameters<typeof app.fetch>) {
     const original = await app.fetch(...args);
     const response = new Response(original.body, original);
+    response.headers.set("X-Web-Parts-Version", "2.1");
     response.headers.set("Content-Security-Policy", contentPolicy);
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "no-referrer");

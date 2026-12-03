@@ -5,6 +5,12 @@ import { preferredSuggestions } from "../data/dictionary.ts";
 import { natural, typos, suggestions, absent } from "../tests/search/holdout.mjs";
 import { freshNatural } from "../tests/search/final-holdout.mjs";
 
+import { v21Natural } from "../tests/search/v21-holdout.mjs";
+
+import { v21Final } from "../tests/search/v21-final.mjs";
+
+import { v21Independent } from "../tests/search/v21-independent.mjs";
+
 const engine = createSearch(searchDocuments, legacySearchIntents);
 const dictionary = new Set([
   ...partCatalog.flatMap((item) => item.aliases),
@@ -19,7 +25,7 @@ for (const item of partCatalog) {
   }
 }
 const normalizedHoldout = new Set();
-for (const [query] of [...natural, ...freshNatural]) {
+for (const [query] of [...natural, ...freshNatural, ...v21Natural, ...v21Final, ...v21Independent]) {
   assert(!normalizedHoldout.has(normalize(query)), "Duplicate held-out query: " + query);
   normalizedHoldout.add(normalize(query));
 }
@@ -35,6 +41,9 @@ const evaluateNatural = ([query, accepted]) => {
 };
 const ambiguous = natural.map(evaluateNatural);
 const final = freshNatural.map(evaluateNatural);
+const v21Development = v21Natural.map(evaluateNatural).filter((test) => !test.inDictionary);
+const firstV21Holdout = v21Final.map(evaluateNatural).filter((test) => !test.inDictionary);
+const expansionHoldout = v21Independent.map(evaluateNatural).filter((test) => !test.inDictionary);
 const misspelled = typos.map(([query, expected]) => {
   const got = engine.search(query).slice(0, 5).map(({ slug }) => slug);
   return { query, expected, got, pass: got.includes(expected) };
@@ -52,17 +61,21 @@ const count = (values, fn = (item) => item.pass) => {
 const tuningSet = ambiguous.filter((test) => !test.inDictionary);
 const heldOut = final.filter((test) => !test.inDictionary);
 const report = {
-  totals: { cases: tech.length + heldOut.length + tuningSet.length + misspelled.length + suggested.length + negative.length + recalls.length, independentlyWordedNatural: heldOut.length, overlapsExcluded: ambiguous.filter((test) => test.inDictionary).map((test) => test.query) },
+  totals: { cases: tech.length + heldOut.length + v21Development.length + firstV21Holdout.length + expansionHoldout.length + tuningSet.length + misspelled.length + suggested.length + negative.length + recalls.length, independentlyWordedNatural: expansionHoldout.length, overlapsExcluded: ambiguous.filter((test) => test.inDictionary).map((test) => test.query) },
   namesTop1: count(tech),
   developmentNaturalTop5: count(tuningSet),
-  naturalTop3: count(heldOut, (item) => item.rank > 0 && item.rank <= 3),
-  naturalTop5: count(heldOut),
+  priorReleaseNaturalTop3: count(heldOut, (item) => item.rank > 0 && item.rank <= 3),
+  priorReleaseNaturalTop5: count(heldOut),
+  v21DevelopmentTop5: count(v21Development),
+  firstV21HoldoutTop5: count(firstV21Holdout),
+  expansionNaturalTop3: count(expansionHoldout, (item) => item.rank > 0 && item.rank <= 3),
+  expansionNaturalTop5: count(expansionHoldout),
   typosTop5: count(misspelled),
   suggestionHasUsefulTop5: count(suggested),
   individualSuggestionsJudgedUseful: { useful: suggested.reduce((sum, row) => sum + row.useful, 0), all: suggested.reduce((sum, row) => sum + row.got.length, 0) },
   emptyForUnknown: count(negative, (item) => !item.got.length),
   registeredPhraseReachability: count(recalls),
-  failures: { names: tech.filter((item) => !item.pass), natural: heldOut.filter((item) => !item.pass), typos: misspelled.filter((item) => !item.pass), suggestions: suggested.filter((item) => !item.pass), unknown: negative.filter((item) => item.got.length), dictionary: recalls.filter((item) => !item.pass) },
+  failures: { names: tech.filter((item) => !item.pass), natural: heldOut.filter((item) => !item.pass), expansionNatural: expansionHoldout.filter((item) => !item.pass), typos: misspelled.filter((item) => !item.pass), suggestions: suggested.filter((item) => !item.pass), unknown: negative.filter((item) => item.got.length), dictionary: recalls.filter((item) => !item.pass) },
 };
 console.log(JSON.stringify(report, null, 2));
 // Keep minimum contractual regressions strict; report aspirational metrics and failures as data.

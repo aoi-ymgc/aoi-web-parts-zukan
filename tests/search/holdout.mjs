@@ -82,7 +82,7 @@ export const typos = [
   ["ｚ－ｉｎｄｅｘ がきかない","fix-stacking"], ["ツールチプ","tooltip"],
   ["カルセール","carousel"], ["clmap","css-clamp"], ["intersetion observer","scroll-reveal"],
   ["probmise","js-promise"], ["ｂｏｘ－ｓｉｚｉｎｇ","css-border-box"],
-  ["getElementByIdd","js-query-selector"], ["ＵＲＬＳｅａｒｃｈＰａｒａｍｓ","js-url-params"],
+  ["getElementByIdd","js-get-element-by-id"], ["ＵＲＬＳｅａｒｃｈＰａｒａｍｓ","js-url-params"],
 ];
 
 export const suggestions = [

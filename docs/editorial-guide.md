@@ -44,3 +44,9 @@ const entry: Entry = {
 - サンプル実行とコピー用コードを同じ記事データから作る。DOMを変更する例はキーボードと初期状態を確認し、アニメーションは `prefers-reduced-motion` を確認する。
 - 固定の実行結果があるJavaScript例はHTMLと出力をブラウザで照合する。プレビューを提供できない環境の例は理由、前提、期待結果を記す。構文確認と実動確認を区別する。
 - プレビューの素材URL、権限、ヘッダーが増える変更は `worker.ts` と `samples/preview.ts` の両方を確認する。iframeに `allow-same-origin` やトップ遷移許可を追加しない。
+
+## V2.1の更新先
+
+- HTML・CSS・JavaScriptの実務記事はそれぞれ `data/practice-html.ts`、`data/practice-css.ts`、`data/practice-js.ts` へ追加する。レシピ・保守・修正例は `data/practice-recipes.ts`、共同で使う検索の手がかりは `data/practice-intents.ts` を使う。
+- 実務例の別版は `samples/variants.ts` へ追加する。操作可能な調整値を列挙し、単独HTMLをコピーして調整結果と一致するか確認する。
+- `node scripts/render-samples.mjs` は2幅の画像と実行結果のレポートを保存する。アニメーションや入力後の表示は対象操作を実ブラウザで確認する。

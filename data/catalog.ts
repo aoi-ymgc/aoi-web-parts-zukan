@@ -3,6 +3,10 @@ import { htmlEntries } from "./html.ts";
 import { cssEntries } from "./css.ts";
 import { jsEntries } from "./js.ts";
 import { extraEntries } from "./extra.ts";
+import { practiceHtml } from "./practice-html.ts";
+import { practiceCss } from "./practice-css.ts";
+import { practiceJs } from "./practice-js.ts";
+import { practiceRecipes } from "./practice-recipes.ts";
 import { topics, type Entry, type Topic } from "./schema.ts";
 
 export type CatalogPart = {
@@ -27,7 +31,7 @@ const recipeSlugs = new Set(["accordion", "tabs", "modal", "sticky-cta-bar", "re
 const animationSlugs = new Set(["carousel", "slider", "skeleton", "progress", "loading", "spinner", "image-comparison"]);
 const responsiveSlugs = new Set(["responsive-table", "hamburger", "drawer", "mobile-menu", "sticky-cta-bar", "bottom-sheet"]);
 
-export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries];
+export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries, ...practiceHtml, ...practiceCss, ...practiceJs, ...practiceRecipes];
 export const partCatalog: CatalogPart[] = [
   ...legacyCatalog.map((part): CatalogPart => {
     const category = categoryOf(part);

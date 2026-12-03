@@ -9,7 +9,7 @@ export const intentGroups = {
   form: ["フォーム", "入力欄", "問い合わせ欄"],
   show: ["表示", "見せ", "出てくる", "現れる", "浮かぶ", "現す", "出す"],
   hide: ["非表示", "隠す", "隠し", "消える", "消したい"],
-  reveal: ["ふわっ", "フェード", "じわっ", "薄いところから", "徐々に見える"],
+  reveal: ["ふわっ", "フェード", "じわっ", "薄いところから", "徐々に見える", "じんわり"],
   toggle: ["開閉", "たたむ", "畳む", "閉じる", "展開", "広げる", "開く"],
   center: ["中央", "真ん中", "ど真ん中", "センター"],
   horizontal: ["横並び", "横に並", "左右に並", "横一列", "一列に置", "隣り合わせ"],
@@ -23,15 +23,18 @@ export const intentGroups = {
   layers: ["重ね", "上に文字", "かぶせ", "重なり"],
 } as const;
 
+export const knownTypos: Readonly<Record<string, string>> = { "しわっと": "ふわっと" };
+
 export const preferredSuggestions = [
-  ["ふわっと表示する", "css-fade-in"], ["ふわっと消える", "css-fade-out"],
+  ["ふわっと表示する", "css-fade-in"], ["じわっと表示する", "css-fade-in"], ["ふわっと消える", "css-fade-out"],
   ["ふわっと下から出てくる", "scroll-reveal"], ["スクロールしたらふわっと出る", "scroll-reveal"],
-  ["画像をふわっと切り替える", "image-crossfade"],
-  ["画像を中央に配置する", "css-center"], ["画像を同じ大きさにする", "css-object-fit"],
+    ["画像を中央に配置する", "css-center"], ["画像を同じ大きさにする", "css-object-fit"],
   ["画像の上に文字を重ねる", "css-image-overlay"], ["画像を拡大する", "css-hover-scale"],
-  ["画像を順番に切り替える", "carousel"], ["画像を丸くする", "css-round-image"],
+  ["画像を順番に切り替える", "carousel"], ["画像を丸くする", "css-round-image"], ["画像をふわっと切り替える", "image-crossfade"],
   ["押したら開く", "accordion"], ["押したら色が変わる", "js-class-toggle"],
   ["押したら画像が切り替わる", "carousel"], ["押したら別の場所へ移動する", "html-anchor-link"],
-  ["押したら背景が暗くなる", "modal"], ["横に並べたい", "css-flex-row"],
+  ["押したら背景が暗くなる", "modal"], ["横に並べたい", "css-flex-row"], ["横並びにする", "css-flex-row"], ["横並びの中央を揃える", "css-flex-center"],
+  ["JavaScriptが動かない", "fix-click"], ["JavaScriptで要素を選ぶ", "js-query-selector"],
+  ["セレクターとは", "term-selector"], ["セレクターの書き方", "term-selector"],
   ["スマホのときだけ消したい", "css-mobile-hide"], ["なんか横にはみ出る", "fix-horizontal-overflow"],
 ] as const;
