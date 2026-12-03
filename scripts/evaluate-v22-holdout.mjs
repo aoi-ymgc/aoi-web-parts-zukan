@@ -15,7 +15,7 @@ const manifest = {
 
 async function evaluate() {
   const { partCatalog, searchDocuments, legacySearchIntents } = await import("../data/catalog.ts");
-  const { createSearch, normalize, codeAliases = [] } = await import("../data/search.ts");
+  const { createSearch, normalize, codeAliases = [], extraSearchPhrases = [] } = await import("../data/search.ts");
   const { preferredSuggestions, knownTypos, intentGroups } = await import("../data/dictionary.ts");
   const { natural, typos, suggestions, absent } = await import("../tests/search/holdout.mjs");
   const { freshNatural } = await import("../tests/search/final-holdout.mjs");
@@ -30,6 +30,7 @@ async function evaluate() {
     ...Object.values(knownTypos),
     ...Object.values(intentGroups).flat(),
     ...codeAliases.map(([label]) => label),
+    ...extraSearchPhrases,
   ].map(normalize));
   const priorEvaluation = new Set([
     ...[...natural, ...typos, ...suggestions, ...freshNatural, ...v21Natural, ...v21Final, ...v21Independent]

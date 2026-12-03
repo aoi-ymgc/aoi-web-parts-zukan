@@ -3,7 +3,8 @@ import { Script } from "node:vm";
 import { categoryCounts, partCatalog, newEntries, legacySearchIntents } from "../data/catalog.ts";
 import { topics } from "../data/schema.ts";
 import { intentGroups, preferredSuggestions } from "../data/dictionary.ts";
-import { codeAliases, normalize } from "../data/search.ts";
+import { codeAliases, compileSearchCue, normalize } from "../data/search.ts";
+import { beginnerPhrases, suggestionGroups } from "../data/search-phrases.ts";
 import { semanticRoutes } from "../data/semantic-routes.ts";
 import { getLegacySample } from "../samples/legacy.ts";
 
@@ -74,9 +75,28 @@ for (const [phrase, id] of [...preferredSuggestions, ...codeAliases]) {
   check(ids.has(id) && isText(phrase), "Invalid preferred suggestion: " + phrase);
   aliases.add(normalize(phrase));
 }
+const extraOwners = new Set();
+for (const [id, phrases] of beginnerPhrases) {
+  check(ids.has(id) && !extraOwners.has(id), "Invalid alias target: " + id);
+  extraOwners.add(id);
+  const words = phrases.map(normalize);
+  check(words.every(isText) && new Set(words).size === words.length, "Empty or repeated new alias: " + id);
+  registeredPhrases += words.length;
+  words.forEach((word) => aliases.add(word));
+}
+for (const { stems, options } of suggestionGroups) {
+  check(stems.length && stems.every(isText), "Missing suggestion stem");
+  const targets = options.map(([, id]) => id);
+  check(new Set(targets).size === targets.length, "Repeated destination in group: " + stems[0]);
+  for (const [label, id] of options) {
+    check(ids.has(id) && isText(label), "Invalid suggestion: " + label + " (" + id + ")");
+    registeredPhrases++;
+    aliases.add(normalize(label));
+  }
+}
 for (const [id, reason, cues] of semanticRoutes) {
   check(ids.has(id) && isText(reason) && cues.every(isText), "Invalid intent target: " + id);
-  try { cues.map((cue) => new RegExp(normalize(cue), "u")); } catch { issues.push("Invalid intent pattern: " + id); }
+  try { cues.forEach(compileSearchCue); } catch { issues.push("Invalid intent pattern: " + id); }
 }
 const sharedTerms = new Set(Object.values(intentGroups).flat().map(normalize));
 console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, registeredPhrases, uniquePhrases: aliases.size, sharedEntryPhrases: [...phraseCollisions.values()].filter((targets) => targets.size > 1).length, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));

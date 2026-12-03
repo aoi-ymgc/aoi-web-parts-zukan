@@ -1,11 +1,16 @@
 import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts";
 import { semanticRoutes } from "./semantic-routes.ts";
+import { createLexicalSearch } from "./search-lexical.ts";
+import { beginnerPhrases, suggestionGroups } from "./search-phrases.ts";
+import trainingFeatures from "./search-training.generated.json" with { type: "json" };
+import { learnQueryFeatures } from "./search-training.ts";
 
 type Document = {
   slug: string;
   name: string;
   nameJa: string;
   description: string;
+  example?: string;
   topics: readonly string[];
   aliases: readonly string[];
   javascriptRequired?: boolean;
@@ -14,10 +19,15 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
 export type Suggestion = { label: string; slug: string; name: string };
 type Evidence = { id: number; reason: string; score: number };
+type Ranking = "corrected" | "lexical" | "hybrid" | "hybrid-context" | "hybrid-trained";
 
 export const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase("ja-JP")
   .replace(/[ァ-ヶ]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 96))
   .replace(/[‐‑‒–—−]/g, "-").replace(/\s+/gu, " ").trim();
+
+// NFKC expands the ellipsis to three dots. Preserve its literal meaning in a cue.
+export const compileSearchCue = (pattern: string) =>
+  new RegExp(normalize(pattern.replaceAll("…", "\\.\\.\\.")), "u");
 
 const ignore = new Set(["する", "したい", "とき", "もの", "やつ", "なる", "こと", "できる", "ほしい", "したら", "使う", "たい", "ある", "よう", "ない", "える", "どの", "この", "その", "ため"]);
 const meaningfulCharacters = new Set("幅色親子行列値枠欄縦横丸秒数字画像");
@@ -66,8 +76,11 @@ function codeKeys(text: string) {
 export const readSearchConditions = (query: string) => {
   const key = normalize(query);
   return {
-    noJavaScript: /(?:javascript|java script|js|じゃばすくりぷと)(?:を)?(?:なし|抜き|使わ[ずな]|不要)|(?:css|html)\\s*(?:だけ|のみ)/u.test(key),
-    conceal: /(?:表示|出)(?:さない|したくない|せない)|非表示|隠[さしす]|消(?:す|したい)/u.test(key),
+    noJavaScript: /(?:javascript|java\s+script|js|じゃばすくりぷと)\s*(?:を|は)?\s*(?:なし|抜き|使わ[ずな]|不要|書か[ずな])|(?:css|html)\s*(?:だけ|のみ)/u.test(key),
+    conceal: /表示(?:しない|したくない|させない)|出(?:さない|したくない)|非表示|隠[さしす]|消(?:す|したい)|見せない/u.test(key),
+    stopScroll: /(?:すくろーる|背景が動).{0,10}(?:止め|させない|しない|禁止|固定|防)/u.test(key),
+    smallScreen: /(?:すまほ|すまーとふぉん|もばいる|携帯|狭い画面)(?:のとき|の時|の幅|で|用)?\s*(?:だけ|のみ)/u.test(key),
+    largeScreen: /(?:pc|ぱそこん|ですくとっぷ|広い画面)(?:のとき|の時|の幅|で|用)?\s*(?:だけ|のみ)/u.test(key),
   };
 };
 
@@ -104,11 +117,34 @@ function typoDistance(query: string, word: string) {
   return previous[word.length] <= limit ? previous[word.length] : Infinity;
 }
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = []) {
+export const extraSearchPhrases = [
+  ...beginnerPhrases.flatMap(([, phrases]) => phrases),
+  ...suggestionGroups.flatMap((group) => group.options.map(([label]) => label)),
+];
+
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "hybrid") {
+  const additions = new Map<string, readonly string[]>(beginnerPhrases);
+  const rowsWithAliases = documents.map((doc) => ({
+    ...doc, aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? [])],
+  }));
+  const lexical = ranking === "corrected" ? undefined :
+    createLexicalSearch(rowsWithAliases, normalize, ranking === "hybrid-context");
   const ids = new Map(documents.map((doc, index) => [doc.slug, index]));
+  const learned = new Map<string, Array<[number, number]>>();
+  if (ranking === "hybrid-trained") {
+    for (const [slug, features] of Object.entries(trainingFeatures)) {
+      const id = ids.get(slug);
+      if (id === undefined) continue;
+      for (const [feature, weight] of features as [string, number][]) {
+        const postings = learned.get(feature) ?? [];
+        postings.push([id, weight]);
+        learned.set(feature, postings);
+      }
+    }
+  }
   const semantic = semanticRoutes.flatMap(([slug, reason, fields]) => {
     const id = ids.get(slug);
-    return id === undefined ? [] : [{ id, reason, cues: fields.map((pattern) => new RegExp(normalize(pattern), "u")) }];
+    return id === undefined ? [] : [{ id, reason, cues: fields.map(compileSearchCue) }];
   });
   const codeIndex = new Map<string, Evidence[]>();
   const exact = new Map<string, Evidence[]>();
@@ -118,7 +154,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const intents = new Map<string, Set<number>>();
   const rulesByPhrase = new Map<string, number[]>();
   const typoBuckets = new Map<number, Set<string>>();
-  const rows = documents.map((doc) => {
+  const rows = rowsWithAliases.map((doc) => {
     const names = [doc.name, doc.nameJa, doc.slug];
     const fields = [...names, ...doc.aliases].filter(Boolean);
     const text = normalize([...fields, doc.description].join(" "));
@@ -146,6 +182,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       words.add(word);
       const hit = { id, score, reason: raw };
       if (offset < row.names.length) {
+        const tag = /^<([a-z][a-z\d-]{3,})>$/u.exec(word);
+        if (tag) {
+          const tagHit = { id, score: 137, reason: raw };
+          addEvidence(exact, tag[1], tagHit);
+          addEvidence(codeIndex, word, tagHit);
+          if (!typoBuckets.has(tag[1].length)) typoBuckets.set(tag[1].length, new Set());
+          typoBuckets.get(tag[1].length)?.add(tag[1]);
+        }
         for (const method of raw.matchAll(/\b([a-z][a-z\d]{2,})\(\)/gi)) {
           const key = normalize(method[1]);
           const methodHit = { id, reason: method[1], score: 137 };
@@ -188,6 +232,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const id = ids.get(slug);
     if (id !== undefined) addEvidence(exact, normalize(phrase), { id, score: 126, reason: phrase });
   }
+  for (const { options } of suggestionGroups) {
+    for (const [label, slug] of options) {
+      const id = ids.get(slug);
+      if (id !== undefined) addEvidence(exact, normalize(label), { id, score: 126, reason: label });
+    }
+  }
 
   for (const rule of rules) {
     const group = rule.slugs.flatMap((slug) => ids.has(slug) ? [ids.get(slug)!] : []);
@@ -222,7 +272,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (!inputKey) return [];
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
     const hits = new Map<number, Evidence>();
-    const { noJavaScript, conceal } = readSearchConditions(query);
+    const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = readSearchConditions(query);
+    const technicalName = /^[a-z][a-z\d_-]+$/u.test(query);
+    const issue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗/u.test(query);
     const admitted = (id: number) => (!allowed || allowed.has(rows[id].doc.slug)) &&
       (!noJavaScript || !rows[id].doc.javascriptRequired);
     const offer = (id: number, score: number, reason: string) => {
@@ -248,14 +300,17 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         group.forEach((id, index) => offer(id, (query === phrase ? 118 : 64) - index * 4, "目的の表現「" + phrase + "」に対応"));
       }
     }
-    if (query.length >= 4) {
+    if (query.length >= 4 && ranking !== "lexical") {
       for (const route of semantic) {
         if (route.cues.every((cue) => cue.test(query))) {
-          offer(route.id, route.cues.length >= 3 ? 114 : 108, "目的の手がかりが一致：「" + route.reason + "」");
+          const conflict = conceal && rows[route.id].meanings.has("show") && !rows[route.id].meanings.has("hide");
+          if (!conflict && !(stopScroll && rows[route.id].doc.slug === "scroll-reveal")) {
+            offer(route.id, route.cues.length >= 3 ? 111 : 102, route.reason);
+          }
         }
       }
     }
-    if (query.length >= 2) {
+    if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
       const terms = keywords(query);
       const termWeight = new Map(terms.map((word) => [word, Math.log1p(rows.length / (termIndex.get(word)?.size ?? rows.length))]));
@@ -291,8 +346,59 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           const score = 28 + 14 * meaningCount + 27 * coverage - (queryIntents.length - meaningCount) * 9 - 16 * intentConflict;
           offer(id, Math.min(107, score), "操作や目的が近い候補");
         }
-        if (coverage >= 0.62 && count >= 3) offer(id, 42 + 35 * coverage + 4 * meaningCount - 12 * intentConflict, "似ている言い回し");
+        if (!technicalName && coverage >= 0.62 && count >= 3) offer(id, 42 + 35 * coverage + 4 * meaningCount - 12 * intentConflict, "似ている言い回し");
       }
+    }
+    if (lexical && query.length >= 3 && /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query)) {
+      const lexicalResult = lexical.retrieve(query);
+      for (const [id, hit] of lexicalResult.evidence) {
+        if (!admitted(id) || (hits.get(id)?.score ?? 0) >= 118) continue;
+        const ratio = hit.raw / Math.max(1, lexicalResult.available);
+        const literal = hit.wordMatches >= 2 || (hit.wordMatches === 1 && hit.trigrams >= 2);
+        const connected = hit.strong >= 3 || (hit.strong >= 2 && hit.trigrams >= 2 && ratio >= .34);
+        const fragment = hit.trigrams >= 3 && ratio >= .57;
+        const short = lexicalResult.wordCount <= 1 && hit.wordMatches === 1 && ratio >= .64;
+        if (ratio < .25 || !(literal || connected || fragment || short)) continue;
+        const row = rows[id];
+        const subjectMatch = row.meanings.has("hide") && conceal;
+        const conditionMatch = (smallScreen || largeScreen) && row.doc.topics.includes("レスポンシブ");
+        const conflict = conceal && row.meanings.has("show") && !subjectMatch;
+        const evidence = Math.min(12, hit.strong * 3) + Math.min(6, hit.names * 3);
+        const support = (hits.get(id)?.score ?? 0) >= 64 ? 7 : 0;
+        const score = Math.min(115, 38 + 44 * ratio + evidence + support +
+          (issue && row.doc.topics.includes("エラー・トラブル解決") ? 8 : 0) +
+          (conditionMatch ? 7 : 0) + (subjectMatch ? 6 : 0) - (conflict ? 19 : 0));
+        offer(id, score, hit.text.length ? "一致する語句「" + hit.text.join("・") + "」" : "近い言い回し");
+      }
+    }
+    if (learned.size && query.length >= 6) {
+      const matches = new Map<number, Array<[string, number]>>();
+      for (const feature of learnQueryFeatures(query)) {
+        for (const [id, weight] of learned.get(feature) ?? []) {
+          const list = matches.get(id) ?? [];
+          list.push([feature, weight]);
+          matches.set(id, list);
+        }
+      }
+      for (const [id, features] of matches) {
+        const distinct: Array<{ start: number; end: number; weight: number }> = [];
+        for (const [word, weight] of features.sort((a, b) => b[0].length - a[0].length || b[1] - a[1])) {
+          const start = query.indexOf(word);
+          const end = start + word.length;
+          if (!distinct.some((item) => item.start < end && start < item.end)) distinct.push({ start, end, weight });
+        }
+        const prior = hits.get(id);
+        const weight = distinct.reduce((sum, item) => sum + item.weight, 0);
+        const coverage = distinct.reduce((sum, item) => sum + item.end - item.start, 0) / query.length;
+        if (distinct.length >= 2 && weight >= 3 && coverage >= .15 && (!conceal || rows[id].meanings.has("hide"))) {
+          const score = Math.max(prior?.score ?? 0, 59) + Math.min(29, 3.6 * weight + 15 * coverage);
+          offer(id, Math.min(117, score), prior?.reason ?? "目的に近い言い回し");
+        }
+      }
+    }
+    if (stopScroll) {
+      const overflow = ids.get("css-overflow");
+      if (overflow !== undefined) offer(overflow, 104, "スクロールを止める設定");
     }
     if (query.length >= 3 && query.length <= 36 && (query.length <= 14 || !query.includes(" ")) &&
       ![...hits.values()].some((hit) => hit.score >= 118)) {
@@ -302,7 +408,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         for (const word of typoBuckets.get(length) ?? []) lexicon.add(word);
       }
       for (const word of lexicon) {
-        if (word[0] !== query[0] && word.slice(-2) !== query.slice(-2)) continue;
+        if (word[0] !== query[0] && word.at(-1) !== query.at(-1)) continue;
         const distance = typoDistance(query, word);
         if (!Number.isFinite(distance)) continue;
         for (const hit of exact.get(word) ?? []) offer(hit.id, 107 - distance * 9 + (hit.score === 170 ? 4 : 0), "「" + hit.reason + "」に近い表記");
@@ -310,7 +416,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     const ordered = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
     const highest = ordered[0]?.score ?? 0;
-    const threshold = highest >= 108 ? 76 : Math.max(47, highest * 0.55);
+    const threshold = highest >= 118 ? 76 : Math.max(56, highest * 0.55);
     return ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
       .map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason }));
   }
@@ -324,6 +430,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const { noJavaScript } = readSearchConditions(query);
     const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug)) &&
       (!noJavaScript || !rows[ids.get(slug)!].doc.javascriptRequired);
+    const groups = suggestionGroups.filter(({ stems }) => stems.some((stem) => {
+      const key = normalize(stem);
+      return key === query || (query.length >= 2 && key.startsWith(query));
+    }));
+    if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
+      return groups[0].options.filter(([, slug]) => admitted(slug)).slice(0, limit)
+        .map(([label, slug]) => ({ label, slug, name: rows[ids.get(slug)!].doc.nameJa }));
+    }
     const add = (label: string, slug: string, name: string) => {
       const key = normalize(label);
       if (collected.size < limit && !collected.has(key)) collected.set(key, { label, slug, name });
@@ -339,7 +453,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     if (collected.size >= 2) return [...collected.values()];
     const seenSlugs = new Set([...collected.values()].map((option) => option.slug));
-    const prefixMatches = editorOptions.filter((option) => option.key.startsWith(query) && admitted(option.slug));
+    const variants = lexical?.equivalents(query) ?? [];
+    const candidates = variants.length ? [...new Set([query, ...variants].flatMap((key) =>
+      suggestionPrefixes.get(key.slice(0, 3)) ?? []))] : editorOptions;
+    const prefixMatches = candidates.filter((option) =>
+      (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug));
     prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || a.key.length - b.key.length);
     for (const option of prefixMatches) {
       if (collected.size >= limit) break;
@@ -357,5 +475,5 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     return [...collected.values()];
   }
-  return { search, suggest };
+  return { search, suggest, indexSize: lexical?.indexSize };
 }

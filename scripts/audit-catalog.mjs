@@ -6,7 +6,7 @@ const relativeRoot = process.argv[2];
 const root = relativeRoot ? pathToFileURL(resolve(relativeRoot) + "/") : new URL("../", import.meta.url);
 const { partCatalog, legacySearchIntents } = await import(new URL("data/catalog.ts", root));
 const { preferredSuggestions, intentGroups, knownTypos } = await import(new URL("data/dictionary.ts", root));
-const { codeAliases = [], normalize } = await import(new URL("data/search.ts", root));
+const { codeAliases = [], extraSearchPhrases = [], normalize } = await import(new URL("data/search.ts", root));
 
 const coreTopics = new Set(["フォーム", "エラー・トラブル解決", "レスポンシブ", "実務向けレシピ"]);
 const coreParts = new Set(["header", "footer", "navigation", "button", "accordion", "tabs", "modal", "table", "search", "hamburger", "html-img", "html-anchor-link", "html-heading-elements", "js-query-selector", "js-event-listener", "css-flex-row", "css-grid-columns", "css-object-fit"]);
@@ -37,6 +37,7 @@ const phrases = [
   ...legacySearchIntents.flatMap((rule) => rule.phrases),
   ...preferredSuggestions.map(([phrase]) => phrase),
   ...codeAliases.map(([phrase]) => phrase),
+  ...extraSearchPhrases,
 ];
 console.log(JSON.stringify({
   count: partCatalog.length,

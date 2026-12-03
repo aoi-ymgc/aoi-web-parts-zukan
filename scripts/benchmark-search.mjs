@@ -6,11 +6,13 @@ import { natural } from "../tests/search/holdout.mjs";
 function survey(documents, iterations) {
   globalThis.gc?.();
   const memory = process.memoryUsage().heapUsed;
+  const buffers = process.memoryUsage().arrayBuffers;
   const start = performance.now();
   const engine = createSearch(documents, legacySearchIntents);
   const indexMs = performance.now() - start;
   globalThis.gc?.();
   const heapDeltaMiB = (process.memoryUsage().heapUsed - memory) / (1024 * 1024);
+  const bufferDeltaMiB = (process.memoryUsage().arrayBuffers - buffers) / (1024 * 1024);
   const queries = ["ふ", "画像", "押した", "abcdefghixyz", "querySelectorAll", ...natural.map(([q]) => q)];
   for (const query of queries) engine.search(query);
   const samples = [];
@@ -38,7 +40,8 @@ function survey(documents, iterations) {
   };
   const combined = metrics(samples);
   const compressed = gzipSync(JSON.stringify(documents)).length;
-  return { entries: documents.length, indexMs: +indexMs.toFixed(2), heapDeltaMiB: +heapDeltaMiB.toFixed(2), gzipDataBytes: compressed, rounds: samples.length,
+  return { entries: documents.length, indexMs: +indexMs.toFixed(2), heapDeltaMiB: +heapDeltaMiB.toFixed(2),
+    bufferDeltaMiB: +bufferDeltaMiB.toFixed(2), indexSize: engine.indexSize, gzipDataBytes: compressed, rounds: samples.length,
     medianMs: combined.p50Ms, p95Ms: combined.p95Ms, maxMs: combined.maxMs,
     search: metrics(searchTimes), suggest: metrics(suggestTimes) };
 }

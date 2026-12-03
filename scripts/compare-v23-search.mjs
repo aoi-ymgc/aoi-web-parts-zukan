@@ -9,7 +9,9 @@ const args = process.argv.slice(2);
 const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key.length + 1);
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
-const final = option("--final");
+const final = args.includes("--final");
+const ranking = option("--ranking");
+assert(!ranking || ["corrected", "lexical", "hybrid", "hybrid-context", "hybrid-trained"].includes(ranking), "Unknown ranking experiment");
 const { cases: sourceCases, digest } = final
   ? await import("../tests/search/v23-final.mjs")
   : { cases: corpus, digest: sha256 };
@@ -34,7 +36,10 @@ const hook = registerHooks({
         for (const id of candidates.keys()) trace.retrieved.add(rows[id].doc.slug);
       });\n${retrieve}`).replace(rank, `${marker}?.((trace) => {
         trace.scored = ordered.map(({ id, score, reason }) => ({slug: rows[id].doc.slug, score, reason}));
-      });\n${rank}`),
+      });\n${rank}`).replace("for (const [id, hit] of lexicalResult.evidence) {",
+        `for (const [id, hit] of lexicalResult.evidence) {
+          ${marker}?.((trace) => trace.retrieved.add(rows[id].doc.slug));
+        `),
     };
   },
 });
@@ -78,7 +83,8 @@ for (const root of roots) {
   const [catalog, search, words] = await Promise.all(["catalog", "search", "dictionary"].map((file) =>
     import(new URL("data/" + file + ".ts", base).href)));
   const indexStart = performance.now();
-  const engine = search.createSearch(catalog.searchDocuments, catalog.legacySearchIntents);
+  const engine = search.createSearch(catalog.searchDocuments, catalog.legacySearchIntents,
+    roots.at(-1) === root ? ranking : undefined);
   const indexingMs = round(performance.now() - indexStart);
   const dictionary = new Set([
     ...catalog.searchDocuments.flatMap(({ name, nameJa, slug, aliases }) => [name, nameJa, slug, ...aliases]),
@@ -106,9 +112,14 @@ const prior = new Set([
 ].map(normalize));
 const seen = new Set();
 const overlaps = [];
+const catalogIds = new Set(versions.flatMap(({ catalog }) => catalog.searchDocuments.map(({ slug }) => slug)));
 const cases = sourceCases.filter((item) => {
+  if (!final && args.includes("--development-validation") && !["誤入力", "対象外", "サジェスト"].includes(item.category) &&
+      Number(item.source.split(":").at(-1)) % 3 !== 0) return false;
   const key = normalize(item.query);
   assert(key && !seen.has(key), "Duplicate or empty query: " + item.query);
+  assert(item.expected.every((slug) => catalogIds.has(slug)), "Unknown expected article: " + item.query);
+  assert(new Set(item.expected).size === item.expected.length, "Duplicate judgment: " + item.query);
   seen.add(key);
   const matched = versions.map(({ dictionary }, index) => dictionary.has(key) ? index : -1).filter((i) => i >= 0);
   if (matched.length || prior.has(key)) {
@@ -193,10 +204,12 @@ async function compare({ base, catalog, search, engine, indexingMs }, label) {
     },
     outOfScopeEmpty: negative("対象外"),
     unlistedEmpty: negative("未掲載"),
+    overallTop5OrAppropriateEmpty: share(rows.filter(({ category, rank, returned }) =>
+      category === "対象外" || category === "未掲載" ? !returned : rank > 0 && rank <= 5).length, rows.length),
     searchTiming: timing(rows.filter(({ category }) => category !== "サジェスト")),
   };
   reports.push(report);
-  details.push({ label, base: base.href, rows: rows.map(({ results, ...row }) => row) });
+  details.push({ label, rows: rows.map(({ results, ...row }) => ({ ...row, tail: results.length - row.top.length })) });
 }
 
 for (const version of versions) await compare(version, decodeURIComponent(version.base.pathname.split("/").at(-2)));
@@ -213,4 +226,18 @@ if (args.includes("--same-engine")) {
 const report = { digest, sourceCount: sourceCases.length, overlaps: overlaps.length, cases: cases.length, node: process.version, reports };
 if (option("--details")) writeFileSync(option("--details"), JSON.stringify({ ...report, overlaps, details }) + "\n");
 console.log(JSON.stringify(report, null, 2));
+if (args.includes("--gate")) {
+  assert(final, "--gate requires a frozen final corpus");
+  const candidate = reports[versions.length - 1];
+  const minimums = [
+    ["正式名称 Top 1", candidate.official.percent >= 98],
+    ["自然文 Top 3", candidate.natural.top3.percent >= 85],
+    ["自然文 Top 5", candidate.natural.top5.percent >= 95],
+    ["サジェスト", candidate.suggestion.useful.percent >= 90],
+    ["誤入力 Top 5", candidate.typo.top5.percent >= 85],
+    ["検索 p95", candidate.searchTiming.p95 <= 100],
+  ];
+  for (const [label, pass] of minimums) if (!pass) console.error("未達 " + label);
+  if (minimums.some(([, pass]) => !pass)) process.exitCode = 1;
+}
 
