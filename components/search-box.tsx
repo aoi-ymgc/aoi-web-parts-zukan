@@ -116,7 +116,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
             key={option.slug + ":" + option.label}
             onMouseDown={(event) => event.preventDefault()}
             onClick={() => submit(option)}>
-            <span>{option.label}</span>{option.name !== option.label && <small>{option.name}</small>}
+            <span>{option.label}</span>{option.technique !== option.label && <small>{option.technique}</small>}
           </li>
         ))}
       </ul>

@@ -14,7 +14,7 @@ type Document = {
 };
 type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
-export type Suggestion = { label: string; slug: string; name: string };
+export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
 type Ranking = "corrected" | "lexical" | "hybrid";
 
@@ -73,7 +73,7 @@ function codeKeys(text: string) {
 export const readSearchConditions = (query: string) => {
   const key = normalize(query);
   return {
-    noJavaScript: /(?:javascript|java\s+script|js|じゃばすくりぷと)\s*(?:を|は)?\s*(?:なし|抜き|使わ[ずな]|不要|書か[ずな])|(?:css|html)\s*(?:だけ|のみ)/u.test(key),
+    noJavaScript: /(?:javascript|java\s+script|js|じゃばすくりぷと)\s*(?:を|は)?\s*(?:(?:一行|1行|一つ|ひとつ|一切)も?\s*)?(?:なし|抜き|使わ[ずな]|不要|書か[ずな])|(?:css|html)\s*(?:だけ|のみ)/u.test(key),
     conceal: /表示(?:しない|したくない|させない)|出(?:さない|したくない)|非表示|隠[さしす]|消(?:す|したい)|見せない/u.test(key),
     stopScroll: /(?:すくろーる|背景が動).{0,10}(?:止め|させない|しない|禁止|固定|防)/u.test(key),
     smallScreen: /(?:すまほ|すまーとふぉん|もばいる|携帯|狭い画面)(?:のとき|の時|の幅|で|用)?\s*(?:だけ|のみ)/u.test(key),
@@ -251,7 +251,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (id === undefined || !label) return [];
     const formal = rows[id].names.includes(label);
     const editorial = editorialPairs.has(label + "\0" + slug);
-    return [{ label, slug, name: rows[id].doc.nameJa, key: normalize(label), formal, editorial }];
+    return [{ label, slug, key: normalize(label), formal, editorial }];
   });
   const suggestionPrefixes = new Map<string, typeof suggestions>();
   for (const option of suggestions) {
@@ -300,7 +300,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (route.cues.every((cue) => cue.test(query))) {
           const conflict = conceal && rows[route.id].meanings.has("show") && !rows[route.id].meanings.has("hide");
           if (!conflict && !(stopScroll && rows[route.id].doc.slug === "scroll-reveal")) {
-            offer(route.id, route.cues.length >= 3 ? 111 : 102, route.reason);
+            offer(route.id, route.cues.length >= 4 ? 115 : route.cues.length === 3 ? 111 : 102, route.reason);
           }
         }
       }
@@ -370,7 +370,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const overflow = ids.get("css-overflow");
       if (overflow !== undefined) offer(overflow, 104, "スクロールを止める設定");
     }
-    const techWithSuffix = /^([a-z][a-z0-9.:-]{3,35})\s*(?:要素|属性|関数|ぷろぱてぃ|めそっど)$/u.exec(query);
+    const techWithSuffix = /^([a-z][a-z0-9.:-]{3,35})\s*(?:要素|属性|関数|たぐ|ぷろぱてぃ|めそっど)$/u.exec(query);
     const twoWords = /^([a-z][a-z-]{3,}) ([a-z][a-z-]+)$/u.exec(query);
     const typoKeys = new Set([query, ...(techWithSuffix ? [techWithSuffix[1]] : []),
       ...(twoWords ? [twoWords[1] + ": " + twoWords[2]] : [])]);
@@ -406,24 +406,30 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const { noJavaScript } = readSearchConditions(query);
     const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug)) &&
       (!noJavaScript || !rows[ids.get(slug)!].doc.javascriptRequired);
+    const add = (label: string, slug: string) => {
+      const key = normalize(label);
+      const id = ids.get(slug);
+      if (id !== undefined && collected.size < limit && !collected.has(key)) {
+        const { nameJa, name } = rows[id].doc;
+        collected.set(key, { label, slug, name: nameJa, technique: name });
+      }
+    };
     const groups = suggestionGroups.filter(({ stems }) => stems.some((stem) => {
       const key = normalize(stem);
       return key === query || (query.length >= 2 && key.startsWith(query));
     }));
     if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
-      return groups[0].options.filter(([, slug]) => admitted(slug)).slice(0, limit)
-        .map(([label, slug]) => ({ label, slug, name: rows[ids.get(slug)!].doc.nameJa }));
+      for (const [label, slug] of groups[0].options) {
+        if (admitted(slug)) add(label, slug);
+      }
+      return [...collected.values()];
     }
-    const add = (label: string, slug: string, name: string) => {
-      const key = normalize(label);
-      if (collected.size < limit && !collected.has(key)) collected.set(key, { label, slug, name });
-    };
     const editorOptions = suggestionPrefixes.get(query.slice(0, 3)) ?? [];
     const editorialSlugs = new Set<string>();
     for (const option of editorOptions) {
       if (!editorialSlugs.has(option.slug) && option.editorial && option.key.startsWith(query) && admitted(option.slug) &&
           (!corrected || !/消える|切り替え/.test(option.label))) {
-        add(option.label, option.slug, option.name);
+        add(option.label, option.slug);
         editorialSlugs.add(option.slug);
       }
     }
@@ -439,14 +445,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       if (collected.size >= limit) break;
       if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;
       if (collected.size > 0 && !option.formal && option.key.length > query.length + 7) continue;
-      add(option.label, option.slug, option.name);
+      add(option.label, option.slug);
       seenSlugs.add(option.slug);
     }
     if (!collected.size && query.length >= 2) {
       for (const hit of search(query, allowed, limit)) {
         if (hit.score < 96) continue;
         const doc = rows[ids.get(hit.slug)!].doc;
-        add(doc.nameJa, doc.slug, doc.name);
+        add(doc.nameJa, doc.slug);
       }
     }
     return [...collected.values()];

@@ -1948,7 +1948,8 @@ body { color: var(--catalog-text); }
   .search-shell .search-box { gap: 4px; }
   .search-shell .search-submit { padding-inline: 12px; }
   .search-shell .search-box > span { margin-left: 6px; }
-  .search-suggestions small { max-width: 38%; }
+  .search-suggestions li { display: grid; gap: 4px; }
+  .search-suggestions small { text-align: start; }
   #parts.section { padding-top: 24px; }
   .catalog-heading { gap: 4px 12px; }
   .entry-notes, .comparison-code { grid-template-columns: minmax(0,1fr); }

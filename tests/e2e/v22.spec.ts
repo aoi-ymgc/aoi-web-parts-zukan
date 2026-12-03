@@ -85,6 +85,8 @@ test("JavaScriptを使わない指定ではHTMLでの開閉が見つかる", asy
   const input = page.getByRole("combobox", { name: "Webパーツを検索" });
   await input.fill("HTMLだけでアコーディオンを作る");
   await expect(page.locator(".parts-grid article").first()).toHaveAttribute("data-part-slug", "html-details");
+  await input.fill("説明を折りたたんでおきたい。JavaScriptを一行も書かずに開閉する");
+  await expect(page.locator(".parts-grid article").first()).toHaveAttribute("data-part-slug", "html-details");
   await input.fill("CSSだけでスマホのとき下にふわっとボタンを出す");
   const combination = page.getByRole("region", { name: "組み合わせて使う技術" });
   await expect(combination.locator('a[href="#parts/css-position-fixed"]')).toBeVisible();
