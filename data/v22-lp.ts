@@ -16,9 +16,6 @@ type LandingRecipe = {
   related: string[];
 };
 
-const forms = "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html";
-const structure = "https://html.spec.whatwg.org/multipage/sections.html";
-const disclosure = "https://html.spec.whatwg.org/multipage/interactive-elements.html";
 const tableGuide = "https://www.w3.org/WAI/tutorials/tables/two-headers/";
 
 const recipes: LandingRecipe[] = [
