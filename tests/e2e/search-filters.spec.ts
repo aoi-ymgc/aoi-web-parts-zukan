@@ -67,7 +67,7 @@ test.describe("自然語検索とフィルター", () => {
       .getByRole("button", { name: "すべてクリア", exact: true })
       .click();
     await expect(search).toHaveValue("");
-    await expect(page.locator(".result-count")).toContainText(String(EXPECTED_PART_COUNT));
+    await expect(page.locator(".result-count")).toContainText(EXPECTED_PART_COUNT.toLocaleString("ja-JP"));
   });
 
   test("0件時に空状態と復帰手段を表示する", async ({ page }) => {
@@ -84,6 +84,6 @@ test.describe("自然語検索とフィルター", () => {
     ).toBeVisible();
     await page.locator(".active-filters").getByRole("button", { name: "すべてクリア", exact: true }).click();
     await expect(page.locator(".empty-result")).toHaveCount(0);
-    await expect(page.locator(".result-count")).toContainText(String(EXPECTED_PART_COUNT));
+    await expect(page.locator(".result-count")).toContainText(EXPECTED_PART_COUNT.toLocaleString("ja-JP"));
   });
 });
