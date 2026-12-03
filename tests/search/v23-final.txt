@@ -1,0 +1,148 @@
+# HTML
+html-label|チェックの隣の説明を押してもチェックマークが切り替わるようにしたい
+html-datalist|候補にない駅名もそのまま書き込める市区町村の入力欄を作りたい
+html-input-month|経費精算の対象期間を2026年4月のような単位で選んでもらう
+html-fieldset|連絡先と配送先を別々の入力グループにして両方に見出しを付けたい
+html-fieldset-disabled|担当者が確定するまでは住所関連の入力だけ一式操作不可にしたい
+html-input-accept|プロフィールを登録するときファイル選択に写真以外が出てきてほしくない
+html-inputmode|会員番号欄をタップしたらスマホに数字が目立つキーボードを出す
+html-aria-hidden,html-img|見出しに添えた飾りの記号を読み上げると邪魔だから飛ばしたい
+html-hidden-attribute|開いたばかりのページでは案内文を画面から消しておきたい
+html-image-intrinsic-size,css-aspect-ratio|写真のダウンロードが遅くても後続の文章が下にずれるのを防げるか
+html-detail-details-name-group|二つ目の答えを開いたとき最初に広げた答えを自動で畳む
+html-inert,js-platform-element-inert|操作不能な領域にタブキーで入れないようにもしたい
+html-fetchpriority-image,maintain-resource-preload|ファーストビューの写真を下にある画像より先に読み込ませる
+html-img|写真が壊れたときに写真の意味が分かる文字を入れたい
+html-input-hidden|連絡フォームから見えない管理用の分類を一緒に送る
+
+# CSS
+css-gap|四つ並べたボタンの間だけに余白を入れて両端には余白を付けたくない
+css-image-overlay|店舗の写真の手前に店名が来るように配置したい
+css-center,css-flex-center|四角の中のアイコンが上下左右のちょうど中間に来るようにしたい
+css-aspect-ratio|読み込み前の動画スペースをずっと16対9で確保したい
+css-container|同じ部品でも入っている右側の欄が狭くなったら縦に並べたい
+css-grid-auto-fit-fill|三枚しか商品がないとき空いている列の分までカードを広げたい
+css-grid-subgrid|隣のカードで説明の長さが違っても各価格の高さを揃えたい
+css-position-fixed,sticky-cta-bar|画面をどこまで動かしても右下の問い合わせが同じ位置にあるようにしたい
+css-overflow-wrap,css-word-break|長いURLが空白で分かれていなくても折り返して本文の幅に入れたい
+css-line-clamp|記事の説明を二段目まで出して段の最後を点々で終わらせたい
+css-border-box|100パーセントの箱に内側の余白を足しても親の横幅を超えない書き方
+css-overscroll-behavior|中の一覧が端まで行った瞬間にページ全体まで動くのを止めたい
+css-value-dvh-svh-lvh|スマホのアドレス欄が消えると下に隙間ができるので表示中の高さを使いたい
+css-media-reduced-motion|端末側で動きを控える設定をしている人には飛び込む演出を省きたい
+css-overflow,compare-overflow|枠の高さから出てしまう部分を切るか中でスクロールさせるか比べたい
+
+# JavaScript
+js-array-find-index|空室リストのうち最初に予約できるものが何番目にあるか返したい
+js-filter|予約枠から午前中に空いているものだけ集めた別リストを作る
+js-find|来月の勉強会から空席のある最初の一回だけを表示したい
+js-array-every|五個のチェックのうち一つでも付いていなければ送信を許可しない
+js-array-some|どれかの倉庫に在庫が一個でもある時にだけ購入可にしたい
+js-json-stringify|画面の設定を保存するのでオブジェクトをJSONの文字に変えて渡す
+js-json-parse|読み込んだJSONの本文から名前と日付を値として取り出したい
+js-optional-chain|会員データに住所がないときは市区町村を調べても落ちないようにしたい
+js-nullish|回数が0のときはそのままで未設定の時だけ1に直したい
+js-input-value-as-number|参加人数を入力した値と同伴者の数を足したら文字の連結になってしまう
+js-event-listener-once|最初に開くクリックのときだけ案内処理を実行したい
+js-event-listener-remove|パネルを閉じたら以前登録したクリック時の処理を解除したい
+js-array-to-sorted|元の注文順を保持しながら金額順にした一覧を別に作りたい
+js-set-intersection|二つのグループ両方に所属する人の名前だけ知りたい
+js-platform-image-decode|次の写真を見せる直前に描画準備まで終わるようにしたい
+js-regexp-test|入力された品番が英字一つと数字四つの決まりを満たすか調べたい
+js-const|後から変数名に別の値を入れようとしたら弾かれる宣言はどれ
+js-event-delegation,fix-dynamic-children|最初はない行でも追加ボタンで増やしたあと削除を押せるようにしたい
+js-debounce|一文字ずつリクエストせずタイプが途切れてから処理を動かしたい
+
+# UI・Webパーツ
+lightbox|一覧の小さい写真をタップすると薄暗い背景の真ん中に元の写真が出るようにする
+carousel|商品紹介の小窓で右にスワイプすると次の写真に送れるようにしたい
+accordion,html-details|施設案内の補足事項をすべて閉じておいて読みたいところだけ開けるようにする
+combobox|候補一覧で上下に移動して選んだ文字を検索欄に入れる
+popover,tooltip|用語の横にあるアイコンの近くに短い説明をふき出しで出したい
+drawer,hamburger|小さい端末ではボタンから全メニューを画面の横に開く
+image-comparison|店舗改装の施工前と施工後を境界を左右に動かしながら見たい
+quantity-stepper,stepper|購入する個数の数字をプラスとマイナスで一個ずつ変える
+scroll-progress|記事のどこまで読んだのかを画面上の細い線の伸び方で見せる
+file-upload,html-input-multiple|問い合わせで領収書の写真を何枚か一度に添付する
+
+# 実務向けレシピ
+recipe-form-review|相談内容を確定する前に入力を振り返って変更できる画面を用意したい
+recipe-plan-comparison|料金コースの項目を横に見比べたいが画面が狭くても見出しを見たい
+recipe-pre-visit-checklist|来店前に持ってくるものを確認済みか一個ずつチェックさせたい
+recipe-error-summary|間違えた入力がいくつもあるとき先頭に一覧を出して該当の欄へ移動したい
+recipe-mobile-consultation,sticky-cta-bar|スマホで資料を読みながらいつでも最下部のリンクで申込できるようにする
+recipe-status-timeline|申し込んだ人に受付と審査と完了のどこまで済んだかまとめて見せたい
+
+# エラー・トラブル解決
+fix-image-gap|画像のすぐ下にだけ細い空白の帯が残る
+fix-horizontal-overflow|スマホで右方向にも少しページが動いて白い部分が見えて困っている
+fix-stacking|ダイアログに大きなz-indexを入れても別の箱より後ろに出る
+fix-css-relative-image|同じ写真をHTMLで指定すると見えるのにCSSで指定した背景は出てこない
+fix-sticky|スクロールしても固定する指定をしたはずなのに目次が画面外へ出てしまう
+fix-specificity|子の文字色を指定し直したのに古い指定が優先される理由を知りたい
+fix-null,js-optional-chain|取得した要素がないと後続の命令が読めずに落ちる
+
+# アニメーション
+css-fade-in|ページを開いてすぐのタイトルを薄い状態からじんわり濃くして見せたい
+css-fade-out|案内通知が消えるとき一瞬で見えなくなるので少しずつ薄くしたい
+image-crossfade|前の告知写真が薄くなっていく間に次の告知写真を濃くする
+scroll-reveal|本文の下のほうの見出しはスクロールで視界に入って初めてアニメさせたい
+
+# 複合条件
+recipe-mobile-consultation,css-media-width-range,css-fade-in|狭い画面だけ問い合わせボタンを下に置いてじわっと出したい
+html-anchor-link,css-sticky,css-scroll-margin|固定ヘッダーがページ内リンクの移動先タイトルにかぶらないように飛びたい
+css-object-fit,lightbox|大きさがバラバラの写真を同じ枠に収めてクリックしたら拡大する
+js-debounce,combobox|文字を入力して少し待ってから検索の候補を選べるようにしたい
+html-details|JavaScriptを使わないで補足説明を押した時だけ開く方法
+css-mobile-hide,css-media-width-range|PCだけに注意書きを出して携帯からは見せないようにしたい
+
+# 技術用語
+term-dom|ウェブページのタグと文字を親子関係のある木として扱うしくみの呼び方は何
+term-selector|CSSで見出しやリンクなどどこを装飾するか最初に指定する部分の名前
+term-local-storage|ブラウザを閉じてもこのサイトだけ文字の設定を覚えておく方法
+term-clipboard|利用者がアイコンを一回押すと伝票番号をコピーできるようにする
+term-node-list|JavaScriptで取得した複数の要素が配列と同じようで違う一覧の呼び方
+
+# 誤入力
+html-details|detials要素
+css-grid-columns|dispaly grid
+js-query-selector|documnt.querySelector
+html-fieldset|fiedlset
+css-overflow|overfow
+css-position-fixed|positon fixed
+css-object-fit|objct-fit
+js-intl-number|numberFomrat
+js-optional-chain|optonal chaining
+
+# サジェスト
+css-center,css-object-fit,lightbox,css-image-overlay,carousel,html-picture,html-img,css-round-image|しゃし
+css-center,css-ellipsis,css-overflow-wrap,css-clamp,css-line-clamp,css-fade-in|文
+css-mobile-hide,css-grid-columns,bottom-navigation,recipe-mobile-consultation,html-picture,html-inputmode|すま
+sticky-header,scroll-reveal,scroll-progress,back-to-top,css-scroll-snap,css-sticky|すくろー
+accordion,html-details,toggle,drawer|きりかえ
+search,combobox,filterable-table,html-mark|けんさ
+js-async,js-promise,js-promise-all,js-promise-all-settled|ひどうき処
+css-image-overlay,fix-stacking,modal,popover,html-dialog|かさね
+js-count-up,js-countdown,js-intl-number,css-tabular-nums|かうん
+css-center,css-flex-center|まんなかに
+html-label,recipe-contact-validation,html-inputmode,html-autocomplete,html-readonly,textarea|にゅうりょ
+js-query-selector,js-query-all|querysele
+-|埼玉県天気
+
+# 対象外
+-|上腕二頭筋の鍛え方
+-|来年の富士登山に必要な道具
+-|出汁を先に温めた方がおいしいか
+-|航空券のマイルを貯めたい
+-|Zovarnik
+-|ピアノ協奏曲の譜面を読みたい
+
+# 未掲載
+-|直線ではなく曲がったコースに沿って丸を走らせたい
+-|PythonでPandasのDataFrameを複数列で並べ替える
+-|PostgreSQLのVACUUMで肥大化した表を調整する
+-|Excel VBAのWorksheet.Changeイベントを書く
+-|KotlinのFlowからStateFlowを作る
+-|Rustの所有権を持つ値を別の関数に渡す
+-|Godotで3Dカメラをレールに沿って動かす
+
