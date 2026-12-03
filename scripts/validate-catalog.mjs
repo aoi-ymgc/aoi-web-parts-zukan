@@ -5,8 +5,11 @@ import { topics } from "../data/schema.ts";
 import { intentGroups, preferredSuggestions } from "../data/dictionary.ts";
 import { codeAliases, compileSearchCue, normalize } from "../data/search.ts";
 import { beginnerPhrases, suggestionGroups } from "../data/search-phrases.ts";
+import { practiceSearchPhrases } from "../data/search-practice-phrases.ts";
+import { compileSearchProfiles, searchProfiles } from "../data/search-profiles.ts";
 import { semanticRoutes } from "../data/semantic-routes.ts";
 import { getLegacySample } from "../samples/legacy.ts";
+import { variants, variantCode } from "../samples/variants.ts";
 
 const issues = [];
 const check = (condition, message) => { if (!condition) issues.push(message); };
@@ -75,14 +78,31 @@ for (const [phrase, id] of [...preferredSuggestions, ...codeAliases]) {
   check(ids.has(id) && isText(phrase), "Invalid preferred suggestion: " + phrase);
   aliases.add(normalize(phrase));
 }
-const extraOwners = new Set();
-for (const [id, phrases] of beginnerPhrases) {
-  check(ids.has(id) && !extraOwners.has(id), "Invalid alias target: " + id);
-  extraOwners.add(id);
-  const words = phrases.map(normalize);
-  check(words.every(isText) && new Set(words).size === words.length, "Empty or repeated new alias: " + id);
-  registeredPhrases += words.length;
-  words.forEach((word) => aliases.add(word));
+for (const dictionary of [beginnerPhrases, practiceSearchPhrases]) {
+  const extraOwners = new Set();
+  for (const [id, phrases] of dictionary) {
+    check(ids.has(id) && !extraOwners.has(id), "Invalid alias target: " + id);
+    extraOwners.add(id);
+    const words = phrases.map(normalize);
+    check(words.every(isText) && new Set(words).size === words.length, "Empty or repeated new alias: " + id);
+    registeredPhrases += words.length;
+    words.forEach((word) => aliases.add(word));
+  }
+}
+const profileIds = new Set(searchProfiles.map(({ slug }) => slug));
+check(new Set(searchProfiles.map((profile) => JSON.stringify(profile))).size === searchProfiles.length, "Duplicate search profile");
+for (const { slug, reason, facets } of searchProfiles) {
+  const roles = Object.keys(facets);
+  check(ids.has(slug) && isText(reason) && facets.subject && roles.length >= 3 &&
+    Boolean(facets.action || facets.symptom || facets.appearance), "Incomplete search profile: " + slug);
+}
+compileSearchProfiles(compileSearchCue);
+for (const [slug, choices] of Object.entries(variants)) {
+  check(ids.has(slug), "Unknown sample variation: " + slug);
+  for (const [i, choice] of choices.entries()) {
+    const code = variantCode(choice);
+    if (code.javascript) checkScript(code.javascript, slug + "-variant-" + (i + 1));
+  }
 }
 for (const { stems, options } of suggestionGroups) {
   check(stems.length && stems.every(isText), "Missing suggestion stem");
@@ -99,5 +119,5 @@ for (const [id, reason, cues] of semanticRoutes) {
   try { cues.forEach(compileSearchCue); } catch { issues.push("Invalid intent pattern: " + id); }
 }
 const sharedTerms = new Set(Object.values(intentGroups).flat().map(normalize));
-console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, registeredPhrases, uniquePhrases: aliases.size, sharedEntryPhrases: [...phraseCollisions.values()].filter((targets) => targets.size > 1).length, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
+console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, registeredPhrases, uniquePhrases: aliases.size, sharedEntryPhrases: [...phraseCollisions.values()].filter((targets) => targets.size > 1).length, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, searchProfiles: profileIds.size, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
 assert.deepEqual(issues, []);

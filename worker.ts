@@ -7,6 +7,7 @@ const contentPolicy = [
   "img-src 'self' data:",
   "font-src 'self'",
   "connect-src 'self'",
+  "worker-src 'self'",
   "frame-src 'self'",
   "object-src 'none'",
   "base-uri 'none'",
@@ -32,7 +33,7 @@ const worker = {
     const isAsset = url.pathname.startsWith("/_next/static/") || publicAssets.has(url.pathname);
     const original = assets && isAsset ? await assets.fetch(request) : await app.fetch(...args);
     const response = new Response(original.body, original);
-    response.headers.set("X-Web-Parts-Version", "2.3");
+    response.headers.set("X-Web-Parts-Version", "2.4");
     response.headers.set("Content-Security-Policy", contentPolicy);
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "no-referrer");

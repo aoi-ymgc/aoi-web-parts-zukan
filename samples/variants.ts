@@ -64,6 +64,8 @@ export const variants: Readonly<Record<string, readonly Variant[]>> = {
 .quote-actions a { display: inline-flex; align-items: center; min-height: 44px; margin: 0 12px 8px 0; }
 .quote-primary { color: white; background: #233b66; padding: 8px 14px; border-radius: var(--quote-radius); text-decoration: none; }
 .quote-primary:hover { background: #16284a; }
+.quote-actions a:focus-visible { outline: 2px solid #233b66; outline-offset: 3px; }
+.quote-actions a:not(.quote-primary) { color: #233b66; text-underline-offset: .2em; }
 .quote-actions p:target { outline: 2px solid #233b66; outline-offset: 4px; }`,
     } },
   ],
@@ -79,7 +81,8 @@ document.querySelector("#open-check").onclick = () => dialog.showModal();
 document.querySelector("#close-check").onclick = () => dialog.close();`,
     } },
     { label: "実務版・予約変更の確認", code: {
-      html: `<button type="button" class="booking-open">変更内容を確認する</button>
+      html: `<section class="booking-check">
+<button type="button" class="booking-open" aria-haspopup="dialog">変更内容を確認する</button>
 <dialog class="booking-dialog" aria-labelledby="booking-title">
   <h2 id="booking-title">来店日時を変更しますか？</h2>
   <dl><dt>変更後</dt><dd>4月18日（土） 14:30</dd></dl>
@@ -89,8 +92,9 @@ document.querySelector("#close-check").onclick = () => dialog.close();`,
     <button type="button" value="confirm">変更する</button>
   </div>
 </dialog>
-<p class="booking-status" role="status"></p>`,
-      css: `.booking-dialog { width: min(28rem, calc(100% - 24px)); padding: 20px; border: 1px solid #aabcd0; border-radius: 8px; color: #172f47; }
+<p class="booking-status" role="status"></p>
+</section>`,
+      css: `.booking-dialog { box-sizing: border-box; inline-size: min(28rem, calc(100% - 24px)); max-block-size: calc(100% - 24px); padding: clamp(12px, 5vw, 20px); border: 1px solid #aabcd0; border-radius: 8px; color: #172f47; }
 .booking-dialog::backdrop { background: rgba(15, 29, 46, .56); }
 html:has(.booking-dialog[open]) { overflow: hidden; }
 .booking-dialog h2 { font-size: 1.13rem; margin: 0 0 12px; }
@@ -100,20 +104,29 @@ html:has(.booking-dialog[open]) { overflow: hidden; }
 .booking-actions { display: flex; justify-content: end; gap: 8px; flex-wrap: wrap; }
 .booking-open, .booking-actions button { min-height: 44px; padding: 8px 14px; border: 1px solid #193953; border-radius: 4px; }
 .booking-open, .booking-actions [value="confirm"] { background: #193953; color: white; }
-.booking-actions [value="cancel"] { background: white; color: #193953; }`,
-      javascript: `const dialog = document.querySelector(".booking-dialog");
-const opener = document.querySelector(".booking-open");
-const status = document.querySelector(".booking-status");
-opener.addEventListener("click", () => {
-  dialog.returnValue = "";
-  dialog.showModal();
-});
-dialog.querySelectorAll("button").forEach((button) => {
-  button.addEventListener("click", () => dialog.close(button.value));
-});
-dialog.addEventListener("close", () => {
-  if (dialog.returnValue === "confirm") status.textContent = "例の変更を確定しました。";
-  opener.focus();
+.booking-actions [value="cancel"] { background: white; color: #193953; }
+.booking-check button:focus-visible { outline: 2px solid #193953; outline-offset: 3px; }
+@media (hover: hover) {
+  .booking-open:hover, .booking-actions [value="confirm"]:hover { background: #102b3e; }
+  .booking-actions [value="cancel"]:hover { background: #edf3f8; }
+}`,
+      javascript: `// 複製する場合は見出しの id と aria-labelledby を組ごとに変更します。
+document.querySelectorAll(".booking-check").forEach((panel) => {
+  const dialog = panel.querySelector(".booking-dialog");
+  const opener = panel.querySelector(".booking-open");
+  const status = panel.querySelector(".booking-status");
+  opener.addEventListener("click", () => {
+    dialog.returnValue = "";
+    status.textContent = "";
+    dialog.showModal();
+  });
+  dialog.querySelectorAll("button").forEach((button) => {
+    button.addEventListener("click", () => dialog.close(button.value));
+  });
+  dialog.addEventListener("close", () => {
+    if (dialog.returnValue === "confirm") status.textContent = "例の変更を確定しました。";
+    opener.focus();
+  });
 });`,
     } },
   ],
@@ -131,7 +144,7 @@ document.querySelector("#check-button").onclick = () => email.reportValidity();`
   <label for="visit-email">メールアドレス <strong>必須</strong></label>
   <p id="visit-email-hint">例：name@example.com</p>
   <input id="visit-email" name="email" type="email" autocomplete="email" required aria-describedby="visit-email-hint visit-email-error">
-  <p id="visit-email-error"></p>
+  <p id="visit-email-error" class="visit-error"></p>
   <button type="button">入力内容を確認する</button>
   <p role="status" class="visit-feedback"></p>
 </form>`,
@@ -140,15 +153,17 @@ document.querySelector("#check-button").onclick = () => email.reportValidity();`
 .visit-form p { font-size: .875rem; margin: 4px 0 10px; }
 .visit-form label { display: block; font-weight: 700; }
 .visit-form label strong { margin-inline-start: .4em; font-size: .8125rem; color: #902e2e; }
-.visit-form input { display: block; width: 100%; min-height: 44px; border: 1px solid #758698; border-radius: 4px; padding: 8px; }
+.visit-form input { box-sizing: border-box; display: block; width: 100%; min-height: 44px; border: 1px solid #758698; border-radius: 4px; padding: 8px; font: inherit; }
 .visit-form input[aria-invalid="true"] { border: 2px solid #902e2e; }
-#visit-email-error { color: #902e2e; margin-bottom: 6px; }
-#visit-email-error:empty,.visit-feedback:empty { display: none; }
-.visit-form button { min-height: 44px; margin-top: 8px; padding: 8px 14px; background: #213f5c; color: white; border: 0; border-radius: 4px; }`,
-      javascript: `const form = document.querySelector(".visit-form");
-const email = form.elements.email;
-const error = document.querySelector("#visit-email-error");
-const status = form.querySelector(".visit-feedback");
+.visit-form .visit-error { color: #902e2e; margin-bottom: 6px; }
+.visit-form .visit-error:empty,.visit-form .visit-feedback:empty { margin: 0; }
+.visit-form button { min-height: 44px; margin-top: 8px; padding: 8px 14px; background: #213f5c; color: white; border: 0; border-radius: 4px; font: inherit; }
+.visit-form :is(input, button):focus-visible { outline: 2px solid #213f5c; outline-offset: 3px; }`,
+      javascript: `// 複製時は id と、対応する for・aria-describedby を組ごとに変更します。
+document.querySelectorAll(".visit-form").forEach((form) => {
+  const email = form.elements.namedItem("email");
+  const error = form.querySelector(".visit-error");
+  const status = form.querySelector(".visit-feedback");
 
 email.addEventListener("input", () => {
   email.removeAttribute("aria-invalid");
@@ -177,6 +192,7 @@ email.addEventListener("keydown", (event) => {
   if (event.key !== "Enter" || event.isComposing) return;
   event.preventDefault();
   confirmEmail();
+});
 });`,
     } },
   ],

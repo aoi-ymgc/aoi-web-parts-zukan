@@ -1896,6 +1896,15 @@ body { color: var(--catalog-text); }
 .catalog-heading h2 { margin: 0; font-size: clamp(1.5rem, 2.7vw, 2rem); line-height: 1.45; scroll-margin-top: 80px; }
 .catalog-heading .result-count { margin: 0; color: var(--catalog-text); }
 .catalog-heading .result-count span { color: var(--catalog-muted); }
+.search-context { color: var(--catalog-muted); font-size: .875rem; margin: 0 0 12px; }
+.search-combination { border-block: 1px solid var(--catalog-line); padding-block: 14px; margin-block-end: 16px; }
+.search-combination h3 { font-size: 1rem; margin: 0 0 6px; }
+.search-combination p { font-size: .875rem; margin: 0 0 10px; }
+.search-combination a { color: var(--color-primary); text-decoration: underline; text-underline-offset: .18em; }
+.search-combination a:focus-visible { outline: 2px solid currentColor; outline-offset: 3px; }
+.combination-recipe strong { display: block; }
+.combination-steps { display: grid; gap: 8px; font-size: .875rem; padding-inline-start: 1.35rem; margin-block: 0; list-style: decimal; }
+.combination-steps span { display: block; color: var(--catalog-muted); }
 #parts .filter-panel { margin: 0 0 16px; background: transparent; border: 0; padding: 0; }
 #parts .topic-buttons button { gap: 4px; padding: 8px 12px; min-height: 44px; color: var(--catalog-text); border: 1px solid var(--catalog-line); border-radius: 4px; }
 #parts .topic-buttons button.active { background: var(--color-accent); border-color: var(--color-accent); color: #fff; }

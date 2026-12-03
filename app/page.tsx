@@ -1,14 +1,15 @@
 "use client";
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, legacySearchIntents, searchDocuments, inCategory } from "../data/catalog-summary";
+import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, inCategory } from "../data/catalog-summary";
 import type { CatalogPart } from "../data/catalog";
 import { getLegacySample } from "../samples/legacy";
 import { createSafePreviewDocument, createStandaloneDocument } from "../samples/preview";
-import { createSearch, normalize, readSearchConditions } from "../data/search";
+import { normalize, readSearchConditions } from "../data/search-query";
 import { findSearchCombination } from "../data/search-combinations";
 import { variants, variantCode } from "../samples/variants";
 import { SearchBox } from "../components/search-box";
+import { useCatalogSearch } from "../components/use-catalog-search";
 import { MethodComparison } from "../components/method-comparison";
 import { EntryNotes, StaticExample } from "../components/entry-notes";
 import type { Code } from "../data/schema";
@@ -38,8 +39,6 @@ const joinCode = (code: Code) => {
     javascript && "<script>\n" + javascript + "\n</script>"].filter(Boolean).join("\n\n");
 };
 
-let catalogSearch: ReturnType<typeof createSearch> | undefined;
-const getSearch = () => catalogSearch ??= createSearch(searchDocuments, legacySearchIntents);
 const pageSize = 24;
 const emptyCode: Code = { html: "", css: "", javascript: "" };
 let detailsRequest: Promise<typeof import("../data/catalog")> | undefined;
@@ -208,17 +207,18 @@ export default function Home() {
     (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
   )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
-  const results = useMemo(() => query.trim() && !favoriteSearch ? getSearch().search(query, scope) : [], [query, scope, favoriteSearch]);
+  const { results, suggestions, alternatives, pending: searchPending, failed: searchFailed } =
+    useCatalogSearch(favoriteSearch ? "" : query, scope);
   const { noJavaScript } = readSearchConditions(query);
   const combination = query && !favoriteSearch && findSearchCombination(query);
+  const completeRecipe = combination && combination.recipe && scope.has(combination.recipe)
+    ? catalogBySlug.get(combination.recipe) : undefined;
   const combinationParts = combination ? combination.steps.flatMap(([slug, role]) => {
     const part = catalogBySlug.get(slug);
     return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [{ part, role }] : [];
   }) : [];
   const matchReasons = useMemo(() => new Map(results.map((result) => [result.slug, result.reason])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
-  const suggestions = useMemo(() => query.trim() ? getSearch().suggest(query, scope) : [], [query, scope]);
-  const alternatives = useMemo(() => results.length || !query.trim() ? [] : getSearch().suggest(query, undefined, 3), [query, results]);
   useEffect(() => {
     const restoreFavorites = () => {
       try {
@@ -537,7 +537,10 @@ export default function Home() {
             <div className="catalog-main">
             <div className="catalog-heading">
               <h2 id="parts-title" tabIndex={-1}>{query ? "検索結果" : "技術を探す"}</h2>
-              <p className="result-count" aria-live="polite"><b>{filtered.length.toLocaleString("ja-JP")}</b> 件 <span>／ 全 {partCatalog.length.toLocaleString("ja-JP")} 件</span></p>
+              <p className="result-count" aria-live="polite">
+                {searchPending ? "検索中…" : searchFailed ? "検索を読み込めませんでした" :
+                  <><b>{filtered.length.toLocaleString("ja-JP")}</b> 件 <span>／ 全 {partCatalog.length.toLocaleString("ja-JP")} 件</span></>}
+              </p>
               {!query && <button className="view-toggle" type="button" aria-pressed={showPreviews} onClick={() => setShowPreviews((value) => !value)}>プレビュー付き</button>}
             </div>
             {activeFilters.length > 0 && (
@@ -561,10 +564,15 @@ export default function Home() {
                 </button>
               </div>
             )}
+            {results.length > 0 && results[0].score < 96 && (
+              <p className="search-context">近い言い回しを含む記事です。目的に合うか、各記事の説明とサンプルで確認できます。</p>
+            )}
             {combination && combinationParts.length > 1 && (
               <section className="search-combination" aria-labelledby="search-combination-title">
                 <h3 id="search-combination-title">組み合わせて使う技術</h3>
                 <p>{combination.summary}</p>
+                {completeRecipe && <p className="combination-recipe"><strong>条件を満たす実装例</strong> <a href={"#parts/" + completeRecipe.slug}>{completeRecipe.nameJa}</a></p>}
+                {combinationParts.length !== combination.steps.length && <p>現在の絞り込みに含まれる構成技術を表示しています。</p>}
                 <ol className="combination-steps">
                   {combinationParts.map(({ part, role }) => (
                     <li key={part.slug}>
@@ -623,7 +631,7 @@ export default function Home() {
               ))}
             </div>
             {visibleCount < filtered.length && <button type="button" className="load-more" onClick={() => setVisibleCount((count) => count + pageSize)}>さらに表示 <span>（残り {filtered.length - visibleCount} 件）</span></button>}
-            {filtered.length === 0 && (
+            {filtered.length === 0 && !searchPending && !searchFailed && (
               <div className="empty-result">
                 <p>
                   {favoritesOnly || favoriteSearch

@@ -61,8 +61,9 @@ export const v22Variants: Readonly<Record<string, readonly Variant[]>> = {
   .lead-summary { padding-block-end:calc(6rem + env(safe-area-inset-bottom,0px)); }
   .lead-summary-bar { position:fixed; inset:auto 0 0; background:#ecf0f6; border-top:1px solid #9fadc1; padding:8px 12px calc(8px + env(safe-area-inset-bottom,0px)); display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:6px; }
   .lead-summary-bar a { min-block-size:44px; display:inline-flex; align-items:center; background:#243d64; color:white; padding:6px 11px; text-decoration:none; }
+  .lead-summary-bar a:focus-visible { outline:2px solid #243d64; outline-offset:3px; }
 }
-.lead-summary :target { outline:2px solid #284c70; }`,
+.lead-summary :target { outline:2px solid #284c70; scroll-margin-block:1rem 7rem; }`,
     } },
   ],
   alert: [
