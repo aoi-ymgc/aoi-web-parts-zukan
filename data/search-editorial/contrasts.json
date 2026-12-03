@@ -1,0 +1,23 @@
+{
+  "css-object-fit": {"facets":{"target":["画像","写真","サムネイル","動画"],"action":["切り抜","枠を埋め","いっぱい","揃え","そろえ","クロップ","引き伸ば"],"condition":["比率","縦横比","切れても","はみ出す部分"]},"contrasts":["compare-object-fit","css-object-fit-values"]},
+  "compare-object-fit": {"facets":{"target":["画像","写真"],"action":["全体を見","全部見","収め","比べ","違い","切らず","欠けず"],"condition":["contain","cover","余白","端まで"]},"contrasts":["css-object-fit"]},
+  "css-object-fit-values": {"facets":{"target":["画像","写真","動画"],"action":["全体を見","余白を残","比べ","違い","伸ばす"],"condition":["contain","cover","fill","欠けない"]},"contrasts":["css-object-fit"]},
+  "css-position-fixed": {"facets":{"target":["ボタン","ヘッダー","ナビ","画像","要素","バナー"],"action":["固定","留め","動かさ","張り付","貼り付"],"position":["画面の下","右下","左下","ビューポート"],"condition":["最初から","常に","ずっと","スクロールしても"]},"contrasts":["css-sticky"]},
+  "css-sticky": {"facets":{"target":["見出し","ヘッダー","メニュー","目次","要素","ナビ"],"action":["追従","固定","張り付","貼り付","止ま","くっつ"],"position":["上端","先頭","上に","端に"],"condition":["途中から","達した","まで来","親の範囲","はじめは"]},"contrasts":["css-position-fixed"]},
+  "css-margin": {"facets":{"target":["要素","箱","カード","ボタン","枠","段落"],"action":["余白","離し","間隔","間を空け","間を取"],"position":["外側","周囲","の外","隣"]},"contrasts":["css-padding"]},
+  "css-padding": {"facets":{"target":["枠","箱","ボタン","カード","要素","背景","文字"],"action":["余白","間隔","空け","詰め","離し"],"position":["内側","中身","枠と文字","枠の中","文字と枠","内余白"]},"contrasts":["css-margin"]},
+  "css-flex-row": {"facets":{"target":["要素","箱","カード","ボタン"],"action":["並べ","揃え","そろえ","整列"],"position":["一次元","横一列","横に","一方向"]},"contrasts":["css-grid-columns"]},
+  "css-grid-columns": {"facets":{"target":["要素","箱","カード","項目","一覧"],"action":["並べ","揃え","そろえ","整列","折り返"],"position":["縦横","行と列","格子","二次元","複数行","複数列"]},"contrasts":["css-flex-row"]},
+  "css-align-items": {"facets":{"target":["子","子要素","項目","Flex","要素"],"action":["揃え","そろえ","整列","中央"],"position":["交差軸","横並びで上下","縦中央","上下","縦並びで左右","高さ"]},"contrasts":["css-justify-content"]},
+  "css-justify-content": {"facets":{"target":["子","子要素","項目","Flex","要素"],"action":["揃え","そろえ","整列","中央","寄せ"],"position":["主軸","横並びで左右","横幅","両端","余った幅","縦並びで上下"]},"contrasts":["css-align-items"]},
+  "css-display": {"facets":{"target":["要素","箱","枠","場所","余白"],"action":["消し","隠し","見えなく","非表示"],"condition":["場所も","詰め","空きも","レイアウトから","枠ごと"]},"contrasts":["css-visibility"]},
+  "css-visibility": {"facets":{"target":["要素","箱","枠","場所","余白"],"action":["消し","隠し","見えなく","非表示"],"condition":["空間を残","場所は残","余白を残","枠は残","配置を保","位置を変えず"]},"contrasts":["css-display"]},
+  "accordion": {"facets":{"target":["説明","詳細","回答","項目","質問","FAQ","本文"],"action":["開く","開閉","折りたた","畳","広げ"],"position":["本文中","直下","その場","見出しの下"]},"contrasts":["dropdown"]},
+  "dropdown": {"facets":{"target":["選択肢","メニュー","リスト","操作一覧","リンク"],"action":["開く","展開","落ち","出す"],"position":["ボタンの下","すぐ下","直下"]},"contrasts":["accordion"]},
+  "modal": {"facets":{"target":["確認","画面","ダイアログ","入力","小窓"],"action":["開く","表示","出す","重ね"],"condition":["背景を暗","背後を触れ","閉じるまで","操作を止","操作を遮"]},"contrasts":["popover"]},
+  "popover": {"facets":{"target":["説明","設定","操作","補足","小窓"],"action":["開く","表示","出す","浮か"],"position":["ボタンの近く","隣","横","アンカー","脇"],"condition":["背後を操作","暗くせず","遮らず"]},"contrasts":["modal"]},
+  "slider": {"facets":{"target":["音量","明るさ","数値","つまみ","バー"],"action":["調節","調整","ドラッグ","動か","変え"],"state":["連続値","単一値","値"]},"contrasts":["carousel"]},
+  "carousel": {"facets":{"target":["画像","写真","バナー","カード","ギャラリー"],"action":["巡","横送","スワイプ","めく","切り替","流れ"],"state":["次の","前の","何枚","何番目","一枚ずつ"]},"contrasts":["slider"]},
+  "js-array-every": {"facets":{"target":["配列","項目","入力欄","リスト","要素","チェック"],"action":["判定","判断","調べ","確認","記入","満た","進め"],"condition":["全て","すべて","全部","全項目","全員","残らず","一つ残さず","一件も漏れ","一件もない","すべての","全件"]},"contrasts":["js-array-some"]},
+  "js-array-some": {"facets":{"target":["配列","項目","入力欄","リスト","要素","チェック"],"action":["判定","判断","調べ","確認","記入","満た"],"condition":["一つでも","1つでも","一件でも","どれか","一人でも","少なくとも","いずれか"]},"contrasts":["js-array-every"]}
+}
