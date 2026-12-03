@@ -1,0 +1,522 @@
+{
+  "digest": "ce9edc9d28a5c62d0532483e56d754de48db5151fb6a777898c29ed07fa36334",
+  "sourceCount": 81,
+  "overlaps": 2,
+  "cases": 79,
+  "node": "v24.22.3",
+  "reports": [
+    {
+      "label": "zukan-audit-v24",
+      "catalog": 1000,
+      "indexingMs": 361.422,
+      "official": {
+        "pass": 2956,
+        "all": 2956,
+        "percent": 100
+      },
+      "natural": {
+        "top1": {
+          "pass": 44,
+          "all": 54,
+          "percent": 81.481
+        },
+        "top3": {
+          "pass": 51,
+          "all": 54,
+          "percent": 94.444
+        },
+        "top5": {
+          "pass": 51,
+          "all": 54,
+          "percent": 94.444
+        },
+        "mrr": 0.873,
+        "nDcgAt5": 0.847,
+        "retrieval": {
+          "pass": 54,
+          "all": 54,
+          "percent": 100
+        },
+        "zero": {
+          "pass": 1,
+          "all": 54,
+          "percent": 1.852
+        },
+        "returnedUnjudgedTop5": {
+          "pass": 77,
+          "all": 137,
+          "percent": 56.204
+        },
+        "categoryMismatchTop5": {
+          "pass": 11,
+          "all": 137,
+          "percent": 8.029
+        },
+        "returned": 164,
+        "timing": {
+          "p50": 1.658,
+          "p95": 4.016,
+          "max": 10.472
+        }
+      },
+      "commonCatalogNatural": {
+        "top1": {
+          "pass": 44,
+          "all": 54,
+          "percent": 81.481
+        },
+        "top3": {
+          "pass": 51,
+          "all": 54,
+          "percent": 94.444
+        },
+        "top5": {
+          "pass": 51,
+          "all": 54,
+          "percent": 94.444
+        },
+        "mrr": 0.873,
+        "nDcgAt5": 0.847,
+        "retrieval": {
+          "pass": 54,
+          "all": 54,
+          "percent": 100
+        },
+        "zero": {
+          "pass": 1,
+          "all": 54,
+          "percent": 1.852
+        },
+        "returnedUnjudgedTop5": {
+          "pass": 77,
+          "all": 137,
+          "percent": 56.204
+        },
+        "categoryMismatchTop5": {
+          "pass": 11,
+          "all": 137,
+          "percent": 8.029
+        },
+        "returned": 164,
+        "timing": {
+          "p50": 1.658,
+          "p95": 4.016,
+          "max": 10.472
+        }
+      },
+      "retrievalForListed": {
+        "pass": 54,
+        "all": 54,
+        "percent": 100
+      },
+      "categories": {
+        "HTML": {
+          "top1": {
+            "pass": 7,
+            "all": 9,
+            "percent": 77.778
+          },
+          "top3": {
+            "pass": 8,
+            "all": 9,
+            "percent": 88.889
+          },
+          "top5": {
+            "pass": 8,
+            "all": 9,
+            "percent": 88.889
+          },
+          "mrr": 0.833,
+          "nDcgAt5": 0.832,
+          "retrieval": {
+            "pass": 9,
+            "all": 9,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 9,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 14,
+            "all": 24,
+            "percent": 58.333
+          },
+          "categoryMismatchTop5": {
+            "pass": 1,
+            "all": 24,
+            "percent": 4.167
+          },
+          "returned": 26,
+          "timing": {
+            "p50": 3.511,
+            "p95": 10.472,
+            "max": 10.472
+          }
+        },
+        "CSS": {
+          "top1": {
+            "pass": 11,
+            "all": 12,
+            "percent": 91.667
+          },
+          "top3": {
+            "pass": 12,
+            "all": 12,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 12,
+            "all": 12,
+            "percent": 100
+          },
+          "mrr": 0.944,
+          "nDcgAt5": 0.887,
+          "retrieval": {
+            "pass": 12,
+            "all": 12,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 12,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 14,
+            "all": 26,
+            "percent": 53.846
+          },
+          "categoryMismatchTop5": {
+            "pass": 0,
+            "all": 26,
+            "percent": 0
+          },
+          "returned": 26,
+          "timing": {
+            "p50": 1.473,
+            "p95": 2.03,
+            "max": 2.03
+          }
+        },
+        "JavaScript": {
+          "top1": {
+            "pass": 7,
+            "all": 12,
+            "percent": 58.333
+          },
+          "top3": {
+            "pass": 10,
+            "all": 12,
+            "percent": 83.333
+          },
+          "top5": {
+            "pass": 10,
+            "all": 12,
+            "percent": 83.333
+          },
+          "mrr": 0.708,
+          "nDcgAt5": 0.721,
+          "retrieval": {
+            "pass": 12,
+            "all": 12,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 1,
+            "all": 12,
+            "percent": 8.333
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 20,
+            "all": 31,
+            "percent": 64.516
+          },
+          "categoryMismatchTop5": {
+            "pass": 6,
+            "all": 31,
+            "percent": 19.355
+          },
+          "returned": 38,
+          "timing": {
+            "p50": 1.824,
+            "p95": 2.627,
+            "max": 2.627
+          }
+        },
+        "UI・Webパーツ": {
+          "top1": {
+            "pass": 8,
+            "all": 8,
+            "percent": 100
+          },
+          "top3": {
+            "pass": 8,
+            "all": 8,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 8,
+            "all": 8,
+            "percent": 100
+          },
+          "mrr": 1,
+          "nDcgAt5": 0.91,
+          "retrieval": {
+            "pass": 8,
+            "all": 8,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 8,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 9,
+            "all": 17,
+            "percent": 52.941
+          },
+          "categoryMismatchTop5": {
+            "pass": 0,
+            "all": 17,
+            "percent": 0
+          },
+          "returned": 17,
+          "timing": {
+            "p50": 1.152,
+            "p95": 1.685,
+            "max": 1.685
+          }
+        },
+        "実務向けレシピ": {
+          "top1": {
+            "pass": 3,
+            "all": 4,
+            "percent": 75
+          },
+          "top3": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "mrr": 0.833,
+          "nDcgAt5": 0.863,
+          "retrieval": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 4,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 3,
+            "all": 8,
+            "percent": 37.5
+          },
+          "categoryMismatchTop5": {
+            "pass": 0,
+            "all": 8,
+            "percent": 0
+          },
+          "returned": 8,
+          "timing": {
+            "p50": 1.419,
+            "p95": 1.763,
+            "max": 1.763
+          }
+        },
+        "エラー・トラブル解決": {
+          "top1": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "top3": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "mrr": 1,
+          "nDcgAt5": 1,
+          "retrieval": {
+            "pass": 4,
+            "all": 4,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 4,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 8,
+            "all": 12,
+            "percent": 66.667
+          },
+          "categoryMismatchTop5": {
+            "pass": 3,
+            "all": 12,
+            "percent": 25
+          },
+          "returned": 27,
+          "timing": {
+            "p50": 1.974,
+            "p95": 2.106,
+            "max": 2.106
+          }
+        },
+        "複合条件": {
+          "top1": {
+            "pass": 4,
+            "all": 5,
+            "percent": 80
+          },
+          "top3": {
+            "pass": 5,
+            "all": 5,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 5,
+            "all": 5,
+            "percent": 100
+          },
+          "mrr": 0.9,
+          "nDcgAt5": 0.849,
+          "retrieval": {
+            "pass": 5,
+            "all": 5,
+            "percent": 100
+          },
+          "zero": {
+            "pass": 0,
+            "all": 5,
+            "percent": 0
+          },
+          "returnedUnjudgedTop5": {
+            "pass": 9,
+            "all": 19,
+            "percent": 47.368
+          },
+          "categoryMismatchTop5": {
+            "pass": 1,
+            "all": 19,
+            "percent": 5.263
+          },
+          "returned": 22,
+          "timing": {
+            "p50": 1.778,
+            "p95": 2.591,
+            "max": 2.591
+          }
+        }
+      },
+      "failures": {
+        "below-output-threshold": 1,
+        "rejected-during-scoring": 2
+      },
+      "typo": {
+        "top1": {
+          "pass": 10,
+          "all": 10,
+          "percent": 100
+        },
+        "top3": {
+          "pass": 10,
+          "all": 10,
+          "percent": 100
+        },
+        "top5": {
+          "pass": 10,
+          "all": 10,
+          "percent": 100
+        },
+        "mrr": 1,
+        "nDcgAt5": 0.972,
+        "retrieval": {
+          "pass": 10,
+          "all": 10,
+          "percent": 100
+        },
+        "zero": {
+          "pass": 0,
+          "all": 10,
+          "percent": 0
+        },
+        "returnedUnjudgedTop5": {
+          "pass": 8,
+          "all": 20,
+          "percent": 40
+        },
+        "categoryMismatchTop5": {
+          "pass": 0,
+          "all": 20,
+          "percent": 0
+        },
+        "returned": 21,
+        "timing": {
+          "p50": 1.211,
+          "p95": 2.41,
+          "max": 2.41
+        }
+      },
+      "suggestion": {
+        "useful": {
+          "pass": 28,
+          "all": 28,
+          "percent": 100
+        },
+        "withUseful": {
+          "pass": 6,
+          "all": 6,
+          "percent": 100
+        },
+        "coverage": {
+          "pass": 6,
+          "all": 6,
+          "percent": 100
+        },
+        "timing": {
+          "p50": 0.197,
+          "p95": 0.663,
+          "max": 0.663
+        }
+      },
+      "outOfScopeEmpty": {
+        "pass": 2,
+        "all": 4,
+        "percent": 50
+      },
+      "unlistedEmpty": {
+        "pass": 4,
+        "all": 5,
+        "percent": 80
+      },
+      "overallTop5OrAppropriateEmpty": {
+        "pass": 73,
+        "all": 79,
+        "percent": 92.405
+      },
+      "searchTiming": {
+        "p50": 1.498,
+        "p95": 3.554,
+        "max": 10.472
+      }
+    }
+  ]
+}

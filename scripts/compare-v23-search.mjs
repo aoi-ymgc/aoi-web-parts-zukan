@@ -10,13 +10,15 @@ const args = process.argv.slice(2);
 const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key.length + 1);
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
+const v25 = args.includes("--v25-final");
 const v24 = args.includes("--v24-final");
-const final = args.includes("--final") || v24;
+const final = args.includes("--final") || v24 || v25;
+const audit = args.includes("--audit-admission");
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
 assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
-const { cases: sourceCases, digest } = v24 ? loadV24Cases() : current
+const { cases: sourceCases, digest } = v25 ? (await import("../tests/search/v25-assessment.mjs")).loadV25Cases() : v24 ? loadV24Cases() : current
   ? current.loadCases(firstRound)
   : { cases: corpus, digest: sha256 };
 
@@ -33,10 +35,26 @@ const hook = registerHooks({
     const retrieve = "for (const [id, count] of candidates) {";
     const rank = "const highest = ordered[0]?.score ?? 0;";
     assert(source.includes(retrieve) && source.includes(rank), "Unknown search implementation: " + url);
+    const baseline = audit && source.includes("const literal = hit.wordMatches");
+    const diagnose = (statement) => baseline ? statement : "";
     return {
       shortCircuit: true,
       format: "module-typescript",
-      source: source.replace(retrieve, `${marker}?.((trace) => {
+      source: source
+      .replace("const partialIndex = row.normalizedFields.findIndex", diagnose(`${marker}?.((trace) => {
+        if (trace.expected.has(rows[id].doc.slug)) trace.paths.push({
+          slug: rows[id].doc.slug, path: "shared-terms", matchingTerms, termCount: terms.length,
+          queryGrams: queryGrams.size, matchedGrams: count, queryIntents, meaningCount, intentConflict,
+        });
+      });`) + "const partialIndex = row.normalizedFields.findIndex")
+      .replace("if (ratio < .25 || !(literal || connected || fragment || short)) continue;", diagnose(`${marker}?.((trace) => {
+        if (trace.expected.has(rows[id].doc.slug)) trace.paths.push({
+          slug: rows[id].doc.slug, path: "field-lexical", ratio, literal, connected, fragment, short,
+          wordMatches: hit.wordMatches, trigrams: hit.trigrams, strong: hit.strong, terms: hit.text,
+          admitted: ratio >= .25 && (literal || connected || fragment || short),
+        });
+      });`) + "if (ratio < .25 || !(literal || connected || fragment || short)) continue;")
+      .replace(retrieve, `${marker}?.((trace) => {
         for (const id of candidates.keys()) trace.retrieved.add(rows[id].doc.slug);
       });\n${retrieve}`).replace(rank, `${marker}?.((trace) => {
         trace.scored = ordered.map(({ id, score, reason }) => ({slug: rows[id].doc.slug, score, reason}));
@@ -113,7 +131,8 @@ const prior = new Set([
     ...(await import("../tests/search/v21-independent.mjs")).v21Independent,
     ...(current ? corpus.map(({ query }) => [query]) : []),
     ...(final && !firstRound ? current.loadCases(true).cases.map(({ query }) => [query]) : []),
-    ...(v24 ? current.loadCases().cases.map(({ query }) => [query]) : []),
+    ...(v24 || v25 ? current.loadCases().cases.map(({ query }) => [query]) : []),
+    ...(v25 ? loadV24Cases().cases.map(({ query }) => [query]) : []),
   ].map(([query]) => query), ...absent,
 ].map(normalize));
 const seen = new Set();
@@ -130,10 +149,11 @@ const cases = sourceCases.filter((item) => {
   const matched = versions.map(({ dictionary }, index) => dictionary.has(key) ? index : -1).filter((i) => i >= 0);
   if (matched.length || prior.has(key)) {
     overlaps.push({ ...item, versions: matched, prior: prior.has(key) });
-    return false;
+    return v25;
   }
   return true;
 });
+assert(!v25 || !overlaps.length, "Final input overlaps registered phrases or evaluation cases: " + JSON.stringify(overlaps));
 const special = new Set(["誤入力", "対象外", "サジェスト", "未掲載"]);
 if (args.includes("--preflight")) {
   console.log(JSON.stringify({ digest, sourceCount: sourceCases.length, accepted: cases.length, overlaps,
@@ -152,7 +172,7 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     const got = suggestion ? engine.suggest(item.query, undefined, 5)
       : engine.search(item.query, undefined, 5);
     const ms = performance.now() - start;
-    const trace = { retrieved: new Set(), scored: [] };
+    const trace = { retrieved: new Set(), scored: [], paths: [], expected: new Set(item.expected) };
     activeTrace = trace;
     const results = suggestion ? got : engine.search(item.query, undefined, bySlug.size);
     activeTrace = undefined;
@@ -177,6 +197,8 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
       : expectedRanks.some((hit) => hit.beforeThreshold) ? "below-output-threshold" : "rejected-during-scoring";
     rows.push({
       ...item, rank, retrieved, returned: results.length, results, top, failure, expectedRanks, ms,
+      ...(audit ? { candidateIds: [...new Set([...trace.retrieved, ...trace.scored.map(({ slug }) => slug)])],
+        expectedEvidence: trace.paths, scored: trace.scored } : {}),
       unjudged: top.filter((hit) => !item.expected.includes(hit.slug)).length,
       offTopic: top.filter(({ slug }) => !item.expected.includes(slug) &&
         !bySlug.get(slug)?.topics.some((topic) => topics.has(topic))).length,
@@ -203,6 +225,10 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     label, catalog: bySlug.size, indexingMs,
     official: share(official.length, named.size),
     natural: metrics(positives),
+    commonCatalogNatural: metrics(positives.filter(({ expected }) => expected.some((slug) =>
+      versions[0].catalog.catalogBySlug.has(slug)))),
+    retrievalForListed: share(positives.filter(({ retrieved }) => retrieved).length,
+      positives.filter(({ expected }) => expected.some((slug) => bySlug.has(slug))).length),
     categories: Object.fromEntries(Object.entries(Object.groupBy(positives, ({ category }) => category))
       .map(([category, subset]) => [category, metrics(subset)])),
     failures: Object.fromEntries(Object.entries(Object.groupBy(positives.filter(({ failure }) => failure), ({ failure }) => failure))
@@ -216,7 +242,7 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     },
     outOfScopeEmpty: negative("対象外"),
     unlistedEmpty: negative("未掲載"),
-    ...(v24 && {
+    ...((v24 || v25) && {
       compoundTop5: share(rows.filter((row) => row.requirements && compoundMatch(row)).length,
         rows.filter((row) => row.requirements).length),
       unlistedFalsePresent: share(rows.filter(({ category, returned }) => category === "未掲載" && returned > 0).length,
