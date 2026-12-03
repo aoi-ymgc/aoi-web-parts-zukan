@@ -1,3 +1,5 @@
+import evidenceRows from "./search-evidence.generated.json" with { type: "json" };
+import { createSupplementaryRanking, type RankMode, type SupplementaryEvidence } from "./search-ranking.ts";
 import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts";
 import { semanticRoutes } from "./semantic-routes.ts";
 import { createLexicalSearch } from "./search-lexical.ts";
@@ -22,7 +24,9 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
-type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined";
+type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | RankMode;
+const articleEvidence: SupplementaryEvidence = evidenceRows as SupplementaryEvidence;
+export const editorialSearchPhrases = Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []);
 
 // NFKC expands the ellipsis to three dots. Preserve its literal meaning in a cue.
 export const compileSearchCue = (pattern: string) =>
@@ -120,14 +124,18 @@ export const extraSearchPhrases = [
   ...practiceSearchPhrases.flatMap(([, phrases]) => phrases),
 ];
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "combined") {
-  const expanded = ranking === "expanded" || ranking === "combined";
-  const useProfiles = ranking === "profile" || ranking === "combined";
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "fusion") {
+  const rankMode = ranking === "fielded" || ranking === "intent" || ranking === "fusion" || ranking === "semantic" ? ranking : undefined;
+  const expanded = ranking === "expanded" || ranking === "combined" || ranking === "dictionary" || Boolean(rankMode);
+  const useProfiles = ranking === "profile" || ranking === "combined" || ranking === "dictionary" || Boolean(rankMode);
   const additions = new Map<string, readonly string[]>(expanded ? practiceSearchPhrases : []);
   for (const [slug, phrases] of beginnerPhrases) additions.set(slug, [...phrases, ...(additions.get(slug) ?? [])]);
   const rowsWithAliases = documents.map((doc) => ({
-    ...doc, aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? [])],
+    ...doc, description: ranking === "dictionary" ? [doc.description, ...(articleEvidence[doc.slug]?.context ?? [])].join(" ") : doc.description,
+    aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? []),
+      ...(ranking === "dictionary" ? articleEvidence[doc.slug]?.phrases ?? [] : [])],
   }));
+  const supplementary = rankMode && createSupplementaryRanking(rowsWithAliases, articleEvidence);
   const lexical = ranking === "corrected" ? undefined : createLexicalSearch(rowsWithAliases, normalize);
   const ids = new Map(documents.map((doc, index) => [doc.slug, index]));
   const profiles = useProfiles ? compileSearchProfiles(compileSearchCue).flatMap((profile) => {
@@ -216,6 +224,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     row.meanings.forEach((intent) => addPosting(intents, intent, id));
   });
 
+  if (rankMode) {
+    for (const [id, { slug }] of documents.entries()) {
+      for (const phrase of articleEvidence[slug]?.phrases ?? []) {
+        addEvidence(exact, normalize(phrase), { id, score: 126, reason: phrase });
+      }
+    }
+  }
+
   for (const [phrase, slug] of codeAliases) {
     const id = ids.get(slug);
     if (id === undefined) continue;
@@ -244,7 +260,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const editorialPairs = new Set(preferredSuggestions.map(([label, slug]) => label + "\0" + slug));
   const suggestions = [
     ...preferredSuggestions,
-    ...rows.flatMap(({ doc }) => [doc.nameJa, ...doc.aliases, doc.name].map((label) => [label, doc.slug] as const)),
+    ...rows.flatMap(({ doc }) => [doc.nameJa, ...doc.aliases, ...(rankMode ? articleEvidence[doc.slug]?.phrases ?? [] : []), doc.name].map((label) => [label, doc.slug] as const)),
   ].flatMap(([label, slug]) => {
     const id = ids.get(slug);
     if (id === undefined || !label) return [];
@@ -322,9 +338,16 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (fixed !== undefined) offer(fixed, 106, "画面の同じ位置にずっと固定する場合");
         if (sticky !== undefined) offer(sticky, 105, "指定位置に達したあと、親の範囲内で貼り付く場合");
       }
-      const recipe = useProfiles ? findSearchCombination(query)?.recipe : undefined;
+      const combination = useProfiles ? findSearchCombination(query) : undefined;
+      const recipe = combination?.recipe;
+      if (rankMode && combination && !recipe) {
+        for (const [index, [slug, role]] of combination.steps.entries()) {
+          const id = ids.get(slug);
+          if (id !== undefined) offer(id, 123 - index / 10, "構成技術：" + role);
+        }
+      }
       const recipeId = recipe ? ids.get(recipe) : undefined;
-      if (recipeId !== undefined) offer(recipeId, 117, "複数の条件を一つの実装例で確認できます");
+      if (recipeId !== undefined) offer(recipeId, rankMode ? 124 : 117, "複数の条件を一つの実装例で確認できます");
     }
     if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
@@ -411,7 +434,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
     }
-    const ordered = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
+    const baseline = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
+    const useSupplementary = rankMode && supplementary && baseline[0]?.score !== 170 &&
+      /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query) && query.length >= 3;
+    const ranked = useSupplementary ? supplementary.rank(input.slice(0, 160), query, baseline, admitted, rankMode) : undefined;
+    const ordered = ranked?.ordered ?? baseline;
     const highest = ordered[0]?.score ?? 0;
     const threshold = highest >= 118 ? 76 : Math.max(56, highest * 0.55);
     return ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
@@ -480,5 +507,5 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     return [...collected.values()];
   }
-  return { search, suggest, indexSize: lexical?.indexSize };
+  return { search, suggest, indexSize: { ...lexical?.indexSize, ...(supplementary ? supplementary.indexSize : {}) } };
 }

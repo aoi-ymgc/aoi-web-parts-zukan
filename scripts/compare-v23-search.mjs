@@ -16,7 +16,7 @@ const final = args.includes("--final") || v24 || v25;
 const audit = args.includes("--audit-admission");
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
-assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined"].includes(ranking), "Unknown ranking experiment");
+assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined", "dictionary", "fielded", "intent", "fusion", "semantic"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
 const { cases: sourceCases, digest } = v25 ? (await import("../tests/search/v25-assessment.mjs")).loadV25Cases() : v24 ? loadV24Cases() : current
   ? current.loadCases(firstRound)
@@ -54,6 +54,9 @@ const hook = registerHooks({
           admitted: ratio >= .25 && (literal || connected || fragment || short),
         });
       });`) + "if (ratio < .25 || !(literal || connected || fragment || short)) continue;")
+      .replace("const ordered = ranked?.ordered ?? baseline;", `${marker}?.((trace) => {
+        for (const id of ranked?.retrieved ?? []) trace.retrieved.add(rows[id].doc.slug);
+      });const ordered = ranked?.ordered ?? baseline;`)
       .replace(retrieve, `${marker}?.((trace) => {
         for (const id of candidates.keys()) trace.retrieved.add(rows[id].doc.slug);
       });\n${retrieve}`).replace(rank, `${marker}?.((trace) => {
@@ -116,6 +119,7 @@ for (const root of roots) {
     ...Object.values(words.intentGroups).flat(),
     ...(search.codeAliases ?? []).map(([phrase]) => phrase),
     ...(search.extraSearchPhrases ?? []),
+    ...(v25 ? search.editorialSearchPhrases ?? [] : []),
   ].map(search.normalize));
   versions.push({ base, catalog, search, engine, indexingMs, dictionary });
 }

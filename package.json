@@ -22,9 +22,12 @@
     "pretypecheck": "npm run generate:catalog",
     "audit:catalog": "node scripts/audit-catalog.mjs",
     "test:search:independent": "node scripts/evaluate-v22-holdout.mjs",
-    "verify": "npm run validate:catalog && npm run test:search && npm run lint && npm run typecheck && npm run build",
+    "verify": "npm run validate:catalog && npm run validate:search && npm run test:search && npm run lint && npm run typecheck && npm run build",
     "test:samples": "node scripts/render-samples.mjs",
-    "test:references": "node scripts/check-reference-links.mjs"
+    "test:references": "node scripts/check-reference-links.mjs",
+    "generate:search": "node scripts/generate-search-evidence.mjs",
+    "validate:search": "node scripts/generate-search-evidence.mjs --check",
+    "compare:search": "node scripts/compare-v25-development.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
