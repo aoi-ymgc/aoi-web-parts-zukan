@@ -221,7 +221,7 @@ const recipes: Recipe[] = [
     change: "36remは実際に本文が読める幅、6remは文字拡大時の固定欄の高さを基準に調整します。",
     caution: "固定要素が本文、入力欄、Cookie設定などの操作を覆わないように、導入ページ全体で確認します。",
     reference: "https://www.w3.org/TR/css-position-3/#fixed-pos",
-    related: ["recipe-sticky-cta", "css-mobile-hide", "html-anchor-link", "sticky-cta-bar"],
+    related: ["recipe-sticky-cta", "css-mobile-hide", "css-media-width-range", "html-anchor-link", "sticky-cta-bar"],
     topics: ["CSS", "レスポンシブ", "UI・Webパーツ"],
   },
   {
