@@ -23,6 +23,7 @@ test("複数の手がかりから構成技術を示し、詳細からレシピ�
   await input.fill("スマホのときだけ下にふわっとボタンを出したい");
   const combination = page.getByRole("region", { name: "組み合わせて使う技術" });
   await expect(combination.getByRole("link")).toHaveCount(3);
+  await expect(combination.getByRole("listitem").nth(1)).toContainText("表示する画面幅を指定");
   await combination.locator('a[href="#parts/css-media-width-range"]').click();
   await expect(page.locator("#preview")).toHaveAttribute("data-detail-slug", "css-media-width-range");
   await page.getByRole("link", { name: "スマートフォンだけに資料請求ボタンを固定する" }).click();
@@ -84,6 +85,26 @@ test("JavaScriptを使わない指定ではHTMLでの開閉が見つかる", asy
   const input = page.getByRole("combobox", { name: "Webパーツを検索" });
   await input.fill("HTMLだけでアコーディオンを作る");
   await expect(page.locator(".parts-grid article").first()).toHaveAttribute("data-part-slug", "html-details");
+  await input.fill("CSSだけでスマホのとき下にふわっとボタンを出す");
+  const combination = page.getByRole("region", { name: "組み合わせて使う技術" });
+  await expect(combination.locator('a[href="#parts/css-position-fixed"]')).toBeVisible();
+  await expect(combination.locator('a[href="#parts/recipe-mobile-consultation"]')).toHaveCount(0);
+  await input.fill("モーダルの背景をスクロールさせない");
+  await expect(page.locator('[data-part-slug="css-overflow"]')).toBeVisible();
+  await expect(page.locator('[data-part-slug="scroll-reveal"]')).toHaveCount(0);
+});
+
+test("写真の候補は異なる用途を案内して、選択した技術に到達する", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await waitForApp(page);
+  const input = page.getByRole("combobox", { name: "Webパーツを検索" });
+  await input.fill("写真");
+  const suggestions = page.getByRole("option");
+  await expect(suggestions.filter({ hasText: "同じ枠に収める" })).toBeVisible();
+  await expect(suggestions.filter({ hasText: "画像の上に見出しを重ねる" })).toBeVisible();
+  await suggestions.filter({ hasText: "クリックして拡大する" }).click();
+  await expect(page.locator(".parts-grid article").first()).toHaveAttribute("data-part-slug", "lightbox");
 });
 
 test("フォームのエラー一覧は該当の入力欄へフォーカスを移す", async ({ page }) => {

@@ -21,7 +21,10 @@ export const variants: Readonly<Record<string, readonly Variant[]>> = {
 </details>` } },
     { label: "実務版・来店予約のFAQ", adjustment: {label: "項目の上下余白", variable: "--faq-space", options: ["12px", "16px", "20px"]}, code: {
       html: `<section class="visit-faq" aria-labelledby="visit-faq-title">
-  <h2 id="visit-faq-title">来店予約について</h2>
+  <header>
+    <h2 id="visit-faq-title">来店予約について</h2>
+    <p>初回のご相談にかかる時間や、予約変更の手順をご案内します。</p>
+  </header>
   <details>
     <summary>相談にかかる時間はどのくらいですか？</summary>
     <p>初回は30分ほどです。十分な時間が取れない場合は予約時にお知らせください。</p>
@@ -31,13 +34,18 @@ export const variants: Readonly<Record<string, readonly Variant[]>> = {
     <p>前日までは確認メールから変更できます。当日は店舗へご連絡ください。</p>
   </details>
 </section>`,
-      css: `.visit-faq { --faq-space: 12px; max-width: 38rem; margin-inline: auto; }
-.visit-faq h2 { font-size: 1.35rem; margin: 0 0 .9rem; }
-.visit-faq details { border-top: 1px solid #cbdad2; }
-.visit-faq details:last-child { border-bottom: 1px solid #cbdad2; }
-.visit-faq summary { padding: var(--faq-space) 10px; cursor: pointer; font-weight: 650; }
-.visit-faq summary:hover, .visit-faq details[open] { background: #eef5ef; }
-.visit-faq p { margin: 0; padding: 0 14px 14px; }`,
+      css: `.visit-faq { --faq-space: 12px; max-width: 36rem; margin-inline: auto; color: #182b25; line-height: 1.65; }
+.visit-faq header { margin-block-end: 1.25rem; }
+.visit-faq h2 { font-size: 1.375rem; margin: 0 0 .25rem; }
+.visit-faq p { margin: 0; color: #3e554b; }
+.visit-faq details { border-top: 1px solid #a9bcb1; }
+.visit-faq details:last-child { border-bottom: 1px solid #a9bcb1; }
+.visit-faq summary { min-height: 44px; padding: var(--faq-space) .75rem; cursor: pointer; font-weight: 650; }
+.visit-faq summary::marker { color: #1c604e; }
+.visit-faq summary:focus-visible { outline: 2px solid #1c604e; outline-offset: -2px; }
+.visit-faq details[open] { background: #edf5ef; }
+.visit-faq details p { max-width: 38em; padding: 0 .75rem 1rem 1.75rem; }
+@media (hover: hover) { .visit-faq summary:hover { background: #f1f7f3; } }`,
     } },
   ],
   button: [

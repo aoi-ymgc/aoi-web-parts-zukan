@@ -32,7 +32,7 @@ const worker = {
     const isAsset = url.pathname.startsWith("/_next/static/") || publicAssets.has(url.pathname);
     const original = assets && isAsset ? await assets.fetch(request) : await app.fetch(...args);
     const response = new Response(original.body, original);
-    response.headers.set("X-Web-Parts-Version", "2.2");
+    response.headers.set("X-Web-Parts-Version", "2.3");
     response.headers.set("Content-Security-Policy", contentPolicy);
     response.headers.set("X-Content-Type-Options", "nosniff");
     response.headers.set("Referrer-Policy", "no-referrer");

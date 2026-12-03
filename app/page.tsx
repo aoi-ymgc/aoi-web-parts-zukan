@@ -211,9 +211,9 @@ export default function Home() {
   const results = useMemo(() => query.trim() && !favoriteSearch ? getSearch().search(query, scope) : [], [query, scope, favoriteSearch]);
   const { noJavaScript } = readSearchConditions(query);
   const combination = query && !favoriteSearch && findSearchCombination(query);
-  const combinationParts = combination ? combination.targets.flatMap((slug) => {
+  const combinationParts = combination ? combination.steps.flatMap(([slug, role]) => {
     const part = catalogBySlug.get(slug);
-    return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [part] : [];
+    return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [{ part, role }] : [];
   }) : [];
   const matchReasons = useMemo(() => new Map(results.map((result) => [result.slug, result.reason])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
@@ -565,11 +565,14 @@ export default function Home() {
               <section className="search-combination" aria-labelledby="search-combination-title">
                 <h3 id="search-combination-title">組み合わせて使う技術</h3>
                 <p>{combination.summary}</p>
-                <div className="related-parts">
-                  {combinationParts.map((part) => (
-                    <a key={part.slug} href={"#parts/" + part.slug}>{part.nameJa}</a>
+                <ol className="combination-steps">
+                  {combinationParts.map(({ part, role }) => (
+                    <li key={part.slug}>
+                      <span>{role}</span>
+                      <a href={"#parts/" + part.slug}>{part.nameJa}</a>
+                    </li>
                   ))}
-                </div>
+                </ol>
               </section>
             )}
             <div className={showPreviews && !query ? "parts-grid preview-grid" : "parts-grid has-query"} data-app-ready={routeReady} data-parts-total={partCatalog.length}>
@@ -627,7 +630,7 @@ export default function Home() {
                     ? "お気に入りに登録したパーツはまだありません。☆を押して登録できます。"
                     : `「${query}」に一致するパーツは見つかりませんでした。`}
                 </p>
-                {!favoritesOnly && !favoriteSearch && <p>カテゴリを「すべて」に戻すか、対象や動きを短い言葉で探せます。</p>}
+                {!favoritesOnly && !favoriteSearch && <p>対象と動きを短く入力するか、絞り込みを解除してください。探している技術が未掲載の場合もあります。</p>}
                 {!favoritesOnly && <div className="suggestion-links">
                   {alternatives.map((option) => (
                     <button key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>
