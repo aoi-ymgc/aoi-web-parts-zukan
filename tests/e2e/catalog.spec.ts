@@ -1,38 +1,28 @@
 import { expect, test } from "@playwright/test";
+import { partCatalog } from "../../data/catalog";
 import { EXPECTED_PART_COUNT } from "../helpers/catalog";
-import { openPart } from "../helpers/page";
+import { openPart, waitForApp } from "../helpers/page";
 
-test("100件のデータと一覧カードを表示する", async ({ page }) => {
+test("辞典の総件数と段階的な一覧表示", async ({ page }) => {
   await page.goto("/");
-  await expect(page.locator(".parts-grid")).toHaveAttribute(
-    "data-parts-total",
-    "100",
-  );
-  await expect(page.locator("[data-part-slug]")).toHaveCount(
-    EXPECTED_PART_COUNT,
-  );
-  await expect(page.locator(".result-count")).toContainText("100件中 100件");
+  await waitForApp(page);
+  await expect(page.locator(".parts-grid")).toHaveAttribute("data-parts-total", String(EXPECTED_PART_COUNT));
+  await expect(page.locator("[data-part-slug]")).toHaveCount(24);
+  await page.getByRole("button", { name: /さらに表示/ }).click();
+  await expect(page.locator("[data-part-slug]")).toHaveCount(48);
+  await expect(page.locator(".result-count")).toContainText(String(EXPECTED_PART_COUNT));
 });
 
-test("100パーツすべてを個別URLから詳細表示できる", async ({ page }) => {
+test("既存と新規すべての個別URLを表示できる", async ({ page }) => {
   test.setTimeout(180_000);
-  await page.goto("/");
-  const parts = await page.locator("[data-part-slug]").evaluateAll((cards) =>
-    cards.map((card) => ({
-      slug: card.getAttribute("data-part-slug"),
-      name: card.querySelector("h3")?.textContent,
-    })),
-  );
-
-  expect(parts).toHaveLength(EXPECTED_PART_COUNT);
-  for (const part of parts) {
-    expect(part.slug).toBeTruthy();
-    expect(part.name).toBeTruthy();
-    await openPart(page, part.slug!);
-    await expect(page.locator(".detail-heading h2")).toContainText(part.name!);
-    await expect(page.locator(".interactive-panel iframe")).toBeVisible();
-    await expect(
-      page.getByRole("tablist", { name: "コードの種類" }),
-    ).toBeVisible();
+  for (const part of partCatalog) {
+    await openPart(page, part.slug);
+    await expect(page.locator(".detail-heading h2")).toContainText(part.name);
+    if (!part.entry || part.entry.kind === "sample") {
+      await expect(page.locator(".interactive-panel iframe")).toBeVisible();
+      await expect(page.getByRole("tablist", { name: "コードの種類" })).toBeVisible();
+    } else {
+      await expect(page.locator(".static-example")).toBeVisible();
+    }
   }
 });

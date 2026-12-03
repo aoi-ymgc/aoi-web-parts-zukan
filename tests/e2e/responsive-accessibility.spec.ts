@@ -16,6 +16,7 @@ for (const viewport of viewports) {
   }) => {
     await page.setViewportSize(viewport);
     await openPart(page, "accordion");
+    await page.getByRole("button", { name: "編集する", exact: true }).click();
     await expectNoHorizontalPageScroll(page);
     await expect(page.locator(".interactive-panel")).toBeVisible();
     await expect(page.locator("#code-editor")).toBeVisible();
@@ -28,6 +29,7 @@ for (const viewport of viewports.filter(({ width }) => width <= 390)) {
   }) => {
     await page.setViewportSize(viewport);
     await openPart(page, "accordion");
+    await page.getByRole("button", { name: "編集する", exact: true }).click();
     const sizes = await page.locator("#code-editor").evaluate((editor) => ({
       clientWidth: editor.clientWidth,
       scrollWidth: editor.scrollWidth,

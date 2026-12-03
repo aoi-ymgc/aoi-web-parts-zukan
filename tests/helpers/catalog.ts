@@ -1,4 +1,5 @@
-export const EXPECTED_PART_COUNT = 100;
+import { partCatalog } from "../../data/catalog";
+export const EXPECTED_PART_COUNT = partCatalog.length;
 
 export const corePartSlugs = [
   "button",

@@ -6,6 +6,7 @@ test.describe("ライブエディタ", () => {
     page,
   }) => {
     await openPart(page, "accordion");
+    await page.getByRole("button", { name: "編集する", exact: true }).click();
     const editor = page.locator("#code-editor");
     await editor.fill('<p class="edited-copy">更新済み</p>');
     await expect(
@@ -33,6 +34,7 @@ test.describe("ライブエディタ", () => {
     page,
   }) => {
     await openPart(page, "accordion");
+    await page.getByRole("button", { name: "編集する", exact: true }).click();
     const editor = page.locator("#code-editor");
     await page.getByRole("tab", { name: "JavaScript" }).click();
     await editor.fill("const =");
@@ -40,7 +42,7 @@ test.describe("ライブエディタ", () => {
       previewFrame(page, "Accordion").getByRole("alert"),
     ).toContainText("JavaScriptエラー");
     await expect(
-      page.getByRole("textbox", { name: "Webパーツを検索" }),
+      page.getByRole("combobox", { name: "Webパーツを検索" }),
     ).toBeVisible();
     await page
       .getByRole("button", { name: "編集中のコードを初期コードへ戻す" })

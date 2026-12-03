@@ -1,0 +1,72 @@
+import { strict as assert } from "node:assert";
+import { Script } from "node:vm";
+import { categoryCounts, partCatalog, newEntries, legacySearchIntents } from "../data/catalog.ts";
+import { topics } from "../data/schema.ts";
+import { intentGroups, preferredSuggestions } from "../data/dictionary.ts";
+import { normalize } from "../data/search.ts";
+import { semanticRoutes } from "../data/semantic-routes.ts";
+import { getLegacySample } from "../samples/legacy.ts";
+
+const issues = [];
+const check = (condition, message) => { if (!condition) issues.push(message); };
+const ids = new Set(partCatalog.map(({ slug }) => slug));
+check(ids.size === partCatalog.length, "Duplicate slug");
+const signatures = new Set();
+const aliases = new Set();
+let links = 0;
+let scripts = 0;
+const isText = (value) => typeof value === "string" && value.trim().length > 0;
+
+function checkScript(script, id) {
+  scripts++;
+  try { new Script(script, { filename: id }); }
+  catch (error) { issues.push(id + ": " + error.message); }
+}
+
+for (const part of partCatalog) {
+  check(/^[a-z\d]+(?:-[a-z\d]+)*$/.test(part.slug), "Invalid slug: " + part.slug);
+  check([part.name, part.nameJa, part.description, part.level].every(isText), "Missing metadata: " + part.slug);
+  check(part.topics.length > 0 && [...new Set(part.topics)].length === part.topics.length && part.topics.every((t) => topics.includes(t)), "Invalid topics: " + part.slug);
+  check(part.related.every((id) => id !== part.slug && ids.has(id)), "Invalid related id: " + part.slug);
+  const signature = normalize(part.name + " " + part.description);
+  check(!signatures.has(signature), "Duplicate data: " + part.slug);
+  signatures.add(signature);
+  part.aliases.map(normalize).filter(Boolean).forEach((word) => aliases.add(word));
+  const entry = part.entry;
+  if (!entry) {
+    const sample = getLegacySample(part);
+    check(isText(sample), "Missing legacy sample: " + part.slug);
+    for (const match of sample.matchAll(/<script\b[^>]*>([\s\S]*?)<\/script>/gi)) checkScript(match[1], part.slug);
+    continue;
+  }
+  check([entry.example, entry.change, entry.caution, entry.reference].every(isText) && entry.aliases.length >= 3, "Incomplete entry: " + entry.slug);
+  let safe = false;
+  try { const url = new URL(entry.reference); safe = url.protocol === "https:" && !url.username && !url.password; } catch { /* reported below */ }
+  check(safe, "Invalid reference URL: " + entry.slug);
+  links += Number(safe);
+  if (entry.kind === "sample") {
+    check(Object.values(entry.code).some(isText) && isText(entry.expected), "Missing sample content: " + entry.slug);
+    check(!/<\s*script[\s>]/i.test(entry.code.html ?? ""), "Store scripts in the JavaScript field: " + entry.slug);
+    if (entry.code.javascript) checkScript(entry.code.javascript, entry.slug);
+  } else if (entry.kind === "troubleshooting") {
+    check([entry.before, entry.after, entry.language, entry.diagnosis].every(isText) && entry.before !== entry.after, "Incomplete fix: " + entry.slug);
+    if (entry.language === "JavaScript") checkScript(entry.after, entry.slug);
+  } else {
+    check([entry.snippet, entry.language, entry.expected].every(isText), "Incomplete concept: " + entry.slug);
+  }
+}
+for (const rule of legacySearchIntents) {
+  check(rule.slugs.every((id) => ids.has(id)), "Unknown rule target: " + rule.slugs.join(", "));
+  rule.phrases.map(normalize).filter(Boolean).forEach((word) => aliases.add(word));
+}
+for (const [phrase, id] of preferredSuggestions) {
+  check(ids.has(id) && isText(phrase), "Invalid preferred suggestion: " + phrase);
+  aliases.add(normalize(phrase));
+}
+for (const [id, reason, cues] of semanticRoutes) {
+  check(ids.has(id) && isText(reason) && cues.every(isText), "Invalid intent target: " + id);
+  try { cues.map((cue) => new RegExp(normalize(cue), "u")); } catch { issues.push("Invalid intent pattern: " + id); }
+}
+const sharedTerms = new Set(Object.values(intentGroups).flat().map(normalize));
+console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, uniquePhrases: aliases.size, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
+assert.deepEqual(issues, []);

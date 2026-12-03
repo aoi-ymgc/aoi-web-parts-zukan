@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import "./globals.css";
 
 const publicUrl = "https://aoi-web-parts-zukan.aoiroymgc.workers.dev/";
-const title = "Webパーツ図鑑｜見て、触って、名前を知る";
+const title = "Webパーツ図鑑｜Web制作の逆引き辞典";
 const description =
-  "名前が分からなくても探せる、初心者向けのInteractive Webパーツ図鑑。";
+  "作りたい見た目や動き、困っている症状から、HTML・CSS・JavaScriptと実装例を探すWeb制作の逆引き辞典。";
 
 export const metadata: Metadata = {
   metadataBase: new URL(publicUrl),

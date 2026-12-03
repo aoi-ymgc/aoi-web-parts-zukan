@@ -3,7 +3,7 @@ import { openPart, waitForApp } from "../helpers/page";
 
 const publicOrigin = "https://aoi-web-parts-zukan.aoiroymgc.workers.dev";
 const publicUrl = `${publicOrigin}/`;
-const publicTitle = "Webパーツ図鑑｜見て、触って、名前を知る";
+const publicTitle = "Webパーツ図鑑｜Web制作の逆引き辞典";
 
 test("通常操作でConsole Error・HTTP失敗・未公開Portfolio導線を残さない", async ({
   page,
@@ -76,7 +76,7 @@ test("サイトタイトルとヘッダー・フッターの図鑑リンクは�
 
   await page.getByRole("link", { name: /WEB PARTS/ }).click();
   await expect(page).toHaveURL(/#top$/);
-  await expect(page).toHaveTitle("Webパーツ図鑑｜見て、触って、名前を知る");
+  await expect(page).toHaveTitle("Webパーツ図鑑｜Web制作の逆引き辞典");
 
   await openPart(page, "modal");
   await expect(page).toHaveTitle("Modal（モーダル）とは？｜Webパーツ図鑑");
@@ -85,7 +85,7 @@ test("サイトタイトルとヘッダー・フッターの図鑑リンクは�
     .getByRole("link", { name: "Webパーツ図鑑" })
     .click();
   await expect(page).toHaveURL(/#top$/);
-  await expect(page).toHaveTitle("Webパーツ図鑑｜見て、触って、名前を知る");
+  await expect(page).toHaveTitle("Webパーツ図鑑｜Web制作の逆引き辞典");
 });
 
 test("代表的な詳細ページではパーツ名に応じてタイトルを切り替える", async ({

@@ -43,9 +43,10 @@ test.describe("主要Interactive Preview", () => {
     const frame = previewFrame(page, "Modal");
     const opener = frame.locator("#open-modal");
     await waitForPreviewScript(frame, "#open-modal");
-    await opener.evaluate((element: HTMLButtonElement) => element.click());
+    await opener.click();
     await expect(frame.locator("#modal")).toHaveAttribute("open", "");
-    await frame.locator("#modal").press("Escape");
+    await expect(frame.locator("#modal .button")).toBeFocused();
+    await page.keyboard.press("Escape");
     await expect(frame.locator("#modal")).not.toHaveAttribute("open", "");
     await expect(opener).toBeFocused();
   });

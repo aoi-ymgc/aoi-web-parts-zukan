@@ -20,7 +20,7 @@ test.describe("詳細URL・共有・お気に入り", () => {
     await context.grantPermissions(["clipboard-read", "clipboard-write"]);
     await openPart(page, "accordion");
     await page.getByRole("button", { name: "リンクをコピー" }).click();
-    await expect(page.getByRole("status")).toContainText(
+    await expect(page.locator(".toast-notice")).toContainText(
       "リンクをコピーしました",
     );
     await expect(
@@ -51,6 +51,7 @@ test.describe("詳細URL・共有・お気に入り", () => {
     ).toBeVisible();
     await page.reload();
     await waitForApp(page);
+    await page.locator(".catalog-refinements summary").click();
     await page.getByRole("button", { name: "お気に入りのみ" }).click();
     await expect(page.locator('[data-part-slug="button"]')).toBeVisible();
     await page
