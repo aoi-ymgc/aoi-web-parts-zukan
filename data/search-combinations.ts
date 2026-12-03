@@ -1,6 +1,13 @@
-import { normalize, readSearchConditions } from "./search.ts";
+import { normalize, readSearchConditions } from "./search-query.ts";
 
-const combinations = [
+type Combination = {
+  cues: readonly RegExp[];
+  steps: readonly (readonly [slug: string, role: string])[];
+  summary: string;
+  recipe?: string;
+};
+
+const combinations: readonly Combination[] = [
   {
     cues: [/すまほ|すまーとふぉん|もばいる|狭い画面/u, /下|底|ふったー/u, /ぼたん|cta|申し込|資料請求/u, /ふわ|じわ|だんだん|せり上|すらいど|ふぇーど/u],
     steps: [
@@ -11,7 +18,8 @@ const combinations = [
     summary: "画面の下に固定したボタンを、設定した画面幅のときだけ表示します。",
   },
   {
-    cues: [/固定|追従|貼り付き|張り付き/u, /へっだー|なび/u, /あんかー|ぺーじ内りんく|飛び先|移動先/u],
+    recipe: "recipe-anchor-header",
+    cues: [/固定|追従|貼り付|張り付|上に残/u, /へっだー|なび|目次/u, /あんかー|ぺーじ内りんく|飛び先|移動先/u, /隠|見え|覆|かぶ|ずら|重な/u],
     steps: [
       ["html-anchor-link", "見出しへのリンクを作る"],
       ["css-sticky", "ナビを上端に留める"],
@@ -44,12 +52,24 @@ const combinations = [
     ],
     summary: "短時間に続けて入力した場合は、最後の入力に対する検索結果を候補に出します。",
   },
-] as const;
+];
 
-export function findSearchCombination(input: string) {
+export function findSearchCombination(input: string): Omit<Combination, "cues"> | undefined {
   const query = normalize(input).slice(0, 160);
   const { conceal, noJavaScript } = readSearchConditions(query);
   if (conceal) return undefined;
+  if (/下|底/u.test(query) && /ぼたん|cta|申し込|資料請求/u.test(query) &&
+      /すまほ|もばいる|携帯|狭い画面/u.test(query) && /ふわ|じわ|ふぇーど|透明/u.test(query) &&
+      /すくろーる(?:する[とた]|した[らと後]|してから)|読み進.{0,8}(現れ|出)/u.test(query)) {
+    const positioning = ["css-position-fixed", "ボタンを画面下に固定"] as const;
+    const breakpoint = ["css-media-width-range", "狭い画面だけに適用"] as const;
+    if (noJavaScript) {
+      return { steps: [positioning, breakpoint, ["css-platform-scroll-animation-timeline", "対応ブラウザでスクロール位置と動きを結ぶ"]],
+        summary: "CSSだけで試せる構成です。スクロール連動に対応しないブラウザ向けに、常時表示などの代替も用意します。" };
+    }
+    return { steps: [positioning, breakpoint, ["scroll-reveal", "所定の位置にスクロールしたら表示を開始"], ["css-fade-in", "透明な状態から表示"]],
+      summary: "本文中の目印を監視し、目印が見えた時に固定ボタンを表示します。各記事のコードを組み合わせて使います。" };
+  }
   if (noJavaScript && /下|底/u.test(query) && /ぼたん|cta|申し込/u.test(query) &&
       /すまほ|もばいる|狭い画面/u.test(query) && /ふわ|じわ|ふぇーど|透明/u.test(query)) {
     return {

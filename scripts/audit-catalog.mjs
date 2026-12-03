@@ -7,6 +7,18 @@ const root = relativeRoot ? pathToFileURL(resolve(relativeRoot) + "/") : new URL
 const { partCatalog, legacySearchIntents } = await import(new URL("data/catalog.ts", root));
 const { preferredSuggestions, intentGroups, knownTypos } = await import(new URL("data/dictionary.ts", root));
 const { codeAliases = [], extraSearchPhrases = [], normalize } = await import(new URL("data/search.ts", root));
+const profiles = await import(new URL("data/search-profiles.ts", root)).catch((error) => {
+  if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
+  return { searchProfiles: [] };
+});
+const additions = await import(new URL("data/search-practice-phrases.ts", root)).catch((error) => {
+  if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
+  return { practiceSearchPhrases: [] };
+});
+const priorAdditions = await import(new URL("data/search-phrases.ts", root)).catch((error) => {
+  if (error.code !== "ERR_MODULE_NOT_FOUND") throw error;
+  return { beginnerPhrases: [] };
+});
 
 const coreTopics = new Set(["フォーム", "エラー・トラブル解決", "レスポンシブ", "実務向けレシピ"]);
 const coreParts = new Set(["header", "footer", "navigation", "button", "accordion", "tabs", "modal", "table", "search", "hamburger", "html-img", "html-anchor-link", "html-heading-elements", "js-query-selector", "js-event-listener", "css-flex-row", "css-grid-columns", "css-object-fit"]);
@@ -39,6 +51,15 @@ const phrases = [
   ...codeAliases.map(([phrase]) => phrase),
   ...extraSearchPhrases,
 ];
+const priorBySlug = new Map(priorAdditions.beginnerPhrases);
+const additionsBySlug = new Map(additions.practiceSearchPhrases);
+const profiled = new Set(profiles.searchProfiles.map(({ slug }) => slug));
+const coverage = partCatalog.map((part) => {
+  const { slug, category, aliases } = part;
+  const registered = [...aliases, ...(priorBySlug.get(slug) ?? []), ...(additionsBySlug.get(slug) ?? [])];
+  return { slug, category, priority: priorityOf(part), explicitAliases: new Set(registered.map(normalize)).size,
+    meaningProfile: profiled.has(slug) };
+}).sort((a, b) => a.explicitAliases - b.explicitAliases);
 console.log(JSON.stringify({
   count: partCatalog.length,
   categories,
@@ -49,4 +70,11 @@ console.log(JSON.stringify({
   sharedSignals: new Set(Object.values(intentGroups).flat().map(normalize)).size,
   sharedTypoMappings: Object.keys(knownTypos).length,
   sharedNameCollisions: [...official].filter(([, slugs]) => slugs.length > 1),
+  coverage: {
+    withProfile: profiled.size,
+    withNewAliases: additionsBySlug.size,
+    underFiveAliases: coverage.filter(({ explicitAliases }) => explicitAliases < 5).length,
+    underTwentyAliases: coverage.filter(({ explicitAliases }) => explicitAliases < 20).length,
+    ...(process.env.ZUKAN_AUDIT_ALL === "1" && { articles: coverage }),
+  },
 }, null, 2));

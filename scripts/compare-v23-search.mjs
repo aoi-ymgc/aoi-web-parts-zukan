@@ -12,7 +12,7 @@ assert(roots.length, "Pass checkout directories in version order.");
 const final = args.includes("--final");
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
-assert(!ranking || ["corrected", "lexical", "hybrid"].includes(ranking), "Unknown ranking experiment");
+assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
 const { cases: sourceCases, digest } = current
   ? current.loadCases(firstRound)
@@ -237,6 +237,7 @@ if (args.includes("--gate")) {
     ["自然文 Top 3", candidate.natural.top3.percent >= 85],
     ["自然文 Top 5", candidate.natural.top5.percent >= 95],
     ["サジェスト", candidate.suggestion.useful.percent >= 90],
+    ["サジェスト入力", candidate.suggestion.withUseful.percent >= 90],
     ["誤入力 Top 5", candidate.typo.top5.percent >= 85],
     ["検索 p95", candidate.searchTiming.p95 <= 100],
   ];

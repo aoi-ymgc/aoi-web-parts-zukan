@@ -2,6 +2,12 @@ import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts"
 import { semanticRoutes } from "./semantic-routes.ts";
 import { createLexicalSearch } from "./search-lexical.ts";
 import { beginnerPhrases, suggestionGroups } from "./search-phrases.ts";
+import { practiceSearchPhrases } from "./search-practice-phrases.ts";
+import { compileSearchProfiles } from "./search-profiles.ts";
+import { normalize, readSearchConditions } from "./search-query.ts";
+import { findSearchCombination } from "./search-combinations.ts";
+
+export { normalize, readSearchConditions };
 
 type Document = {
   slug: string;
@@ -16,11 +22,7 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
-type Ranking = "corrected" | "lexical" | "hybrid";
-
-export const normalize = (value: string) => value.normalize("NFKC").toLocaleLowerCase("ja-JP")
-  .replace(/[ァ-ヶ]/g, (character) => String.fromCharCode(character.charCodeAt(0) - 96))
-  .replace(/[‐‑‒–—−]/g, "-").replace(/\s+/gu, " ").trim();
+type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined";
 
 // NFKC expands the ellipsis to three dots. Preserve its literal meaning in a cue.
 export const compileSearchCue = (pattern: string) =>
@@ -70,17 +72,6 @@ function codeKeys(text: string) {
   return keys;
 }
 
-export const readSearchConditions = (query: string) => {
-  const key = normalize(query);
-  return {
-    noJavaScript: /(?:javascript|java\s+script|js|じゃばすくりぷと)\s*(?:を|は)?\s*(?:(?:一行|1行|一つ|ひとつ|一切)も?\s*)?(?:なし|抜き|使わ[ずな]|不要|書か[ずな])|(?:css|html)\s*(?:だけ|のみ)/u.test(key),
-    conceal: /表示(?:しない|したくない|させない)|出(?:さない|したくない)|非表示|隠[さしす]|消(?:す|したい)|見せない/u.test(key),
-    stopScroll: /(?:すくろーる|背景が動).{0,10}(?:止め|させない|しない|禁止|固定|防)/u.test(key),
-    smallScreen: /(?:すまほ|すまーとふぉん|もばいる|携帯|狭い画面)(?:のとき|の時|の幅|で|用)?\s*(?:だけ|のみ)/u.test(key),
-    largeScreen: /(?:pc|ぱそこん|ですくとっぷ|広い画面)(?:のとき|の時|の幅|で|用)?\s*(?:だけ|のみ)/u.test(key),
-  };
-};
-
 export const codeAliases = [
   ["display: flex", "css-flex-row"],
   ["display: grid", "css-grid-columns"],
@@ -126,15 +117,23 @@ function typoDistance(query: string, word: string) {
 export const extraSearchPhrases = [
   ...beginnerPhrases.flatMap(([, phrases]) => phrases),
   ...suggestionGroups.flatMap((group) => group.options.map(([label]) => label)),
+  ...practiceSearchPhrases.flatMap(([, phrases]) => phrases),
 ];
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "hybrid") {
-  const additions = new Map<string, readonly string[]>(beginnerPhrases);
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "combined") {
+  const expanded = ranking === "expanded" || ranking === "combined";
+  const useProfiles = ranking === "profile" || ranking === "combined";
+  const additions = new Map<string, readonly string[]>(expanded ? practiceSearchPhrases : []);
+  for (const [slug, phrases] of beginnerPhrases) additions.set(slug, [...phrases, ...(additions.get(slug) ?? [])]);
   const rowsWithAliases = documents.map((doc) => ({
     ...doc, aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? [])],
   }));
   const lexical = ranking === "corrected" ? undefined : createLexicalSearch(rowsWithAliases, normalize);
   const ids = new Map(documents.map((doc, index) => [doc.slug, index]));
+  const profiles = useProfiles ? compileSearchProfiles(compileSearchCue).flatMap((profile) => {
+    const id = ids.get(profile.slug);
+    return id === undefined ? [] : [{ ...profile, id }];
+  }) : [];
   const semantic = semanticRoutes.flatMap(([slug, reason, fields]) => {
     const id = ids.get(slug);
     return id === undefined ? [] : [{ id, reason, cues: fields.map(compileSearchCue) }];
@@ -305,6 +304,28 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
     }
+    if (query.length >= 6) {
+      for (const profile of profiles) {
+        if (!admitted(profile.id) || profile.excludes?.test(query)) continue;
+        const matched = profile.cues.filter(({ pattern }) => pattern.test(query));
+        if (matched.length < 3 || !matched.some(({ facet }) => facet === "subject") ||
+            !matched.some(({ facet }) => facet === "action" || facet === "symptom" || facet === "appearance")) continue;
+        const conflict = conceal && rows[profile.id].meanings.has("show") && !rows[profile.id].meanings.has("hide");
+        if (conflict) continue;
+        const complete = matched.length === profile.cues.length;
+        offer(profile.id, complete ? Math.min(117, 108 + matched.length * 2) : 101, profile.reason);
+      }
+      if (useProfiles && /すくろーる|読み進/u.test(query) && /ついて[く来]|追従/u.test(query) &&
+          !/右下|左下|最初から|常に|上端|途中から|まで来|達し|消え|効かない/u.test(query)) {
+        const fixed = ids.get("css-position-fixed");
+        const sticky = ids.get("css-sticky");
+        if (fixed !== undefined) offer(fixed, 106, "画面の同じ位置にずっと固定する場合");
+        if (sticky !== undefined) offer(sticky, 105, "指定位置に達したあと、親の範囲内で貼り付く場合");
+      }
+      const recipe = useProfiles ? findSearchCombination(query)?.recipe : undefined;
+      const recipeId = recipe ? ids.get(recipe) : undefined;
+      if (recipeId !== undefined) offer(recipeId, 117, "複数の条件を一つの実装例で確認できます");
+    }
     if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
       const terms = keywords(query);
@@ -416,13 +437,15 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     };
     const groups = suggestionGroups.filter(({ stems }) => stems.some((stem) => {
       const key = normalize(stem);
-      return key === query || (query.length >= 2 && key.startsWith(query));
+      return key === query || (query.length >= 2 && key.startsWith(query)) ||
+        (useProfiles && key.length >= 2 && query.startsWith(key) &&
+          /^(?:を|す|する|した|したい)$/u.test(query.slice(key.length)));
     }));
     if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
       for (const [label, slug] of groups[0].options) {
         if (admitted(slug)) add(label, slug);
       }
-      return [...collected.values()];
+      if (collected.size || !useProfiles) return [...collected.values()];
     }
     const editorOptions = suggestionPrefixes.get(query.slice(0, 3)) ?? [];
     const editorialSlugs = new Set<string>();
