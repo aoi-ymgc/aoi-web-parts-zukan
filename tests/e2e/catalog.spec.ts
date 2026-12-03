@@ -10,7 +10,7 @@ test("辞典の総件数と段階的な一覧表示", async ({ page }) => {
   await expect(page.locator("[data-part-slug]")).toHaveCount(24);
   await page.getByRole("button", { name: /さらに表示/ }).click();
   await expect(page.locator("[data-part-slug]")).toHaveCount(48);
-  await expect(page.locator(".result-count")).toContainText(String(EXPECTED_PART_COUNT));
+  await expect(page.locator(".result-count")).toContainText(EXPECTED_PART_COUNT.toLocaleString("ja-JP"));
 });
 
 test("既存と新規すべての個別URLを表示できる", async ({ page }) => {

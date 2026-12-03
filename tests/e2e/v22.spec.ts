@@ -103,4 +103,3 @@ test("フォームのエラー一覧は該当の入力欄へフォーカスを�
   await expect(summary).toBeHidden();
   await expect(frame.locator("[data-result]")).toContainText("入力内容を確認しました");
 });
-
