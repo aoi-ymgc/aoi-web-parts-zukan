@@ -1,0 +1,102 @@
+# HTML
+html-picture|横長の広告写真がスマホでは小さくて読めないので、狭い場合に縦長に作り直した素材を読み込みたい
+html-input-tel,html-inputmode|電話番号を記入する欄で数字とハイフンを入力しやすくしたい
+html-autocomplete|住所を記入するとき以前入力した郵便番号がブラウザから候補に出るようにしたい
+html-input-accept|選択ダイアログにPDFに該当する添付書類を優先して出したい
+html-fieldset-disabled|本人確認中は配送先の入力項目一式を無効にしておく
+html-img|情報のない飾りの写真をaltで空にして読み飛ばせるようにする
+html-label|名前とメールそれぞれの項目名と入力欄を読み上げで対応させたい
+html-anchor-link|メニューの項目をクリックしたら同じページ内の料金の見出しへ移る
+html-datalist,combobox|前に使った品番を入力中に候補に出すが新しい品番も登録したい
+
+# CSS
+css-object-fit|バラバラの比率で撮った商品写真を伸ばさず高さだけ全部そろえる
+css-scroll-margin|見出しに飛んだ瞬間その上に少し余白が残るようにしたい
+css-word-break,css-overflow-wrap|単語の途中でも折り返して狭いスマホの枠にURLを入れる
+css-grid-columns|カードが増えても空いている幅を使って自動で何列かに配置する
+css-position-fixed|長い記事の読んでいる位置に関係なく画面右下に案内を出し続ける
+css-overflow-inline,css-overflow|枠の中の本文は縦に動かしたいが横にあふれた分は隠す
+css-container|右サイドバーに入れたら一列にしたいが広いところでは左右に分けたい
+css-overscroll-behavior|サブウィンドウを下まで指で送っても外側はそのままにしたい
+css-media-reduced-motion|ユーザーが動きを減らすように指定していたら点滅演出をやめたい
+css-tabular-nums|時間が一秒ずつ変わっても時刻欄の文字の幅が変わらない設定
+css-cascade-layer|リセットCSSだけ優先度の低いグループに置く
+css-line-clamp|注釈の説明は最大三段にして続きがあるところを三つの点で示す
+
+# JavaScript
+js-json-stringify|ページで設定した内容をJSON形式の文として保存先に送りたい
+js-trim,js-string-trim|ペーストした氏名の最初と最後だけについている空白を消す
+js-array-sort-in-place|配列に入っている会員番号を昇順にして同じ変数へ反映する
+js-array-to-sorted,js-sort|売上の集計結果は元の順序を残してコピーだけ売上の順に並び替える
+js-array-some|登録済みの連絡先に携帯電話が一つでも含まれるか判定したい
+js-array-find-index|条件の合う最初の行について実データより何行目かを返してほしい
+js-filter|一覧から金額がゼロの行を取り除いた配列を作る
+js-array-every|入力した連絡先が全て書式チェックを通過した時だけ次の画面を開く
+js-event-delegation|後から動的に追加する項目でもコンテナ一つでクリックを処理したい
+js-event-listener-once|最初のタップのときだけ表示切り替えを行い、二度目から反応しないようにする
+js-optional-chain|データの親の階層が空なら子の値を読もうとせず処理を進める
+js-intl-number|三桁ごとに区切る位置や通貨の書き方を閲覧地域に合わせる
+
+# UI・Webパーツ
+lightbox|作品一覧で画像だけ画面いっぱいにできて閉じると一覧へ戻れる仕組み
+carousel|新着の告知画像が横に何枚もあり、一画面に一枚ずつ見えて指で送れるようにする
+accordion,html-details|画面に全部載せると長いので開きたい質問を選ぶとその回答が下に出る
+modal,html-dialog|重要な確認だけは背景を薄暗くして前面の小窓で答えてもらいたい
+tooltip,popover|歯車アイコンの使い道をカーソルが上に来た時に補足したい
+image-comparison|工事前後を画像の境目を動かしながら一か所ずつ比べる
+scroll-progress|記事を読んでいる位置をヘッダーの上にパーセントのような棒で見せたい
+combobox|地名の最初を打つたび合う地名が出るので矢印キーでも選びたい
+
+# 実務向けレシピ
+recipe-plan-comparison|会費プランを比較しながら横に送っても比較項目や見出しが分からなくならない構成
+recipe-form-review|手続き内容を一旦表示して変更箇所がなければ確定する流れを作る
+recipe-error-summary|書き忘れた欄が離れていてもページ先頭のエラーからその欄を選んで移動
+recipe-mobile-consultation,sticky-cta-bar|携帯で下まで読んでいてもすぐに問い合わせへ進めるボタンを下側に置く
+
+# エラー・トラブル解決
+fix-specificity|ボタンの文字色を上書きしたら一部だけ指定した色にならない
+fix-css-relative-image|CSSをフォルダへ移したら背景画像が読み込まれなくなった
+fix-horizontal-overflow|モバイルで最後まで表示したとき右側に白い余白があり横に動かせてしまう
+fix-image-gap|写真を文字と分けて配置したはずなのに下に数ピクセル空く
+
+# 複合条件
+recipe-mobile-consultation,css-media-width-range,css-fade-in|モバイル表示でだけ申し込みの下固定ボタンがふわりと現れるようにしたい
+css-scroll-margin,css-sticky,html-anchor-link|読み進めても上に残るナビのせいでページ内リンクの移動先が見えなくなる
+css-object-fit,lightbox|同じサイズの枠に写真を並べて、選んだ一枚だけを大きく確認できるようにしたい
+js-debounce,combobox|氏名の入力が止まって少し待ってから一致する参加者を候補に並べたい
+html-details|追加の説明はクリックで出すけれどJavaScriptを一行も書かずに作る
+
+# 誤入力
+html-details|deatilsタグ
+html-datalist|datalsit要素
+css-object-fit|obejct-fit
+css-flex-row|dipslay flex
+css-sticky|positon sticky
+js-query-selector|querySlector
+js-string-replace-all,js-replace-all|repalceAll
+js-array-find-index|findIndxe
+js-intl-number|NumbrFormat
+js-array-to-sorted,js-sort|toSotred
+
+# サジェスト
+css-center,css-object-fit,lightbox,css-image-overlay,carousel,html-picture|しゃしんを
+css-center,css-ellipsis,css-overflow-wrap,css-clamp,css-line-clamp,css-fade-in|てきす
+sticky-header,scroll-reveal,scroll-progress,back-to-top,css-scroll-snap,css-sticky|スク
+accordion,html-details,toggle,drawer|きりか
+search,combobox,filterable-table,html-mark|けんさくす
+css-image-overlay,fix-stacking,modal,popover|かさ
+html-label,recipe-contact-validation,html-inputmode,html-autocomplete,html-readonly,textarea|にゅうり
+js-count-up,js-countdown,js-intl-number,css-tabular-nums|カウン
+
+# 対象外
+-|観葉植物の鉢の土を入れ替える
+-|旬の大根で浅漬けを作る
+-|Venquath
+-|電車の定期運賃を計算したい
+
+# 未掲載
+-|MySQLでテーブルのインデックスを削除する
+-|Swiftで配列を指定の形式で保存する
+-|Unityで背景のカメラを滑らかに追従させる
+-|Djangoのモデルへ日付の項目を追加する
+-|CSSで縦書きルビの文字位置だけ独立して変える
