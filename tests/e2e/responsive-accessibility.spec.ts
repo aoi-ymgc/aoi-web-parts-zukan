@@ -67,3 +67,20 @@ test("reduced motion時はアニメーションを短縮する", async ({ page }
     .evaluate((element) => getComputedStyle(element).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.01);
 });
+
+test("比較表を横に動かしても説明・列見出し・行見出しを読める", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPart(page, "recipe-plan-comparison");
+  const table = page.frameLocator(".playground-frame");
+  const region = table.getByRole("region", { name: "プラン条件の一覧" });
+  const column = table.getByRole("columnheader", { name: "比較項目" });
+  const row = table.getByRole("rowheader", { name: "事務手数料" });
+  const caption = table.getByText("プラン別の受付条件（例示）", { exact: true });
+  const left = (element: Element) => Math.round(element.getBoundingClientRect().left);
+  const initial = await Promise.all([column.evaluate(left), row.evaluate(left), caption.evaluate(left)]);
+  await region.press("ArrowRight");
+  await expect.poll(() => region.evaluate((element) => element.scrollLeft)).toBeGreaterThan(0);
+  const after = await Promise.all([column.evaluate(left), row.evaluate(left), caption.evaluate(left)]);
+  expect(after).toEqual(initial);
+  await expectNoHorizontalPageScroll(page);
+});

@@ -7,7 +7,7 @@ export const practiceRecipes: Entry[] = [
     description: "プランごとの条件を比較し、狭い画面でも行見出しを見ながら横に移動できます。",
     aliases: aliases("金融商品の比較表|比較表をスマホで横に動かす|横スクロールする表で左列固定|料金プランを横並びで比較|行見出しを残すテーブル|商品条件の比較表"),
     example: "金融サービスのLPで、例示用プランの手数料・申込方法・確認期間を比較します。",
-    change: "表のcaption、各行の見出しと値を更新します。幅は min-inline-size、固定列は tbody th で調整します。",
+    change: "表のcaption、各行の見出しと値を更新します。幅は min-inline-size、固定列は tr > th:first-child で調整します。",
     caution: "例の条件は架空です。実際の数値には根拠・適用条件・更新日を近くに載せ、出典と注記も見える状態にします。",
     reference: "https://www.w3.org/WAI/tutorials/tables/two-headers/",
     related: ["table", "css-sticky", "css-tabular-nums"],
@@ -15,10 +15,10 @@ export const practiceRecipes: Entry[] = [
     code: {
       html: `<section class="plan-sheet" aria-labelledby="plan-heading">
   <h2 id="plan-heading">申込プランを比べる</h2>
+  <p id="plan-caption">プラン別の受付条件（例示）</p>
   <p id="plan-help">画面が狭いときは表を横にスクロールできます。</p>
   <div class="plan-scroll" role="region" aria-label="プラン条件の一覧" aria-describedby="plan-help" tabindex="0">
-    <table>
-      <caption>プラン別の受付条件（例示）</caption>
+    <table aria-labelledby="plan-caption">
       <thead><tr><th scope="col">比較項目</th><th scope="col">窓口</th><th scope="col">オンライン</th><th scope="col">郵送</th></tr></thead>
       <tbody>
         <tr><th scope="row">事務手数料</th><td>1,100円</td><td>550円</td><td>1,100円</td></tr>
@@ -35,10 +35,12 @@ export const practiceRecipes: Entry[] = [
 .plan-scroll { overflow: auto; }
 .plan-scroll:focus-visible { outline: 3px solid #195674; outline-offset: 3px; }
 .plan-sheet table { width: 100%; min-inline-size: 34rem; border-spacing: 0; font-variant-numeric: tabular-nums; }
-.plan-sheet caption { padding: 0 0 6px; text-align: start; }
+.plan-sheet #plan-caption { margin-block-end: 0; font-weight: 650; }
+.plan-sheet #plan-help { margin-block-start: 4px; }
 .plan-sheet th,.plan-sheet td { padding: 10px 12px; border-block-end: 1px solid #becbd8; text-align: start; }
 .plan-sheet thead th { background: #1b3551; color: white; }
-.plan-sheet tbody th { position: sticky; inset-inline-start: 0; background: #eef3f8; }
+.plan-sheet tr > th:first-child { position: sticky; inset-inline-start: 0; }
+.plan-sheet tbody th { background: #eef3f8; }
 .plan-sheet tbody tr:nth-child(odd) td { background: #f7f9fc; }
 .plan-note { color: #425970; }`,
     },
