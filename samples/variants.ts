@@ -108,10 +108,12 @@ dialog.addEventListener("close", () => {
     } },
   ],
   validation: [
-    { label: "最小構成", code: { html: `<form>
-  <label>メールアドレス <input name="email" type="email" required></label>
-  <button type="submit">確認する</button>
-</form>` } },
+    { label: "最小構成", code: {
+      html: `<label>メールアドレス <input id="check-email" type="email" required></label>
+<button type="button" id="check-button">確認する</button>`,
+      javascript: `const email = document.querySelector("#check-email");
+document.querySelector("#check-button").onclick = () => email.reportValidity();`,
+    } },
     { label: "実務版・相談予約の入力", code: {
       html: `<form class="visit-form" novalidate>
   <h2>相談予約の連絡先</h2>
@@ -120,7 +122,7 @@ dialog.addEventListener("close", () => {
   <p id="visit-email-hint">例：name@example.com</p>
   <input id="visit-email" name="email" type="email" autocomplete="email" required aria-describedby="visit-email-hint visit-email-error">
   <p id="visit-email-error"></p>
-  <button type="submit">入力内容を確認する</button>
+  <button type="button">入力内容を確認する</button>
   <p role="status" class="visit-feedback"></p>
 </form>`,
       css: `.visit-form { max-width: 32rem; color: #25394a; padding: 16px; background: #f3f5f8; }
@@ -144,8 +146,7 @@ email.addEventListener("input", () => {
   status.textContent = "";
 });
 
-form.addEventListener("submit", (event) => {
-  event.preventDefault();
+function confirmEmail() {
   if (!email.validity.valid) {
     email.setAttribute("aria-invalid", "true");
     error.textContent = email.validity.valueMissing
@@ -155,6 +156,17 @@ form.addEventListener("submit", (event) => {
     return;
   }
   status.textContent = "このメールアドレスで入力内容を確認できました。例のデータは送信されません。";
+}
+
+form.querySelector("button").addEventListener("click", confirmEmail);
+form.addEventListener("submit", (event) => {
+  event.preventDefault();
+  confirmEmail();
+});
+email.addEventListener("keydown", (event) => {
+  if (event.key !== "Enter" || event.isComposing) return;
+  event.preventDefault();
+  confirmEmail();
 });`,
     } },
   ],

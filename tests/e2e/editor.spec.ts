@@ -40,3 +40,19 @@ test("実務版の余白設定がプレビューと単独HTMLの両方に反映�
   await standalone.setContent(exported);
   await expect(standalone.getByText("予約を変更するには？")).toHaveCSS("padding-top", "20px");
 });
+
+test("実務版フォームは隔離したままクリックとEnterで入力を確認する", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPart(page, "validation");
+  await page.getByLabel("サンプル", { exact: true }).selectOption({ label: "実務版・相談予約の入力" });
+  const form = previewFrame(page, "Form Validation");
+  const email = form.getByRole("textbox", { name: /メールアドレス/ });
+  await form.getByRole("button", { name: "入力内容を確認する" }).click();
+  await expect(email).toHaveAttribute("aria-invalid", "true");
+  await expect(email).toBeFocused();
+  await expect(form.getByText("メールアドレスを入力してください。")).toBeVisible();
+  await email.fill("example@example.com");
+  await email.press("Enter");
+  await expect(form.getByRole("status")).toContainText("例のデータは送信されません");
+  await expect(page.locator(".playground-frame")).toHaveAttribute("sandbox", "allow-scripts");
+});
