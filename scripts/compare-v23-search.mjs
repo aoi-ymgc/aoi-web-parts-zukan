@@ -10,10 +10,12 @@ const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
 const final = args.includes("--final");
+const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
 assert(!ranking || ["corrected", "lexical", "hybrid"].includes(ranking), "Unknown ranking experiment");
-const { cases: sourceCases, digest } = final
-  ? await import("../tests/search/v23-final.mjs")
+const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
+const { cases: sourceCases, digest } = current
+  ? current.loadCases(firstRound)
   : { cases: corpus, digest: sha256 };
 
 const traces = new Map();
@@ -107,7 +109,8 @@ const prior = new Set([
     ...(await import("../tests/search/v21-holdout.mjs")).v21Natural,
     ...(await import("../tests/search/v21-final.mjs")).v21Final,
     ...(await import("../tests/search/v21-independent.mjs")).v21Independent,
-    ...(final ? corpus.map(({ query }) => [query]) : []),
+    ...(current ? corpus.map(({ query }) => [query]) : []),
+    ...(final && !firstRound ? current.loadCases(true).cases.map(({ query }) => [query]) : []),
   ].map(([query]) => query), ...absent,
 ].map(normalize));
 const seen = new Set();
@@ -131,7 +134,7 @@ const cases = sourceCases.filter((item) => {
 const special = new Set(["誤入力", "対象外", "サジェスト", "未掲載"]);
 const reports = [];
 const details = [];
-async function compare({ base, catalog, search, engine, indexingMs }, label) {
+async function compare({ catalog, search, engine, indexingMs }, label) {
   const rows = [];
   const bySlug = new Map(catalog.searchDocuments.map((row) => [row.slug, row]));
   for (const item of cases) {

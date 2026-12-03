@@ -84,11 +84,20 @@ export const readSearchConditions = (query: string) => {
 export const codeAliases = [
   ["display: flex", "css-flex-row"],
   ["display: grid", "css-grid-columns"],
+  ["optional chaining", "js-optional-chain"],
   ["box-sizing: border-box", "css-border-box"],
   ["Event.preventDefault()", "js-event-prevent-default"],
   ["preventDefault", "js-event-prevent-default"],
   ["classlist.toggle", "js-class-toggle"],
 ] as const;
+
+const unsupportedSubject = /^(python|pandas|django|flask|postgresql|mysql|sqlite|excel|vba|kotlin|rust|swift|fortran|godot|unity|unreal engine|c\+\+|c#)(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u;
+const webSubject = /(?:^|[^a-z])(?:javascript|js|css|html|svg|jquery|sass|scss|wordpress)(?![a-z])/u;
+
+export function readUnsupportedSubject(query: string) {
+  const key = normalize(query.slice(0, 160));
+  return !webSubject.test(key) && unsupportedSubject.test(key);
+}
 
 const navigationIntent = /(?:右|左)クリック|こんてきすと|詳細メニュー/u;
 
@@ -157,6 +166,13 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     else index.set(key, new Set([id]));
   }
 
+  function registerTechnicalName(key: string, hit: Evidence) {
+    addEvidence(exact, key, hit);
+    addEvidence(codeIndex, key, hit);
+    if (!typoBuckets.has(key.length)) typoBuckets.set(key.length, new Set());
+    typoBuckets.get(key.length)?.add(key);
+  }
+
   rows.forEach((row, id) => {
     const words = new Set<string>();
     row.fields.forEach((raw, offset) => {
@@ -168,19 +184,15 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       if (offset < row.names.length) {
         const tag = /^<([a-z][a-z\d-]{3,})>$/u.exec(word);
         if (tag) {
-          const tagHit = { id, score: 137, reason: raw };
-          addEvidence(exact, tag[1], tagHit);
-          addEvidence(codeIndex, word, tagHit);
-          if (!typoBuckets.has(tag[1].length)) typoBuckets.set(tag[1].length, new Set());
-          typoBuckets.get(tag[1].length)?.add(tag[1]);
+          registerTechnicalName(tag[1], { id, score: 137, reason: raw });
         }
+        const property = /^([a-z][a-z-]{4,}): +[a-z]/u.exec(word);
+        if (property) registerTechnicalName(property[1], { id, score: 124, reason: property[1] });
+        const api = /^[a-z][a-z0-9_]*[.]([a-z][a-z0-9_]{4,})$/u.exec(word);
+        if (api) registerTechnicalName(api[1], { id, score: 137, reason: raw });
         for (const method of raw.matchAll(/\b([a-z][a-z\d]{2,})\(\)/gi)) {
           const key = normalize(method[1]);
-          const methodHit = { id, reason: method[1], score: 137 };
-          addEvidence(exact, key, methodHit);
-          addEvidence(codeIndex, key, methodHit);
-          if (!typoBuckets.has(key.length)) typoBuckets.set(key.length, new Set());
-          typoBuckets.get(key.length)?.add(key);
+          registerTechnicalName(key, { id, reason: method[1], score: 137 });
         }
       }
       addEvidence(exact, word, hit);
@@ -209,8 +221,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const id = ids.get(slug);
     if (id === undefined) continue;
     const hit = { id, score: 139, reason: phrase };
-    addEvidence(exact, normalize(phrase), hit);
-    addEvidence(codeIndex, normalize(phrase), hit);
+    registerTechnicalName(normalize(phrase), hit);
   }
   for (const [phrase, slug] of preferredSuggestions) {
     const id = ids.get(slug);
@@ -253,7 +264,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
 
   function search(input: string, allowed?: ReadonlySet<string>, limit = 96): Hit[] {
     const inputKey = normalize(input.slice(0, 160));
-    if (!inputKey) return [];
+    if (!inputKey || readUnsupportedSubject(inputKey)) return [];
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
     const hits = new Map<number, Evidence>();
     const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = readSearchConditions(query);
@@ -359,18 +370,24 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const overflow = ids.get("css-overflow");
       if (overflow !== undefined) offer(overflow, 104, "スクロールを止める設定");
     }
-    if (query.length >= 3 && query.length <= 36 && (query.length <= 14 || !query.includes(" ")) &&
+    const techWithSuffix = /^([a-z][a-z0-9.:-]{3,35})\s*(?:要素|属性|関数|ぷろぱてぃ|めそっど)$/u.exec(query);
+    const twoWords = /^([a-z][a-z-]{3,}) ([a-z][a-z-]+)$/u.exec(query);
+    const typoKeys = new Set([query, ...(techWithSuffix ? [techWithSuffix[1]] : []),
+      ...(twoWords ? [twoWords[1] + ": " + twoWords[2]] : [])]);
+    if (query.length >= 3 && query.length <= 36 && (query.length <= 20 || !query.includes(" ")) &&
       ![...hits.values()].some((hit) => hit.score >= 118)) {
-      const delta = query.length >= 12 ? 2 : 1;
-      const lexicon = new Set<string>();
-      for (let length = query.length - delta; length <= query.length + delta; length++) {
-        for (const word of typoBuckets.get(length) ?? []) lexicon.add(word);
-      }
-      for (const word of lexicon) {
-        if (word[0] !== query[0] && word.at(-1) !== query.at(-1)) continue;
-        const distance = typoDistance(query, word);
-        if (!Number.isFinite(distance)) continue;
-        for (const hit of exact.get(word) ?? []) offer(hit.id, 107 - distance * 9 + (hit.score === 170 ? 4 : 0), "「" + hit.reason + "」に近い表記");
+      for (const key of typoKeys) {
+        const delta = key.length >= 12 ? 2 : 1;
+        for (let length = key.length - delta; length <= key.length + delta; length++) {
+          for (const word of typoBuckets.get(length) ?? []) {
+            if (word[0] !== key[0] && word.at(-1) !== key.at(-1)) continue;
+            const distance = typoDistance(key, word);
+            if (!Number.isFinite(distance)) continue;
+            for (const hit of exact.get(word) ?? []) {
+              offer(hit.id, 107 - distance * 9 + (hit.score === 170 ? 4 : 0), "「" + hit.reason + "」に近い表記");
+            }
+          }
+        }
       }
     }
     const ordered = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
@@ -384,7 +401,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const inputKey = normalize(input.slice(0, 160));
     const corrected = Object.hasOwn(knownTypos, inputKey);
     const query = corrected ? knownTypos[inputKey] : inputKey;
-    if (!query) return [];
+    if (!query || readUnsupportedSubject(query)) return [];
     const collected = new Map<string, Suggestion>();
     const { noJavaScript } = readSearchConditions(query);
     const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug)) &&
