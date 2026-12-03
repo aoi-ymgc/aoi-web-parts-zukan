@@ -1,3 +1,4 @@
+import { v22Variants } from "./v22-variants.ts";
 import type { Code } from "../data/schema.ts";
 
 type Adjustment = {
@@ -12,6 +13,7 @@ export type Variant = {
 };
 
 export const variants: Readonly<Record<string, readonly Variant[]>> = {
+  ...v22Variants,
   accordion: [
     { label: "最小構成", code: { html: `<details>
   <summary>予約内容を変更できますか？</summary>
