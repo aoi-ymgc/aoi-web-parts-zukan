@@ -4,8 +4,8 @@ export function EntryNotes({ entry }: { entry: Entry }) {
   return (
     <div className="entry-notes">
       <div><h3>使う場面</h3><p>{entry.example}</p></div>
-      <div><h3>ここを変える</h3><p>{entry.change}</p></div>
-      <div><h3>注意点</h3><p>{entry.caution}</p></div>
+      <div><h3>{entry.kind === "troubleshooting" ? "再発を防ぐ" : "ここを変える"}</h3><p>{entry.change}</p></div>
+      <div><h3>{entry.kind === "troubleshooting" ? "修正時の注意" : "注意点"}</h3><p>{entry.caution}</p></div>
       {entry.kind === "sample" && entry.comparison && <div><h3>実装方法を選ぶ</h3><p>{entry.comparison}</p></div>}
       <div className="entry-source">
         <h3>仕様・互換性</h3>

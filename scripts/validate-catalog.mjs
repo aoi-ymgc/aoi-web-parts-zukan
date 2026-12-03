@@ -3,7 +3,7 @@ import { Script } from "node:vm";
 import { categoryCounts, partCatalog, newEntries, legacySearchIntents } from "../data/catalog.ts";
 import { topics } from "../data/schema.ts";
 import { intentGroups, preferredSuggestions } from "../data/dictionary.ts";
-import { normalize } from "../data/search.ts";
+import { codeAliases, normalize } from "../data/search.ts";
 import { semanticRoutes } from "../data/semantic-routes.ts";
 import { getLegacySample } from "../samples/legacy.ts";
 
@@ -14,6 +14,8 @@ check(ids.size === partCatalog.length, "Duplicate slug");
 const signatures = new Set();
 const aliases = new Set();
 let links = 0;
+let registeredPhrases = 0;
+const phraseCollisions = new Map();
 let scripts = 0;
 const isText = (value) => typeof value === "string" && value.trim().length > 0;
 
@@ -31,7 +33,14 @@ for (const part of partCatalog) {
   const signature = normalize(part.name + " " + part.description);
   check(!signatures.has(signature), "Duplicate data: " + part.slug);
   signatures.add(signature);
-  part.aliases.map(normalize).filter(Boolean).forEach((word) => aliases.add(word));
+  const words = part.aliases.map(normalize).filter(Boolean);
+  registeredPhrases += words.length;
+  for (const word of words) {
+    aliases.add(word);
+    const targets = phraseCollisions.get(word) ?? new Set();
+    targets.add(part.slug);
+    phraseCollisions.set(word, targets);
+  }
   const entry = part.entry;
   if (!entry) {
     const sample = getLegacySample(part);
@@ -57,9 +66,11 @@ for (const part of partCatalog) {
 }
 for (const rule of legacySearchIntents) {
   check(rule.slugs.every((id) => ids.has(id)), "Unknown rule target: " + rule.slugs.join(", "));
+  registeredPhrases += rule.phrases.length;
   rule.phrases.map(normalize).filter(Boolean).forEach((word) => aliases.add(word));
 }
-for (const [phrase, id] of preferredSuggestions) {
+for (const [phrase, id] of [...preferredSuggestions, ...codeAliases]) {
+  registeredPhrases++;
   check(ids.has(id) && isText(phrase), "Invalid preferred suggestion: " + phrase);
   aliases.add(normalize(phrase));
 }
@@ -68,5 +79,5 @@ for (const [id, reason, cues] of semanticRoutes) {
   try { cues.map((cue) => new RegExp(normalize(cue), "u")); } catch { issues.push("Invalid intent pattern: " + id); }
 }
 const sharedTerms = new Set(Object.values(intentGroups).flat().map(normalize));
-console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, uniquePhrases: aliases.size, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
+console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, registeredPhrases, uniquePhrases: aliases.size, sharedEntryPhrases: [...phraseCollisions.values()].filter((targets) => targets.size > 1).length, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
 assert.deepEqual(issues, []);

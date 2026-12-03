@@ -7,6 +7,18 @@ import { practiceHtml } from "./practice-html.ts";
 import { practiceCss } from "./practice-css.ts";
 import { practiceJs } from "./practice-js.ts";
 import { practiceRecipes } from "./practice-recipes.ts";
+import { v22CssValues } from "./v22-css-values.ts";
+import { v22HtmlDetails } from "./v22-html-details.ts";
+import { v22Maintenance } from "./v22-maintenance.ts";
+import { v22Platform } from "./v22-platform.ts";
+import { v22Guides } from "./v22-guides.ts";
+import { v22Fixes } from "./v22-fixes.ts";
+import { v22Comparisons } from "./v22-comparisons.ts";
+import { v22Css } from "./v22-css.ts";
+import { v22Html } from "./v22-html.ts";
+import { v22Js } from "./v22-js.ts";
+import { v22LandingPage } from "./v22-lp.ts";
+import { v22Recipes } from "./v22-recipes.ts";
 import { topics, type Entry, type Topic } from "./schema.ts";
 
 export type CatalogPart = {
@@ -31,7 +43,7 @@ const recipeSlugs = new Set(["accordion", "tabs", "modal", "sticky-cta-bar", "re
 const animationSlugs = new Set(["carousel", "slider", "skeleton", "progress", "loading", "spinner", "image-comparison"]);
 const responsiveSlugs = new Set(["responsive-table", "hamburger", "drawer", "mobile-menu", "sticky-cta-bar", "bottom-sheet"]);
 
-export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries, ...practiceHtml, ...practiceCss, ...practiceJs, ...practiceRecipes];
+export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries, ...practiceHtml, ...practiceCss, ...practiceJs, ...practiceRecipes, ...v22Recipes, ...v22LandingPage, ...v22Comparisons, ...v22Fixes, ...v22Guides, ...v22Platform, ...v22CssValues, ...v22HtmlDetails, ...v22Maintenance, ...v22Html, ...v22Css, ...v22Js];
 export const partCatalog: CatalogPart[] = [
   ...legacyCatalog.map((part): CatalogPart => {
     const category = categoryOf(part);
@@ -51,6 +63,17 @@ export const partCatalog: CatalogPart[] = [
 ];
 
 export const catalogBySlug = new Map(partCatalog.map((part) => [part.slug, part]));
+
+const recipesUsing = new Map<string, CatalogPart[]>();
+for (const recipe of partCatalog.filter((part) => part.topics.includes("実務向けレシピ") && part.entry?.kind === "sample")) {
+  for (const slug of recipe.related) {
+    const known = recipesUsing.get(slug) ?? [];
+    known.push(recipe);
+    recipesUsing.set(slug, known);
+  }
+}
+
+export const recipesFor = (slug: string) => recipesUsing.get(slug) ?? [];
 export const categoryList = ["すべて", ...topics];
 export const additionalCategories = legacyCategories.filter((category) => !categoryList.includes(category));
 
@@ -58,8 +81,8 @@ export function inCategory(part: CatalogPart, category: string) {
   return category === "すべて" || part.category === category || part.topics.some((topic) => topic === category);
 }
 
-export const searchDocuments = partCatalog.map(({ slug, name, nameJa, description, topics, aliases }) => ({
-  slug, name, nameJa, description, topics, aliases,
+export const searchDocuments = partCatalog.map(({ slug, name, nameJa, description, topics, aliases, javascriptRequired }) => ({
+  slug, name, nameJa, description, topics, aliases, javascriptRequired,
 }));
 export const categoryCounts = Object.fromEntries(categoryList.map((category) => [
   category, partCatalog.filter((part) => inCategory(part, category)).length,

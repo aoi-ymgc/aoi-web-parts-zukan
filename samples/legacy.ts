@@ -52,7 +52,9 @@ emptyAction.onclick = () => { emptyTitle.textContent = '最初に見るならこ
 const generatedSampleStyle = `<style>
 .generated-demo{display:grid;gap:9px;max-width:100%;width:100%}.generated-demo h3,.generated-demo p{margin:0}.generated-demo p{color:#667085;font-size:12px}.generated-demo .row{align-items:center;display:flex;flex-wrap:wrap;gap:7px}.generated-demo .panel{background:#f6f8fb;border:1px solid #d5dce7;border-radius:5px;padding:9px}.generated-demo .choice{background:#fff;border:1px solid #b8c3d4;border-radius:4px;color:#223555;padding:6px 9px}.generated-demo .choice[aria-pressed=true]{background:#223555;border-color:#223555;color:#fff}.generated-demo .stack{display:grid;gap:6px}.generated-demo .bar{background:#e9eef5;border-radius:99px;height:8px;overflow:hidden}.generated-demo .bar b{background:#f07a25;display:block;height:100%;width:42%}.generated-demo .mini-card{background:#fff;border:1px solid #d5dce7;border-radius:4px;padding:8px}.generated-demo .menu-panel{background:#fff;border:1px solid #d5dce7;border-radius:5px;box-shadow:0 8px 18px rgba(34,53,85,.12);padding:9px}.generated-demo .menu-panel button{background:transparent;border:0;color:#223555;padding:5px;text-align:left;width:100%}.generated-demo .fixed-demo{background:#223555;border-radius:5px;color:#fff;display:flex;justify-content:space-between;padding:8px}.generated-demo input[type=range]{accent-color:#f07a25;width:100%}.generated-demo .split{display:grid;grid-template-columns:1fr 1fr;gap:4px}.generated-demo .split>*{background:#e9eef5;padding:12px}.generated-demo .tree button{background:transparent;border:0;color:#223555;padding:3px}.generated-demo .comparison{background:linear-gradient(90deg,#223555 50%,#f07a25 50%);border-radius:5px;color:#fff;display:grid;height:72px;place-items:center}.generated-demo .spinner{animation:generated-spin 1s linear infinite;border:4px solid #e9eef5;border-radius:50%;border-top-color:#f07a25;height:30px;width:30px}@keyframes generated-spin{to{transform:rotate(1turn)}}
 </style>`;
-const createExtraPartSample = (part: Part) => {
+type LegacySamplePart = Pick<Part, "slug" | "description" | "name">;
+
+const createExtraPartSample = (part: LegacySamplePart) => {
   const title = part.name;
   const description = part.description;
   const formParts = [
@@ -200,5 +202,5 @@ const createExtraPartSample = (part: Part) => {
     return `${generatedSampleStyle}<article class="metric-sample"><span>今週のアクセス</span><strong>12,480</strong><b>↑ 12.4%</b></article><style>.metric-sample{border:1px solid #d5dce7;padding:10px}.metric-sample span,.metric-sample strong,.metric-sample b{display:block}.metric-sample strong{font-size:26px}.metric-sample b{color:#178250;font-size:11px}</style>`;
   return `${generatedSampleStyle}<div class="generated-demo panel"><h3>${title}</h3><p>${description}</p></div>`;
 };
-export const getLegacySample = (part: Part) =>
+export const getLegacySample = (part: LegacySamplePart) =>
   codeSamples[part.slug] ?? createExtraPartSample(part);

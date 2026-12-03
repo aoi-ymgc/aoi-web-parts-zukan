@@ -1,6 +1,6 @@
 import { strict as assert } from "node:assert";
 import { partCatalog, searchDocuments, legacySearchIntents } from "../data/catalog.ts";
-import { createSearch, normalize } from "../data/search.ts";
+import { codeAliases, createSearch, normalize } from "../data/search.ts";
 import { preferredSuggestions } from "../data/dictionary.ts";
 import { natural, typos, suggestions, absent } from "../tests/search/holdout.mjs";
 import { freshNatural } from "../tests/search/final-holdout.mjs";
@@ -16,6 +16,7 @@ const dictionary = new Set([
   ...partCatalog.flatMap((item) => item.aliases),
   ...legacySearchIntents.flatMap((item) => item.phrases),
   ...preferredSuggestions.map(([label]) => label),
+  ...codeAliases.map(([phrase]) => phrase),
 ].map(normalize));
 const official = new Map();
 for (const item of partCatalog) {

@@ -1,10 +1,12 @@
 "use client";
 
 import { memo, useEffect, useMemo, useRef, useState } from "react";
-import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, legacySearchIntents, searchDocuments, inCategory, type CatalogPart } from "../data/catalog";
+import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, legacySearchIntents, searchDocuments, inCategory } from "../data/catalog-summary";
+import type { CatalogPart } from "../data/catalog";
 import { getLegacySample } from "../samples/legacy";
 import { createSafePreviewDocument, createStandaloneDocument } from "../samples/preview";
-import { createSearch, normalize } from "../data/search";
+import { createSearch, normalize, readSearchConditions } from "../data/search";
+import { findSearchCombination } from "../data/search-combinations";
 import { variants, variantCode } from "../samples/variants";
 import { SearchBox } from "../components/search-box";
 import { MethodComparison } from "../components/method-comparison";
@@ -39,6 +41,12 @@ const joinCode = (code: Code) => {
 let catalogSearch: ReturnType<typeof createSearch> | undefined;
 const getSearch = () => catalogSearch ??= createSearch(searchDocuments, legacySearchIntents);
 const pageSize = 24;
+const emptyCode: Code = { html: "", css: "", javascript: "" };
+let detailsRequest: Promise<typeof import("../data/catalog")> | undefined;
+const loadDetails = () => detailsRequest ??= import("../data/catalog").catch((error: unknown) => {
+  detailsRequest = undefined;
+  throw error;
+});
 const getCode = (part: CatalogPart): Code => {
   if (!part.entry) return splitCode(getLegacySample(part));
   const code = part.entry.kind === "sample" ? part.entry.code : {};
@@ -70,7 +78,7 @@ function SectionTitle({
     </div>
   );
 }
-const PartPreview = memo(function PartPreview({ part }: { part: CatalogPart }) {
+const PartPreview = memo(function PartPreview({ part }: { part: Pick<CatalogPart, "slug" | "name" | "description" | "javascriptRequired"> }) {
   const [resetVersion, setResetVersion] = useState(0);
   const [nearby, setNearby] = useState(false);
   const holder = useRef<HTMLDivElement>(null);
@@ -129,7 +137,10 @@ export default function Home() {
   const [activeCodeTab, setActiveCodeTab] = useState<
     "html" | "css" | "javascript"
   >("html");
-  const [codeSections, setCodeSections] = useState(() => getCode(catalogBySlug.get("accordion") ?? partCatalog[0]));
+  const [codeSections, setCodeSections] = useState(emptyCode);
+  const [details, setDetails] = useState<Awaited<ReturnType<typeof loadDetails>>>();
+  const [detailsFailed, setDetailsFailed] = useState(false);
+  const [detailsAttempt, setDetailsAttempt] = useState(0);
   const [previewVersion, setPreviewVersion] = useState(0);
   const [variantIndex, setVariantIndex] = useState(-1);
   const [adjustmentValue, setAdjustmentValue] = useState("");
@@ -144,24 +155,40 @@ export default function Home() {
   const [toast, setToast] = useState("");
   const favoritesRestored = useRef(false);
   const codeTabs = ["html", "css", "javascript"] as const;
-  const selectedPart = catalogBySlug.get(selectedSlug) ?? partCatalog[0];
-  const sampleVariants = variants[selectedPart.slug];
+  const selectedSummary = catalogBySlug.get(selectedSlug) ?? partCatalog[0];
+  const selectedPart = details?.catalogBySlug.get(selectedSlug) ?? null;
+  const usingRecipes = details?.recipesFor(selectedSlug) ?? [];
+  const sampleVariants = variants[selectedSlug];
   const selectedVariant = sampleVariants?.[variantIndex];
   const adjustment = selectedVariant?.adjustment;
-  const defaultCodeSections = useMemo(() => selectedVariant ? variantCode(selectedVariant, adjustmentValue) : getCode(selectedPart), [selectedPart, selectedVariant, adjustmentValue]);
+  const defaultCodeSections = useMemo(() => {
+    const part = details?.catalogBySlug.get(selectedSlug);
+    const variant = variants[selectedSlug]?.[variantIndex];
+    return !part ? emptyCode : variant ? variantCode(variant, adjustmentValue) : getCode(part);
+  }, [details, selectedSlug, variantIndex, adjustmentValue]);
   const activeCode = editing ? codeSections : defaultCodeSections;
-  const legacySample = !selectedPart.entry && !selectedVariant;
+  const legacySample = selectedSummary.entryKind === "legacy" && !selectedVariant;
   const previewDocument = useMemo(
-    () => createSafePreviewDocument(joinCode(defaultCodeSections), legacySample),
-    [defaultCodeSections, legacySample],
+    () => detailOpen && selectedPart ? createSafePreviewDocument(joinCode(defaultCodeSections), legacySample) : undefined,
+    [detailOpen, selectedPart, defaultCodeSections, legacySample],
   );
+  useEffect(() => {
+    if (!detailOpen || details) return;
+    let current = true;
+    loadDetails().then(
+      (module) => { if (current) setDetails(module); },
+      () => { if (current) setDetailsFailed(true); },
+    );
+    return () => { current = false; };
+  }, [detailOpen, details, detailsAttempt]);
+
   useEffect(() => {
     const updateMetadata = () => {
       const isDetailRoute = /^#parts\/([a-z0-9-]+)$/i.test(
         window.location.hash,
       );
       document.title = isDetailRoute
-        ? `${selectedPart.name}（${selectedPart.nameJa}）とは？｜Webパーツ図鑑`
+        ? `${selectedSummary.name}（${selectedSummary.nameJa}）とは？｜Webパーツ図鑑`
         : "Webパーツ図鑑｜Web制作の逆引き辞典";
     };
     updateMetadata();
@@ -169,10 +196,10 @@ export default function Home() {
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      `${selectedPart.name}（${selectedPart.nameJa}）の意味、使い方、デザイン例、HTML・CSS・JavaScriptコードを初心者向けに紹介します。`,
+      `${selectedSummary.name}（${selectedSummary.nameJa}）の意味、使い方、デザイン例、HTML・CSS・JavaScriptコードを初心者向けに紹介します。`,
     );
     return () => window.removeEventListener("hashchange", updateMetadata);
-  }, [selectedPart]);
+  }, [selectedSummary]);
   const favoriteSearch = ["お気に入り", "お気に入りだけ", "保存済み"].includes(normalize(query));
   const scoped = useMemo(() => partCatalog.filter((part) => (
     inCategory(part, category) &&
@@ -182,6 +209,12 @@ export default function Home() {
   )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
   const results = useMemo(() => query.trim() && !favoriteSearch ? getSearch().search(query, scope) : [], [query, scope, favoriteSearch]);
+  const { noJavaScript } = readSearchConditions(query);
+  const combination = query && !favoriteSearch && findSearchCombination(query);
+  const combinationParts = combination ? combination.targets.flatMap((slug) => {
+    const part = catalogBySlug.get(slug);
+    return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [part] : [];
+  }) : [];
   const matchReasons = useMemo(() => new Map(results.map((result) => [result.slug, result.reason])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
   const suggestions = useMemo(() => query.trim() ? getSearch().suggest(query, scope) : [], [query, scope]);
@@ -238,7 +271,6 @@ export default function Home() {
       setDetailOpen(Boolean(part));
       if (part) {
         setSelectedSlug(part.slug);
-        setCodeSections(getCode(part));
         setVariantIndex(-1);
         setAdjustmentValue("");
         setActiveCodeTab("html");
@@ -321,7 +353,6 @@ export default function Home() {
     if (!nextPart) return;
     setDetailOpen(true);
     setSelectedSlug(nextPart.slug);
-    setCodeSections(getCode(nextPart));
     setVariantIndex(-1);
     setAdjustmentValue("");
     setEditing(false);
@@ -530,6 +561,17 @@ export default function Home() {
                 </button>
               </div>
             )}
+            {combination && combinationParts.length > 1 && (
+              <section className="search-combination" aria-labelledby="search-combination-title">
+                <h3 id="search-combination-title">組み合わせて使う技術</h3>
+                <p>{combination.summary}</p>
+                <div className="related-parts">
+                  {combinationParts.map((part) => (
+                    <a key={part.slug} href={"#parts/" + part.slug}>{part.nameJa}</a>
+                  ))}
+                </div>
+              </section>
+            )}
             <div className={showPreviews && !query ? "parts-grid preview-grid" : "parts-grid has-query"} data-app-ready={routeReady} data-parts-total={partCatalog.length}>
               {filtered.slice(0, visibleCount).map((part) => (
                 <article
@@ -557,7 +599,7 @@ export default function Home() {
                     <span>{part.description}</span>
                     {matchReasons.has(part.slug) && <span className="match-reason">{matchReasons.get(part.slug)}</span>}
                   </div>
-                  {showPreviews && !query && !part.entry && <div className="card-preview"><PartPreview part={part} /></div>}
+                  {showPreviews && !query && part.entryKind === "legacy" && <div className="card-preview"><PartPreview part={part} /></div>}
                   <div className="card-footer">
                     <span className={`level level-${part.level}`}>
                       {part.level}
@@ -596,31 +638,31 @@ export default function Home() {
             </div>
           </div>
         </section>
-        <section id="preview" className="section detail-section" hidden={!detailOpen} data-detail-slug={selectedPart.slug}>
+        <section id="preview" className="section detail-section" hidden={!detailOpen} data-detail-slug={selectedSummary.slug}>
           <div className="container">
             <p className="detail-breadcrumb">
               <a href={listHash} onClick={(event) => { event.preventDefault(); goToResults(); }}>← 一覧へ戻る</a>
-              <span>{selectedPart.topics.join(" / ")}</span>
+              <span>{selectedSummary.topics.join(" / ")}</span>
             </p>
             <div className="detail-heading">
               <div>
                 <h2 id="detail-title" tabIndex={-1}>
-                  {selectedPart.nameJa}
-                  {selectedPart.nameJa !== selectedPart.name && <span>{selectedPart.name}</span>}
+                  {selectedSummary.nameJa}
+                  {selectedSummary.nameJa !== selectedSummary.name && <span>{selectedSummary.name}</span>}
                 </h2>
-                <p>{selectedPart.description}</p>
+                <p>{selectedSummary.description}</p>
               </div>
               <div className="detail-actions">
-                <button className="share-link" type="button" aria-pressed={favorites.includes(selectedPart.name)} onClick={() => toggleFavorite(selectedPart.name)}>{favorites.includes(selectedPart.name) ? "保存済み" : "お気に入りに追加"}</button>
-                <span className={`level level-${selectedPart.level}`}>
-                  {selectedPart.level}
+                <button className="share-link" type="button" aria-pressed={favorites.includes(selectedSummary.name)} onClick={() => toggleFavorite(selectedSummary.name)}>{favorites.includes(selectedSummary.name) ? "保存済み" : "お気に入りに追加"}</button>
+                <span className={`level level-${selectedSummary.level}`}>
+                  {selectedSummary.level}
                 </span>
                 <button
                   className="share-link"
                   type="button"
                   onClick={() =>
                     copyText(
-                      `${window.location.origin}#parts/${selectedPart.slug}`,
+                      `${window.location.origin}#parts/${selectedSummary.slug}`,
                       "リンクをコピーしました",
                     )
                   }
@@ -629,6 +671,19 @@ export default function Home() {
                 </button>
               </div>
             </div>
+            {detailOpen && !selectedPart && (
+              <div className="entry-notes" role="status">
+                {detailsFailed ? (
+                  <><p>サンプルとコードを読み込めませんでした。</p>
+                    <button className="share-link" type="button" onClick={() => {
+                      setDetailsFailed(false);
+                      setDetailsAttempt((attempt) => attempt + 1);
+                    }}>もう一度読み込む</button></>
+                ) : <p>サンプルとコードを読み込んでいます。</p>}
+              </div>
+            )}
+            {selectedPart && (
+              <>
             {sampleVariants && <div className="variant-controls">
               <label htmlFor="sample-variant">サンプル</label><select id="sample-variant" value={variantIndex} onChange={(event) => {
                 setVariantIndex(Number(event.target.value));
@@ -843,8 +898,20 @@ export default function Home() {
                     );
                   })}
                 </div>
+                {usingRecipes.length > 0 && (
+                  <>
+                    <h3>この技術を使うレシピ</h3>
+                    <ul className="using-recipes">
+                      {usingRecipes.map((recipe) => (
+                        <li key={recipe.slug}><a href={"#parts/" + recipe.slug}>{recipe.nameJa}</a></li>
+                      ))}
+                    </ul>
+                  </>
+                )}
               </div>
             </div>
+              </>
+            )}
           </div>
         </section>
         <section id="learn" className="section" hidden={detailOpen}>

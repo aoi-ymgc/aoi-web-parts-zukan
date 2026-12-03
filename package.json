@@ -15,7 +15,16 @@
     "typecheck": "tsc --noEmit",
     "validate:catalog": "node scripts/validate-catalog.mjs",
     "test:search": "node scripts/evaluate-search.mjs",
-    "bench:search": "node scripts/benchmark-search.mjs"
+    "bench:search": "node scripts/benchmark-search.mjs",
+    "generate:catalog": "node scripts/generate-catalog-summary.mjs",
+    "predev": "npm run generate:catalog",
+    "prebuild": "npm run generate:catalog",
+    "pretypecheck": "npm run generate:catalog",
+    "audit:catalog": "node scripts/audit-catalog.mjs",
+    "test:search:independent": "node scripts/evaluate-v22-holdout.mjs",
+    "verify": "npm run validate:catalog && npm run test:search && npm run lint && npm run typecheck && npm run build",
+    "test:samples": "node scripts/render-samples.mjs",
+    "test:references": "node scripts/check-reference-links.mjs"
   },
   "dependencies": {
     "next": "16.5.0",

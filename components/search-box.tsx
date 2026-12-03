@@ -79,7 +79,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
           aria-controls="catalog-suggestions"
           aria-expanded={open}
           aria-activedescendant={current ? "catalog-suggestion-" + active : undefined}
-          placeholder="例：質問を押すと答えが出る"
+          placeholder="例：質問を押すと答えが出る、display: flex"
           onFocus={() => { setFocused(true); setDismissed(false); }}
           onBlur={() => { setFocused(false); setActive(-1); }}
           onCompositionStart={(event) => {

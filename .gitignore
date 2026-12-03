@@ -40,3 +40,7 @@ next-env.d.ts
 /work/
 site.tar.gz
 *.tar.gz
+
+# Generated search/listing data
+/data/catalog-summary.generated.json
+.dev.vars*
