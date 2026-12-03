@@ -4,17 +4,19 @@ import { readFileSync, writeFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { pathToFileURL } from "node:url";
 import { corpus, sha256 } from "../tests/search/v22-independent.mjs";
+import { compoundMatch, loadV24Cases } from "../tests/search/v24-assessment.mjs";
 
 const args = process.argv.slice(2);
 const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key.length + 1);
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
-const final = args.includes("--final");
+const v24 = args.includes("--v24-final");
+const final = args.includes("--final") || v24;
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
 assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
-const { cases: sourceCases, digest } = current
+const { cases: sourceCases, digest } = v24 ? loadV24Cases() : current
   ? current.loadCases(firstRound)
   : { cases: corpus, digest: sha256 };
 
@@ -111,6 +113,7 @@ const prior = new Set([
     ...(await import("../tests/search/v21-independent.mjs")).v21Independent,
     ...(current ? corpus.map(({ query }) => [query]) : []),
     ...(final && !firstRound ? current.loadCases(true).cases.map(({ query }) => [query]) : []),
+    ...(v24 ? current.loadCases().cases.map(({ query }) => [query]) : []),
   ].map(([query]) => query), ...absent,
 ].map(normalize));
 const seen = new Set();
@@ -132,6 +135,12 @@ const cases = sourceCases.filter((item) => {
   return true;
 });
 const special = new Set(["誤入力", "対象外", "サジェスト", "未掲載"]);
+if (args.includes("--preflight")) {
+  console.log(JSON.stringify({ digest, sourceCount: sourceCases.length, accepted: cases.length, overlaps,
+    categoryCounts: Object.fromEntries(Object.entries(Object.groupBy(cases, ({ category }) => category))
+      .map(([category, rows]) => [category, rows.length])) }, null, 2));
+  process.exit(0);
+}
 const reports = [];
 const details = [];
 async function compare({ catalog, search, engine, indexingMs }, label) {
@@ -207,6 +216,12 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     },
     outOfScopeEmpty: negative("対象外"),
     unlistedEmpty: negative("未掲載"),
+    ...(v24 && {
+      compoundTop5: share(rows.filter((row) => row.requirements && compoundMatch(row)).length,
+        rows.filter((row) => row.requirements).length),
+      unlistedFalsePresent: share(rows.filter(({ category, returned }) => category === "未掲載" && returned > 0).length,
+        rows.filter(({ category }) => category === "未掲載").length),
+    }),
     overallTop5OrAppropriateEmpty: share(rows.filter(({ category, rank, returned }) =>
       category === "対象外" || category === "未掲載" ? !returned : rank > 0 && rank <= 5).length, rows.length),
     searchTiming: timing(rows.filter(({ category }) => category !== "サジェスト")),
