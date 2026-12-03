@@ -1,0 +1,216 @@
+import { strict as assert } from "node:assert";
+import { registerHooks } from "node:module";
+import { readFileSync, writeFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
+import { corpus, sha256 } from "../tests/search/v22-independent.mjs";
+
+const args = process.argv.slice(2);
+const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key.length + 1);
+const roots = args.filter((arg) => !arg.startsWith("--"));
+assert(roots.length, "Pass checkout directories in version order.");
+const final = option("--final");
+const { cases: sourceCases, digest } = final
+  ? await import("../tests/search/v23-final.mjs")
+  : { cases: corpus, digest: sha256 };
+
+const traces = new Map();
+// Trace the original ranking on historical checkouts without changing their source.
+let activeTrace;
+const traceKey = Symbol.for("zukan.search.audit");
+globalThis[traceKey] = (read) => { if (activeTrace) read(activeTrace); };
+const hook = registerHooks({
+  load(url, context, next) {
+    if (!traces.has(url)) return next(url, context);
+    const marker = 'globalThis[Symbol.for("zukan.search.audit")]';
+    const source = readFileSync(new URL(url), "utf8");
+    const retrieve = "for (const [id, count] of candidates) {";
+    const rank = "const highest = ordered[0]?.score ?? 0;";
+    assert(source.includes(retrieve) && source.includes(rank), "Unknown search implementation: " + url);
+    return {
+      shortCircuit: true,
+      format: "module-typescript",
+      source: source.replace(retrieve, `${marker}?.((trace) => {
+        for (const id of candidates.keys()) trace.retrieved.add(rows[id].doc.slug);
+      });\n${retrieve}`).replace(rank, `${marker}?.((trace) => {
+        trace.scored = ordered.map(({ id, score, reason }) => ({slug: rows[id].doc.slug, score, reason}));
+      });\n${rank}`),
+    };
+  },
+});
+
+const round = (n) => +n.toFixed(3);
+const share = (pass, all) => ({ pass, all, percent: all ? round(100 * pass / all) : null });
+const total = (rows, fn) => rows.reduce((sum, row) => sum + fn(row), 0);
+function mean(rows, fn) {
+  return rows.length ? round(total(rows, fn) / rows.length) : null;
+}
+function timing(rows) {
+  const times = rows.map(({ ms }) => ms).sort((a, b) => a - b);
+  const q = (p) => times.length ? round(times[Math.ceil(p * times.length) - 1]) : null;
+  return { p50: q(.5), p95: q(.95), max: q(1) };
+}
+function metrics(rows) {
+  const hits = (n) => share(rows.filter(({ rank }) => rank && rank <= n).length, rows.length);
+  const dcg = (gains) => total(gains.map((gain, index) => gain / Math.log2(index + 2)), Number);
+  const all = total(rows, ({ results }) => results.length);
+  return {
+    top1: hits(1), top3: hits(3), top5: hits(5),
+    mrr: mean(rows, ({ rank }) => rank ? 1 / rank : 0),
+    nDcgAt5: mean(rows, ({ results, expected }) => {
+      const gain = (slug) => slug === expected[0] ? 2 : Number(expected.includes(slug));
+      return dcg(results.slice(0, 5).map(({ slug }) => gain(slug))) / dcg(expected.slice(0, 5).map(gain));
+    }),
+    retrieval: share(rows.filter(({ retrieved }) => retrieved).length, rows.length),
+    zero: share(rows.filter(({ results }) => !results.length).length, rows.length),
+    returnedUnjudgedTop5: share(total(rows, ({ unjudged }) => unjudged), total(rows, ({ top }) => top.length)),
+    categoryMismatchTop5: share(total(rows, ({ offTopic }) => offTopic), total(rows, ({ top }) => top.length)),
+    returned: all,
+    timing: timing(rows),
+  };
+}
+
+const versions = [];
+for (const root of roots) {
+  const base = pathToFileURL(resolve(root) + "/");
+  const searchUrl = new URL("data/search.ts", base).href;
+  traces.set(searchUrl, true);
+  const [catalog, search, words] = await Promise.all(["catalog", "search", "dictionary"].map((file) =>
+    import(new URL("data/" + file + ".ts", base).href)));
+  const indexStart = performance.now();
+  const engine = search.createSearch(catalog.searchDocuments, catalog.legacySearchIntents);
+  const indexingMs = round(performance.now() - indexStart);
+  const dictionary = new Set([
+    ...catalog.searchDocuments.flatMap(({ name, nameJa, slug, aliases }) => [name, nameJa, slug, ...aliases]),
+    ...catalog.legacySearchIntents.flatMap(({ phrases }) => phrases),
+    ...words.preferredSuggestions.map(([phrase]) => phrase),
+    ...Object.keys(words.knownTypos), ...Object.values(words.knownTypos),
+    ...Object.values(words.intentGroups).flat(),
+    ...(search.codeAliases ?? []).map(([phrase]) => phrase),
+    ...(search.extraSearchPhrases ?? []),
+  ].map(search.normalize));
+  versions.push({ base, catalog, search, engine, indexingMs, dictionary });
+}
+hook.deregister();
+
+const { normalize } = versions.at(-1).search;
+const { natural, typos, suggestions, absent } = await import("../tests/search/holdout.mjs");
+const prior = new Set([
+  ...[...natural, ...typos, ...suggestions,
+    ...(await import("../tests/search/final-holdout.mjs")).freshNatural,
+    ...(await import("../tests/search/v21-holdout.mjs")).v21Natural,
+    ...(await import("../tests/search/v21-final.mjs")).v21Final,
+    ...(await import("../tests/search/v21-independent.mjs")).v21Independent,
+    ...(final ? corpus.map(({ query }) => [query]) : []),
+  ].map(([query]) => query), ...absent,
+].map(normalize));
+const seen = new Set();
+const overlaps = [];
+const cases = sourceCases.filter((item) => {
+  const key = normalize(item.query);
+  assert(key && !seen.has(key), "Duplicate or empty query: " + item.query);
+  seen.add(key);
+  const matched = versions.map(({ dictionary }, index) => dictionary.has(key) ? index : -1).filter((i) => i >= 0);
+  if (matched.length || prior.has(key)) {
+    overlaps.push({ ...item, versions: matched, prior: prior.has(key) });
+    return false;
+  }
+  return true;
+});
+const special = new Set(["誤入力", "対象外", "サジェスト", "未掲載"]);
+const reports = [];
+const details = [];
+async function compare({ base, catalog, search, engine, indexingMs }, label) {
+  const rows = [];
+  const bySlug = new Map(catalog.searchDocuments.map((row) => [row.slug, row]));
+  for (const item of cases) {
+    const suggestion = item.category === "サジェスト";
+    const start = performance.now();
+    const got = suggestion ? engine.suggest(item.query, undefined, 5)
+      : engine.search(item.query, undefined, 5);
+    const ms = performance.now() - start;
+    const trace = { retrieved: new Set(), scored: [] };
+    activeTrace = trace;
+    const results = suggestion ? got : engine.search(item.query, undefined, bySlug.size);
+    activeTrace = undefined;
+    assert.deepEqual(results.slice(0, 5), got, "Tracing altered the top five");
+    const rank = results.findIndex(({ slug }) => item.expected.includes(slug)) + 1;
+    const present = item.expected.filter((slug) => bySlug.has(slug));
+    const topics = new Set(present.flatMap((slug) => bySlug.get(slug).topics));
+    const top = results.slice(0, 5);
+    const expectedRanks = item.expected.map((slug) => ({
+      slug,
+      present: bySlug.has(slug),
+      retrieved: trace.retrieved.has(slug),
+      rank: results.findIndex((hit) => hit.slug === slug) + 1 || null,
+      beforeThreshold: trace.scored.findIndex((hit) => hit.slug === slug) + 1 || null,
+      score: trace.scored.find((hit) => hit.slug === slug)?.score ?? null,
+    }));
+    const retrieved = expectedRanks.some((hit) => hit.retrieved || hit.beforeThreshold);
+    const failure = rank && rank <= 5 ? undefined
+      : !present.length ? (item.expected.length ? "missing" : undefined)
+      : !retrieved ? "retrieval"
+      : expectedRanks.some((hit) => hit.rank) ? "below-top-five"
+      : expectedRanks.some((hit) => hit.beforeThreshold) ? "below-output-threshold" : "rejected-during-scoring";
+    rows.push({
+      ...item, rank, retrieved, returned: results.length, results, top, failure, expectedRanks, ms,
+      unjudged: top.filter((hit) => !item.expected.includes(hit.slug)).length,
+      offTopic: top.filter(({ slug }) => !item.expected.includes(slug) &&
+        !bySlug.get(slug)?.topics.some((topic) => topics.has(topic))).length,
+    });
+  }
+
+  const named = new Map();
+  for (const article of catalog.searchDocuments) {
+    for (const label of [article.name, article.nameJa, article.slug]) {
+      const key = search.normalize(label);
+      const entry = named.get(key) ?? { label, slugs: new Set() };
+      entry.slugs.add(article.slug);
+      named.set(key, entry);
+    }
+  }
+  const official = [...named.values()].filter(({ label, slugs }) => slugs.has(engine.search(label, undefined, 1)[0]?.slug));
+  const positives = rows.filter(({ category }) => !special.has(category));
+  const suggestions = rows.filter(({ category }) => category === "サジェスト");
+  const negative = (category) => {
+    const subset = rows.filter((row) => row.category === category);
+    return share(subset.filter(({ returned }) => !returned).length, subset.length);
+  };
+  const report = {
+    label, catalog: bySlug.size, indexingMs,
+    official: share(official.length, named.size),
+    natural: metrics(positives),
+    categories: Object.fromEntries(Object.entries(Object.groupBy(positives, ({ category }) => category))
+      .map(([category, subset]) => [category, metrics(subset)])),
+    failures: Object.fromEntries(Object.entries(Object.groupBy(positives.filter(({ failure }) => failure), ({ failure }) => failure))
+      .map(([failure, subset]) => [failure, subset.length])),
+    typo: metrics(rows.filter(({ category }) => category === "誤入力")),
+    suggestion: {
+      useful: share(total(suggestions, ({ top, unjudged }) => top.length - unjudged), total(suggestions, ({ top }) => top.length)),
+      withUseful: share(suggestions.filter(({ rank }) => rank).length, suggestions.length),
+      coverage: share(suggestions.filter(({ returned }) => returned).length, suggestions.length),
+      timing: timing(suggestions),
+    },
+    outOfScopeEmpty: negative("対象外"),
+    unlistedEmpty: negative("未掲載"),
+    searchTiming: timing(rows.filter(({ category }) => category !== "サジェスト")),
+  };
+  reports.push(report);
+  details.push({ label, base: base.href, rows: rows.map(({ results, ...row }) => row) });
+}
+
+for (const version of versions) await compare(version, decodeURIComponent(version.base.pathname.split("/").at(-2)));
+if (args.includes("--same-engine")) {
+  assert(versions.length === 2, "--same-engine needs two versions");
+  const [before, after] = versions;
+  await compare({
+    ...after,
+    catalog: { ...before.catalog, searchDocuments: after.catalog.searchDocuments.filter(({ slug }) => before.catalog.catalogBySlug.has(slug)) },
+    engine: after.search.createSearch(after.catalog.searchDocuments.filter(({ slug }) => before.catalog.catalogBySlug.has(slug)), after.catalog.legacySearchIntents),
+    indexingMs: null,
+  }, "V2.2 engine, V2.1.2 IDs, V2.2 metadata");
+}
+const report = { digest, sourceCount: sourceCases.length, overlaps: overlaps.length, cases: cases.length, node: process.version, reports };
+if (option("--details")) writeFileSync(option("--details"), JSON.stringify({ ...report, overlaps, details }) + "\n");
+console.log(JSON.stringify(report, null, 2));
+
