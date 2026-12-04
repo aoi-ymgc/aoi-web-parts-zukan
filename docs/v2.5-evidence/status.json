@@ -38,7 +38,7 @@
     "8": "new-550-case-corpus-frozen-before-results-same-author",
     "9": "20-checkpoints-and-regression-evidence-persisted",
     "10": "browser-design-scenarios-checked-article-and-rights-review-partial",
-    "11": "verify-chromium-and-wrangler-dry-run-passed-with-separate-bulk-browser-check",
+    "11": "verify-67-chromium-scenarios-and-wrangler-dry-run-passed",
     "12": "natural-language-gates-and-release-preconditions-unmet"
   },
   "resume": {
@@ -77,12 +77,12 @@
       "assistive technology",
       "live Cloudflare edge"
     ],
-    "chromiumScenariosPassed": 65,
-    "chromiumScenariosRun": 65,
+    "chromiumScenariosPassed": 67,
+    "chromiumScenariosRun": 67,
     "alternateBulkPreviewChecks": 583,
     "alternateBulkOutputAssertions": 38,
     "nodeActualSearchP95Ms": 40.62,
     "nodeActualSuggestP95Ms": 44.61,
-    "originalBulkPlaywrightCases": "timed-out-on-dedce6d-not-rerun-as-single-tests-on-75f193e"
+    "originalBulkPlaywrightCases": "both-passed-serial-on-75f193e"
   }
 }
