@@ -59,7 +59,8 @@ const capabilities: readonly Capability[] = [
   { slug: "fix-dataset-string", label: "data属性でfalseと未設定を区別", cues: [/data|でーた属性|独自属性|false/u, /false|true|未設定|書いてない|真偽|真になる/u] },
   { slug: "html-aria-pressed", label: "ボタンが押し込まれた状態を伝える", cues: [/ぼたん|とぐる/u, /押し込み|押された状態|押した状態|押しっぱなし|aria-pressed/u] },
   { slug: "js-practice-cta", label: "表示条件に応じて案内ボタンを切り替える", cues: [/cta|固定ぼたん|相談の入口|相談ぼたん|申し?込.{0,4}ぼたん/u, /条件|残[すし]|固定|追従|表示|切り替/u] },
-  { slug: "fix-hidden-cta", label: "追従ボタンで入力欄が隠れるのを防ぐ", cues: [/固定ぼたん|cta|追従|下.{0,8}ぼたん/u, /被[るせ]|隠[れすさ]|覆[うい]|重[なね]|せーふえりあ/u] },
+  { slug: "js-practice-cta", label: "追従ボタンが本文や操作位置を覆わないようにする", cues: [/固定ぼたん|cta|追従|下.{0,8}ぼたん/u, /被[るせ]|隠[れすさ]|覆[うい]|重[なね]|せーふえりあ/u] },
+  { slug: "fix-hidden-cta", label: "追従ボタンのちらつきの原因を調べる", cues: [/固定ぼたん|cta|追従/u, /ちらつ|点滅|明滅|出たり消えたり/u] },
   { slug: "css-value-env", label: "端末のセーフエリアを避けて配置", cues: [/せーふえりあ|いんじけーたー|のっち|画面の端/u, /余白|被[るせ]|隠|避け|底|下|はみだ/u] },
   { slug: "css-media-width-range", label: "画面の幅ごとに条件を切り替える", cues: [/すまほ|もばいる|画面幅|広い画面|狭い画面/u, /広[いく]|狭[いく]|幅/u, /とき|場合|だけ|条件|切り替|解除|使い分/u] },
   { slug: "js-url-params", label: "URLのクエリから値を読む", cues: [/url|あどれす|検索ぱらめーた/u, /読む|取得|読み込|値|復元|更新したとき/u] },
@@ -99,18 +100,24 @@ export function splitSearchClauses(query: string) {
 
 export function detectSearchCapabilities(query: string, allowContext = true) {
   const clauses = splitSearchClauses(query);
-  const matches = capabilities.flatMap(({ slug, label, cues, excludes }) => {
-    if (excludes?.test(query)) return [];
+  const matches = new Map<string, { slug: string; label: string; strength: number; clause: number }>();
+  for (const { slug, label, cues, excludes } of capabilities) {
+    if (excludes?.test(query)) continue;
     const local = clauses.findIndex((clause) => cues.every((cue) => cue.test(clause)));
-    if (local >= 0) return [{ slug, label, strength: cues.length + 2, clause: local }];
+    if (local >= 0) {
+      const strength = cues.length + 2;
+      if ((matches.get(slug)?.strength ?? 0) < strength) matches.set(slug, { slug, label, strength, clause: local });
+      continue;
+    }
     if (allowContext && clauses.length > 1 && cues.every((cue) => cue.test(query))) {
       // Require a local action plus at least one local cue before using context from another clause.
       const context = clauses.findIndex((clause) => cues.at(-1)!.test(clause) && cues.slice(0, -1).some((cue) => cue.test(clause)));
-      if (context >= 0) return [{ slug, label, strength: cues.length, clause: context }];
+      if (context >= 0 && (matches.get(slug)?.strength ?? 0) < cues.length) {
+        matches.set(slug, { slug, label, strength: cues.length, clause: context });
+      }
     }
-    return [];
-  });
-  return { clauses, matches };
+  }
+  return { clauses, matches: [...matches.values()] };
 }
 
 export function getCapabilitySuggestions(input: string) {
