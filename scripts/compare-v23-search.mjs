@@ -207,11 +207,15 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
       const commonResults = engine.search(item.query, commonIds, commonIds.size);
       const commonMs = performance.now() - startCommon;
       activeTrace = undefined;
+      const commonTop = commonResults.slice(0, 5);
+      const commonTopics = new Set(commonExpected.flatMap((slug) => bySlug.get(slug)?.topics ?? []));
       common = {
         expected: commonExpected, rank: commonResults.findIndex(({ slug }) => commonExpected.includes(slug)) + 1,
-        results: commonResults, top: commonResults.slice(0, 5), ms: commonMs, offTopic: 0,
+        results: commonResults, top: commonTop, ms: commonMs,
+        offTopic: commonTop.filter(({ slug }) => !commonExpected.includes(slug) &&
+          !bySlug.get(slug)?.topics.some((topic) => commonTopics.has(topic))).length,
         retrieved: commonExpected.some((slug) => commonTrace.retrieved.has(slug) || commonTrace.scored.some((row) => row.slug === slug)),
-        unjudged: commonResults.slice(0, 5).filter(({ slug }) => !commonExpected.includes(slug)).length,
+        unjudged: commonTop.filter(({ slug }) => !commonExpected.includes(slug)).length,
       };
     }
     const failure = rank && rank <= 5 ? undefined
@@ -316,7 +320,8 @@ if (args.includes("--gate")) {
     ["検索 p95", candidate.searchTiming.p95 <= 100],
     ...(v25 && reports.length >= 2 ? [
       ["本番基準の自然文 Top 3 から改善", candidate.natural.top3.percent > reports[0].natural.top3.percent],
-      ["本番基準の共通対象 Top 5 から改善", candidate.commonCatalogNatural.top5.percent > reports[0].commonCatalogNatural.top5.percent],
+      ["本番基準の共通対象 Top 5 から改善", (candidate.commonRestrictedNatural ?? candidate.commonCatalogNatural).top5.percent >
+        (reports[0].commonRestrictedNatural ?? reports[0].commonCatalogNatural).top5.percent],
     ] : []),
   ];
   for (const [label, pass] of minimums) if (!pass) console.error("未達 " + label);
