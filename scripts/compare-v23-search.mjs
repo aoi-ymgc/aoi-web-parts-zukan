@@ -19,6 +19,10 @@ const final = args.includes("--final") || v24 || v25;
 const audit = args.includes("--audit-admission");
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
+const candidateLimit = option("--candidate-limit");
+const candidateMode = option("--candidate-mode") ?? "rerank";
+assert(!candidateLimit || /^[1-9]\d{0,2}$/u.test(candidateLimit), "Invalid candidate limit");
+assert(["terms", "rerank"].includes(candidateMode), "Unknown candidate mode");
 assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined", "dictionary", "contextual", "fielded", "intent", "fusion", "semantic"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
 const v25Rules = v25 ? await import("../tests/search/v25-assessment.mjs") : undefined;
@@ -113,7 +117,8 @@ for (const root of roots) {
     import(new URL("data/" + file + ".ts", base).href)));
   const indexStart = performance.now();
   const engine = search.createSearch(catalog.searchDocuments, catalog.legacySearchIntents,
-    roots.at(-1) === root ? ranking : undefined);
+    roots.at(-1) === root && candidateLimit ? { candidateLimit: Number(candidateLimit), mode: candidateMode }
+      : roots.at(-1) === root ? ranking : undefined);
   const indexingMs = round(performance.now() - indexStart);
   const dictionary = new Set([
     ...catalog.searchDocuments.flatMap(({ name, nameJa, slug, aliases }) => [name, nameJa, slug, ...aliases]),

@@ -1,4 +1,4 @@
-import type { FacetRole, SearchEvidence } from "./search-evidence-schema.ts";
+import { facetRoles, type FacetRole, type SearchEvidence } from "./search-evidence-schema.ts";
 import { normalize } from "./search-query.ts";
 import { createConceptMatcher } from "./search-language.ts";
 
@@ -23,8 +23,8 @@ const single = new Set(["色", "幅", "型", "数", "行", "列", "縦", "横", 
 const japanese = /[\p{Script=Hiragana}\p{Script=Han}ー]+/gu;
 const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("ja", { granularity: "word" }) : undefined;
 const concepts = createConceptMatcher(normalize);
-const roles: FacetRole[] = ["target", "action", "appearance", "position", "condition", "state", "symptom"];
-const matchWeights = { target: 2, action: 3, appearance: 2, position: 3, condition: 4, state: 3, symptom: 4 };
+const matchWeights: Record<FacetRole, number> = { target: 2, action: 3, appearance: 2, position: 3, condition: 4,
+  state: 3, symptom: 4, trigger: 3, result: 2, technology: 3, purpose: 2 };
 
 function featureKeys(input: string) {
   const text = input.normalize("NFKC").toLocaleLowerCase("ja-JP");
@@ -49,7 +49,7 @@ function facetScore(query: string, facets: Map<FacetRole, string[]> | undefined)
   let matched = 0;
   let object = false;
   let goal = false;
-  for (const role of roles) {
+  for (const role of facetRoles) {
     const forms = facets.get(role);
     if (!forms?.some((form) => /^[a-z]+$/u.test(form)
       ? query.split(/[^a-z]+/u).includes(form) : query.includes(form))) continue;
@@ -70,7 +70,7 @@ export function compileFacetRanking(documents: readonly RankedDocument[], metada
   const profiles = documents.flatMap(({ slug }, id) => {
     const fields = metadata[slug]?.facets;
     if (!fields) return [];
-    const phrases = new Map(roles.flatMap((role) => {
+    const phrases = new Map(facetRoles.flatMap((role) => {
       const labels = fields[role];
       return labels ? [[role, labels.map(normalize)]] : [];
     }));

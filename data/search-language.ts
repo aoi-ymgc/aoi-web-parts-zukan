@@ -44,12 +44,15 @@ const vocabulary = [
 export function createConceptMatcher(normalize: (text: string) => string) {
   const entries = vocabulary.map(([key, ...variants]) => {
     const words = [key, ...variants].map(normalize);
-    return { key: "concept:" + key, words, pattern: words.filter((word) => word.length > 1) };
+    const patterns = words.filter((word) => word.length > 1);
+    return { key: "concept:" + key, words, literals: patterns.filter((word) => !/^[a-z]+$/u.test(word)),
+      english: patterns.filter((word) => /^[a-z]+$/u.test(word)) };
   });
   return {
     expand(text: string) {
-      const concepts = entries.filter(({ words, pattern }) => words.includes(text) || pattern.some((word) =>
-        /^[a-z]+$/u.test(word) ? text.split(/[^a-z]+/u).includes(word) : text.includes(word)));
+      const englishWords = new Set(text.split(/[^a-z]+/u));
+      const concepts = entries.filter(({ words, literals, english }) => words.includes(text) ||
+        literals.some((word) => text.includes(word)) || english.some((word) => englishWords.has(word)));
       return concepts.map(({ key }) => key);
     },
     equivalents(text: string) {

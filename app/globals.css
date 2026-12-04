@@ -1973,3 +1973,13 @@ body { color: var(--catalog-text); }
 }
 
 .card-preview-content { min-height: 100%; }
+
+.practice-notes { grid-column: 1 / -1; min-width: 0; }
+.practice-notes summary { cursor: pointer; font-weight: 700; padding: .65rem 0; }
+.practice-notes ol { padding-inline-start: 1.5rem; line-height: 1.7; }
+.practice-table { overflow: auto; max-inline-size: 100%; }
+.practice-table :is(th,td) { padding: .55rem; border-block-end: 1px solid var(--catalog-line); text-align: start; vertical-align: top; min-inline-size: 8rem; }
+.practice-table th:first-child,.practice-table td:first-child { min-inline-size: 3rem; }
+.practice-table caption { text-align: start; font-weight: 700; padding-block: .5rem; }
+.practice-table pre { margin: 0; white-space: pre-wrap; min-inline-size: 16rem; }
+.practice-table a { display: block; }

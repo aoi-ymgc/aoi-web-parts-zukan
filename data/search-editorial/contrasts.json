@@ -19,5 +19,20 @@
   "slider": {"facets":{"target":["音量","明るさ","数値","つまみ","バー"],"action":["調節","調整","ドラッグ","動か","変え"],"state":["連続値","単一値","値"]},"contrasts":["carousel"]},
   "carousel": {"facets":{"target":["画像","写真","バナー","カード","ギャラリー"],"action":["巡","横送","スワイプ","めく","切り替","流れ"],"state":["次の","前の","何枚","何番目","一枚ずつ"]},"contrasts":["slider"]},
   "js-array-every": {"facets":{"target":["配列","項目","入力欄","記入欄","欄","リスト","要素","チェック"],"action":["判定","判断","調べ","確認","記入","満た","進め"],"condition":["全て","すべて","全部","全項目","全員","残らず","一つ残さず","一件も漏れ","一件もない","すべての","全件"]},"contrasts":["js-array-some"]},
-  "js-array-some": {"facets":{"target":["配列","項目","入力欄","記入欄","欄","リスト","要素","チェック"],"action":["判定","判断","調べ","確認","記入","満た"],"condition":["一つでも","1つでも","一件でも","どれか","一人でも","少なくとも","いずれか"]},"contrasts":["js-array-every"]}
+  "js-array-some": {"facets":{"target":["配列","項目","入力欄","記入欄","欄","リスト","要素","チェック"],"action":["判定","判断","調べ","確認","記入","満た"],"condition":["一つでも","1つでも","一件でも","どれか","一人でも","少なくとも","いずれか"]},"contrasts":["js-array-every"]},
+  "mega-menu": {"facets":{"target":["ナビ","商品メニュー","リンク群","カテゴリ"],"action":["開く","広げ","展開","並べ"],"appearance":["横長","全幅","列","大きいパネル"],"purpose":["一覧","見渡す"]},"contrasts":[]},
+  "quantity-stepper": {"facets":{"target":["個数","数量","人数","購入数"],"action":["増や","減ら","増減","変える"],"appearance":["プラス","マイナス","＋","－"],"condition":["一つずつ","一個","上限"]},"contrasts":[]},
+  "range-slider": {"facets":{"target":["つまみ","値","音量","明るさ"],"action":["ずら","調整","動か","設定"],"appearance":["バー","スライダー","線上"],"position":["横","左右"]},"contrasts":[]},
+  "calendar-view": {"facets":{"target":["日付","曜日","予定"],"action":["並べ","探","表示"],"condition":["一か月","今月","翌月","月単位"],"appearance":["升目","カレンダー","マス"]},"contrasts":[]},
+  "filterable-table": {"facets":{"target":["表","テーブル","一覧"],"action":["絞","検索","抽出"],"condition":["条件","入力","該当","キーワード"],"result":["件数","行だけ","残す"]},"contrasts":[]},
+  "sortable-table": {"facets":{"target":["表","テーブル","列"],"action":["並べ替","ソート","順序"],"trigger":["押","クリック"],"result":["降順","昇順","先頭"]},"contrasts":[]},
+  "html-fieldset-disabled": {"facets":{"target":["フォーム","入力欄","項目"],"action":["無効","操作できな","使えな","触れな"],"condition":["全部","一括","全体","まとめて","グループ"]},"contrasts":[]},
+  "html-label": {"facets":{"target":["入力欄","項目名","テキスト欄"],"action":["関連付","結び","対応","伝え"],"condition":["読み上げ","支援技術","for","id"],"purpose":["名前","名称","ラベル"]},"contrasts":[]},
+  "js-string-trim": {"facets":{"target":["名前","氏名","文字列","文字","入力"],"action":["削除","消す","除","取る"],"position":["先頭と末尾","前後","両端","端だけ"],"condition":["空白","余分","スペース"]},"contrasts":[]},
+  "js-practice-scrollspy": {"facets":{"target":["ナビ","目次","メニュー"],"action":["強調","同期","判定"],"trigger":["スクロール","scroll","表示中"],"position":["現在位置","現在の章","見出し"]},"contrasts":[]},
+  "js-practice-cta": {"facets":{"target":["ボタン","cta","問い合わせ","申込"],"action":["表示","隠","変更","更新","切り替"],"condition":["選んだ","フッター","表示中","区間","スクロール"],"trigger":["スクロール","選択"],"result":["追従","差し替え"]},"contrasts":[]},
+  "js-practice-theme": {"facets":{"target":["テーマ","背景","配色"],"action":["変更","変え","切り替","同期"],"trigger":["スクロール","scroll","状態"],"technology":["data-theme","css変数"],"result":["滑らか","ゆっくり"]},"contrasts":[]},
+  "js-practice-sync": {"facets":{"target":["ナビ","cta","背景","カード"],"action":["連動","同期","まとめて","一括"],"trigger":["スクロール","クリック"],"state":["共通の状態","一つの関数","共通関数"],"technology":["updateCurrentStyle","render"]},"contrasts":[]},
+  "js-practice-data": {"facets":{"target":["data属性","data-active","data-target","dataset"],"action":["読","取","使","管理"],"state":["開閉","選択","値"],"technology":["dataset","aria-pressed","data-state"]},"contrasts":[]},
+  "js-event-dom-ready": {"facets":{"target":["dom","画面","ページ","html"],"action":["初期化","動か","取得","開始"],"trigger":["読込","構築","開いた","DOMContentLoaded"],"purpose":["アニメーション","要素を探す","登録"]},"contrasts":[]}
 }

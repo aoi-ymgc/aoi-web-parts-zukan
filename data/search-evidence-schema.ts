@@ -12,4 +12,6 @@ export type SearchEvidence = {
   | { kind: "troubleshooting"; symptom: string; operation?: string }
 );
 
-export type FacetRole = "target" | "action" | "appearance" | "position" | "condition" | "state" | "symptom";
+export const facetRoles = ["target", "action", "appearance", "position", "condition", "state", "symptom",
+  "trigger", "result", "technology", "purpose"] as const;
+export type FacetRole = typeof facetRoles[number];

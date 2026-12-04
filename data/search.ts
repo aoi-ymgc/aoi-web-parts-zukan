@@ -9,6 +9,7 @@ import { compileSearchProfiles } from "./search-profiles.ts";
 import { normalize, readSearchConditions } from "./search-query.ts";
 import { additionalSuggestionGroups } from "./search-suggestions-v25.ts";
 import { findSearchCombination } from "./search-combinations.ts";
+import { typoDistance } from "./search-typos.ts";
 
 export { normalize, readSearchConditions };
 
@@ -25,7 +26,12 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number; relevance?: "direct" | "near" | "foundation" | "partial" };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
-type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | "contextual" | RankMode;
+type CandidateOptions = { candidateLimit: number; mode?: "terms" | "rerank" };
+type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | "contextual" | RankMode | CandidateOptions;
+export type SearchTrace = {
+  watch?: ReadonlySet<string>;
+  record: (stage: string, evidence: unknown) => void;
+};
 const articleEvidence: SupplementaryEvidence = evidenceRows as SupplementaryEvidence;
 export const editorialSearchPhrases = [
   ...Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []),
@@ -105,37 +111,16 @@ export function readUnsupportedSubject(query: string) {
 
 const navigationIntent = /(?:右|左)クリック|こんてきすと|詳細メニュー/u;
 
-// Bounded Damerau-Levenshtein for short technical names and aliases.
-function typoDistance(query: string, word: string) {
-  const limit = query.length >= 12 ? 2 : 1;
-  if (Math.abs(query.length - word.length) > limit) return Infinity;
-  let previous = Array.from({ length: word.length + 1 }, (_, index) => index);
-  let earlier = previous;
-  for (let row = 1; row <= query.length; row++) {
-    const current = [row];
-    for (let column = 1; column <= word.length; column++) {
-      current[column] = Math.min(previous[column] + 1, current[column - 1] + 1,
-        previous[column - 1] + Number(query[row - 1] !== word[column - 1]));
-      if (row > 1 && column > 1 && query[row - 1] === word[column - 2] && query[row - 2] === word[column - 1]) {
-        current[column] = Math.min(current[column], earlier[column - 2] + 1);
-      }
-    }
-    if (Math.min(...current) > limit) return Infinity;
-    earlier = previous;
-    previous = current;
-  }
-  return previous[word.length] <= limit ? previous[word.length] : Infinity;
-}
-
 export const extraSearchPhrases = [
   ...beginnerPhrases.flatMap(([, phrases]) => phrases),
   ...suggestionGroups.flatMap((group) => group.options.map(([label]) => label)),
   ...practiceSearchPhrases.flatMap(([, phrases]) => phrases),
 ];
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "contextual") {
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = { candidateLimit: 20, mode: "rerank" }) {
   const rankMode = ranking === "fielded" || ranking === "intent" || ranking === "fusion" || ranking === "semantic" ? ranking : undefined;
-  const contextual = ranking === "contextual";
+  const candidateOptions = typeof ranking === "object" ? ranking : undefined;
+  const contextual = ranking === "contextual" || Boolean(candidateOptions);
   const v25 = contextual || Boolean(rankMode);
   const expanded = ranking === "expanded" || ranking === "combined" || ranking === "dictionary" || v25;
   const useProfiles = ranking === "profile" || ranking === "combined" || ranking === "dictionary" || v25;
@@ -173,8 +158,10 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const rawText = [...fields, doc.description].join(" ");
     const text = normalize(rawText);
     const primary = contextual ? new Set(keywords([...fields, documents[id].description].join(" "), true)) : undefined;
+    const terms = primary ? new Set([...primary, ...keywords((articleEvidence[doc.slug]?.context ?? []).join(" "), true)])
+      : new Set(keywords(text));
     return { doc, names, fields, normalizedFields: fields.map(normalize), text, primary, meanings: new Set(signals(text)),
-      terms: new Set(keywords(contextual ? rawText : text, contextual)) };
+      terms };
   });
 
   function addEvidence(index: Map<string, Evidence[]>, key: string, hit: Evidence) {
@@ -306,21 +293,38 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     return readUnsupportedSubject(query) || explicitlyUnlisted(query);
   }
 
-  function search(input: string, allowed?: ReadonlySet<string>, limit = 96): Hit[] {
+  function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace): Hit[] {
     const inputKey = normalize(input.slice(0, 160));
-    if (!inputKey || isUnlisted(inputKey)) return [];
+    trace?.record("input", { input, normalized: inputKey });
+    if (!inputKey || isUnlisted(inputKey)) {
+      trace?.record("results", { reason: inputKey ? "outside-scope" : "empty-input", results: [] });
+      return [];
+    }
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
     const hits = new Map<number, Evidence>();
-    const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = readSearchConditions(query);
+    const conditions = readSearchConditions(query);
+    const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = conditions;
     const technicalName = /^[a-z][a-z\d_-]+$/u.test(query);
     const combination = useProfiles ? findSearchCombination(query) : undefined;
+    trace?.record("intent", { query, conditions, combination });
     const issue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗/u.test(query);
     const admitted = (id: number) => (!allowed || allowed.has(rows[id].doc.slug)) &&
       (!noJavaScript || !rows[id].doc.javascriptRequired);
+    const watched = trace?.watch;
     const offer = (id: number, score: number, reason: string) => {
-      if (admitted(id) && score > (hits.get(id)?.score ?? 0)) hits.set(id, { id, score, reason });
+      const eligible = admitted(id);
+      const previous = hits.get(id)?.score ?? 0;
+      if (eligible && score > previous) hits.set(id, { id, score, reason });
+      if (trace && (!watched || watched.has(rows[id].doc.slug))) {
+        trace.record("offer", { slug: rows[id].doc.slug, score, previous, eligible, reason });
+      }
     };
     for (const hit of exact.get(inputKey) ?? []) offer(hit.id, hit.score, "名称・別名「" + hit.reason + "」と一致");
+    if (!trace && limit === 1 && v25) {
+      const exact = [...hits.values()].reduce<Evidence | undefined>((best, hit) =>
+        hit.score === 170 && (!best || hit.id < best.id) ? hit : best, undefined);
+      if (exact) return [{ slug: rows[exact.id].doc.slug, score: exact.score, reason: exact.reason, relevance: "direct" }];
+    }
     if (query !== inputKey) {
       for (const hit of exact.get(query) ?? []) offer(hit.id, Math.min(hit.score, 126), "表記を補正：「" + query + "」");
     }
@@ -389,6 +393,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const hasUnindexedTerm = contextual && terms.some((word) => !termIndex.has(word));
       const availableWeight = [...termWeight.values()].reduce((sum, weight) => sum + weight, 0);
       const queryIntents = signals(query).filter((intent) => intent !== "show" || !conceal);
+      trace?.record("features", { terms, grams: [...queryGrams], intents: queryIntents, weights: [...termWeight] });
       const candidates = new Map<number, number>();
       for (const gram of queryGrams) {
         for (const id of ngrams.get(gram) ?? []) candidates.set(id, (candidates.get(id) ?? 0) + 1);
@@ -396,12 +401,18 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       for (const intent of queryIntents) {
         for (const id of intents.get(intent) ?? []) if (!candidates.has(id)) candidates.set(id, 0);
       }
+      trace?.record("retrieval", { field: "shared", slugs: [...candidates.keys()].map((id) => rows[id].doc.slug) });
       for (const [id, count] of candidates) {
         if (!admitted(id) || (hits.get(id)?.score ?? 0) >= 118) continue;
         const row = rows[id];
         if (row.doc.slug === "context-menu" && !navigationIntent.test(query) && !query.includes("context")) continue;
         const matchingTerms = terms.filter((word) => row.terms.has(word) || (word.length >= 3 && row.text.includes(word)));
-        if (row.primary && !hits.has(id) && matchingTerms.length && !matchingTerms.some((word) => row.primary?.has(word))) continue;
+        const primaryGate = !row.primary || hits.has(id) || !matchingTerms.length || matchingTerms.some((word) => row.primary?.has(word));
+        if (trace && (!watched || watched.has(row.doc.slug))) {
+          const primaryTerms = matchingTerms.filter((word) => row.primary?.has(word));
+          trace.record("shared-evidence", { slug: row.doc.slug, matchingTerms, primaryTerms, primaryGate, matchingGrams: count });
+        }
+        if (!primaryGate) continue;
         const coverage = count / Math.max(1, queryGrams.size);
         const meaningCount = queryIntents.filter((intent) => row.meanings.has(intent)).length;
         const intentConflict = Number(queryIntents.includes("broken") && !row.doc.topics.includes("エラー・トラブル解決")) +
@@ -427,9 +438,49 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
         if (!technicalName && coverage >= 0.62 && count >= 3) offer(id, 42 + 35 * coverage + 4 * meaningCount - 12 * intentConflict, "似ている言い回し");
       }
+      if (candidateOptions && query.length >= 6 && !technicalName && ![...hits.values()].some(({ score }) => score >= 118)) {
+        const matches = new Map<number, { terms: string[]; weight: number }>();
+        const genericTerms = /^(?:html|css|javascript|js|操作|設定|追加|変更|確認|指定|表示|説明|画面|要素|方法|処理|使い|検索|実装|した|する|れる|たい|できる|作成|いう|教え|ページ|ぱーつ|ぺーじ)$/u;
+        for (const [term, weight] of termWeight) {
+          if (term.length < 2 || genericTerms.test(term)) continue;
+          for (const id of termIndex.get(term) ?? []) {
+            if (!admitted(id)) continue;
+            const match = matches.get(id) ?? { terms: [], weight: 0 };
+            match.terms.push(term);
+            match.weight += weight * (rows[id].primary?.has(term) ? 1 : 0.7);
+            matches.set(id, match);
+          }
+        }
+        const shortlisted = [...matches].filter(([, match]) => match.terms.length >= 2 && match.weight >= 4.2)
+          .sort((a, b) => b[1].weight - a[1].weight || a[0] - b[0]).slice(0, candidateOptions.candidateLimit);
+        trace?.record("shortlist", { field: "independent-terms", eligibleCount: matches.size,
+          slugs: shortlisted.map(([id]) => rows[id].doc.slug) });
+        for (const [id, match] of shortlisted) {
+          const row = rows[id];
+          if (row.doc.slug === "context-menu" && !navigationIntent.test(query) && !query.includes("context")) continue;
+          const conflicting = conceal && row.meanings.has("show") && !row.meanings.has("hide");
+          const coverage = match.weight / Math.max(1, availableWeight);
+          const compact = match.terms.length === 2 && (query.includes(match.terms.join("")) || query.includes(match.terms.toReversed().join("")));
+          const conditionMatch = (smallScreen || largeScreen) && row.doc.topics.includes("レスポンシブ");
+          const symptomMatch = issue && row.doc.topics.includes("エラー・トラブル解決");
+          const existingScore = hits.get(id)?.score ?? 0;
+          const rerank = candidateOptions.mode === "rerank" && existingScore >= 65 ? 6 : 0;
+          if (trace && (!watched || watched.has(row.doc.slug))) trace.record("term-evidence", {
+            slug: row.doc.slug, ...match, coverage, compact, conflicting, conditionMatch, symptomMatch, rerank,
+          });
+          const minimumCoverage = hasUnindexedTerm && match.terms.length === 2 ? .48 : .31;
+          if (conflicting || compact || coverage < minimumCoverage) continue;
+          const score = Math.min(110, 52 + 51 * coverage + 3 * Math.min(3, match.terms.length) +
+            5 * Number(conditionMatch || symptomMatch) + rerank);
+          offer(id, score, "対象を絞る語句「" + match.terms.join("・") + "」が一致");
+        }
+      }
     }
     if (lexical && query.length >= 3 && /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query)) {
+      if (trace) trace.record("lexical-start", {});
       const lexicalResult = lexical.retrieve(query);
+      trace?.record("lexical-features", { words: [...lexicalResult.words], grams: [...lexicalResult.grams], expansion: lexicalResult.concepts });
+      trace?.record("retrieval", { field: "lexical", slugs: [...lexicalResult.evidence.keys()].map((id) => rows[id].doc.slug) });
       for (const [id, hit] of lexicalResult.evidence) {
         if (!admitted(id) || (hits.get(id)?.score ?? 0) >= 118) continue;
         const ratio = hit.raw / Math.max(1, lexicalResult.available);
@@ -437,6 +488,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const connected = hit.strong >= 3 || (hit.strong >= 2 && hit.trigrams >= 2 && ratio >= .34);
         const fragment = hit.trigrams >= 3 && ratio >= .57;
         const short = lexicalResult.wordCount <= 1 && hit.wordMatches === 1 && ratio >= .64;
+        if (trace && (!watched || watched.has(rows[id].doc.slug))) trace.record("lexical-evidence", {
+          slug: rows[id].doc.slug, ...hit, ratio, literal, connected, fragment, short,
+        });
         if (ratio < .25 || !(literal || connected || fragment || short)) continue;
         const row = rows[id];
         if (contextual && hit.strong === 0 && (hits.get(id)?.score ?? 0) < 96) continue;
@@ -478,11 +532,17 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
     }
     if (rankFacets && query.length >= 4 && ![...hits.values()].some(({ score }) => score >= 118)) {
+      if (trace) trace.record("facet-rerank-start", {});
       for (const [id, score] of rankFacets(query)) {
         if (score > 0) offer(id, Math.min(117, score), "対象と目的、条件が一致");
         else {
           const hit = hits.get(id);
-          if (hit) hit.score += score;
+          if (hit) {
+            hit.score += score;
+            if (trace && (!watched || watched.has(rows[id].doc.slug))) {
+              trace.record("penalty", { slug: rows[id].doc.slug, score, reason: "類似候補の条件と比較" });
+            }
+          }
         }
       }
     }
@@ -493,7 +553,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const ordered = ranked?.ordered ?? baseline;
     const highest = ordered[0]?.score ?? 0;
     const threshold = highest >= 118 ? 76 : Math.max(56, highest * 0.55);
-    return ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
+    trace?.record("ranking", { threshold, scored: ordered.map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason })) });
+    const results = ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
       .map(({ id, score, reason }): Hit => {
         const slug = rows[id].doc.slug;
         if (!v25) return { slug, score, reason };
@@ -502,23 +563,27 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           : combination || score < 76 ? "foundation" : "near";
         return { slug, score, reason, relevance };
       });
+    trace?.record("results", results);
+    return results;
   }
 
-  function suggest(input: string, allowed?: ReadonlySet<string>, limit = v25 ? 7 : 6): Suggestion[] {
+  function suggest(input: string, allowed?: ReadonlySet<string>, limit = v25 ? 7 : 6, sameScopeResults?: readonly Hit[]): Suggestion[] {
     const inputKey = normalize(input.slice(0, 160));
     const corrected = Object.hasOwn(knownTypos, inputKey);
     const query = corrected ? knownTypos[inputKey] : inputKey;
     if (!query || readUnsupportedSubject(query) || explicitlyUnlisted(query)) return [];
     const collected = new Map<string, Suggestion>();
+    const collectedSlugs = new Set<string>();
     const { noJavaScript } = readSearchConditions(query);
     const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug)) &&
       (!noJavaScript || !rows[ids.get(slug)!].doc.javascriptRequired);
     const add = (label: string, slug: string) => {
       const key = normalize(label);
       const id = ids.get(slug);
-      if (id !== undefined && collected.size < limit && !collected.has(key)) {
+      if (id !== undefined && collected.size < limit && !collected.has(key) && !collectedSlugs.has(slug)) {
         const { nameJa, name } = rows[id].doc;
         collected.set(key, { label, slug, name: nameJa, technique: name });
+        collectedSlugs.add(slug);
       }
     };
     const matchesGroup = (includeOneCharacter: boolean) => ({ stems }: { stems: readonly string[] }) => stems.some((stem) => {
@@ -562,7 +627,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       seenSlugs.add(option.slug);
     }
     if (!collected.size && query.length >= 2) {
-      for (const hit of search(query, allowed, limit)) {
+      const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(query, allowed, limit);
+      for (const hit of ranked) {
         if (hit.score < 96) continue;
         const doc = rows[ids.get(hit.slug)!].doc;
         add(doc.nameJa, doc.slug);

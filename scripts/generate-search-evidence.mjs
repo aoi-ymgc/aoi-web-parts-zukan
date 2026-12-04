@@ -4,6 +4,7 @@ import { partCatalog } from "../data/catalog.ts";
 import { normalize } from "../data/search-query.ts";
 import { practiceSearchPhrases } from "../data/search-practice-phrases.ts";
 import { beginnerPhrases } from "../data/search-phrases.ts";
+import { facetRoles } from "../data/search-evidence-schema.ts";
 
 const root = new URL("../", import.meta.url);
 const directory = new URL("data/search-editorial/", root);
@@ -17,7 +18,7 @@ for (const file of readdirSync(directory).filter((file) => file.endsWith(".txt")
   for (const [i, raw] of lines.entries()) {
     if (!raw.trim() || raw.startsWith("#")) continue;
     const [slug, words, extra] = raw.split("|");
-    assert(bySlug.has(slug) && words && !extra && !editorial.has(slug), file + ":" + (i + 1));
+    assert(bySlug.has(slug) && words && !extra && (file.includes("-v26-") || !editorial.has(slug)), file + ":" + (i + 1));
     const phrases = words.split("｜").map((phrase) => phrase.trim());
     const unique = new Set(phrases.map(normalize));
     assert(phrases.length === unique.size && phrases.every((phrase) => phrase.length >= 3 && phrase.length <= 100), slug);
@@ -26,12 +27,12 @@ for (const file of readdirSync(directory).filter((file) => file.endsWith(".txt")
       assert(!registered, "Duplicate editorial phrase: " + phrase + " (" + slug + " / " + registered + ")");
       used.set(phrase, slug);
     }
-    editorial.set(slug, { phrases, batch: file });
+    editorial.set(slug, { phrases: [...(editorial.get(slug)?.phrases ?? []), ...phrases], batch: file });
   }
 }
 const contrastFile = new URL("contrasts.json", directory);
 const contrasts = JSON.parse(readFileSync(contrastFile, "utf8"));
-const allowedRoles = new Set(["target", "action", "appearance", "position", "condition", "state", "symptom"]);
+const allowedRoles = new Set(facetRoles);
 for (const [slug, value] of Object.entries(contrasts)) {
   assert(bySlug.has(slug), slug);
   assert(value.facets?.target?.length && value.facets.action?.length, slug + " needs target and action");

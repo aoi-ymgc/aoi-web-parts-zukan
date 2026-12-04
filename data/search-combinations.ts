@@ -54,10 +54,60 @@ const combinations: readonly Combination[] = [
   },
 ];
 
+const browseSteps = [
+  ["scroll-reveal", "章が見える位置を監視"],
+  ["js-practice-scrollspy", "現在の章とナビゲーションを同期"],
+  ["js-practice-state", "選択と現在位置を状態に記録"],
+  ["js-practice-theme", "章に応じてテーマを変更"],
+  ["js-practice-cta", "案内ボタンの文言・表示を更新"],
+  ["js-practice-sync", "複数のUIを共通関数で更新"],
+] as const;
+const jumpSteps = [
+  ["js-event-click", "カードやナビの起動を受け取る"],
+  ["html-data-attributes", "操作対象をdata属性で識別"],
+  ["js-scroll-into-view", "指定の詳細セクションへ移動"],
+] as const;
+const serviceCues = [/法人|企業|事業|金融/u, /比較表|比較|ぷらん|こーす/u, /faq|質問|注意事項/u, /cta|相談|追従|申し込/u];
+const formCues = [/ふぉーむ|申[し込]|問い合わせ|入力欄/u, /確認画面|入力.{0,5}確認|確認してから|内容を確認/u, /完了|戻[するっ]|段階|すてっぷ/u];
+const browseCues = [/すくろーる|現在位置|(?:見|読ん?)[てでい].{0,4}(?:場所|章)|表示中/u,
+  /なび|目次|めにゅー|上.{0,4}たぶ/u, /背景|てーま|配色/u, /cta|ぼたん|申し込|相談/u];
+const pickCues = [/かーど/u, /押|選|くりっく|たっぷ/u, /移動|下.{0,4}(?:飛|進)|すくろーる/u];
+
+function findPracticalCombination(query: string): Omit<Combination, "cues"> | undefined {
+  const matches = (cues: readonly RegExp[]) => cues.every((cue) => cue.test(query));
+  if (matches(browseCues)) {
+    const selection = matches(pickCues);
+    return {
+      recipe: selection ? "style-selection-lp" : "scroll-linked-page",
+      steps: [...(selection ? jumpSteps : [jumpSteps[2]]), ...browseSteps],
+      summary: selection ? "カードで選んだ状態とスクロールで見えている場所から、メニューと配色、案内ボタンを更新します。"
+        : "表示中の章を判定して、ナビ、配色、案内ボタンへ現在の状態を反映します。",
+    };
+  }
+  if (matches(serviceCues)) return {
+    recipe: "service-introduction-lp",
+    steps: [["recipe-plan-comparison", "利用範囲を表で比較"], ["html-details", "質問を開閉"],
+      ["js-practice-cta", "条件に合う案内ボタンを表示"], ["html-dialog", "詳細案内を表示"]],
+    summary: "比較表とFAQでサービスの内容を案内し、現在位置に合わせて相談の導線を表示します。",
+  };
+  if (matches(formCues)) return {
+    recipe: "multi-step-application",
+    steps: [["js-event-submit", "フォームの確認操作を受け取る"], ["recipe-contact-validation", "入力を検証"],
+      ["recipe-form-review", "入力内容を確認"], ["js-practice-state", "入力・確認・完了を切り替える"]],
+    summary: "入力値を保ちながら、確認画面へ進む、訂正に戻る、完了を表示する処理を組み合わせます。",
+  };
+  if (matches(pickCues) && /詳|箇所|ところ|せくしょん|下/u.test(query)) return {
+    steps: jumpSteps,
+    summary: "カードに移動先を持たせ、選択したときに対応するセクションへ移動します。",
+  };
+}
+
 export function findSearchCombination(input: string): Omit<Combination, "cues"> | undefined {
   const query = normalize(input).slice(0, 160);
   const { conceal, noJavaScript } = readSearchConditions(query);
   if (conceal) return undefined;
+  const practical = noJavaScript ? undefined : findPracticalCombination(query);
+  if (practical) return practical;
   if (/下|底/u.test(query) && /ぼたん|cta|申し込|資料請求/u.test(query) &&
       /すまほ|もばいる|携帯|狭い画面/u.test(query) && /ふわ|じわ|ふぇーど|透明/u.test(query) &&
       /すくろーる(?:する[とた]|した[らと後]|してから)|読み進.{0,8}(現れ|出)/u.test(query)) {

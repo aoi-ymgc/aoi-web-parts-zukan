@@ -1,11 +1,24 @@
 export const topics = [
   "HTML", "CSS", "JavaScript", "UI・Webパーツ", "アニメーション",
   "レスポンシブ", "フォーム", "エラー・トラブル解決", "技術用語",
-  "jQuery", "Sass・SCSS", "実務向けレシピ",
+  "jQuery", "Sass・SCSS", "実務向けレシピ", "JavaScript実務パターン",
 ] as const;
 
 export type Topic = typeof topics[number];
 export type Code = { html: string; css: string; javascript: string };
+export type PracticalFeature = {
+  name: string;
+  target: string;
+  trigger: string;
+  condition: string;
+  action: string;
+  api: string;
+  handler: string;
+  html: string;
+  css: string;
+  code: string;
+  related: string[];
+};
 type Common = {
   slug: string;
   name: string;
@@ -19,6 +32,8 @@ type Common = {
   caution: string;
   reference: string;
   related?: string[];
+  explanation?: { title: string; text: string }[];
+  practice?: { flow: string[]; features: PracticalFeature[] };
 };
 export type Entry = Common & (
   | { kind: "sample"; code: Partial<Code>; expected: string; comparison?: string }

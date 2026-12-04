@@ -32,7 +32,7 @@ const sampleStyles = "html{font:15px/1.65 system-ui,sans-serif;color:#153a36}*{b
 export function createStandaloneDocument(source: string, legacy: boolean, csp = "") {
   const css = legacy ? legacyPreviewCss + legacyAccessibilityCss : sampleStyles;
   const keyboard = legacy ? legacyKeyboard : "";
-  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="referrer" content="no-referrer">${csp}<style>${css}</style></head><body>${keyboard}${source}</body></html>`;
+  return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="referrer" content="no-referrer">${csp}<style>${css}</style></head><body>${keyboard}${source}</body></html>`;
 }
 
 export const createSafePreviewDocument = (source: string, legacy = true) => {

@@ -11,7 +11,7 @@ self.addEventListener("message", (event: MessageEvent<CatalogSearchInput>) => {
   if (!engine) throw new Error("検索データが初期化されていません");
   const scope = new Set(input.slugs);
   const results = engine.search(input.query, scope);
-  const suggestions = engine.suggest(input.query, scope);
+  const suggestions = engine.suggest(input.query, scope, undefined, results);
   const unlisted = engine.isUnlisted(input.query);
   const alternatives = results.length || unlisted ? [] : engine.suggest(input.query, undefined, 3);
   self.postMessage({ id: input.id, results, suggestions, alternatives, unlisted } satisfies CatalogSearchOutput);

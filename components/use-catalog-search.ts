@@ -57,7 +57,7 @@ export function useCatalogSearch(query: string, scope: ReadonlySet<string>) {
       const engine = fallback.current ??= createSearch(searchDocuments, legacySearchIntents);
       const results = engine.search(query, scope);
       const unlisted = engine.isUnlisted(query);
-      receive({ id, results, suggestions: engine.suggest(query, scope), unlisted,
+      receive({ id, results, suggestions: engine.suggest(query, scope, undefined, results), unlisted,
         alternatives: results.length || unlisted ? [] : engine.suggest(query, undefined, 3) });
     }).catch(() => { if (active) setFailure({ query, scope }); });
     return () => { active = false; };

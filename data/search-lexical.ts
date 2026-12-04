@@ -23,8 +23,8 @@ function ngrams(text: string) {
   for (const match of text.matchAll(japanese)) {
     const chars = [...match[0]];
     for (let index = 0; index + 1 < chars.length; index++) {
-      result.add("2:" + chars.slice(index, index + 2).join(""));
-      if (index + 2 < chars.length) result.add("3:" + chars.slice(index, index + 3).join(""));
+      result.add("2:" + chars[index] + chars[index + 1]);
+      if (index + 2 < chars.length) result.add("3:" + chars[index] + chars[index + 1] + chars[index + 2]);
     }
   }
   return result;
@@ -107,7 +107,7 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
         evidence.set(id, hit);
       }
     }
-    return { evidence, available, wordCount: words.size };
+    return { evidence, available, wordCount: words.size, words, grams, concepts: labels };
   }
   return {
     retrieve, equivalents: concepts.equivalents,

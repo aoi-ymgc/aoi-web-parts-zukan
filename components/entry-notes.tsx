@@ -7,6 +7,25 @@ export function EntryNotes({ entry }: { entry: Entry }) {
       <div><h3>{entry.kind === "troubleshooting" ? "再発を防ぐ" : "ここを変える"}</h3><p>{entry.change}</p></div>
       <div><h3>{entry.kind === "troubleshooting" ? "修正時の注意" : "注意点"}</h3><p>{entry.caution}</p></div>
       {entry.kind === "sample" && entry.comparison && <div><h3>実装方法を選ぶ</h3><p>{entry.comparison}</p></div>}
+      {entry.explanation?.map(({ title, text }) => <div key={title}><h3>{title}</h3><p>{text}</p></div>)}
+      {entry.practice && <details className="practice-notes">
+        <summary>処理フローと機能別コード</summary>
+        <h3>処理フロー</h3>
+        <ol>{entry.practice.flow.map((step) => <li key={step}>{step}</li>)}</ol>
+        <div className="practice-table" role="region" aria-label="横にスクロールできる機能一覧" tabIndex={0}>
+          <table>
+            <caption>機能一覧と対応コード</caption>
+            <thead><tr>{["No.", "機能", "操作対象", "イベント", "実行条件", "処理", "技術・API", "独自関数", "HTML", "CSS", "コード抜粋", "関連する記事"].map((header) =>
+              <th scope="col" key={header}>{header}</th>)}</tr></thead>
+            <tbody>{entry.practice.features.map((feature, index) => <tr key={feature.name}>
+              <td>{index + 1}</td><th scope="row">{feature.name}</th><td>{feature.target}</td><td>{feature.trigger}</td>
+              <td>{feature.condition}</td><td>{feature.action}</td><td>{feature.api}</td><td>{feature.handler}</td>
+              <td><code>{feature.html}</code></td><td><code>{feature.css}</code></td><td><pre><code>{feature.code}</code></pre></td>
+              <td>{feature.related.map((slug) => <a key={slug} href={"#parts/" + slug}>{slug}</a>)}</td>
+            </tr>)}</tbody>
+          </table>
+        </div>
+      </details>}
       <div className="entry-source">
         <h3>仕様・互換性</h3>
         <p><a href={entry.reference} target="_blank" rel="noopener noreferrer">リファレンスを開く ↗</a></p>
