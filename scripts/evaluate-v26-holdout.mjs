@@ -21,6 +21,9 @@ const fixedDigests = {
   "v26-holdout.json": "e56ac830e0f03be6c78eaf60b8c7e853d4c5fbda4fed96219e11262a424bbb5f",
   "v26-holdout2-supplement.json": "92aaf94ce8050bee24acdf49c45af35bd5ce4536a58cddefcd1b10dcd23d4da0",
   "v26-holdout2-natural.json": "909ab77f53e4ffb7b890fd9159ecd5d966103587fc9479d5e187a495c191a78c",
+  "v26-holdout3-supplement.json": "a98a16bfe0e05da3af7ed6cb1f19adfb12b8bb13d5d73dc63f4e082b88927609",
+  "v26-holdout3-natural.json": "fca128931734bb71d4dba68def236c3a5c2ea13669e55b0d7cde7d5b411ea60f",
+  "v26-holdout3-typo.json": "4e4a2511ccd4f33e958e14c44e518a28634531a633c477aecea0b248e0b1abc9",
 };
 const fixtures = fixtureNames.map((name) => {
   const fixture = readFileSync(new URL("../tests/search/" + name, import.meta.url));
@@ -30,18 +33,26 @@ const fixtures = fixtureNames.map((name) => {
 });
 const authored = fixtures.flatMap(({ cases }) => cases);
 const digest = fixtures.length === 1 ? fixtures[0].digest : Object.fromEntries(fixtures.map(({ name, digest }) => [name, digest]));
-const method = fixtures[0].method;
+const method = fixtures.length === 1 ? fixtures[0].method : Object.fromEntries(fixtures.map(({ name, method }) => [name, method]));
+const priorFiles = Object.keys(fixedDigests);
 const prior = new Set([
   ...corpus.map(({ query }) => query), ...absent,
   ...[...natural, ...typos, ...suggestions, ...freshNatural, ...v21Natural, ...v21Final, ...v21Independent].map(([query]) => query),
   ...[loadCases(), loadCases(true), loadV24Cases(), loadV25Cases(), loadV25Cases("v25-expanded-final.txt")]
     .flatMap(({ cases }) => cases.map(({ query }) => query)),
-  ...(fixtureNames.includes("v26-holdout.json") ? [] : JSON.parse(readFileSync(
-    new URL("../tests/search/v26-holdout.json", import.meta.url))).cases.map(({ query }) => query)),
+  ...priorFiles.filter((name) => !fixtureNames.includes(name)).flatMap((name) => JSON.parse(readFileSync(
+    new URL("../tests/search/" + name, import.meta.url))).cases.map(({ query }) => query)),
 ].map(normalize));
 
 const roots = args.filter((arg) => !arg.startsWith("--"));
-assert.equal(roots.length, 3, "Pass production, V2.5 and candidate checkout roots in order.");
+assert([3, 4].includes(roots.length), "Pass production, baseline, optional comparison and candidate checkout roots in order.");
+const baselineLabel = args.find((arg) => arg.startsWith("--baseline-label="))?.slice(17) ?? "V2.5";
+const comparisonLabel = args.find((arg) => arg.startsWith("--comparison-label="))?.slice(19) ?? "comparison";
+const labels = ["production-record", baselineLabel, ...(roots.length === 4 ? [comparisonLabel] : []), "V2.6"];
+const candidateIndex = roots.length - 1;
+const requireRecipeCoverage = fixtureNames.some((name) => name.startsWith("v26-holdout3-"));
+const regression = args.includes("--regression");
+assert(!(regression && args.includes("--gate")), "Only independent evaluation can determine release eligibility");
 const versions = [];
 for (const [index, path] of roots.entries()) {
   const base = pathToFileURL(resolve(path) + "/");
@@ -60,21 +71,24 @@ for (const [index, path] of roots.entries()) {
   ].map(normalize));
   const start = performance.now();
   const engine = search.createSearch(catalog.searchDocuments, catalog.legacySearchIntents);
-  versions.push({ index, label: ["production-record", "V2.5", "V2.6"][index], catalog, engine, dictionary,
+  const legacyCombination = engine.combination ? undefined : await import(new URL("data/search-combinations.ts", base))
+    .then(({ findSearchCombination }) => findSearchCombination)
+    .catch((error) => { if (error.code !== "ERR_MODULE_NOT_FOUND") throw error; });
+  versions.push({ index, label: labels[index], catalog, engine, dictionary, legacyCombination,
     indexMs: performance.now() - start });
 }
 const byKind = Object.groupBy(authored, ({ kind }) => kind);
 assert.equal(new Set(authored.map(({ id }) => id)).size, authored.length, "Duplicate case ID across fixtures");
 const checks = new Set();
 const excluded = new Set();
-const known = new Set(versions[2].catalog.searchDocuments.map(({ slug }) => slug));
+const known = new Set(versions[candidateIndex].catalog.searchDocuments.map(({ slug }) => slug));
 for (const row of authored) {
   const key = normalize(row.query);
   assert(key && !checks.has(key), "Duplicate query in frozen fixture");
   checks.add(key);
   assert(row.expectedSlugs.every((slug) => known.has(slug)), "Unknown expected slug in " + row.id);
   assert((row.roles ?? []).every((role) => role.expectedSlugs.every((slug) => known.has(slug))), "Unknown role slug in " + row.id);
-  if (prior.has(key) || versions.some(({ dictionary }) => dictionary.has(key))) excluded.add(row.id);
+  if (!regression && (prior.has(key) || versions.some(({ dictionary }) => dictionary.has(key)))) excluded.add(row.id);
 }
 const admitted = authored.filter(({ id }) => !excluded.has(id));
 
@@ -87,6 +101,7 @@ function timing(numbers) {
   return { p50: at(.5), p95: at(.95), max: at(1) };
 }
 const common = new Set(versions[0].catalog.searchDocuments.map(({ slug }) => slug));
+const baselineCommon = new Set(versions[1].catalog.searchDocuments.map(({ slug }) => slug).filter((slug) => known.has(slug)));
 function metrics(rows) {
   const correct = (k) => share(rows.filter(({ rank }) => rank > 0 && rank <= k).length, rows.length);
   return {
@@ -114,7 +129,7 @@ function traceSearch(engine, row, scope, expected, tracing) {
     scored: tracing ? scored : null, retrieved: tracing ? scored || expected.some((slug) => stages.has(slug)) : null, total: results.length };
 }
 const details = [];
-const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
+const reports = versions.map(({ index, label, catalog, engine, legacyCombination, indexMs }) => {
   const rows = admitted.map((row) => {
     const start = performance.now();
     const hits = row.kind === "suggest" ? engine.suggest(row.query, undefined, 7) : engine.search(row.query, undefined, 5);
@@ -123,13 +138,24 @@ const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
     const rank = top.findIndex((slug) => row.expectedSlugs.includes(slug)) + 1;
     const result = { id: row.id, kind: row.kind, category: row.category, group: row.group, top, rank, ms };
     if (row.kind === "natural") {
-      Object.assign(result, traceSearch(engine, row, undefined, row.expectedSlugs, index === 2));
+      Object.assign(result, traceSearch(engine, row, undefined, row.expectedSlugs, index === candidateIndex));
       const expected = row.expectedSlugs.filter((slug) => common.has(slug));
-      if (expected.length) result.common = traceSearch(engine, row, common, expected, index === 2);
+      if (expected.length) result.common = traceSearch(engine, row, common, expected, index === candidateIndex);
+      if (requireRecipeCoverage) {
+        const baselineExpected = row.expectedSlugs.filter((slug) => baselineCommon.has(slug));
+        if (baselineExpected.length) result.baselineCommon = traceSearch(engine, row, baselineCommon, baselineExpected, index === candidateIndex);
+      }
     }
     if (row.kind === "composite") {
       const supplied = new Set(top);
-      if (index === 2) {
+      let completeRecipe = false;
+      if (engine.combination || legacyCombination) {
+        const combination = (engine.combination ?? legacyCombination)(row.query);
+        completeRecipe = Boolean(combination?.recipe && !combination.partial && row.expectedSlugs.includes(combination.recipe));
+        for (const [slug] of combination?.steps ?? []) {
+          if (catalog.catalogBySlug.has(slug)) supplied.add(slug);
+        }
+      } else if (index === candidateIndex) {
         engine.search(row.query, undefined, 5, { record: (stage, payload) => {
           if (stage === "intent" && payload.combination) {
             payload.combination.steps.forEach(([slug]) => supplied.add(slug));
@@ -137,10 +163,10 @@ const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
         } });
       }
       result.roles = row.roles.map(({ name, expectedSlugs }) => ({
-        name, met: Boolean(rank) || expectedSlugs.some((slug) => supplied.has(slug)),
+        name, met: (requireRecipeCoverage ? completeRecipe && Boolean(rank) : Boolean(rank)) || expectedSlugs.some((slug) => supplied.has(slug)),
       }));
       result.allRoles = result.roles.every(({ met }) => met);
-      result.completeAtOne = rank === 1;
+      result.completeAtOne = rank === 1 && (!requireRecipeCoverage || completeRecipe);
     }
     if (row.kind === "suggest") result.useful = top.filter((slug) => row.expectedSlugs.includes(slug)).length;
     return result;
@@ -160,6 +186,7 @@ const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
     label, articles: catalog.searchDocuments.length, indexMs: +indexMs.toFixed(1), formal,
     natural: metrics(summary.natural),
     common294: metrics(summary.natural.flatMap(({ common }) => common ? [common] : [])),
+    ...(requireRecipeCoverage && { commonBaseline: metrics(summary.natural.flatMap(({ baselineCommon }) => baselineCommon ? [baselineCommon] : [])) }),
     categories: Object.fromEntries(Object.entries(Object.groupBy(summary.natural, ({ category }) => category))
       .map(([category, rows]) => [category, metrics(rows)])),
     typoTop5: share(summary.typo.filter(({ rank }) => rank > 0).length, summary.typo.length),
@@ -172,8 +199,8 @@ const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
     searchTiming: timing(rows.filter(({ kind }) => kind !== "suggest").map(({ ms }) => ms)),
     suggestionTiming: timing(summary.suggest.map(({ ms }) => ms)),
   };
-  if (index < 2) {
-    for (const item of [report.natural, report.common294, ...Object.values(report.categories)]) {
+  if (index !== candidateIndex) {
+    for (const item of [report.natural, report.common294, ...Object.values(report.categories), ...(report.commonBaseline ? [report.commonBaseline] : [])]) {
       item.rankAdmission = item.candidateRecall = null;
     }
   }
@@ -193,7 +220,7 @@ const gates = {
   improvedNaturalTop3: last.natural.top3.percent > production.natural.top3.percent,
   improvedCommon294Top5: last.common294.top5.percent > production.common294.top5.percent,
 };
-const report = { method, digest, authored: Object.fromEntries(Object.entries(byKind).map(([kind, entries]) => [kind, entries.length])),
+const report = { method, protocol: regression ? "regression" : "independent", digest, authored: Object.fromEntries(Object.entries(byKind).map(([kind, entries]) => [kind, entries.length])),
   excluded: [...excluded], commonCatalog: common.size, reports, gates };
 const destination = process.argv.find((arg) => arg.startsWith("--details="))?.slice(10);
 if (destination) writeFileSync(destination, JSON.stringify({ ...report, details }) + "\n");

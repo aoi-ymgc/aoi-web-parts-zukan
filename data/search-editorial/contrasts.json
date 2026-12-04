@@ -34,5 +34,12 @@
   "js-practice-theme": {"facets":{"target":["テーマ","背景","配色"],"action":["変更","変え","切り替","同期"],"trigger":["スクロール","scroll","状態"],"technology":["data-theme","css変数"],"result":["滑らか","ゆっくり"]},"contrasts":[]},
   "js-practice-sync": {"facets":{"target":["ナビ","cta","背景","カード"],"action":["連動","同期","まとめて","一括"],"trigger":["スクロール","クリック"],"state":["共通の状態","一つの関数","共通関数"],"technology":["updateCurrentStyle","render"]},"contrasts":[]},
   "js-practice-data": {"facets":{"target":["data属性","data-active","data-target","dataset"],"action":["読","取","使","管理"],"state":["開閉","選択","値"],"technology":["dataset","aria-pressed","data-state"]},"contrasts":[]},
-  "js-event-dom-ready": {"facets":{"target":["dom","画面","ページ","html"],"action":["初期化","動か","取得","開始"],"trigger":["読込","構築","開いた","DOMContentLoaded"],"purpose":["アニメーション","要素を探す","登録"]},"contrasts":[]}
+  "js-event-dom-ready": {"facets":{"target":["dom","画面","ページ","html"],"action":["初期化","動か","取得","開始"],"trigger":["読込","構築","開いた","DOMContentLoaded"],"purpose":["アニメーション","要素を探す","登録"]},"contrasts":[]},
+  "css-scrollbar-gutter": {"facets":{"target":["スクロールバー","縦のバー","本文幅"],"action":["空け","予約","ずれを防","幅を一定"],"trigger":["バーが出","表示される","スクロール可否"],"result":["がたつきを減","同じ幅"]},"contrasts":[]},
+  "css-overscroll-behavior": {"facets":{"target":["子","スクロール領域","入れ子","背面"],"action":["止め","伝わらない","外へ出さ","連鎖を防"],"trigger":["スクロール端","最後まで","端に達"],"result":["親が動か","背面が動か"]},"contrasts":[]},
+  "js-event-listener-once": {"facets":{"target":["イベント","リスナー","ボタン"],"action":["登録","実行","受け取"],"condition":["一回だけ","一度だけ","初回"],"result":["自動で外","二回目は反応しない"]},"contrasts":["js-event-listener-remove"]},
+  "js-event-listener-remove": {"facets":{"target":["イベント","リスナー","ボタン"],"action":["解除","外す","停止"],"condition":["同じ関数","登録時","部品を外","片付け"],"technology":["removeEventListener","AbortSignal"]},"contrasts":["js-event-listener-once"]},
+  "js-event-scroll-end": {"facets":{"target":["スクロール","画面","慣性移動"],"action":["検知","通知","処理","保存"],"trigger":["止まった","終わった","停止後","完了後"],"technology":["scrollend"]},"contrasts":[]},
+  "css-selector-placeholder-shown": {"facets":{"target":["入力欄","プレースホルダー","フォーム"],"action":["指定","見た目を変","スタイルを付"],"state":["空欄","入力前","ヒントが表示"],"condition":["入力欄自体","要素全体","ラベル位置"]},"contrasts":["css-pseudo-placeholder"]},
+  "css-pseudo-placeholder": {"facets":{"target":["例示の文字","案内文","ヒント","プレースホルダー"],"action":["文字色","字体","色を付","文字を薄く"],"condition":["文字だけ","見本テキスト"],"technology":["::placeholder"]},"contrasts":["css-selector-placeholder-shown"]}
 }

@@ -1,9 +1,31 @@
-import { useEffect, useRef, useState } from "react";
-import { legacySearchIntents, searchDocuments } from "../data/catalog-summary";
-import type { createSearch } from "../data/search";
-import type { CatalogSearchInput, CatalogSearchOutput } from "../data/search-session";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { catalogBySlug, legacySearchIntents, searchDocuments } from "../data/catalog-summary";
+import { knownTypos } from "../data/dictionary";
+import { normalize, readSearchConditions } from "../data/search-query";
+import { lookupSuggestionGroup } from "../data/search-suggestion-groups";
+import type { createSearch, Suggestion } from "../data/search";
+import { runCatalogSearch, type CatalogSearchInput, type CatalogSearchOutput } from "../data/search-session";
 
-const empty = { results: [], suggestions: [], alternatives: [], unlisted: false } satisfies Omit<CatalogSearchOutput, "id">;
+const empty: Omit<CatalogSearchOutput, "id"> = { results: [], suggestions: [], alternatives: [], combination: undefined };
+
+function initialSuggestions(input: string, scope: ReadonlySet<string>): Suggestion[] {
+  const key = normalize(input.slice(0, 160));
+  const query = Object.hasOwn(knownTypos, key) ? knownTypos[key] : key;
+  const options = lookupSuggestionGroup(query, true, true);
+  if (!options || searchDocuments.some(({ name, nameJa, slug }) =>
+    [name, nameJa, slug].some((value) => normalize(value) === query))) return [];
+  const { noJavaScript } = readSearchConditions(query);
+  const seen = new Set<string>();
+  const labels = new Set<string>();
+  return options.flatMap(([label, slug]) => {
+    const part = catalogBySlug.get(slug);
+    const labelKey = normalize(label);
+    if (!part || !scope.has(slug) || (noJavaScript && part.javascriptRequired) || seen.has(slug) || labels.has(labelKey)) return [];
+    seen.add(slug);
+    labels.add(labelKey);
+    return [{ label, slug, name: part.nameJa, technique: part.name }];
+  }).slice(0, 7);
+}
 
 export function useCatalogSearch(query: string, scope: ReadonlySet<string>) {
   const worker = useRef<Worker | undefined>(undefined);
@@ -55,15 +77,14 @@ export function useCatalogSearch(query: string, scope: ReadonlySet<string>) {
     void import("../data/search").then(({ createSearch }) => {
       if (!active) return;
       const engine = fallback.current ??= createSearch(searchDocuments, legacySearchIntents);
-      const results = engine.search(query, scope);
-      const unlisted = engine.isUnlisted(query);
-      receive({ id, results, suggestions: engine.suggest(query, scope, undefined, results), unlisted,
-        alternatives: results.length || unlisted ? [] : engine.suggest(query, undefined, 3) });
+      receive(runCatalogSearch(engine, id, query, scope));
     }).catch(() => { if (active) setFailure({ query, scope }); });
     return () => { active = false; };
   }, [query, scope, local]);
 
   const fresh = response?.query === query && response.scope === scope;
   const failed = failure?.query === query && failure.scope === scope && !fresh;
-  return { ...(fresh ? response.data : empty), pending: Boolean(query.trim()) && !fresh && !failed, failed };
+  const early = useMemo(() => initialSuggestions(query, scope), [query, scope]);
+  return { ...(fresh ? response.data : empty), ...(!fresh && !failed && { suggestions: early }),
+    pending: Boolean(query.trim()) && !fresh && !failed, failed };
 }

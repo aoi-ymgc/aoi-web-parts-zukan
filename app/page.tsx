@@ -5,8 +5,7 @@ import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCat
 import type { CatalogPart } from "../data/catalog";
 import { getLegacySample } from "../samples/legacy";
 import { createSafePreviewDocument, createStandaloneDocument } from "../samples/preview";
-import { normalize, readSearchConditions } from "../data/search-query";
-import { findSearchCombination } from "../data/search-combinations";
+import { normalize } from "../data/search-query";
 import { variants, variantCode } from "../samples/variants";
 import { SearchBox } from "../components/search-box";
 import { useCatalogSearch } from "../components/use-catalog-search";
@@ -207,16 +206,20 @@ export default function Home() {
     (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
   )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
-  const { results, suggestions, alternatives, unlisted, pending: searchPending, failed: searchFailed } =
+  const { results, suggestions, alternatives, restriction, combination, pending: searchPending, failed: searchFailed } =
     useCatalogSearch(favoriteSearch ? "" : query, scope);
-  const { noJavaScript } = readSearchConditions(query);
-  const combination = query && !favoriteSearch && findSearchCombination(query);
-  const completeRecipe = combination && combination.recipe && scope.has(combination.recipe)
-    ? catalogBySlug.get(combination.recipe) : undefined;
-  const combinationParts = combination ? combination.steps.flatMap(([slug, role]) => {
+  const completeRecipe = combination?.recipe ? catalogBySlug.get(combination.recipe) : undefined;
+  const combinationParts = combination?.steps.flatMap(([slug, role]) => {
     const part = catalogBySlug.get(slug);
-    return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [{ part, role }] : [];
-  }) : [];
+    return part ? [{ part, role }] : [];
+  }) ?? [];
+  const restrictionMessages = {
+    outside: ["Web制作の範囲で検索してください。", "画面の部品やページで実現したい操作を入力してください。"],
+    unlisted: ["指定された技術はこの図鑑に掲載されていません。", "近い実装を探すときは、技術名の代わりに対象と操作を入力してください。"],
+    clarify: ["作りたいものや困っている状況をもう少し教えてください。", "「画像を同じ大きさにする」のように、対象と動きを入力してください。"],
+    conflict: ["同じ対象と条件に対して相反する指定があります。", "表示する場合と隠す場合の条件を入力してください。"],
+  };
+  const restrictionMessage = restriction && restrictionMessages[restriction];
   const searchMatches = useMemo(() => new Map(results.map((result) => [result.slug, result])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
   useEffect(() => {
@@ -567,12 +570,12 @@ export default function Home() {
             {(results[0]?.relevance === "near" || results[0]?.relevance === "foundation") && (
               <p className="search-context">近い言い回しを含む記事です。目的に合うか、各記事の説明とサンプルで確認できます。</p>
             )}
-            {combination && combinationParts.length > 1 && (
+            {combination && (combinationParts.length > 0 || completeRecipe) && (
               <section className="search-combination" aria-labelledby="search-combination-title">
                 <h3 id="search-combination-title">組み合わせて使う技術</h3>
                 <p>{combination.summary}</p>
                 {completeRecipe && <p className="combination-recipe"><strong>条件を満たす実装例</strong> <a href={"#parts/" + completeRecipe.slug}>{completeRecipe.nameJa}</a></p>}
-                {combinationParts.length !== combination.steps.length && <p>現在の絞り込みに含まれる構成技術を表示しています。</p>}
+                {combination.filtered && <p>現在の絞り込みに含まれる構成技術を表示しています。</p>}
                 <ol className="combination-steps">
                   {combinationParts.map(({ part, role }) => (
                     <li key={part.slug}>
@@ -640,10 +643,9 @@ export default function Home() {
                 <p>
                   {favoritesOnly || favoriteSearch
                     ? "お気に入りに登録したパーツはまだありません。☆を押して登録できます。"
-                    : unlisted ? "指定された技術はこの図鑑に掲載されていません。"
-                    : `「${query}」に一致するパーツは見つかりませんでした。`}
+                    : restrictionMessage ? restrictionMessage[0] : `「${query}」に一致するパーツは見つかりませんでした。`}
                 </p>
-                {!favoritesOnly && !favoriteSearch && <p>{unlisted ? "同じ目的をWebで実現する場合は、対象と操作を入力してください。" : "対象と動きを短く入力するか、絞り込みを解除してください。"}</p>}
+                {!favoritesOnly && !favoriteSearch && <p>{restrictionMessage ? restrictionMessage[1] : "対象と動きを短く入力するか、絞り込みを解除してください。"}</p>}
                 {!favoritesOnly && <div className="suggestion-links">
                   {alternatives.map((option) => (
                     <button key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>

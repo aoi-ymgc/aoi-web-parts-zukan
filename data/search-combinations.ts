@@ -1,3 +1,4 @@
+import { detectSearchCapabilities } from "./search-capabilities.ts";
 import { normalize, readSearchConditions } from "./search-query.ts";
 
 type Combination = {
@@ -134,7 +135,7 @@ function findPracticalCombination(query: string): Omit<Combination, "cues"> | un
   };
 }
 
-export function findSearchCombination(input: string): Omit<Combination, "cues"> | undefined {
+function findKnownCombination(input: string): Omit<Combination, "cues"> | undefined {
   const query = normalize(input).slice(0, 160);
   const { conceal, noJavaScript } = readSearchConditions(query);
   const practical = noJavaScript ? undefined : findPracticalCombination(query);
@@ -161,4 +162,40 @@ export function findSearchCombination(input: string): Omit<Combination, "cues"> 
     };
   }
   return combinations.find(({ cues }) => cues.every((cue) => cue.test(query)));
+}
+
+export type SearchCombination = Omit<Combination, "cues"> & { partial?: boolean };
+
+export function findSearchCombination(input: string, deriveRoles = false): SearchCombination | undefined {
+  const known = findKnownCombination(input);
+  if (!deriveRoles) return known;
+  const query = normalize(input.slice(0, 160));
+  if (query.length < 18) return known;
+  const { clauses, matches } = detectSearchCapabilities(query);
+  const additionalRequest = /(?:さらに|加えて|それから)[、 ]*(.{8,})$/u.exec(query)?.[1];
+  const unrecognizedRequest = Boolean(known?.recipe && additionalRequest &&
+    /(?:したい|させたい|ほしい|ようにする)/u.test(additionalRequest) &&
+    !detectSearchCapabilities(additionalRequest, false).matches.length);
+  const joined = /(?:とともに|と一緒に|両方|別々|それぞれ|つつ|加え|だけは|その後|ようにして|ようにし、|ても|し、|しつつ)/u.test(query);
+  const roles = matches.sort((left, right) => left.clause - right.clause || right.strength - left.strength);
+  if (roles.length < 2 || (clauses.length < 2 && !joined) ||
+      (new Set(roles.map(({ clause }) => clause)).size < 2 && !joined)) {
+    if (unrecognizedRequest && known) return { steps: known.steps, partial: true,
+      summary: "確認できた条件に対応する技術を案内します。追加の条件に対応する完成例は特定できませんでした。" };
+    return known;
+  }
+
+  const steps = new Map(known?.steps);
+  for (const { slug, label } of roles) {
+    if (!steps.has(slug)) steps.set(slug, label);
+  }
+  // Existing recipes are accepted for their authored scope. Additional roles
+  // stay visible separately and cannot turn a partial match into a full match.
+  const exactRecipe = !unrecognizedRequest && known?.recipe && roles.every(({ slug }) => known.steps.some(([covered]) => covered === slug));
+  return {
+    steps: [...steps],
+    ...(exactRecipe && { recipe: known.recipe }),
+    partial: !exactRecipe,
+    summary: exactRecipe ? known.summary : "入力から読み取れた条件ごとに、実装で使える技術を確認できます。",
+  };
 }

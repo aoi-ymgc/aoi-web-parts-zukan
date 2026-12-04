@@ -9,7 +9,10 @@ import { compileSearchProfiles } from "./search-profiles.ts";
 import { normalize, readSearchConditions } from "./search-query.ts";
 import { additionalSuggestionGroups } from "./search-suggestions-v25.ts";
 import { practicalSuggestionFamilies } from "./search-suggestion-intents.ts";
+import { lookupSuggestionGroup, upgradedSuggestionGroups } from "./search-suggestion-groups.ts";
 import { findSearchCombination } from "./search-combinations.ts";
+import { getCapabilitySuggestions } from "./search-capabilities.ts";
+import { isOutsideSearchScope, readSearchRestriction } from "./search-restrictions.ts";
 import { typoDistance } from "./search-typos.ts";
 
 export { normalize, readSearchConditions };
@@ -27,15 +30,13 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number; relevance?: "direct" | "near" | "foundation" | "partial" };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
-type CandidateOptions = { candidateLimit: number; mode?: "terms" | "rerank" };
+type CandidateOptions = { candidateLimit: number; mode?: "terms" | "rerank"; capabilities?: boolean; completion?: boolean };
 type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | "contextual" | RankMode | CandidateOptions;
 export type SearchTrace = {
   watch?: ReadonlySet<string>;
   record: (stage: string, evidence: unknown) => void;
 };
 const articleEvidence: SupplementaryEvidence = evidenceRows as SupplementaryEvidence;
-const upgradedSuggestionGroups = [...additionalSuggestionGroups, ...practicalSuggestionFamilies]
-  .map(({ stems, options }) => ({ stems: stems.map(normalize), options }));
 export const editorialSearchPhrases = [
   ...Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []),
   ...additionalSuggestionGroups.flatMap(({ options }) => options.map(([label]) => label)),
@@ -107,14 +108,12 @@ export const codeAliases = [
   ["bindEvents()", "js-practice-sync"],
   ["updateNavigation()", "js-practice-sync"],
   ["resetState()", "js-practice-sync"],
+  ["navigator.clipboard.writeText()", "term-clipboard"],
+  ["writeText", "term-clipboard"],
 ] as const;
 
-const unsupportedSubject = /^(python|pandas|django|flask|postgresql|mysql|sqlite|excel|vba|kotlin|rust|swift|fortran|godot|unity|unreal engine|c\+\+|c#)(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u;
-const webSubject = /(?:^|[^a-z])(?:javascript|js|css|html|svg|jquery|sass|scss|wordpress)(?![a-z])/u;
-
 export function readUnsupportedSubject(query: string) {
-  const key = normalize(query.slice(0, 160));
-  return !webSubject.test(key) && unsupportedSubject.test(key);
+  return isOutsideSearchScope(normalize(query.slice(0, 160)));
 }
 
 const navigationIntent = /(?:右|左)クリック|こんてきすと|詳細メニュー/u;
@@ -125,7 +124,9 @@ export const extraSearchPhrases = [
   ...practiceSearchPhrases.flatMap(([, phrases]) => phrases),
 ];
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = { candidateLimit: 20, mode: "rerank" }) {
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = {
+  candidateLimit: 20, mode: "rerank", capabilities: true, completion: true,
+}) {
   const rankMode = ranking === "fielded" || ranking === "intent" || ranking === "fusion" || ranking === "semantic" ? ranking : undefined;
   const candidateOptions = typeof ranking === "object" ? ranking : undefined;
   const contextual = ranking === "contextual" || Boolean(candidateOptions);
@@ -160,6 +161,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const intents = new Map<string, Set<number>>();
   const rulesByPhrase = new Map<string, number[]>();
   const typoBuckets = new Map<number, Set<string>>();
+  const nonContentTerm = /^(?:html|css|javascript|js|svg|操作|設定|追加|変更|確認|指定|表示|説明|画面|要素|方法|処理|使い|検索|実装|した|する|れる|たい|できる|作成|いう|教え|ページ|ぱーつ|ぺーじ)$/u;
   const rows = rowsWithAliases.map((doc, id) => {
     const names = [doc.name, doc.nameJa, doc.slug];
     const fields = [...names, ...doc.aliases].filter(Boolean);
@@ -288,28 +290,50 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
   }
 
-  function explicitlyUnlisted(query: string) {
-    if (!v25) return false;
-    const property = /(?:^|[^a-z])css\s*(?:の|で使う)\s*([a-z]+(?:-[a-z0-9]+)+)(?=$|[^a-z0-9-])/u.exec(query)?.[1];
-    if (property && !exact.has(property) && !codeIndex.has(property)) return true;
-    if (/(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose)(?![a-z])/u.test(query) && !webSubject.test(query)) return true;
-    const requested = /(?:^|[^a-z])(?:navigator[.]storage[.])?(getdirectory|clipboarditem|speechsynthesis(?:[.]getvoices)?|filesystemdirectoryhandle|webserial)(?![a-z])/u.exec(query)?.[1];
-    if (requested && !exact.has(requested) && !codeIndex.has(requested)) return true;
-    if (/音声合成(?:api)?.{0,35}(?:読み上げ|声).{0,15}(?:一覧|候補|取得)/u.test(query) && !exact.has("speechsynthesis")) return true;
-    return /(?:ほばー|まうすを(?:置|乗せ)).{0,35}(?:色を変[えわ]|色が変[えわ]).{1,35}(?:ほばー|まうすを(?:置|乗せ)).{0,15}(?:色を変えたくない|色を変えない)/u.test(query) ||
-      /(?:押される|くりっくされる).{0,12}まで.{0,15}非表示.{0,20}(?:くりっく|押し).{0,10}反応せず.{0,24}他の条件(?:も|が)ない/u.test(query);
+  function indexedTechnicalKey(key: string) {
+    const simple = key.replace(/^([a-z]+)\.prototype\./u, "$1.");
+    const variants = [key, key + "()", simple, simple + "()"];
+    if (key.startsWith("window.")) variants.push(key.slice(7), key.slice(7) + "()");
+    return variants.some((form) => codeIndex.has(form) || exact.has(form));
   }
 
-  function isUnlisted(input: string) {
-    const query = normalize(input.slice(0, 160));
-    return readUnsupportedSubject(query) || explicitlyUnlisted(query);
+  let previousRestriction: { query: string; reason: ReturnType<typeof readSearchRestriction> } | undefined;
+  function restrict(query: string) {
+    if (previousRestriction?.query === query) return previousRestriction.reason;
+    const reason = v25 ? readSearchRestriction(query, indexedTechnicalKey) : isOutsideSearchScope(query) ? "outside" : undefined;
+    previousRestriction = { query, reason };
+    return reason;
+  }
+
+  function restriction(input: string) {
+    return restrict(normalize(input.slice(0, 160)));
+  }
+
+  let previousCombination: { query: string; plan: ReturnType<typeof findSearchCombination> } | undefined;
+  function combinationFor(query: string, allowed?: ReadonlySet<string>) {
+    if (!useProfiles || restrict(query)) return undefined;
+    if (previousCombination?.query !== query) {
+      previousCombination = { query, plan: findSearchCombination(query, candidateOptions?.capabilities) };
+    }
+    const combination = previousCombination.plan;
+    if (!combination) return undefined;
+    const { noJavaScript } = readSearchConditions(query);
+    const admitted = (slug: string) => {
+      const id = ids.get(slug);
+      return id !== undefined && (!allowed || allowed.has(slug)) && (!noJavaScript || !rows[id].doc.javascriptRequired);
+    };
+    const steps = combination.steps.filter(([slug]) => admitted(slug));
+    const recipe = combination.recipe && admitted(combination.recipe) ? combination.recipe : undefined;
+    if (!steps.length && !recipe) return undefined;
+    return { ...combination, steps, recipe, filtered: steps.length !== combination.steps.length };
   }
 
   function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace): Hit[] {
     const inputKey = normalize(input.slice(0, 160));
     trace?.record("input", { input, normalized: inputKey });
-    if (!inputKey || isUnlisted(inputKey)) {
-      trace?.record("results", { reason: inputKey ? "outside-scope" : "empty-input", results: [] });
+    const blocked = restrict(inputKey);
+    if (!inputKey || blocked) {
+      trace?.record("results", { reason: blocked ?? "empty-input", results: [] });
       return [];
     }
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
@@ -317,7 +341,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const conditions = readSearchConditions(query);
     const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = conditions;
     const technicalName = /^[a-z][a-z\d_-]+$/u.test(query);
-    const combination = useProfiles ? findSearchCombination(query) : undefined;
+    const combination = combinationFor(query, allowed);
     trace?.record("intent", { query, conditions, combination });
     const issue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗/u.test(query);
     const admitted = (id: number) => (!allowed || allowed.has(rows[id].doc.slug)) &&
@@ -385,7 +409,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (sticky !== undefined) offer(sticky, 105, "指定位置に達したあと、親の範囲内で貼り付く場合");
       }
       const recipe = combination?.recipe;
-      if (v25 && combination && !recipe) {
+      if (v25 && combination && !recipe && !combination.partial) {
         for (const [index, [slug, role]] of combination.steps.entries()) {
           const id = ids.get(slug);
           if (id !== undefined) offer(id, 123 - index / 10, "構成技術：" + role);
@@ -393,6 +417,17 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
       const recipeId = recipe ? ids.get(recipe) : undefined;
       if (recipeId !== undefined) offer(recipeId, v25 ? 124 : 117, "複数の条件を一つの実装例で確認できます");
+      if (candidateOptions?.capabilities && !combination?.partial && ![...hits.values()].some(({ score }) => score >= 118)) {
+        const matches = getCapabilitySuggestions(query);
+        if (matches.length <= 2) {
+          for (const { slug, label, strength } of matches) {
+            const id = ids.get(slug);
+            if (id !== undefined && (strength >= 5 || slug.startsWith("js-event-"))) {
+              offer(id, strength >= 5 ? 108 : 102, "操作と条件：「" + label + "」");
+            }
+          }
+        }
+      }
     }
     if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
@@ -452,9 +487,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
       if (candidateOptions && query.length >= 6 && !technicalName && ![...hits.values()].some(({ score }) => score >= 118)) {
         const matches = new Map<number, { terms: string[]; weight: number }>();
-        const genericTerms = /^(?:html|css|javascript|js|操作|設定|追加|変更|確認|指定|表示|説明|画面|要素|方法|処理|使い|検索|実装|した|する|れる|たい|できる|作成|いう|教え|ページ|ぱーつ|ぺーじ)$/u;
         for (const [term, weight] of termWeight) {
-          if (term.length < 2 || genericTerms.test(term)) continue;
+          if (term.length < 2 || nonContentTerm.test(term)) continue;
           for (const id of termIndex.get(term) ?? []) {
             if (!admitted(id)) continue;
             const match = matches.get(id) ?? { terms: [], weight: 0 };
@@ -572,7 +606,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (!v25) return { slug, score, reason };
         const relevance = reason.startsWith("構成技術：") ? "partial"
           : slug === combination?.recipe || score >= 126 || reason === "対象と目的、条件が一致" ? "direct"
-          : combination || score < 76 ? "foundation" : "near";
+          : combination && !combination.partial || score < 76 ? "foundation" : "near";
         return { slug, score, reason, relevance };
       });
     trace?.record("results", results);
@@ -583,7 +617,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const inputKey = normalize(input.slice(0, 160));
     const corrected = Object.hasOwn(knownTypos, inputKey);
     const query = corrected ? knownTypos[inputKey] : inputKey;
-    if (!query || readUnsupportedSubject(query) || explicitlyUnlisted(query)) return [];
+    if (!query || restrict(query)) return [];
     const collected = new Map<string, Suggestion>();
     const collectedSlugs = new Set<string>();
     const { noJavaScript } = readSearchConditions(query);
@@ -598,25 +632,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         collectedSlugs.add(slug);
       }
     };
-    const equivalentStem = v25 ? query.replace(/^(?:だた|でーだ)(?=属|せっと)/u, "でーた") : query;
-    const matchesGroup = (includeOneCharacter: boolean) => ({ stems }: { stems: readonly string[] }) => stems.some((stem) => {
-      const key = normalize(stem);
-      if (includeOneCharacter && equivalentStem.length === 1 && key.startsWith(equivalentStem)) return true;
-      return key === equivalentStem || (equivalentStem.length >= 2 && key.startsWith(equivalentStem)) ||
-        (useProfiles && key.length >= 2 && equivalentStem.startsWith(key) &&
-          (v25 ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(equivalentStem.slice(key.length)));
-    });
-    const targeted = v25 && !/^(?:文字|文章|てきすと)を$/u.test(query)
-      ? upgradedSuggestionGroups.filter(matchesGroup(true)) : [];
-    const originalGroups = suggestionGroups.filter(matchesGroup(v25));
-    const exactGroup = ({ stems }: { stems: readonly string[] }) => stems.some((stem) => normalize(stem) === equivalentStem);
-    const groups = targeted.some(exactGroup) ? targeted.filter(exactGroup)
-      : originalGroups.some(exactGroup) ? originalGroups.filter(exactGroup)
-      : targeted.length ? targeted : originalGroups;
-    if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
-      for (const [label, slug] of groups[0].options) {
-        if (admitted(slug)) add(label, slug);
-      }
+    const grouped = lookupSuggestionGroup(query, useProfiles, v25);
+    if (grouped && !exact.get(query)?.some(({ score }) => score === 170)) {
+      for (const [label, slug] of grouped) if (admitted(slug)) add(label, slug);
       if (collected.size || !useProfiles) return [...collected.values()];
     }
     const editorOptions = suggestionPrefixes.get(query.slice(0, 3)) ?? [];
@@ -643,6 +661,33 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       add(option.label, option.slug);
       seenSlugs.add(option.slug);
     }
+    if (!collected.size && query.length >= 6 && candidateOptions?.completion) {
+      const roles = getCapabilitySuggestions(query).filter(({ slug }) => admitted(slug));
+      if (roles.length && roles.length <= 3) {
+        for (const { slug } of roles) add(rows[ids.get(slug)!].doc.nameJa, slug);
+      }
+    }
+    if (!collected.size && query.length >= 5 && candidateOptions?.completion && lexical) {
+      const retrieved = lexical.retrieve(query);
+      const terms = keywords(input.slice(0, 160), true).filter((term) => term.length >= 2 && !nonContentTerm.test(term));
+      const weighted = terms.map((term) => ({ term, weight: Math.log1p(rows.length / (termIndex.get(term)?.size ?? 1)) }));
+      const available = weighted.reduce((sum, { weight }) => sum + weight, 0);
+      const plausible = [...retrieved.evidence].flatMap(([id, hit]) => {
+        const row = rows[id];
+        if (!admitted(row.doc.slug) || hit.wordMatches < 1) return [];
+        const anchors = weighted.filter(({ term }) => row.primary?.has(term) || row.normalizedFields.some((field) => field.includes(term)));
+        const anchorRatio = anchors.reduce((sum, { weight }) => sum + weight, 0) / Math.max(1, available);
+        const lexicalRatio = hit.raw / Math.max(1, retrieved.available);
+        if (anchors.length < 2 || anchorRatio < .45 || lexicalRatio < .31) return [];
+        return [{ doc: row.doc, score: anchorRatio + lexicalRatio + Math.min(hit.names, 2) * .08 }];
+      }).sort((a, b) => b.score - a.score);
+      // Scoped evidence can complete an unfinished sentence. Retain only the
+      // strongest candidates if nearby articles share some of the same nouns.
+      const best = plausible[0]?.score ?? 0;
+      for (const { doc, score } of plausible.slice(0, 3)) {
+        if (score >= best * .9) add(doc.nameJa, doc.slug);
+      }
+    }
     if (!collected.size && query.length >= 2) {
       const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(query, allowed, limit);
       const confidentLead = ranked[0] && ranked[0].score >= 83 && ranked[0].score - (ranked[1]?.score ?? 0) >= 7;
@@ -654,5 +699,6 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     return [...collected.values()];
   }
-  return { search, suggest, isUnlisted, indexSize: { ...lexical?.indexSize, ...(supplementary ? supplementary.indexSize : {}) } };
+  return { search, suggest, restriction, combination: (input: string, allowed?: ReadonlySet<string>) => combinationFor(normalize(input.slice(0, 160)), allowed),
+    isUnlisted: (input: string) => Boolean(restriction(input)), indexSize: { ...lexical?.indexSize, ...(supplementary ? supplementary.indexSize : {}) } };
 }

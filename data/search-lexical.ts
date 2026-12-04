@@ -80,7 +80,7 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
   }
   pending.clear();
 
-  function retrieve(query: string) {
+  function calculateEvidence(query: string) {
     const { words, grams, concepts: labels } = features(query);
     const evidence = new Map<number, { raw: number; strong: number; trigrams: number; names: number; wordMatches: number; text: string[] }>();
     let available = 0;
@@ -108,6 +108,13 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
       }
     }
     return { evidence, available, wordCount: words.size, words, grams, concepts: labels };
+  }
+  let previous: { query: string; evidence: ReturnType<typeof calculateEvidence> } | undefined;
+  function retrieve(query: string) {
+    if (previous?.query === query) return previous.evidence;
+    const evidence = calculateEvidence(query);
+    previous = { query, evidence };
+    return evidence;
   }
   return {
     retrieve, equivalents: concepts.equivalents,
