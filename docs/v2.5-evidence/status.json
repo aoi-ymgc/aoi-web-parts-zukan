@@ -37,7 +37,7 @@
     "8": "new-550-case-corpus-frozen-before-results-same-author",
     "9": "20-checkpoints-and-regression-evidence-persisted",
     "10": "browser-design-scenarios-checked-article-and-rights-review-partial",
-    "11": "live-checkout-validation-evidence-in-resume-directory",
+    "11": "verify-and-wrangler-dry-run-passed-chromium-retrospective-in-resume-directory",
     "12": "natural-language-gates-and-release-preconditions-unmet"
   },
   "resume": {
@@ -51,6 +51,30 @@
       "tests/search/v24-final.txt",
       "tests/search/v25-final.txt"
     ],
-    "ifAdjustingFromV25Final": "Transfer v25-expanded-final.txt to regression and freeze new inputs before scoring the next release candidate."
+    "ifAdjustingFromV25Final": "Transfer v25-expanded-final.txt to regression and freeze new inputs before scoring the next release candidate.",
+    "nextEvaluationPriority": "Focus on passages for goals, states and conditions whose candidate is retrieved but never scored. Assess suggestion input utility without reducing options."
+  },
+  "performanceImplementation": "75f193e",
+  "verification": {
+    "verify": "pass",
+    "legacySearchCases": 7827,
+    "equivalentSearchAndSuggestionCases": 6178,
+    "chromium": "156.0.8078.79",
+    "fullCatalogRoutes": 1000,
+    "sampleRenders": 1402,
+    "sampleRenderFlags": 0,
+    "cpu4FirstSuggestionFromInputMs": [
+      1533,
+      2140
+    ],
+    "wranglerDryRun": "pass",
+    "unverified": [
+      "Firefox",
+      "WebKit",
+      "native Safari",
+      "native Japanese IME",
+      "assistive technology",
+      "live Cloudflare edge"
+    ]
   }
 }

@@ -1,0 +1,35 @@
+{
+  "baseline": "dedce6d",
+  "current": "75f193eec531b1717b99d61426f2ee12f75f65a8",
+  "equivalent": true,
+  "cohorts": {
+    "official": {
+      "cases": 2993,
+      "outputSha256": "db2f25af664fb07bede5cd7c99e6574049374c4a55c02b421fe55feeb38c7d72"
+    },
+    "development": {
+      "cases": 1269,
+      "outputSha256": "f7e20c249af40a1234ea749e9fcba9aee7287100ab9943123b358f0d611b4866"
+    },
+    "v23FirstRound": {
+      "cases": 122,
+      "outputSha256": "f6c6a6000ed6149af8a581e61aeee46b4d7c0f32a8e6189878f9a085bdd9bf48"
+    },
+    "v23Final": {
+      "cases": 81,
+      "outputSha256": "ea5f8b63ab92cf69a359fbdda1e73064046b5516112b146d6901388cbb0986ff"
+    },
+    "v24": {
+      "cases": 585,
+      "outputSha256": "ed1f4dd39d9401420349715fa3e129adf80e955a77b69b1994e5bf1dc9ac8e07"
+    },
+    "v25Frozen": {
+      "cases": 578,
+      "outputSha256": "c1ae6a0aaffc866c1983f2f6f204bd3905b3dd4f7f7f6458f1730f85d98aa400"
+    },
+    "v25Expanded": {
+      "cases": 550,
+      "outputSha256": "c4fe19e07af1ca5a5205f20a3cf8fd1234267385c4e82ca269dfea24361ee70d"
+    }
+  }
+}
