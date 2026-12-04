@@ -48,4 +48,3 @@ html-detail-form-no-validate|入力エラーが残っていても下書きボタ
 html-detail-button-form-action|一つのフォームの送信先を確定ボタンとプレビューのボタンで変える｜押したsubmitごとに違うactionを使う
 html-detail-spellcheck|商品コードの入力欄にスペル間違いの赤線が出ないようにする｜自由記述を綴りチェックの対象にするか欄ごとに指定
 html-detail-translate-attribute|機械翻訳したページでも店のブランド表記を維持したい｜自動ページ翻訳で型式ラベルの固有文字を変えない指定
-html-detail-autocapitalize|スマホで識別子を入力して最初の英字が勝手に大文字になる｜氏名欄は単語頭を大文字にする入力補助
