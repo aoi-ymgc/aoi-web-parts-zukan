@@ -45,15 +45,19 @@
           },
           "returned": 439,
           "timing": {
-            "p50": 13.655,
-            "p95": 53.807,
-            "max": 59.054
+            "p50": 4.015,
+            "p95": 33.24,
+            "max": 39.731
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 2,
+          "below-top-five": 1
         },
         "typo": {
           "top1": {
@@ -95,9 +99,9 @@
           },
           "returned": 23,
           "timing": {
-            "p50": 5.621,
-            "p95": 40.537,
-            "max": 40.537
+            "p50": 2.247,
+            "p95": 3.042,
+            "max": 3.042
           }
         },
         "suggestion": {
@@ -117,9 +121,9 @@
             "percent": 100
           },
           "timing": {
-            "p50": 0.633,
-            "p95": 4.622,
-            "max": 4.622
+            "p50": 0.749,
+            "p95": 1.498,
+            "max": 1.498
           }
         },
         "unlistedEmpty": {
@@ -170,15 +174,19 @@
           },
           "returned": 454,
           "timing": {
-            "p50": 9.575,
-            "p95": 49.839,
-            "max": 54.012
+            "p50": 3.887,
+            "p95": 31.224,
+            "max": 39.591
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 2,
+          "below-top-five": 1
         },
         "typo": {
           "top1": {
@@ -220,9 +228,9 @@
           },
           "returned": 23,
           "timing": {
-            "p50": 5.933,
-            "p95": 7.235,
-            "max": 7.235
+            "p50": 1.615,
+            "p95": 3.932,
+            "max": 3.932
           }
         },
         "suggestion": {
@@ -242,9 +250,9 @@
             "percent": 100
           },
           "timing": {
-            "p50": 0.079,
-            "p95": 0.828,
-            "max": 0.828
+            "p50": 0.073,
+            "p95": 0.857,
+            "max": 0.857
           }
         },
         "unlistedEmpty": {
@@ -301,15 +309,21 @@
           },
           "returned": 6796,
           "timing": {
-            "p50": 2.671,
-            "p95": 35.333,
-            "max": 55.859
+            "p50": 2.433,
+            "p95": 8.229,
+            "max": 42.777
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 149,
+          "below-top-five": 43,
+          "below-output-threshold": 5,
+          "retrieval": 1
         },
         "typo": {
           "top1": {
@@ -351,9 +365,9 @@
           },
           "returned": 10,
           "timing": {
-            "p50": 1.863,
-            "p95": 3.043,
-            "max": 3.043
+            "p50": 2.044,
+            "p95": 3.515,
+            "max": 3.515
           }
         },
         "suggestion": {
@@ -373,9 +387,9 @@
             "percent": 100
           },
           "timing": {
-            "p50": 0.529,
-            "p95": 8.908,
-            "max": 8.908
+            "p50": 0.873,
+            "p95": 1.255,
+            "max": 1.255
           }
         },
         "unlistedEmpty": {
@@ -388,9 +402,9 @@
         "label": "aoi-web-parts-zukan",
         "natural": {
           "top1": {
-            "pass": 199,
+            "pass": 198,
             "all": 540,
-            "percent": 36.852
+            "percent": 36.667
           },
           "top3": {
             "pass": 312,
@@ -402,8 +416,8 @@
             "all": 540,
             "percent": 64.815
           },
-          "mrr": 0.486,
-          "nDcgAt5": 0.511,
+          "mrr": 0.485,
+          "nDcgAt5": 0.51,
           "retrieval": {
             "pass": 539,
             "all": 540,
@@ -420,21 +434,27 @@
             "percent": 84.1
           },
           "categoryMismatchTop5": {
-            "pass": 542,
+            "pass": 541,
             "all": 2239,
-            "percent": 24.207
+            "percent": 24.163
           },
-          "returned": 7098,
+          "returned": 7094,
           "timing": {
-            "p50": 2.73,
-            "p95": 35.465,
-            "max": 54.507
+            "p50": 2.452,
+            "p95": 6.381,
+            "max": 41.843
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 143,
+          "below-top-five": 41,
+          "below-output-threshold": 5,
+          "retrieval": 1
         },
         "typo": {
           "top1": {
@@ -476,9 +496,9 @@
           },
           "returned": 10,
           "timing": {
-            "p50": 7.491,
-            "p95": 10.868,
-            "max": 10.868
+            "p50": 1.699,
+            "p95": 4.2,
+            "max": 4.2
           }
         },
         "suggestion": {
@@ -498,9 +518,9 @@
             "percent": 100
           },
           "timing": {
-            "p50": 0.058,
-            "p95": 0.784,
-            "max": 0.784
+            "p50": 0.055,
+            "p95": 0.681,
+            "max": 0.681
           }
         },
         "unlistedEmpty": {
@@ -557,15 +577,21 @@
           },
           "returned": 15408,
           "timing": {
-            "p50": 2.416,
-            "p95": 14.128,
-            "max": 58.274
+            "p50": 1.965,
+            "p95": 4.273,
+            "max": 155.039
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 354,
+          "below-output-threshold": 21,
+          "below-top-five": 104,
+          "retrieval": 6
         },
         "typo": {
           "top1": {
@@ -607,9 +633,9 @@
           },
           "returned": 65,
           "timing": {
-            "p50": 1.338,
-            "p95": 2.546,
-            "max": 3.183
+            "p50": 1.474,
+            "p95": 3.45,
+            "max": 3.464
           }
         },
         "suggestion": {
@@ -629,9 +655,9 @@
             "percent": 95.833
           },
           "timing": {
-            "p50": 0.508,
-            "p95": 1.034,
-            "max": 1.539
+            "p50": 0.624,
+            "p95": 1.721,
+            "max": 2.618
           }
         },
         "unlistedEmpty": {
@@ -682,15 +708,21 @@
           },
           "returned": 15870,
           "timing": {
-            "p50": 2.615,
-            "p95": 8.834,
-            "max": 61.719
+            "p50": 2.342,
+            "p95": 5.836,
+            "max": 181.898
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 348,
+          "below-top-five": 104,
+          "below-output-threshold": 19,
+          "retrieval": 6
         },
         "typo": {
           "top1": {
@@ -732,9 +764,9 @@
           },
           "returned": 65,
           "timing": {
-            "p50": 1.296,
-            "p95": 2.015,
-            "max": 26.582
+            "p50": 1.271,
+            "p95": 3.632,
+            "max": 4.751
           }
         },
         "suggestion": {
@@ -755,8 +787,8 @@
           },
           "timing": {
             "p50": 0.044,
-            "p95": 0.681,
-            "max": 0.855
+            "p95": 0.739,
+            "max": 0.778
           }
         },
         "unlistedEmpty": {
@@ -813,15 +845,20 @@
           },
           "returned": 5702,
           "timing": {
-            "p50": 2.689,
-            "p95": 11.876,
-            "max": 52.669
+            "p50": 7.71,
+            "p95": 49.292,
+            "max": 113.37
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 79,
+          "below-top-five": 38,
+          "below-output-threshold": 6
         },
         "typo": {
           "top1": {
@@ -863,9 +900,9 @@
           },
           "returned": 16,
           "timing": {
-            "p50": 1.992,
-            "p95": 3.725,
-            "max": 3.725
+            "p50": 2.706,
+            "p95": 63.02,
+            "max": 63.02
           }
         },
         "suggestion": {
@@ -885,9 +922,9 @@
             "percent": 90
           },
           "timing": {
-            "p50": 0.508,
-            "p95": 1.229,
-            "max": 1.231
+            "p50": 0.91,
+            "p95": 50.343,
+            "max": 55.922
           }
         },
         "unlistedEmpty": {
@@ -938,15 +975,20 @@
           },
           "returned": 5936,
           "timing": {
-            "p50": 2.622,
-            "p95": 7.908,
-            "max": 39.846
+            "p50": 10.211,
+            "p95": 56.728,
+            "max": 312.837
           }
         },
         "official": {
           "pass": 3084,
           "all": 3084,
           "percent": 100
+        },
+        "failures": {
+          "rejected-during-scoring": 76,
+          "below-top-five": 42,
+          "below-output-threshold": 5
         },
         "typo": {
           "top1": {
@@ -988,9 +1030,9 @@
           },
           "returned": 16,
           "timing": {
-            "p50": 2.144,
-            "p95": 3.023,
-            "max": 3.023
+            "p50": 7.702,
+            "p95": 47.623,
+            "max": 47.623
           }
         },
         "suggestion": {
@@ -1010,9 +1052,9 @@
             "percent": 90
           },
           "timing": {
-            "p50": 0.05,
-            "p95": 0.898,
-            "max": 1.234
+            "p50": 0.059,
+            "p95": 7.252,
+            "max": 10.164
           }
         },
         "unlistedEmpty": {

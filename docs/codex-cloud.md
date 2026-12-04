@@ -102,4 +102,4 @@ Cloudから配信する場合は、`api.cloudflare.com` と検証対象のWorker
 
 ## V2.6の再開
 
-GitHubの `web-parts-zukan-v2.6` の現在の先端を使用します。比較用に `f78a10a` と `10e0a85` を別々のworktreeに展開します。ビルド成果物を検収するときは `dist` を別のパスにコピーし、その中の `server/wrangler.json` でローカルWorkerを起動します。検索・配信の判定と再開工程は[V2.6検収](v2.6-progress.md)に記録します。
+GitHubの `web-parts-zukan-v2.6` の現在の先端を使用します。比較用に `f78a10a`、`10e0a85`、第3サイクルの開始コミット `d6c1507` を別々のworktreeに展開します。ビルド成果物を検収するときは `dist` を別のパスにコピーし、その中の `server/wrangler.json` でローカルWorkerを起動します。 [最新の検索・配信判断と再開工程](v2.6-resume.md)

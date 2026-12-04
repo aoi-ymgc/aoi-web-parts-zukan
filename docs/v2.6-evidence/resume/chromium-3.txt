@@ -1,0 +1,23 @@
+
+Running 16 tests using 1 worker
+
+(node:118885) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/v25.spec.ts:4:1 › 文字から複数の目的を選び、320pxでもコード表示に移動できる (4.6s)
+  ✓   2 [chromium] › tests/e2e/v25.spec.ts:22:1 › 未掲載の明示的な技術名では無関係なカードを出さない (3.2s)
+  ✓   3 [chromium] › tests/e2e/v25.spec.ts:31:1 › 全項目の検証と一部の検証を区別する (3.8s)
+  ✓   4 [chromium] › tests/e2e/v26-practice.spec.ts:4:1 › スタイル選択からカード・ナビ・CTA・テーマを同期し、詳細も操作できる (4.8s)
+  ✓   5 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (3.2s)
+  ✓   6 [chromium] › tests/e2e/v26-practice.spec.ts:98:1 › 申し込みフォームのエラー・条件分岐・訂正・完了・再開 (4.0s)
+  ✓   7 [chromium] › tests/e2e/v26-practice.spec.ts:128:1 › スクロール連動ページはウィンドウの幅を変えても現在の章を同期する (2.6s)
+  ✓   8 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › style-selection-lp のコピーしたHTMLを外部通信なしで再現する (3.7s)
+  ✓   9 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › service-introduction-lp のコピーしたHTMLを外部通信なしで再現する (2.7s)
+  ✓  10 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › multi-step-application のコピーしたHTMLを外部通信なしで再現する (2.6s)
+  ✓  11 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › scroll-linked-page のコピーしたHTMLを外部通信なしで再現する (2.4s)
+  ✓  12 [chromium] › tests/e2e/v26-practice.spec.ts:182:1 › ホバー・フォーカス・背景色の動きをCSSで表現し、動きの軽減設定を守る (5.3s)
+  ✓  13 [chromium] › tests/e2e/v26-search.spec.ts:3:1 › ホバーの装飾とマウス進入を契機にする処理を区別する (4.2s)
+  ✓  14 [chromium] › tests/e2e/v26-search.spec.ts:14:1 › 組み合わせ検索で追加条件の分からない完成例を断定しない (3.1s)
+  ✓  15 [chromium] › tests/e2e/v26-search.spec.ts:31:1 › 曖昧な入力と矛盾した条件を区別し、掲載済みのAPIを案内する (2.7s)
+  ✓  16 [chromium] › tests/e2e/v26-search.spec.ts:49:1 › 検索Workerの読み込み前から途中入力の候補をキーで選べる (2.9s)
+
+  16 passed (58.1s)

@@ -1,0 +1,157 @@
+[
+  {
+    "version": "2.6",
+    "width": 320,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 819,
+    "appReadyMs": 1420,
+    "workerCreatedMs": 1318,
+    "firstSuggestionMs": 203,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 55.600000001490116,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 360,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 452,
+    "appReadyMs": 1735,
+    "workerCreatedMs": 1754,
+    "firstSuggestionMs": 216,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 95.80000000074506,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 390,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 976,
+    "appReadyMs": 1716,
+    "workerCreatedMs": 1786,
+    "firstSuggestionMs": 297,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 96.30000000074506,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 768,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 965,
+    "appReadyMs": 2696,
+    "workerCreatedMs": 3047,
+    "firstSuggestionMs": 386,
+    "external": [],
+    "errors": [],
+    "initialBytes": 352477,
+    "workerFetch": [],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 1024,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 1024,
+    "appReadyMs": 2131,
+    "workerCreatedMs": 2041,
+    "firstSuggestionMs": 601,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 515.8000000007451,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 1280,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 956,
+    "appReadyMs": 1746,
+    "workerCreatedMs": 1825,
+    "firstSuggestionMs": 305,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 97.20000000298023,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 1440,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 396,
+    "appReadyMs": 2205,
+    "workerCreatedMs": 2140,
+    "firstSuggestionMs": 199,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 24.699999999254942,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 1920,
+    "browser": "156.0.8078.79",
+    "throttle": 1,
+    "domReadyMs": 1059,
+    "appReadyMs": 1920,
+    "workerCreatedMs": 1964,
+    "firstSuggestionMs": 319,
+    "external": [],
+    "errors": [],
+    "initialBytes": 517113,
+    "workerFetch": [
+      {
+        "durationMs": 83.09999999776483,
+        "bytes": 164636
+      }
+    ],
+    "overflow": false
+  }
+]

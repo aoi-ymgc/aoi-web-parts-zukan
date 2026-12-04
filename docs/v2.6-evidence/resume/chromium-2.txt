@@ -1,0 +1,20 @@
+
+Running 13 tests using 1 worker
+
+(node:117945) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓   1 [chromium] › tests/e2e/v22.spec.ts:5:1 › コード断片は技術へ逆引きでき、仕様名は先頭に出る (3.8s)
+  ✓   2 [chromium] › tests/e2e/v22.spec.ts:19:1 › 複数の手がかりから構成技術を示し、詳細からレシピに戻れる (4.2s)
+  ✓   3 [chromium] › tests/e2e/v22.spec.ts:33:1 › 入力確認をキーボードで進め、訂正後も値を保持する (3.1s)
+  ✓   4 [chromium] › tests/e2e/v22.spec.ts:54:1 › 文字の候補は用途を分け、エラーなく選べる (3.3s)
+  ✓   5 [chromium] › tests/e2e/v22.spec.ts:68:1 › 画像の値比較とコピー用単独HTMLは同じ表示になる (3.0s)
+  ✓   6 [chromium] › tests/e2e/v22.spec.ts:82:1 › JavaScriptを使わない指定ではHTMLでの開閉が見つかる (3.8s)
+  ✓   7 [chromium] › tests/e2e/v22.spec.ts:99:1 › 写真の候補は異なる用途を案内して、選択した技術に到達する (3.6s)
+  ✓   8 [chromium] › tests/e2e/v22.spec.ts:112:1 › フォームのエラー一覧は該当の入力欄へフォーカスを移す (3.1s)
+  ✓   9 [chromium] › tests/e2e/v24.spec.ts:17:1 › 実務の困り事から各記事とコードにたどり着ける (20.9s)
+  ✓  10 [chromium] › tests/e2e/v24.spec.ts:41:1 › Web Workerで検索し、素早い入力変更から古い結果を出さない (3.5s)
+  ✓  11 [chromium] › tests/e2e/v24.spec.ts:57:1 › Workerを使えない時も同じ検索をブラウザ内で実行する (3.5s)
+  ✓  12 [chromium] › tests/e2e/v24.spec.ts:66:1 › 完成レシピと構成技術を分け、スクロール条件を案内する (3.0s)
+  ✓  13 [chromium] › tests/e2e/v24.spec.ts:80:1 › 実務用モーダルを狭い幅で開き、確定後に操作元へ戻れる (2.4s)
+
+  13 passed (1.1m)
