@@ -1,0 +1,235 @@
+{
+  "version": 3,
+  "catalogRevision": "d6c1507b59fb0136a4c2f976eac552bffdcab91e",
+  "method": "synthetic-manual-by-independent-agent",
+  "counts": {
+    "typo": 25
+  },
+  "cases": [
+    {
+      "id": "typo-001",
+      "query": "DOMContentLodaed",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-event-dom-ready"
+      ]
+    },
+    {
+      "id": "typo-002",
+      "query": "poinerenter",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-event-pointer-enter"
+      ]
+    },
+    {
+      "id": "typo-003",
+      "query": "transitonend",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-event-transition-end"
+      ]
+    },
+    {
+      "id": "typo-004",
+      "query": "scrollIntoVeiw()",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-scroll-into-view"
+      ]
+    },
+    {
+      "id": "typo-005",
+      "query": "cloesest()",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-element-closest"
+      ]
+    },
+    {
+      "id": "typo-006",
+      "query": "intersectonRatioを受け取る",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-platform-observer-entry"
+      ]
+    },
+    {
+      "id": "typo-007",
+      "query": "auto-fittで列が伸びる",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "css-grid-auto-fit-fill"
+      ]
+    },
+    {
+      "id": "typo-008",
+      "query": ":focus-witin",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "css-selector-focus-within"
+      ]
+    },
+    {
+      "id": "typo-009",
+      "query": "scroll-behaviour: smooth",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "css-platform-scroll-behavior"
+      ]
+    },
+    {
+      "id": "typo-010",
+      "query": "text-combine-upirght",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "css-value-text-combine-upright"
+      ]
+    },
+    {
+      "id": "typo-011",
+      "query": "aria-selcted",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "html-detail-aria-selected"
+      ]
+    },
+    {
+      "id": "typo-012",
+      "query": "aria-contorls",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "html-detail-aria-controls"
+      ]
+    },
+    {
+      "id": "typo-013",
+      "query": "enterkeyhitn",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "html-detail-enterkeyhint"
+      ]
+    },
+    {
+      "id": "typo-014",
+      "query": "script deffer",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "html-script-defer"
+      ]
+    },
+    {
+      "id": "typo-015",
+      "query": "Promise.allSetteled",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-promise-all-settled"
+      ]
+    },
+    {
+      "id": "typo-016",
+      "query": "Object.fromEntires",
+      "kind": "typo",
+      "group": "short-code",
+      "expectedSlugs": [
+        "js-object-from-entries"
+      ]
+    },
+    {
+      "id": "typo-017",
+      "query": "メガメュニュー",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "mega-menu"
+      ]
+    },
+    {
+      "id": "typo-018",
+      "query": "ドロアメニユー",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "drawer"
+      ]
+    },
+    {
+      "id": "typo-019",
+      "query": "ツールチプを出す",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "typo-020",
+      "query": "ぱんくずりすとと",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "typo-021",
+      "query": "スクロルスパイって何",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "js-practice-scrollspy"
+      ]
+    },
+    {
+      "id": "typo-022",
+      "query": "おーばーすくーる 伝播止める",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "css-overscroll-behavior"
+      ]
+    },
+    {
+      "id": "typo-023",
+      "query": "ふぉんとウェウト",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "css-font-weight"
+      ]
+    },
+    {
+      "id": "typo-024",
+      "query": "オプトグープ",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "html-optgroup"
+      ]
+    },
+    {
+      "id": "typo-025",
+      "query": "イベントが二重とうろくうされる",
+      "kind": "typo",
+      "group": "spoken-japanese",
+      "expectedSlugs": [
+        "fix-double-event"
+      ]
+    }
+  ]
+}
