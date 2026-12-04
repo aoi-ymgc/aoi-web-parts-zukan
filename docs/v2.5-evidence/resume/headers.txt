@@ -1,0 +1,6 @@
+HTTP/1.1 200
+Strict-Transport-Security: max-age=31536000
+Content-Security-Policy: default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'self'; worker-src 'self'; frame-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'
+Referrer-Policy: no-referrer
+X-Frame-Options: DENY
+X-Web-Parts-Version: 2.5

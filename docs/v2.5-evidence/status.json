@@ -1,0 +1,56 @@
+{
+  "branch": "web-parts-zukan-v2.5",
+  "baseline": "dd16be9",
+  "frozenCorpus": "dba84ff",
+  "evaluatedImplementation": "dedce6d",
+  "release": {
+    "state": "validation-only",
+    "naturalTop3Minimum": 85,
+    "naturalTop5Minimum": 95,
+    "officialTop1Minimum": 98,
+    "suggestionCandidateMinimum": 90,
+    "suggestionInputMinimum": 90,
+    "deploymentAttempted": false
+  },
+  "catalog": {
+    "listed": 1000,
+    "inventoried": 1000,
+    "individuallyAuthored": 1000,
+    "editorialRemaining": 0,
+    "uniqueRegisteredPhrases": 6923,
+    "phraseGoal": 30000,
+    "structuredRecords": 1000,
+    "articleContexts": 862,
+    "explicitFacetProfiles": 21,
+    "fullTechnicalAndRightsReview": "pending",
+    "addedPhrases": 2204,
+    "withFewerThan20ArticlePhrases": 995
+  },
+  "phases": {
+    "1": "baseline-retrieval-and-scoring-traced-label-review-partial",
+    "2": "all-1000-individually-edited-and-tested-phrase-volume-goal-unmet",
+    "3": "catalog-wide-structured-records-explicit-facets-partial",
+    "4": "six-methods-measured-and-selected-on-development-data",
+    "5": "full-dictionary-ranking-validated-legacy-unknown-regressions-fixed",
+    "6": "role-specific-combinations-and-explicit-unlisted-implemented-coverage-partial",
+    "7": "purpose-suggestions-implemented-small-synthetic-assessment",
+    "8": "new-550-case-corpus-frozen-before-results-same-author",
+    "9": "20-checkpoints-and-regression-evidence-persisted",
+    "10": "browser-design-scenarios-checked-article-and-rights-review-partial",
+    "11": "live-checkout-validation-evidence-in-resume-directory",
+    "12": "natural-language-gates-and-release-preconditions-unmet"
+  },
+  "resume": {
+    "coverageFile": "resume/coverage.json",
+    "fullInstructions": "../v2.5-progress.md",
+    "firstFollowupSlug": "mega-menu",
+    "firstFollowup": "Review articles with only five distinct article-specific phrases and missing semantic constraints. Expand phrases with genuinely different objectives and verify rights.",
+    "developmentCorpus": "tests/search/v22-independent",
+    "regressionCorpora": [
+      "tests/search/v23-final.txt",
+      "tests/search/v24-final.txt",
+      "tests/search/v25-final.txt"
+    ],
+    "ifAdjustingFromV25Final": "Transfer v25-expanded-final.txt to regression and freeze new inputs before scoring the next release candidate."
+  }
+}

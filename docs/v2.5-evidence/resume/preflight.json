@@ -1,0 +1,19 @@
+{
+  "digest": "be94f056afdf6a6277d8b99d433d5b6d4c473d3c035c7ec27d91474f276568f7",
+  "sourceCount": 550,
+  "accepted": 550,
+  "overlaps": [],
+  "categoryCounts": {
+    "HTML": 100,
+    "CSS": 125,
+    "JavaScript": 125,
+    "UI・Webパーツ": 100,
+    "実務向けレシピ": 25,
+    "エラー・トラブル解決": 25,
+    "複合条件": 8,
+    "誤入力": 10,
+    "サジェスト": 20,
+    "未掲載": 8,
+    "対象外": 4
+  }
+}

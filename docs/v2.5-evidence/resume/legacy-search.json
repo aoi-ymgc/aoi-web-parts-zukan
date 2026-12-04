@@ -1,0 +1,98 @@
+{
+  "totals": {
+    "cases": 7827,
+    "independentlyWordedNatural": 22,
+    "overlapsExcluded": [
+      "背景を暗くして真ん中に出す"
+    ]
+  },
+  "namesTop1": {
+    "pass": 2956,
+    "fail": 0,
+    "percent": 100
+  },
+  "developmentNaturalTop5": {
+    "pass": 70,
+    "fail": 0,
+    "percent": 100
+  },
+  "priorReleaseNaturalTop3": {
+    "pass": 43,
+    "fail": 0,
+    "percent": 100
+  },
+  "priorReleaseNaturalTop5": {
+    "pass": 43,
+    "fail": 0,
+    "percent": 100
+  },
+  "v21DevelopmentTop5": {
+    "pass": 43,
+    "fail": 0,
+    "percent": 100
+  },
+  "firstV21HoldoutTop5": {
+    "pass": 30,
+    "fail": 0,
+    "percent": 100
+  },
+  "expansionNaturalTop3": {
+    "pass": 22,
+    "fail": 0,
+    "percent": 100
+  },
+  "expansionNaturalTop5": {
+    "pass": 22,
+    "fail": 0,
+    "percent": 100
+  },
+  "typosTop5": {
+    "pass": 19,
+    "fail": 0,
+    "percent": 100
+  },
+  "suggestionHasUsefulTop5": {
+    "pass": 14,
+    "fail": 1,
+    "percent": 93.33
+  },
+  "individualSuggestionsJudgedUseful": {
+    "useful": 30,
+    "all": 43
+  },
+  "emptyForUnknown": {
+    "pass": 13,
+    "fail": 0,
+    "percent": 100
+  },
+  "registeredPhraseReachability": {
+    "pass": 4616,
+    "fail": 0,
+    "percent": 100
+  },
+  "failures": {
+    "names": [],
+    "natural": [],
+    "expansionNatural": [],
+    "typos": [],
+    "suggestions": [
+      {
+        "query": "フォームが",
+        "expected": [
+          "fix-submit"
+        ],
+        "got": [
+          "html-label",
+          "recipe-contact-validation",
+          "html-inputmode",
+          "html-autocomplete",
+          "html-readonly"
+        ],
+        "pass": false,
+        "useful": 0
+      }
+    ],
+    "unknown": [],
+    "dictionary": []
+  }
+}
