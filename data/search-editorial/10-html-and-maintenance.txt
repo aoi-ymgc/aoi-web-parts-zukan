@@ -5,7 +5,7 @@ html-detail-page-noopener|開いた別タブから元のウィンドウに参照
 html-detail-referrerpolicy|リンク先に元ページのアドレスをまるごと知らせたくない｜一部の画像や外部リンクで参照元の送信を減らす
 html-detail-popover-native|JavaScriptを書かずボタンの隣に補足欄を開き外を押して閉じる｜標準のHTML属性で小さい説明パネルを表示する
 html-detail-details-name-group|同じFAQで次の回答を開いたら前の回答が自動で閉じる｜スクリプトなしで複数の詳細のうち一個だけ開いておく
-html-detail-disclosure-initial|よく使う一つの説明だけ読み込み時点から展开しておく｜detailsの初期状態を閉じずに見せたい
+html-detail-disclosure-initial|よく使う一つの説明だけ読み込み時点から展開しておく｜detailsの初期状態を閉じずに見せたい
 html-detail-aria-controls|押しボタンがどのパネルを切り替えるか支援機器へ結び付ける｜対象のidを操作する側の属性に記す
 html-detail-aria-selected|見た目で強調した選択中のタブを音声でも伝える｜タブ一覧の選択状態をARIAで付け替える
 html-detail-aria-sort|現在の料金表は安い順か高い順か読み上げで知らせる｜列見出しにソート方向を持たせる属性
