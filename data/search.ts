@@ -39,7 +39,10 @@ export const compileSearchCue = (pattern: string) =>
 const ignore = new Set(["する", "したい", "とき", "もの", "やつ", "なる", "こと", "できる", "ほしい", "したら", "使う", "たい", "ある", "よう", "ない", "える", "どの", "この", "その", "ため"]);
 const meaningfulCharacters = new Set("幅色親子行列値枠欄縦横丸秒数字画像");
 const segmenter = typeof Intl.Segmenter === "function" ? new Intl.Segmenter("ja", { granularity: "word" }) : undefined;
-const dictionary = Object.entries(intentGroups).map(([id, words]) => [id, words.map(normalize)] as const);
+const dictionary = Object.entries(intentGroups).map(([id, words]) => [id, words.map((word) => {
+  const key = normalize(word);
+  return { key, english: /^[a-z]+$/.test(key) };
+})] as const);
 
 function grams(value: string) {
   const result = new Set<string>();
@@ -51,10 +54,11 @@ function grams(value: string) {
 }
 
 function signals(text: string) {
-  return dictionary.filter(([id, words]) => words.some((word) => {
-    if (id === "show" && word === "表示") return /(?<!非)表示/.test(text);
-    if (/^[a-z]+$/.test(word)) return text.split(/[^a-z]+/).includes(word);
-    return text.includes(word);
+  const englishWords = new Set(text.split(/[^a-z]+/));
+  return dictionary.filter(([id, words]) => words.some(({ key, english }) => {
+    if (id === "show" && key === "表示") return /(?<!非)表示/.test(text);
+    if (english) return englishWords.has(key);
+    return text.includes(key);
   })).map(([id]) => id);
 }
 
