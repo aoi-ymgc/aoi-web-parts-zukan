@@ -1,0 +1,8 @@
+Running 2 tests using 1 worker
+
+(node:64101) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/catalog.spec.ts:16:1 › 既存と新規すべての個別URLを表示できる (2.8m)
+  ✓  2 [chromium] › tests/e2e/v2.spec.ts:85:1 › 新規サンプルの読み込みとJavaScriptの出力を照合 (1.8m)
+
+  2 passed (4.7m)
