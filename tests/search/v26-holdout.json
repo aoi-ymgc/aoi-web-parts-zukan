@@ -1,0 +1,6439 @@
+{
+  "version": 1,
+  "catalogRevision": "f78a10ace239611b411ec23d4943cc998d73a71f",
+  "method": "synthetic-manual-by-independent-agent",
+  "counts": {
+    "natural": 518,
+    "typo": 20,
+    "absent": 28,
+    "suggest": 24,
+    "composite": 12
+  },
+  "cases": [
+    {
+      "id": "natural-001",
+      "query": "共通ヘッダーやフッターから区別して、そのURLで一番大事な本文をマークしたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-main"
+      ]
+    },
+    {
+      "id": "natural-002",
+      "query": "一覧の中でも一本だけ抜き出して配信できるブログの本文を固まりとして扱いたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-article"
+      ]
+    },
+    {
+      "id": "natural-003",
+      "query": "同じページ内の料金・使い方・注意事項をそれぞれ見出し付きのまとまりに区切る",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-section"
+      ]
+    },
+    {
+      "id": "natural-004",
+      "query": "ヘッダーから各ページへ行くリンクの固まりを、読み上げでもメニューとわかるように囲みたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-nav"
+      ]
+    },
+    {
+      "id": "natural-005",
+      "query": "文字サイズより先に読み上げの見出し一覧で章と節の順序がわかるようにしたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-heading-elements",
+        "term-heading-navigation"
+      ]
+    },
+    {
+      "id": "natural-006",
+      "query": "作業を守る順番で一から番号付きに並べ、途中に項目を足しても番号を振り直したくない",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-ol"
+      ]
+    },
+    {
+      "id": "natural-007",
+      "query": "用語とその意味、プラン名と料金みたいな名前と説明を対にして並べたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-dl"
+      ]
+    },
+    {
+      "id": "natural-008",
+      "query": "図と下の「図1 ○○」を一緒のマークアップにして、本文と分けて扱いたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-figure"
+      ]
+    },
+    {
+      "id": "natural-009",
+      "query": "本筋から少し離れた関連記事へのリンクや補足を本文の横に置きたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aside"
+      ]
+    },
+    {
+      "id": "natural-010",
+      "query": "別の資料から数文続けて引く範囲を本文から構造的にも区別して、出典情報を添えたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-blockquote"
+      ]
+    },
+    {
+      "id": "natural-011",
+      "query": "人の発言を文章の一部分に入れて、前後に引用の符号を付けるマークアップ",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-q"
+      ]
+    },
+    {
+      "id": "natural-012",
+      "query": "広告の条件にある細かい免責文を見た目だけでなく小さな注記として付けたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-small"
+      ]
+    },
+    {
+      "id": "natural-013",
+      "query": "商品型番の長い英数字で、この位置なら改行してよいという候補を埋め込む",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-wbr"
+      ]
+    },
+    {
+      "id": "natural-014",
+      "query": "外国人向けページで地名の漢字の少し上に読み方を出したい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-ruby",
+        "html-detail-ruby-pronunciation"
+      ]
+    },
+    {
+      "id": "natural-015",
+      "query": "検索結果では、一致した箇所だけ黄色のマーカーを引いたように示す",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-mark"
+      ]
+    },
+    {
+      "id": "natural-016",
+      "query": "辞典の本文で、新しい言葉を初めて定義している箇所を区別したい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-dfn"
+      ]
+    },
+    {
+      "id": "natural-017",
+      "query": "向きが自動で切り替わる文章の一部分を、指定した左右の向きに強制して表示する",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-bdo"
+      ]
+    },
+    {
+      "id": "natural-018",
+      "query": "名前欄にアラビア語の名前が入っても、その前後の日本語まで並び順が変わらないようにする",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-bdi"
+      ]
+    },
+    {
+      "id": "natural-019",
+      "query": "規約の訂正で追加した文を削除の印と異なる意味の印で示したい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-inserted-text"
+      ]
+    },
+    {
+      "id": "natural-020",
+      "query": "説明文の中の「Ctrl と S」を利用者が押すキーとして区別したい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-kbd"
+      ]
+    },
+    {
+      "id": "natural-021",
+      "query": "コマンドを実行して返されたメッセージを、人が打つ部分と意味が違う情報として書きたい",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-samp"
+      ]
+    },
+    {
+      "id": "natural-022",
+      "query": "開催日を「今週の土曜」と見せながら、機械向けには実際の年月日を持たせる",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-time"
+      ]
+    },
+    {
+      "id": "natural-023",
+      "query": "表示は商品名だけにしつつ、読み取るプログラムには対応する商品番号も渡す",
+      "kind": "natural",
+      "group": "structure-and-text",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-data-element"
+      ]
+    },
+    {
+      "id": "natural-024",
+      "query": "お店の写真を文章の中へ差し込み、写真が出ない環境には何が写っているか伝えたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-img"
+      ]
+    },
+    {
+      "id": "natural-025",
+      "query": "同じ見出し画像でも縦長のスマホ用には人物だけの切り抜き画像を用意して出し分けたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-picture",
+        "term-art-direction-picture"
+      ]
+    },
+    {
+      "id": "natural-026",
+      "query": "同じ構図の写真を低解像度と高解像度で用意し、画面に合う方だけダウンロードさせたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-img-srcset",
+        "term-image-density-srcset"
+      ]
+    },
+    {
+      "id": "natural-027",
+      "query": "写真の読み込みが遅くても、その下の購入ボタンが後からずれないように先に縦横を伝える",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-image-intrinsic-size"
+      ]
+    },
+    {
+      "id": "natural-028",
+      "query": "記事の一番下にある何枚もの写真を、初回表示の時点では取りに行かず近づいたら取得したい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-img-loading"
+      ]
+    },
+    {
+      "id": "natural-029",
+      "query": "画面を開いて真っ先に見える一枚の写真を、他の画像より優先して取りにいきたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-fetchpriority-image"
+      ]
+    },
+    {
+      "id": "natural-030",
+      "query": "動画に日本語字幕のファイルを添えて、利用者が表示を選べるようにする",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-video-tracks"
+      ]
+    },
+    {
+      "id": "natural-031",
+      "query": "製品紹介の動画を再生する前に、中身の一場面を静止画として出しておきたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-video-poster"
+      ]
+    },
+    {
+      "id": "natural-032",
+      "query": "記事の途中でインタビューの音声を再生・一時停止できるものを標準のタグで置きたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-audio-element"
+      ]
+    },
+    {
+      "id": "natural-033",
+      "query": "記事に地図を埋め込む際、読み上げで何の埋め込みか区別できる短い名前を付けたい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-iframe-title"
+      ]
+    },
+    {
+      "id": "natural-034",
+      "query": "スクリプトが切られている人にだけ、通常と違う案内リンクをHTMLで出したい",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-noscript"
+      ]
+    },
+    {
+      "id": "natural-035",
+      "query": "あとで何枚も作る検索結果のHTMLのひな形を、まだ画面に出さずHTML内に置いておく",
+      "kind": "natural",
+      "group": "media-and-embedding",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-template-element"
+      ]
+    },
+    {
+      "id": "natural-036",
+      "query": "文字で書いた「連絡先」を押しても隣の入力欄にカーソルが入るようひも付けたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-label"
+      ]
+    },
+    {
+      "id": "natural-037",
+      "query": "連絡先欄と支払い欄を別のグループにし、項目のひとまとまりに名前を付ける",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-fieldset"
+      ]
+    },
+    {
+      "id": "natural-038",
+      "query": "発行済み番号は編集できないが、選択してコピーできてフォームにも含めたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-readonly"
+      ]
+    },
+    {
+      "id": "natural-039",
+      "query": "申し込みを閉め切ったら住所欄だけを一つずつ設定せず、まるごと操作不能にする",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-fieldset-disabled"
+      ]
+    },
+    {
+      "id": "natural-040",
+      "query": "見た目の都合でフォームの外に置いた送信ボタンを、内側の入力一式に結び付けたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-form-attribute"
+      ]
+    },
+    {
+      "id": "natural-041",
+      "query": "利用者が前回入力した住所をブラウザーに正しく提案してもらうため、欄ごとの目的を知らせる",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-autocomplete"
+      ]
+    },
+    {
+      "id": "natural-042",
+      "query": "会員番号は先頭の0を残して文字扱いしたいが、スマホでは数字を打ちやすくしたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-inputmode"
+      ]
+    },
+    {
+      "id": "natural-043",
+      "query": "添付のファイルを選ぶ画面で、PDF以外は候補として出にくくしたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-input-accept"
+      ]
+    },
+    {
+      "id": "natural-044",
+      "query": "ファイル選択の一回の操作で、添付する写真を三枚まとめて選べるようにしたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-input-multiple"
+      ]
+    },
+    {
+      "id": "natural-045",
+      "query": "備考欄で百文字を超えた分は打てないよう、スクリプトなしで止めたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-maxlength"
+      ]
+    },
+    {
+      "id": "natural-046",
+      "query": "合言葉が短すぎると送信できないように、文字数の下限をHTMLで付けたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-minlength-attribute"
+      ]
+    },
+    {
+      "id": "natural-047",
+      "query": "郵便番号欄に「数字三桁、ハイフン、数字四桁」だけを通す書式の条件をHTMLに入れたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-pattern-attribute"
+      ]
+    },
+    {
+      "id": "natural-048",
+      "query": "人数の欄の許容範囲を、HTML標準機能で1人から12人に限定したい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-min-max-input"
+      ]
+    },
+    {
+      "id": "natural-049",
+      "query": "点数を0.5刻みで選ばせて、0.3のような半端な値は送信できないようにしたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-step-attribute"
+      ]
+    },
+    {
+      "id": "natural-050",
+      "query": "スマホの文字入力キーボードの決定キーに「検索」や「次へ」を表示させたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-enterkeyhint"
+      ]
+    },
+    {
+      "id": "natural-051",
+      "query": "名前欄のスマホ入力で最初の文字だけ勝手に大文字になるのを切りたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-autocapitalize"
+      ]
+    },
+    {
+      "id": "natural-052",
+      "query": "自動翻訳を使っても、製品ブランド名だけは日本語表記を保ちたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-translate-attribute"
+      ]
+    },
+    {
+      "id": "natural-053",
+      "query": "英字の製品コード欄いっぱいにスペルチェックの赤い波線が出るので欄単位で止めたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-spellcheck"
+      ]
+    },
+    {
+      "id": "natural-054",
+      "query": "同じ入力欄で「下書き」と「公開」の二つの送信ボタンだけ別々のURLへ送る",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-button-form-action"
+      ]
+    },
+    {
+      "id": "natural-055",
+      "query": "普通の問い合わせと同じように送ったら添付の中身が届かない。フォームの送信形式を知りたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-multipart-form"
+      ]
+    },
+    {
+      "id": "natural-056",
+      "query": "人数を変えると出る合計金額を、入力結果として関係する欄と結び付けたい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-output"
+      ]
+    },
+    {
+      "id": "natural-057",
+      "query": "電池の残量のように、すでに測れた値が範囲内のどこか示すためのHTML要素を使う",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-meter"
+      ]
+    },
+    {
+      "id": "natural-058",
+      "query": "処理の進み具合をHTML標準の棒で出し、完了量が決まっていない間も示したい",
+      "kind": "natural",
+      "group": "forms-and-attributes",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-progress"
+      ]
+    },
+    {
+      "id": "natural-059",
+      "query": "タブのいま選ばれた項目を、背景の色以外に読み上げでも選択中だと知れるようにしたい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-aria-selected"
+      ]
+    },
+    {
+      "id": "natural-060",
+      "query": "入力中だけ太字がオンになる編集ボタンが押し込まれた状態だと音声でも伝える",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-pressed"
+      ]
+    },
+    {
+      "id": "natural-061",
+      "query": "サイトメニュー内では今いるページの一件だけ、読み上げに「現在」と伝わるようにする",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-current"
+      ]
+    },
+    {
+      "id": "natural-062",
+      "query": "メニューのボタンはそのままで、紐づく一覧が開いているか閉じているかを支援技術へ通知する",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-expanded"
+      ]
+    },
+    {
+      "id": "natural-063",
+      "query": "ネットで検索した件数が後から変わったとき、焦点を奪わず音声で件数を伝えたい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-live",
+        "term-status-message"
+      ]
+    },
+    {
+      "id": "natural-064",
+      "query": "入力欄の名前は変えずに、下に置く「半角で入力」の補足文も続けて読んでほしい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-describedby"
+      ]
+    },
+    {
+      "id": "natural-065",
+      "query": "メール欄に変な形式を入れた時、赤い枠だけでなくエラー中と支援技術へ知らせる",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-aria-invalid"
+      ]
+    },
+    {
+      "id": "natural-066",
+      "query": "開いた案内の裏にある画面を一時的にクリックもTab移動もできないようにまとめて止めたい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-inert",
+        "js-platform-element-inert"
+      ]
+    },
+    {
+      "id": "natural-067",
+      "query": "表を金額で並べ替えた後に、どの列の昇順かを見出しで音声案内したい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-aria-sort"
+      ]
+    },
+    {
+      "id": "natural-068",
+      "query": "スライダーの内部の値が1でも音声では「小」、2なら「標準」と読み上げてほしい",
+      "kind": "natural",
+      "group": "accessibility-semantics",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-aria-valuetext"
+      ]
+    },
+    {
+      "id": "natural-069",
+      "query": "資料リンクを別のタブで開き、開かれたページから元の画面を操作されない設定も知りたい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-link-target-blank",
+        "html-detail-page-noopener"
+      ]
+    },
+    {
+      "id": "natural-070",
+      "query": "リンク先PDFをブラウザーに表示せず、押した時にファイルとして保存させたい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-link-download"
+      ]
+    },
+    {
+      "id": "natural-071",
+      "query": "日本語ページと英語ページが別URLのとき、言語違いで同じ内容と検索エンジンに教えたい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-link-alternate-language"
+      ]
+    },
+    {
+      "id": "natural-072",
+      "query": "リンクをたどる人が元ページの細かいURLを相手に送らないようしたい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-detail-referrerpolicy"
+      ]
+    },
+    {
+      "id": "natural-073",
+      "query": "絞り込みの付いたURLをいくつ開いても、検索結果では同じ代表のURLを使ってほしい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-canonical"
+      ]
+    },
+    {
+      "id": "natural-074",
+      "query": "検索結果一覧に出る紹介文の候補を、本文とは別にHTMLへ設定したい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-meta-description"
+      ]
+    },
+    {
+      "id": "natural-075",
+      "query": " URLへアクセスはできるが、公開準備中は検索結果へなるべく載せない指定",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-meta-robots"
+      ]
+    },
+    {
+      "id": "natural-076",
+      "query": "日本語ページがサーバー次第で文字化けしないよう文書の文字コードを先頭で伝える",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-charset"
+      ]
+    },
+    {
+      "id": "natural-077",
+      "query": "外部スクリプトを裏で取得しつつ、順序を保ってHTMLの読み取り後に実行したい",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-script-defer"
+      ]
+    },
+    {
+      "id": "natural-078",
+      "query": "他のスクリプトと関係ない処理を、文書がまだできていなくてもファイルが来次第実行する",
+      "kind": "natural",
+      "group": "metadata-and-loading",
+      "category": "HTML",
+      "expectedSlugs": [
+        "html-script-async"
+      ]
+    },
+    {
+      "id": "natural-079",
+      "query": "幅200ピクセルのまま内側の余白と枠線を足し、その分は中身を狭くしてほしい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-border-box"
+      ]
+    },
+    {
+      "id": "natural-080",
+      "query": "並んだボタン同士の間だけ一定の隙間が必要。外側の最初と最後には同じ余白を付けたくない",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-gap"
+      ]
+    },
+    {
+      "id": "natural-081",
+      "query": "見出しの枠は動かさず、中の文字と枠線との距離をもう少し空けたい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-padding"
+      ]
+    },
+    {
+      "id": "natural-082",
+      "query": "背景色が付いたセクションの外側に、次のセクションとの隙間を入れたい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-margin"
+      ]
+    },
+    {
+      "id": "natural-083",
+      "query": "最大横幅が決まった箱を、画面が広いとき左右同じ外余白で真ん中に置く",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-margin-inline-auto",
+        "css-center"
+      ]
+    },
+    {
+      "id": "natural-084",
+      "query": "注意ラベルの背景幅を文章量だけ伸ばしつつ、本体の横幅以上には広げたくない",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-fit-content"
+      ]
+    },
+    {
+      "id": "natural-085",
+      "query": "単語を折れる箇所で全部折ったとき、そこから先は詰められない最小の幅が欲しい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-min-content"
+      ]
+    },
+    {
+      "id": "natural-086",
+      "query": "名前の長いボタンでも内側の文字を一度も改行しない自然な幅で置く",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-max-content"
+      ]
+    },
+    {
+      "id": "natural-087",
+      "query": "横書きでも縦書きでも、行の書き始め側だけ内側の余白を揃えたい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-logical-padding"
+      ]
+    },
+    {
+      "id": "natural-088",
+      "query": "画面が広いほど見出しを少しずつ大きくし、16より小さくも32より大きくもしない",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-clamp"
+      ]
+    },
+    {
+      "id": "natural-089",
+      "query": "親の幅いっぱいから左右にある決まった幅の操作領域を差し引いて本文の幅にしたい",
+      "kind": "natural",
+      "group": "box-sizing-and-spacing",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-calc"
+      ]
+    },
+    {
+      "id": "natural-090",
+      "query": "ロゴ、検索欄、設定ボタンをHTMLの順に一列で置きたい。floatなしでやる",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-row",
+        "css-display"
+      ]
+    },
+    {
+      "id": "natural-091",
+      "query": "高さがある枠の中で、文字とアイコンの組を上下左右の中央に据えたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-center",
+        "css-center"
+      ]
+    },
+    {
+      "id": "natural-092",
+      "query": "ボタンが入りきらないとき、同じ列をはみ出さず余ったボタンだけ次の段へ行ってほしい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-wrap"
+      ]
+    },
+    {
+      "id": "natural-093",
+      "query": "検索欄に、ロゴとボタンが使ったあとの横一列の余り幅を全部渡したい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-grow"
+      ]
+    },
+    {
+      "id": "natural-094",
+      "query": "メニューの並びが狭い時も、ロゴだけはつぶれずその幅を守るようにしたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-shrink"
+      ]
+    },
+    {
+      "id": "natural-095",
+      "query": "横並びの幅の配分が決まる前の基準として、各項目に最初は端数のない幅を与えたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-flex-basis"
+      ]
+    },
+    {
+      "id": "natural-096",
+      "query": "横一列の画像、本文、ボタンを高さが違っても上端で揃えたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-align-items"
+      ]
+    },
+    {
+      "id": "natural-097",
+      "query": "横並びの全員は上に寄せるが、右端の一個だけ列の下に寄せたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-align-self"
+      ]
+    },
+    {
+      "id": "natural-098",
+      "query": "折り返した複数段を高さのある一つの枠の中で、上の方へひとかたまりとして寄せたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-align-content"
+      ]
+    },
+    {
+      "id": "natural-099",
+      "query": "左右いっぱいを使って横並びの項目の間だけに余った幅を等分したい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-justify-content"
+      ]
+    },
+    {
+      "id": "natural-100",
+      "query": "ヘッダー・記事・補足・下部を、コードで名前を付けて地図を描くように配置したい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-template-areas"
+      ]
+    },
+    {
+      "id": "natural-101",
+      "query": "カードの中で一番大きいものだけ横に二枠ぶんを使って目を引かせたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-column"
+      ]
+    },
+    {
+      "id": "natural-102",
+      "query": "各列は最低16remを守り、空きがあればさらに伸ばせる一覧を作りたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-minmax"
+      ]
+    },
+    {
+      "id": "natural-103",
+      "query": "列数を書き分けず、写真カードがその幅に入る個数に合わせて自動で並べたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-auto-fit-fill"
+      ]
+    },
+    {
+      "id": "natural-104",
+      "query": "説明の長さが違う隣のカード同士でも、見出し・本文・購入ボタンの行を親のグリッド上で揃えたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-subgrid"
+      ]
+    },
+    {
+      "id": "natural-105",
+      "query": "大きさが違う画像を升目に入れた時の途中の空白を、後ろの小さな画像で埋めたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-flow-dense"
+      ]
+    },
+    {
+      "id": "natural-106",
+      "query": "固定幅の脇の欄を取った後の残りを、本文対補足で二対一に分ける",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-grid-fr"
+      ]
+    },
+    {
+      "id": "natural-107",
+      "query": "画面が広くても狭いサイドバー内ならカードを縦にし、同じカードが広い本欄にある時だけ左右配置にする",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-container",
+        "css-value-cqi-unit"
+      ]
+    },
+    {
+      "id": "natural-108",
+      "query": "部品が入れ子にある時、いちばん近い箱ではなく名前を付けた外側の箱の幅で装いを変えたい",
+      "kind": "natural",
+      "group": "flex-grid-and-container",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-container-name"
+      ]
+    },
+    {
+      "id": "natural-109",
+      "query": "縦長と横長が混ざる写真を、縦横比を壊さず同じ四角の枠に切って入れる",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-object-fit",
+        "css-object-fit-values"
+      ]
+    },
+    {
+      "id": "natural-110",
+      "query": "人物写真をカードで上下に切ると顔が欠けるので、画像が枠のどこに揃うか上へずらしたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-object-position"
+      ]
+    },
+    {
+      "id": "natural-111",
+      "query": "YouTubeの枠を親の幅に合わせながらいつでも横16対縦9の形に保つ",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-aspect-ratio"
+      ]
+    },
+    {
+      "id": "natural-112",
+      "query": "背景のイラストで、枠の隅まで敷き詰めるか全体を収めるかを選びたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-background-size"
+      ]
+    },
+    {
+      "id": "natural-113",
+      "query": "飾りの背景画像が端から何枚も並んでしまうので一枚だけにしたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-background-repeat"
+      ]
+    },
+    {
+      "id": "natural-114",
+      "query": "見出しの文字の形の内側からだけ背景の色や画像が見える処理を知りたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-background-clip"
+      ]
+    },
+    {
+      "id": "natural-115",
+      "query": "写真の下端だけ透明へ溶けるように、画像の見える濃さを指定したい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-mask-image"
+      ]
+    },
+    {
+      "id": "natural-116",
+      "query": "アイコンの線とボタンの枠をラベルと同じ色にし、文字色を変えたらまとめて追従させたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-currentcolor"
+      ]
+    },
+    {
+      "id": "natural-117",
+      "query": "何ページでも使うブランド色を一か所に定義して、参照している装飾をまとめて変える",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-variables"
+      ]
+    },
+    {
+      "id": "natural-118",
+      "query": "決めたブランド色に白を混ぜる割合を指定して薄い背景を作る",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-color-mix"
+      ]
+    },
+    {
+      "id": "natural-119",
+      "query": "明るいテーマ用と暗いテーマ用の色を一つのCSS関数に渡し、色のモードで選んでほしい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-light-dark"
+      ]
+    },
+    {
+      "id": "natural-120",
+      "query": "明るさをできるだけ保ったまま、ブランドの色から鮮やかさの異なる何色かを作りたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-oklch"
+      ]
+    },
+    {
+      "id": "natural-121",
+      "query": "配信している書体の読み込み中も文章を隠さず、間に合えば後から指定書体へ変えたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-font-display"
+      ]
+    },
+    {
+      "id": "natural-122",
+      "query": "本文と見出しの文字の太さを段階で変え、どの値が普通でどれが太字か知りたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-font-weight"
+      ]
+    },
+    {
+      "id": "natural-123",
+      "query": "日本語の長い説明を行単位で読みやすくするため、字の大きさに比例した行送りを指定する",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-line-height"
+      ]
+    },
+    {
+      "id": "natural-124",
+      "query": "ローマ字のロゴっぽい見出しで、文字と隣の文字との間に少し空きを足したい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-letter-spacing"
+      ]
+    },
+    {
+      "id": "natural-125",
+      "query": "本文のリンクで、下線が文字の底に近すぎるので距離だけ離したい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-text-underline-offset"
+      ]
+    },
+    {
+      "id": "natural-126",
+      "query": "英語のgやpに下線がかぶらないよう、交差するところだけ線に空きを作りたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-text-decoration-skip-ink"
+      ]
+    },
+    {
+      "id": "natural-127",
+      "query": "毎秒変わるカウンターの数字が1になっても表示全体が左右にがたつかないようにする",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-tabular-nums"
+      ]
+    },
+    {
+      "id": "natural-128",
+      "query": "短い見出しを二行にしたとき二行目が一語だけにならないよう行の長さを揃える",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-text-wrap-balance"
+      ]
+    },
+    {
+      "id": "natural-129",
+      "query": "数行ある紹介文の最後の行に単語一個だけが残る改行をなるべく避けたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-text-wrap-pretty"
+      ]
+    },
+    {
+      "id": "natural-130",
+      "query": "日本語の閉じかっこが次の行の先頭に出るような改行をきびしめに制御したい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-line-break"
+      ]
+    },
+    {
+      "id": "natural-131",
+      "query": "一覧のタイトルが一行に入りきらない場合は行を増やさず末尾を点三つで終えたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-ellipsis"
+      ]
+    },
+    {
+      "id": "natural-132",
+      "query": "記事の概要が長い場合、各カードで二行まで見せてそこから先を省きたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-line-clamp"
+      ]
+    },
+    {
+      "id": "natural-133",
+      "query": "長いURLの途中に空白がなく、画面から右へ飛び出すので箱の端で適宜折りたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-overflow-wrap",
+        "fix-long-grid-text"
+      ]
+    },
+    {
+      "id": "natural-134",
+      "query": "入力された空白と改行はそのとおり表示しつつ、幅に達したら文章を追加で折り返したい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-white-space"
+      ]
+    },
+    {
+      "id": "natural-135",
+      "query": "縦書き本文中の「12」だけ、一文字ぶんのところに横向きで二桁を仲良く入れたい",
+      "kind": "natural",
+      "group": "images-color-and-type",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-text-combine-upright"
+      ]
+    },
+    {
+      "id": "natural-136",
+      "query": "検索欄の文字を書く場所に焦点が入った時、その外側を包む枠ごと強調する",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-focus-within"
+      ]
+    },
+    {
+      "id": "natural-137",
+      "query": "キーボードで進んだ時はくっきり枠を出し、普段のマウスクリックで同じ枠は出なくてよい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-focus-visible"
+      ]
+    },
+    {
+      "id": "natural-138",
+      "query": "カーソルがカードの上にある間だけ文字色と枠線を変え、離れると戻す",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-hover"
+      ]
+    },
+    {
+      "id": "natural-139",
+      "query": "ボタンを押してから手を離すまでの短い間だけ沈んで見えるスタイルにする",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-active"
+      ]
+    },
+    {
+      "id": "natural-140",
+      "query": "チェックに印がある時だけ隣のラベルを太くしたい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-checked"
+      ]
+    },
+    {
+      "id": "natural-141",
+      "query": "ページ内リンクで飛んできた節に、自分が着いた場所とわかる印をつけたい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-target"
+      ]
+    },
+    {
+      "id": "natural-142",
+      "query": "子の入力に赤いエラーがあるときだけ、その行を包んでいる枠全体の色を変える",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-has"
+      ]
+    },
+    {
+      "id": "natural-143",
+      "query": "選択中という独自属性の値がtrueのカードを、追加クラスなしでまとめて装飾したい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-attribute-selector"
+      ]
+    },
+    {
+      "id": "natural-144",
+      "query": "初期スタイルのセレクターに条件は付けるが、あとから簡単に上書きできる重さにしたい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-where"
+      ]
+    },
+    {
+      "id": "natural-145",
+      "query": "後で読み込むかどうかと別に、外部ライブラリの装飾より自社テーマを優先にしておく",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-cascade-layer"
+      ]
+    },
+    {
+      "id": "natural-146",
+      "query": "見出しに続く最初の段落だけ、空きを詰めたい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-adjacent-sibling"
+      ]
+    },
+    {
+      "id": "natural-147",
+      "query": "途中に広告用の別の種類のタグが混ざっても、段落だけ数えて三番目を強調したい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-selector-nth-of-type"
+      ]
+    },
+    {
+      "id": "natural-148",
+      "query": "番号付きリストの本文はそのままに、先頭の番号だけ色を変える",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-pseudo-marker"
+      ]
+    },
+    {
+      "id": "natural-149",
+      "query": "入力前の案内の文字を、実際に書き込んだ文字より薄く出したい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-pseudo-placeholder"
+      ]
+    },
+    {
+      "id": "natural-150",
+      "query": "HTMLに飾りのタグを増やさず、本文の前か後ろに装飾だけの短い線を置きたい",
+      "kind": "natural",
+      "group": "selectors-and-state",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-pseudo-before",
+        "css-pseudo-after"
+      ]
+    },
+    {
+      "id": "natural-151",
+      "query": "料金表を下へ流しても表の範囲内で見出し行だけ上端に引っかけたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-sticky"
+      ]
+    },
+    {
+      "id": "natural-152",
+      "query": "ページのどこにスクロールしてもヘルプ窓の入口を表示領域の右下に置く",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-position-fixed"
+      ]
+    },
+    {
+      "id": "natural-153",
+      "query": "開いた小窓の中を限界まで動かした時、そのまま背面まで動いてしまうのを止めたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-overscroll-behavior"
+      ]
+    },
+    {
+      "id": "natural-154",
+      "query": "縦のスクロールバーが出るページだけ中心線が横に動くので、出なくても場所を確保したい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-scrollbar-gutter"
+      ]
+    },
+    {
+      "id": "natural-155",
+      "query": "目次から目的の見出しへ飛ぶたび固定された上の帯に見出しが隠れるのを避ける",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-scroll-margin",
+        "css-scroll-padding"
+      ]
+    },
+    {
+      "id": "natural-156",
+      "query": "メニューのリンク先を一つずつ直さず、スクロールする大枠側に上端の余裕を取っておく",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-scroll-padding"
+      ]
+    },
+    {
+      "id": "natural-157",
+      "query": "写真を指で横へ流したあとに、近くの一枚が画面中央へ吸いつくように止めたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-scroll-snap",
+        "css-scroll-snap-align"
+      ]
+    },
+    {
+      "id": "natural-158",
+      "query": "見出しにリンクしたときパッと移らず、そこまでなめらかに流れるようにしたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-platform-scroll-behavior"
+      ]
+    },
+    {
+      "id": "natural-159",
+      "query": "時計の時間で動かす代わりに、記事を読んで進んだ分に連動して飾りが動くようにする",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-platform-scroll-animation-timeline"
+      ]
+    },
+    {
+      "id": "natural-160",
+      "query": "隠していた案内を表示に変えたその最初の一回から、薄いところを出発点にして現れさせたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-platform-starting-style"
+      ]
+    },
+    {
+      "id": "natural-161",
+      "query": "中身の文量で自然に決まる高さに対して、畳んだ高さからなめらかに伸ばす方法",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-platform-interpolate-size"
+      ]
+    },
+    {
+      "id": "natural-162",
+      "query": "色が変わる仕掛けは動くが速すぎるので、見た目が移り変わるのに使う時間を長くする",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-transition-duration"
+      ]
+    },
+    {
+      "id": "natural-163",
+      "query": "同じ所要時間でも、最初は速くて最後にすっと緩む動きに調整したい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-timing-function"
+      ]
+    },
+    {
+      "id": "natural-164",
+      "query": "登場する動きが終わったあと、最初の透明な姿に戻らず最後の見た目を保ちたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-animation-fill-mode"
+      ]
+    },
+    {
+      "id": "natural-165",
+      "query": "端末で動きを抑える設定をした人には、ページの演出をほぼ止めたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-media-reduced-motion"
+      ]
+    },
+    {
+      "id": "natural-166",
+      "query": "下部に固定するボタンをiPhoneのホーム表示と重ねないよう、機種が教える下余白を足したい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-env"
+      ]
+    },
+    {
+      "id": "natural-167",
+      "query": "スマホのアドレスバーが出たり消えたりしても、縦いっぱいの画面を目的に合わせて作りたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-dvh-svh-lvh"
+      ]
+    },
+    {
+      "id": "natural-168",
+      "query": "タッチ端末では押した後にホバー風の配色が残らないよう、カーソルがある機種だけに指定したい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-media-hover",
+        "css-media-pointer"
+      ]
+    },
+    {
+      "id": "natural-169",
+      "query": "記事の途中で上に画像が挿入されたときブラウザが視点を勝手に保つ動きを、特定の場所で変えたい",
+      "kind": "natural",
+      "group": "scroll-and-motion",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-overflow-anchor"
+      ]
+    },
+    {
+      "id": "natural-170",
+      "query": "余分な親の箱は配置から消し、子を直接その上下のグリッドに載せたい",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-display-contents"
+      ]
+    },
+    {
+      "id": "natural-171",
+      "query": "重なった二つの要素で、どちらの面を前に出すか数値で調整する",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-z-index"
+      ]
+    },
+    {
+      "id": "natural-172",
+      "query": "部品の中での前後関係がページ他所の重なりに影響を与えないよう、別の重なりのまとまりを作る",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-isolation"
+      ]
+    },
+    {
+      "id": "natural-173",
+      "query": "画面を覆う透明な飾りだけ、下のリンクへクリックを素通りさせたい",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-pointer-events"
+      ]
+    },
+    {
+      "id": "natural-174",
+      "query": "文章ブロックを見えなくするが、後ろのブロックが上に詰まらないよう同じ面積を残す",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-visibility"
+      ]
+    },
+    {
+      "id": "natural-175",
+      "query": "長い一覧の画面外のかたまりを、近くに来るまでは描画の計算から省きたい",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-content-visibility"
+      ]
+    },
+    {
+      "id": "natural-176",
+      "query": "印刷で短い料金カードの真ん中からページが切れず、ひとかたまりのまま次の紙に送ってほしい",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-value-break-inside-avoid"
+      ]
+    },
+    {
+      "id": "natural-177",
+      "query": "隣り合う表のセルで枠線が二重になって太く見えるところを一つにする",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-border-collapse"
+      ]
+    },
+    {
+      "id": "natural-178",
+      "query": "長いURLがある行に引っ張られず、先に決めた列幅のバランスで表を組みたい",
+      "kind": "natural",
+      "group": "layout-properties",
+      "category": "CSS",
+      "expectedSlugs": [
+        "css-table-layout"
+      ]
+    },
+    {
+      "id": "natural-179",
+      "query": "ボタンの装飾の共通部分をSassで使い回し、色を渡して変えられるようにする",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "term-scss-mixin"
+      ]
+    },
+    {
+      "id": "natural-180",
+      "query": "分けたSassファイルの値を、名前空間経由で参照して他ファイルの同名と衝突させたくない",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "term-scss-use"
+      ]
+    },
+    {
+      "id": "natural-181",
+      "query": "別々のファイルに置いた変数を、一か所から利用側へまとめて公開する",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "scss-forward"
+      ]
+    },
+    {
+      "id": "natural-182",
+      "query": "Sassの入れ子で、その外側に書いたクラス名へホバー条件をつなげて展開したい",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "scss-parent-selector"
+      ]
+    },
+    {
+      "id": "natural-183",
+      "query": "Sassで値をスラッシュで割っていた古い書き方の警告が出るので、新しい書き方を探す",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "scss-math-div"
+      ]
+    },
+    {
+      "id": "natural-184",
+      "query": "同じSVGを幅24でも幅200でも使えるよう、中の図形の座標の範囲を定義する",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "svg-viewbox"
+      ]
+    },
+    {
+      "id": "natural-185",
+      "query": "縦長の表示枠に横長のSVGを描く時、余りの場所への寄せ方と全体を収めるかを指定する",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "svg-preserve-aspect-ratio"
+      ]
+    },
+    {
+      "id": "natural-186",
+      "query": "地図で道の線を、短い区切りと空白が交互に出る点線にする",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "svg-stroke-dasharray"
+      ]
+    },
+    {
+      "id": "natural-187",
+      "query": "地図を拡大しても境界を描いた線だけいつも同じ太さのままにしたい",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "svg-units-vector-effect"
+      ]
+    },
+    {
+      "id": "natural-188",
+      "query": "SVGのさまざまな直線の先頭ではなく終点の向きに合わせて矢じりを付ける",
+      "kind": "natural",
+      "group": "preprocessors-and-svg",
+      "category": "CSS",
+      "expectedSlugs": [
+        "svg-marker-end"
+      ]
+    },
+    {
+      "id": "natural-189",
+      "query": "あとから別の値を入れ直す想定がない、決まった設定値の変数を宣言したい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-const"
+      ]
+    },
+    {
+      "id": "natural-190",
+      "query": "現在の表示ページ番号のように、次へ進むたび同じ変数へ新しい値を入れる宣言がほしい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-let"
+      ]
+    },
+    {
+      "id": "natural-191",
+      "query": "フォームから来た変数の中が数字なのか文章なのかを調査中だけ簡単に見分ける",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-typeof"
+      ]
+    },
+    {
+      "id": "natural-192",
+      "query": "数の1と文字の1を、勝手に変換せず別の値として比べたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-strict-equality"
+      ]
+    },
+    {
+      "id": "natural-193",
+      "query": "休業日かどうかで送信用の処理を選び、休業日はメッセージを出しておく",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-if"
+      ]
+    },
+    {
+      "id": "natural-194",
+      "query": "問い合わせの種別を決まった候補と順に照らし、それぞれ別の担当に振り分ける書き方",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-switch"
+      ]
+    },
+    {
+      "id": "natural-195",
+      "query": "取得した商品配列を、添え字を自分で増やさず中身を一件ずつ取り出して回りたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-for-of"
+      ]
+    },
+    {
+      "id": "natural-196",
+      "query": "同じ送料計算を三か所に書いているので、必要になるたび名前で呼べる部品にする",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-function"
+      ]
+    },
+    {
+      "id": "natural-197",
+      "query": "並べ替えに渡す判定の短い処理を、矢印が入った関数の書き方にしたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-arrow"
+      ]
+    },
+    {
+      "id": "natural-198",
+      "query": "住所がまだないユーザーでも、住所の市区町村を読む行が例外で止まらないようにする",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-optional-chain"
+      ]
+    },
+    {
+      "id": "natural-199",
+      "query": "未設定の値には既定値を入れるが、0や空欄は意図した値として残す",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-nullish"
+      ]
+    },
+    {
+      "id": "natural-200",
+      "query": "フォームの「未選択」を、まだ初期化していない状態と区別して意図的に空として持たせたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-null-value"
+      ]
+    },
+    {
+      "id": "natural-201",
+      "query": "並べたログを順に確認して、目的のログを見つけたら残りを調べず繰り返しを終える",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-statement-break"
+      ]
+    },
+    {
+      "id": "natural-202",
+      "query": "一覧の処理中、無効な行に当たったところだけ飛ばして次の行へ進ませたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-statement-continue"
+      ]
+    },
+    {
+      "id": "natural-203",
+      "query": "画面に対象のボタンが無い場合、入れ子を深くせず初期化関数の冒頭で終える",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-early-return"
+      ]
+    },
+    {
+      "id": "natural-204",
+      "query": "ページ番号が三の倍数のときだけ区切りを入れるため、三で割った余りを求める",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-remainder-operator"
+      ]
+    },
+    {
+      "id": "natural-205",
+      "query": "初期化の呼び出しで色の指定を省いたときだけ、標準の色を使う引数にしたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-default-parameters"
+      ]
+    },
+    {
+      "id": "natural-206",
+      "query": "集計関数へ何個渡されるか決まっていない数値を、最後の引数で配列として受けたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-rest-parameters"
+      ]
+    },
+    {
+      "id": "natural-207",
+      "query": "住所オブジェクトの中にある郵便番号と都道府県だけを別の変数に同時に取り出す",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-destructuring-object"
+      ]
+    },
+    {
+      "id": "natural-208",
+      "query": "返ってきた二要素の配列を座標として、一個めを横、二個めを縦の変数に受けたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-destructuring-array"
+      ]
+    },
+    {
+      "id": "natural-209",
+      "query": "元の注文情報を直接書き換えず、同じ項目にメモだけ新しく足したオブジェクトを作る",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-spread-object"
+      ]
+    },
+    {
+      "id": "natural-210",
+      "query": "共通設定を初期化したら、別の処理からあとで書き換えられないようにする",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-object-freeze"
+      ]
+    },
+    {
+      "id": "natural-211",
+      "query": "外から渡った設定に目的の項目が本当に直接持たれているか確認したい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-object-has-own"
+      ]
+    },
+    {
+      "id": "natural-212",
+      "query": "桁がとても多い整数のID同士を足したときに下の桁が丸められるのを避けたい",
+      "kind": "natural",
+      "group": "values-and-control",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-safe-integer-bigint"
+      ]
+    },
+    {
+      "id": "natural-213",
+      "query": "商品リストの各行を金額だけの別リストに作り直す。件数は変えない",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-map"
+      ]
+    },
+    {
+      "id": "natural-214",
+      "query": "絵画の一覧から展示中になっている行を全件拾い、元の一覧は残す",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-filter"
+      ]
+    },
+    {
+      "id": "natural-215",
+      "query": "会員番号が合う一件目の申請を取り出して、見つかれば詳細を開く",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-find"
+      ]
+    },
+    {
+      "id": "natural-216",
+      "query": "履歴を後ろからさかのぼって、条件に合う一番新しい通知を一件だけ探す",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-find-last"
+      ]
+    },
+    {
+      "id": "natural-217",
+      "query": "在庫切れの商品が初めて現れた位置を数字で知りたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-find-index"
+      ]
+    },
+    {
+      "id": "natural-218",
+      "query": "買い物かごの行を、最後にはすべての合計金額一つになるように集計したい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-reduce"
+      ]
+    },
+    {
+      "id": "natural-219",
+      "query": "資料が一個でも添付されていたら保存ボタンを出す判定を簡単に書きたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-some"
+      ]
+    },
+    {
+      "id": "natural-220",
+      "query": "提出物が全部そろったことを確認できたら確認画面に進めるようにしたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-every"
+      ]
+    },
+    {
+      "id": "natural-221",
+      "query": "分類ごとに分かれた配列の中の配列を、一段ほどいて一本の一覧へまとめる",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-flat"
+      ]
+    },
+    {
+      "id": "natural-222",
+      "query": "日程の行を午前と午後の二行へ展開しつつ、全日分を一つの配列で受け取る",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-flat-map"
+      ]
+    },
+    {
+      "id": "natural-223",
+      "query": "要素数をわざわざ先に調べず、配列の末尾から二番目の要素を読みたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-at"
+      ]
+    },
+    {
+      "id": "natural-224",
+      "query": "元データを変えず、検索結果の6件目から10件目の部分だけ抜き出して次ページに出す",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-slice"
+      ]
+    },
+    {
+      "id": "natural-225",
+      "query": "今使っている配列から途中の二行を消して、その場に別のデータを挿入する",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-splice"
+      ]
+    },
+    {
+      "id": "natural-226",
+      "query": "表示だけ日付順にしたい。並べ替え前の受付順リストも同じまま手元に残す",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-to-sorted"
+      ]
+    },
+    {
+      "id": "natural-227",
+      "query": "登録順を元配列に残したまま、逆順のコピーを画面表示に使う",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-to-reversed"
+      ]
+    },
+    {
+      "id": "natural-228",
+      "query": "配列の三番目だけ値を入れ替えた別の配列を作り、変更前も戻せるようにしたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-with"
+      ]
+    },
+    {
+      "id": "natural-229",
+      "query": "選択するたび、買い物かごの今ある品の最後尾に新しい品を一件足す",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-push"
+      ]
+    },
+    {
+      "id": "natural-230",
+      "query": "処理待ちの配列の先頭の一件を取り出して、同時に配列から削除する",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-shift"
+      ]
+    },
+    {
+      "id": "natural-231",
+      "query": "今月と先月のデータを、両方の元配列を保ったまま新しい一つへ繋げたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-concat"
+      ]
+    },
+    {
+      "id": "natural-232",
+      "query": "JSONから受け取った値が配列のときだけ繰り返し処理したい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-is-array"
+      ]
+    },
+    {
+      "id": "natural-233",
+      "query": "繰り返しながら位置番号とその値を一緒に取り出せるようにする",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-entries"
+      ]
+    },
+    {
+      "id": "natural-234",
+      "query": "設定の名前と値を対にして取り出し、一項目ずつ表に並べたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-object-entries"
+      ]
+    },
+    {
+      "id": "natural-235",
+      "query": "名前付きの集計結果から名前は捨てて数値だけ配列にして計算に使う",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-object-values"
+      ]
+    },
+    {
+      "id": "natural-236",
+      "query": "申請の一件一件のデータを、部署名ごとの配列が入った箱に仕分けする",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-object-group-by"
+      ]
+    },
+    {
+      "id": "natural-237",
+      "query": "チェック欄から同じ値が繰り返し来ても、一度ずつにしてから送りたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-set"
+      ]
+    },
+    {
+      "id": "natural-238",
+      "query": "DOM要素そのものや番号をキーにできる対応表で、要素ごとの処理情報を記録する",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-map-object"
+      ]
+    },
+    {
+      "id": "natural-239",
+      "query": "担当Aと担当BのID一覧を突き合わせて、両方に在籍する人だけ一覧にする",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-set-intersection"
+      ]
+    },
+    {
+      "id": "natural-240",
+      "query": "先週の一覧にはいたが今週の一覧に載らなくなった人だけを得る",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-set-difference"
+      ]
+    },
+    {
+      "id": "natural-241",
+      "query": "住所や連絡先が入れ子のフォームをまるごと複製し、複製を直しても原本を変えたくない",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-structured-clone"
+      ]
+    },
+    {
+      "id": "natural-242",
+      "query": "名前欄の文字の途中は触らず、前後に誤って入れた空白だけ捨てる",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-trim",
+        "js-trim"
+      ]
+    },
+    {
+      "id": "natural-243",
+      "query": "末尾の改行や空白だけ除くが、字下げに使っている冒頭の空白は保つ",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-trim-end"
+      ]
+    },
+    {
+      "id": "natural-244",
+      "query": "商品番号中のアンダーバーを、最初の一個だけでなく見つかった分すべてハイフンに変える",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-replace-all",
+        "js-replace-all"
+      ]
+    },
+    {
+      "id": "natural-245",
+      "query": "注文番号をゼロで左側から埋めて、数字が一桁の時でも五桁で表示する",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-pad-start"
+      ]
+    },
+    {
+      "id": "natural-246",
+      "query": "入力した名前が「仮」の字で始まる時だけ下書き扱いにする",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-starts-with"
+      ]
+    },
+    {
+      "id": "natural-247",
+      "query": "ファイル名の最後の拡張子が画像かを、文字の末尾で見分けたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-ends-with"
+      ]
+    },
+    {
+      "id": "natural-248",
+      "query": "カンマ区切りにされたキーワードの一行を、一語ずつの配列に分ける",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-split"
+      ]
+    },
+    {
+      "id": "natural-249",
+      "query": "氏名の各部分を入れた配列から、間に一つずつスペースを挟んだ文字にする",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-array-join"
+      ]
+    },
+    {
+      "id": "natural-250",
+      "query": "見た目が同じ濁点入りの文字が別データになるため、同じUnicode表現に揃える",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-normalize"
+      ]
+    },
+    {
+      "id": "natural-251",
+      "query": "長い文字列の中から一致した全箇所を、丸かっこで取った値も含めて順に調べる",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-string-match-all"
+      ]
+    },
+    {
+      "id": "natural-252",
+      "query": "郵便番号に数とハイフン以外がないことを調べて、回答を真か偽だけで受け取りたい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-regexp-test"
+      ]
+    },
+    {
+      "id": "natural-253",
+      "query": "文字として保存した設定を読み込み直して、項目名で取り出せるデータに戻したい",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-json-parse"
+      ]
+    },
+    {
+      "id": "natural-254",
+      "query": "保存機能に渡せるよう、入れ子の設定を一続きのJSON文字列へ変える",
+      "kind": "natural",
+      "group": "collections-and-string",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-json-stringify"
+      ]
+    },
+    {
+      "id": "natural-255",
+      "query": "「12px」という文字列から先頭の整数の12だけ取り出す",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-parse-int"
+      ]
+    },
+    {
+      "id": "natural-256",
+      "query": "「8.5rem」から値を抜くとき小数部分も切らず計算に回したい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-number-parse-float"
+      ]
+    },
+    {
+      "id": "natural-257",
+      "query": "計算結果が本当に有限の数字のときだけ表示して、無限大や未入力由来の結果を弾きたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-number-is-finite"
+      ]
+    },
+    {
+      "id": "natural-258",
+      "query": "間違った文字から計算した時にできる、その値自身とも等しくならない特殊な数値を判定する",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-number-is-nan"
+      ]
+    },
+    {
+      "id": "natural-259",
+      "query": "配送箱は0.2箱でも一個必要なので、端数を必ず次の整数へ繰り上げて数える",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-math-ceil"
+      ]
+    },
+    {
+      "id": "natural-260",
+      "query": "動画の表示用の経過秒数で、小数の半ばを過ぎても次の秒へ上げず切り捨てる",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-math-floor"
+      ]
+    },
+    {
+      "id": "natural-261",
+      "query": "負の小数を含む計算値の小数部分を落とし、マイナス方向へさらに丸めない",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-math-trunc"
+      ]
+    },
+    {
+      "id": "natural-262",
+      "query": "商品の重量表示の小数点以下を、末尾にゼロを足しても必ず二桁で揃えたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-number-to-fixed"
+      ]
+    },
+    {
+      "id": "natural-263",
+      "query": "合計が増えたか減ったかは別に示し、差の大きさだけ正の数で使いたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-math-abs"
+      ]
+    },
+    {
+      "id": "natural-264",
+      "query": "予算の額に桁区切りと通貨の表示を付け、端末の言語に合わせたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-intl-number"
+      ]
+    },
+    {
+      "id": "natural-265",
+      "query": "選んだ食材を文字にする時「米、肉、および魚」の接続を言語ごとに組み立てる",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-intl-list"
+      ]
+    },
+    {
+      "id": "natural-266",
+      "query": "投稿日時を「5分前」「昨日」「来週」のような相対的な表現で言語に合わせて表示したい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-intl-relative-time"
+      ]
+    },
+    {
+      "id": "natural-267",
+      "query": "同じ開催日を日本語と英語で現地の年月日の並びに合わせて組み立てたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-datetimeformat"
+      ]
+    },
+    {
+      "id": "natural-268",
+      "query": "日付を外部の担当に渡すとき、タイムゾーンの違いで誤読されない一つのUTC文字列に変える",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-date-to-iso-string"
+      ]
+    },
+    {
+      "id": "natural-269",
+      "query": "ドイツ語の名前を混ぜて並べる時、記号やアクセントを含む文字を辞書の順にしたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-intl-collator"
+      ]
+    },
+    {
+      "id": "natural-270",
+      "query": "空白を挟まない日本語の一文を、単語や表示上の文字のまとまりに区切りたい",
+      "kind": "natural",
+      "group": "numbers-dates-and-language",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-intl-segmenter"
+      ]
+    },
+    {
+      "id": "natural-271",
+      "query": "同じページを再読み込みせず、商品一覧データをサーバーから取りに行き画面を更新する",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-fetch"
+      ]
+    },
+    {
+      "id": "natural-272",
+      "query": "受け取ったデータを使う行だけは、非同期の取得が終わるまで待って次に進みたい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-async"
+      ]
+    },
+    {
+      "id": "natural-273",
+      "query": "三種類の設定を同時に取りに行き、一つでも失敗したらまとめて初期化をやめる",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-promise-all"
+      ]
+    },
+    {
+      "id": "natural-274",
+      "query": "複数のファイル処理が全部終わるのは待つが、成功したものだけ使って失敗の件数も記録する",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-promise-all-settled"
+      ]
+    },
+    {
+      "id": "natural-275",
+      "query": "複数の読み込み先に問い合わせ、エラーが先に来ても無視して一番早い成功だけ受け取る",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-promise-any"
+      ]
+    },
+    {
+      "id": "natural-276",
+      "query": "通信と制限時間のうち最初に結果が決まった方を使い、長い待ちを打ち切りたい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-promise-race"
+      ]
+    },
+    {
+      "id": "natural-277",
+      "query": "設定の解析中に間違いが起きたら、サイト全体を止めず既定の設定へ切り替える",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-try-catch"
+      ]
+    },
+    {
+      "id": "natural-278",
+      "query": "処理の成功と失敗どちらでも、最後には待機中の表示を消す場所が欲しい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-statement-finally",
+        "js-promise-finally"
+      ]
+    },
+    {
+      "id": "natural-279",
+      "query": "検索語が打ち変わったら古いリクエストを途中で取り消し、今の語の検索だけ続けたい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-abort-controller"
+      ]
+    },
+    {
+      "id": "natural-280",
+      "query": "サーバーがエラーの番号を返した時も通信自体は終わった扱いなので、応答の結果を分けて確認したい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-response-ok",
+        "fix-fetch-status"
+      ]
+    },
+    {
+      "id": "natural-281",
+      "query": "地図を開くページでだけ重いモジュールを取得して、通常の初期の読み込みを軽くしたい",
+      "kind": "natural",
+      "group": "async-and-network",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-dynamic-import"
+      ]
+    },
+    {
+      "id": "natural-282",
+      "query": "HTMLの中で特定クラスに合ういちばん最初の箱をつかんで変更する",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-query-selector"
+      ]
+    },
+    {
+      "id": "natural-283",
+      "query": "一覧の行を全部まとめて探し出して、見つかった行を一つずつ処理したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-query-all"
+      ]
+    },
+    {
+      "id": "natural-284",
+      "query": " APIから来た名前を使って、新しいリスト項目をJavaScriptで作る",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-create-element"
+      ]
+    },
+    {
+      "id": "natural-285",
+      "query": "何十枚ものカードを実際の文書の外で準備しておき、できた分を一回で配置する",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-dom-fragment"
+      ]
+    },
+    {
+      "id": "natural-286",
+      "query": "検索をやり直したとき、一覧の内側の子を全部消して最新のカードだけに差し替える",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-replace-children"
+      ]
+    },
+    {
+      "id": "natural-287",
+      "query": "IDに記号が入る外部データをCSSの選択条件として組み立てる時、壊れない表記にする",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-escape-selector"
+      ]
+    },
+    {
+      "id": "natural-288",
+      "query": "リンクに書いてある自分で決めた商品番号を、押されたHTMLからJSの値として取り込みたい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-dataset"
+      ]
+    },
+    {
+      "id": "natural-289",
+      "query": "マークアップに埋めた選択先の情報を読み、ボタンごとに別の見出しを表示する",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-dataset",
+        "html-data-attributes"
+      ]
+    },
+    {
+      "id": "natural-290",
+      "query": "クリックするたびに同じクラスを付けたり外したりして表示を行き来させる",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-class-toggle"
+      ]
+    },
+    {
+      "id": "natural-291",
+      "query": "今、入力欄にエラー用のクラスが付いているかJavaScriptで確認する",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-class-contains"
+      ]
+    },
+    {
+      "id": "natural-292",
+      "query": "前の表示テーマのクラス名一つを、その場で次の名前へ交換したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-class-replace"
+      ]
+    },
+    {
+      "id": "natural-293",
+      "query": "説明欄をこれ以降使わないとき、標準の非表示状態をJSで切り替える",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-hidden-prop"
+      ]
+    },
+    {
+      "id": "natural-294",
+      "query": "カード内の絵を押されたときも、外側で一番近いそのカード自身まで親をさかのぼって取得したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-closest"
+      ]
+    },
+    {
+      "id": "natural-295",
+      "query": "クリックされた要素が指定した複数のクラス条件に当てはまるか、その要素だけを調べる",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-matches"
+      ]
+    },
+    {
+      "id": "natural-296",
+      "query": "外側を押したら閉じる仕組みで、今押した要素が箱の内側に含まれるか確かめたい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-node-contains"
+      ]
+    },
+    {
+      "id": "natural-297",
+      "query": "直下にいるタグだけを全部取り、改行やコメントのノードは省く",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-children"
+      ]
+    },
+    {
+      "id": "natural-298",
+      "query": "実物のHTMLを分解して見たいので、タグだけでなく間にある改行やコメントも子として列挙する",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-node-child-nodes"
+      ]
+    },
+    {
+      "id": "natural-299",
+      "query": "吹き出しを配置するため、ボタンが今の画面のどこにあってどの大きさか調べる",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-get-rect"
+      ]
+    },
+    {
+      "id": "natural-300",
+      "query": "複数のCSSが当たった結果、最終的にその見出しへ効いている文字サイズをJSで読む",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-window-computed-style",
+        "term-style-computed"
+      ]
+    },
+    {
+      "id": "natural-301",
+      "query": "データから来た山かっこ込みの文章をタグに変換せず、そのまま要素の文字に差し替える",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-node-text-content"
+      ]
+    },
+    {
+      "id": "natural-302",
+      "query": "隠れている行を含めず、見えている文字の改行もなるべく保って取り出したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-inner-text"
+      ]
+    },
+    {
+      "id": "natural-303",
+      "query": "既に置かれたリンクからHTMLに書いてある行き先文字列を読み直したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-get-attribute"
+      ]
+    },
+    {
+      "id": "natural-304",
+      "query": "属性を今持っていれば外し、無ければ値を指定せず付ける処理を一つで行う",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-toggle-attribute"
+      ]
+    },
+    {
+      "id": "natural-305",
+      "query": "今Tab操作の焦点がどの要素上にあるかを調査用に表示したい",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-document-active-element"
+      ]
+    },
+    {
+      "id": "natural-306",
+      "query": "入力エラーを検出した直後に、修正すべき欄へキーボードの焦点を送る",
+      "kind": "natural",
+      "group": "dom-and-state",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-element-focus"
+      ]
+    },
+    {
+      "id": "natural-307",
+      "query": "ボタンが押されるたび実行する処理を、HTMLに直接書かず後から登録する",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-listener"
+      ]
+    },
+    {
+      "id": "natural-308",
+      "query": "注文行があとで追加されても動くように、行の共通の親だけにクリック処理を預けたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-delegation"
+      ]
+    },
+    {
+      "id": "natural-309",
+      "query": "文字やアイコンのどこを押されても、そのとき処理を登録したボタン自体の値を読みたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-current-target"
+      ]
+    },
+    {
+      "id": "natural-310",
+      "query": "親の一覧でクリックを受け取るが、どの子の部分が実際に押されたか見分けたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-target"
+      ]
+    },
+    {
+      "id": "natural-311",
+      "query": "入力をその場でチェックするので、フォーム送信の標準の画面遷移はいったん止めたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-prevent-default"
+      ]
+    },
+    {
+      "id": "natural-312",
+      "query": "親にもクリック処理が付いているので、子の削除ボタンを押した時だけ親へ伝えない",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-stop-propagation"
+      ]
+    },
+    {
+      "id": "natural-313",
+      "query": "プレビューを閉じた後は、そのプレビュー内で登録した操作への反応を解除しておく",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-listener-remove"
+      ]
+    },
+    {
+      "id": "natural-314",
+      "query": "同意ボタンの処理を最初の一度だけ実行し、次のクリックから呼ばれない設定にする",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-listener-once"
+      ]
+    },
+    {
+      "id": "natural-315",
+      "query": "日本語を変換している途中のEnterでは、検索欄から通信を始めたくない",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-event-is-composing"
+      ]
+    },
+    {
+      "id": "natural-316",
+      "query": "キーボード操作で数字の番号を比べず、押したキーがEscapeかを名前で調べたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-keyboard-event-key"
+      ]
+    },
+    {
+      "id": "natural-317",
+      "query": "文字入力とは別に、シフトを押しながら矢印が押された時だけ選択範囲を変えたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-keyboard-modifiers"
+      ]
+    },
+    {
+      "id": "natural-318",
+      "query": "後から読み込んだ初期化コードで、文書がもう準備済みか先に確認してから処理したい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-document-ready-state"
+      ]
+    },
+    {
+      "id": "natural-319",
+      "query": "要素が画面に触れたかと、全体の何割まで入ったかを監視結果から別々に読みたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-observer-entry"
+      ]
+    },
+    {
+      "id": "natural-320",
+      "query": "監視していた見出しが全部不要になった画面終了時に、登録した監視をまとめて止めたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-observer-disconnect"
+      ]
+    },
+    {
+      "id": "natural-321",
+      "query": "ブラウザー全体の幅は同じなのに、管理画面内の片側の枠だけ広くされたことを捕まえたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-resize-observer"
+      ]
+    },
+    {
+      "id": "natural-322",
+      "query": "別の部品が一覧に行を足したり消したりした時、その変更を知らせてもらいたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-mutation-observer"
+      ]
+    },
+    {
+      "id": "natural-323",
+      "query": "カードを選び終えたことを、部品の外でも独自のイベント名で受け取れるようにする",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-custom-event"
+      ]
+    },
+    {
+      "id": "natural-324",
+      "query": "スクロール中の見た目の更新を、ブラウザーが次に画面を描く直前へ合わせたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-animation-frame"
+      ]
+    },
+    {
+      "id": "natural-325",
+      "query": "別のタブを見ている間は、裏で動かしている表示更新を止めたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-document-visibility"
+      ]
+    },
+    {
+      "id": "natural-326",
+      "query": "入力を連続で打つたび全部検索せず、少し入力が止まった時点で一度だけ検索する",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-debounce"
+      ]
+    },
+    {
+      "id": "natural-327",
+      "query": "一定間隔で状態を取りにいき、表示を繰り返し更新する設定を知りたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-timer-interval"
+      ]
+    },
+    {
+      "id": "natural-328",
+      "query": "フォームに打たれた値一式を、欄の名前付きのデータとしてまとめて集める",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-form-data"
+      ]
+    },
+    {
+      "id": "natural-329",
+      "query": "同じ項目名で複数のチェックを送る時、最初だけではなく選ばれた全ての値を受けたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-form-data-get-all"
+      ]
+    },
+    {
+      "id": "natural-330",
+      "query": "数専用の入力欄を文字列へ取り出して再変換せず、すぐ計算用の数として読みたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-input-value-as-number"
+      ]
+    },
+    {
+      "id": "natural-331",
+      "query": "選択用チェックボックスの現在の印の有無を、HTMLの初期値と区別して確認する",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-input-checked"
+      ]
+    },
+    {
+      "id": "natural-332",
+      "query": "子の項目が一部だけ選ばれたとき、親の四角にチェックと空の中間の見た目を付けたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-input-indeterminate"
+      ]
+    },
+    {
+      "id": "natural-333",
+      "query": "二つの欄の値の関係が正しくない時、標準のエラー表示の文言を自分の説明に変える",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-input-set-custom-validity"
+      ]
+    },
+    {
+      "id": "natural-334",
+      "query": "フォームの外の独自操作から、入力チェックや送信イベントを通ってふだんどおり送信したい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-form-request-submit"
+      ]
+    },
+    {
+      "id": "natural-335",
+      "query": "絞り込み操作でURLによく変わる値を入れるが、戻る履歴をその度に増やさず上書きしたい",
+      "kind": "natural",
+      "group": "events-and-browser",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-history-replace-state"
+      ]
+    },
+    {
+      "id": "natural-336",
+      "query": "前からあるjQueryのサイトで、HTMLを触る本番の処理を文書の中身が読めるようになってから始めたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-jquery-ready",
+        "js-document-ready-state"
+      ]
+    },
+    {
+      "id": "natural-337",
+      "query": "写真が切り替わる時に白い瞬間が出る。次の画像を描けるところまで準備してから置き換えたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-image-decode"
+      ]
+    },
+    {
+      "id": "natural-338",
+      "query": "添付用に選んだ写真をネットへ送る前に、小さい見本として画面の中に出す",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-object-url"
+      ]
+    },
+    {
+      "id": "natural-339",
+      "query": "表示予定の催促を予約したが、操作が完了した場合は残っている予約を取り消したい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-cancel-timeout"
+      ]
+    },
+    {
+      "id": "natural-340",
+      "query": "ページを離れるとき、まだ実行していない描画前の更新処理を止める",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-cancel-animation-frame"
+      ]
+    },
+    {
+      "id": "natural-341",
+      "query": "一つのクリックからDOM更新まで、途中それぞれの処理の所要時間を測る印を入れたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-performance-mark"
+      ]
+    },
+    {
+      "id": "natural-342",
+      "query": "フォーム入力が通らなかった時、必須欄が空だった場合と文字形式が違う場合で説明を変える",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-platform-form-validity-state"
+      ]
+    },
+    {
+      "id": "natural-343",
+      "query": "フォームの「入力をやり直す」で、現在の値を消すのではなくページを開いた時の初期値へ戻したい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-form-reset"
+      ]
+    },
+    {
+      "id": "natural-344",
+      "query": "古いサイトで設定ページを終了してもクリックのハンドラーが残るので、紐づけを外すjQuery側の書き方を調べたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "js-jquery-off"
+      ]
+    },
+    {
+      "id": "natural-345",
+      "query": "ボタンを押したことを自分自身の処理に加え外側の親の処理も受け取るのはなぜか知りたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "term-event-bubbling"
+      ]
+    },
+    {
+      "id": "natural-346",
+      "query": "スクロール用の監視は既定の動作を止めないとブラウザーへ宣言し、動きを止めずに通知だけ受けたい",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "term-event-passive"
+      ]
+    },
+    {
+      "id": "natural-347",
+      "query": "呼び出した関数の中で計算を済ませ、その結果を外の変数が受け取れる仕組みを知る",
+      "kind": "natural",
+      "group": "work-pattern-foundations",
+      "category": "JavaScript",
+      "expectedSlugs": [
+        "term-return-value"
+      ]
+    },
+    {
+      "id": "natural-348",
+      "query": "会社案内と採用と問い合わせへ、どのページからも同じ入口で行けるようにしたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "navigation"
+      ]
+    },
+    {
+      "id": "natural-349",
+      "query": "ヘッダーの事業案内を開いたら、製品群ごとの見出しとリンクを三列で一気に見せたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "mega-menu"
+      ]
+    },
+    {
+      "id": "natural-350",
+      "query": "ECのカテゴリ名を選ぶと、その場に写真付きで下の階層が幅いっぱいに現れる見せ方",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "mega-menu"
+      ]
+    },
+    {
+      "id": "natural-351",
+      "query": "管理ページの左脇に機能への入口をまとめ、本文のページが変わっても位置を揃えたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "sidebar-navigation"
+      ]
+    },
+    {
+      "id": "natural-352",
+      "query": "親指が届く画面下にホームと履歴と設定をいつも並べておきたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "bottom-navigation"
+      ]
+    },
+    {
+      "id": "natural-353",
+      "query": "商品詳細を直接開いた人が一つ上のカテゴリにたどれるよう「ホーム ＞ 家具 ＞ 椅子」を出したい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "natural-354",
+      "query": "記事一覧の最後に数字でページを選ぶところを作って、一覧の続きを開けるようにする",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "natural-355",
+      "query": "長い利用規約のいちばん上に章へのリンクを一通りまとめたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "table-of-contents"
+      ]
+    },
+    {
+      "id": "natural-356",
+      "query": "キーボードで開いたとき一手で長いヘッダーを飛ばして本文に入る仕掛け",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "skip-link"
+      ]
+    },
+    {
+      "id": "natural-357",
+      "query": "スマホでは普段三本線だけ見えて押すとサイトの行き先一覧が出るようにしたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "hamburger"
+      ]
+    },
+    {
+      "id": "natural-358",
+      "query": "三本線を押したとき狭いパネルではなく画面全域をサイトの目次にしたい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "fullscreen-menu"
+      ]
+    },
+    {
+      "id": "natural-359",
+      "query": "長い記事を下へ読んでいても上端に会社名とメニューが残るヘッダー",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "sticky-header"
+      ]
+    },
+    {
+      "id": "natural-360",
+      "query": "本文を読んでいる間だけ右の目次が画面内について来て、フッターにはかぶらない",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "sticky-sidebar"
+      ]
+    },
+    {
+      "id": "natural-361",
+      "query": "記事の最後まで来たらワンタップでいちばん上へ帰れる小さいボタンがほしい",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "back-to-top"
+      ]
+    },
+    {
+      "id": "natural-362",
+      "query": "読み進めるにつれて画面の一番上の細い帯が左から伸びて残りがわかる",
+      "kind": "natural",
+      "group": "navigation-wayfinding",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "scroll-progress"
+      ]
+    },
+    {
+      "id": "natural-363",
+      "query": "設定を開くと今の画面の右から編集用の板が横すべりして戻せるようにしたい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "drawer"
+      ]
+    },
+    {
+      "id": "natural-364",
+      "query": "スマホの共有ボタンで下端から候補一覧が半分だけせり上がるUIを作りたい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "bottom-sheet"
+      ]
+    },
+    {
+      "id": "natural-365",
+      "query": "商品を開くと背面を暗くして中央だけ操作できる説明枠を出す",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "modal",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "natural-366",
+      "query": "アカウントを消す直前だけ本当に実行するか選び直せる小窓を挟みたい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "confirmation-dialog"
+      ]
+    },
+    {
+      "id": "natural-367",
+      "query": "ギャラリーのサムネイルを押すと写真だけ画面中央に大きく出て、閉じると一覧に戻したい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "lightbox"
+      ]
+    },
+    {
+      "id": "natural-368",
+      "query": "記号だけの操作ボタンにカーソルやキーボードの焦点を置くと用途の短い説明が現れる",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "natural-369",
+      "query": "ボタンのそばに補足欄を軽く開いて、外側を押すと閉じたい。本文はその間も操作できる",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "popover",
+        "html-detail-popover-native"
+      ]
+    },
+    {
+      "id": "natural-370",
+      "query": "「書き出し」を押した場所の真下にPDFか画像かを選ぶ操作一覧が出るようにする",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "dropdown"
+      ]
+    },
+    {
+      "id": "natural-371",
+      "query": "作品一覧を右クリックした作品のところで、複製と名前変更と削除を出したい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "context-menu"
+      ]
+    },
+    {
+      "id": "natural-372",
+      "query": "キーの組み合わせで検索窓を呼び出し、設定名を打って画面を開けるようにしたい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "command-palette"
+      ]
+    },
+    {
+      "id": "natural-373",
+      "query": "注意事項の見出しを押したものだけ、その下の隠れていた文章が現れる仕様にする",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "accordion",
+        "html-details"
+      ]
+    },
+    {
+      "id": "natural-374",
+      "query": "紹介文を一覧では冒頭だけ見せて、興味がある人がその場で続きを展開できるようにしたい",
+      "kind": "natural",
+      "group": "overlay-and-disclosure",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "read-more"
+      ]
+    },
+    {
+      "id": "natural-375",
+      "query": "仕様・付属品・保証を上に並べ、押した一つに対応する本文だけを同じ場所に出したい",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "tabs"
+      ]
+    },
+    {
+      "id": "natural-376",
+      "query": "カレンダーを「日／週／月」の横一列の小さな切替で表示し分ける",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "segmented-control"
+      ]
+    },
+    {
+      "id": "natural-377",
+      "query": "ファーストビューの告知画像を矢印で送って次の一枚を同じ大きさで表示したい",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "natural-378",
+      "query": "リフォーム前と後の写真を同じ位置に重ね、境目を左右へ動かして比べる",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "image-comparison"
+      ]
+    },
+    {
+      "id": "natural-379",
+      "query": "プロフィールに出すリンクをマウスで上へつまんで移動し、好きな掲載順に変える",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "sortable-list"
+      ]
+    },
+    {
+      "id": "natural-380",
+      "query": "ドライブ内のフォルダを階層で表示して、枝を開いたり畳んだりできるようにしたい",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "tree-view"
+      ]
+    },
+    {
+      "id": "natural-381",
+      "query": "左にコード、右に結果を見せて、中央の境界を動かすと両方の幅が変わる",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "resizable-split-pane"
+      ]
+    },
+    {
+      "id": "natural-382",
+      "query": "履歴が何千行もあるので、画面に今見える行のHTMLだけ作って軽くしたい",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "virtualized-list"
+      ]
+    },
+    {
+      "id": "natural-383",
+      "query": "案件を未着手・進行中・完了の列に並べ、カードを列の間で動かして進み具合を更新する",
+      "kind": "natural",
+      "group": "controls-and-view-switching",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "kanban-board"
+      ]
+    },
+    {
+      "id": "natural-384",
+      "query": "ブックマークを押したら「保存しました」が端に短く出て、操作を遮らず自然に消える",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "toast",
+        "snackbar"
+      ]
+    },
+    {
+      "id": "natural-385",
+      "query": "メールをアーカイブした直後だけ短い通知に「元に戻す」の操作も付けたい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "snackbar"
+      ]
+    },
+    {
+      "id": "natural-386",
+      "query": "今朝だけメンテナンス中だと目につく帯で伝え、内容を読んでからユーザーに閉じてもらいたい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "alert"
+      ]
+    },
+    {
+      "id": "natural-387",
+      "query": "ベルを押すと新しい連絡が複数一覧になり、あとで前の連絡も確認できる",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "notification-center"
+      ]
+    },
+    {
+      "id": "natural-388",
+      "query": "入力欄のすぐ下に「すでに登録済みのアドレスです」と赤で説明を入れたい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "inline-message"
+      ]
+    },
+    {
+      "id": "natural-389",
+      "query": "商品一覧が届く前に、薄い灰色の四角で写真と文章の形だけ仮に見せておく",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "skeleton"
+      ]
+    },
+    {
+      "id": "natural-390",
+      "query": "終わりまで何秒かわからない通信中に小さな輪っかがくるくる回るものを出したい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "spinner"
+      ]
+    },
+    {
+      "id": "natural-391",
+      "query": "アップロードした容量の割合を横棒の長さで随時見せたい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "progress"
+      ]
+    },
+    {
+      "id": "natural-392",
+      "query": "保存を一度押したらボタン自体を処理中の見た目にして二度押せないようにする",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "loading-button"
+      ]
+    },
+    {
+      "id": "natural-393",
+      "query": "申し込みを受け付けた直後に完了を目立たせ、次に何を待つか専用画面で案内する",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "success-state"
+      ]
+    },
+    {
+      "id": "natural-394",
+      "query": "一覧の取得に失敗したとき現在のページ内で理由と「再試行」をまとめて出す",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "error-state"
+      ]
+    },
+    {
+      "id": "natural-395",
+      "query": "ブックマークが一つもない時に真っ白にせず、最初の登録方法を促す",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "empty-state"
+      ]
+    },
+    {
+      "id": "natural-396",
+      "query": "記事見出しの横に「新着」や未読の件数を小さく添えて区別したい",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "badge"
+      ]
+    },
+    {
+      "id": "natural-397",
+      "query": "注文受付から発送まで、日時が入った印を線でつないで順に見せる",
+      "kind": "natural",
+      "group": "status-and-feedback",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "timeline",
+        "recipe-status-timeline"
+      ]
+    },
+    {
+      "id": "natural-398",
+      "query": "通知のオンとオフを左右に丸が動く小さなスイッチで設定したい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "natural-399",
+      "query": "配信を希望するか独立した四角いチェックを付け、複数項目を同時に選べるようにする",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "checkbox"
+      ]
+    },
+    {
+      "id": "natural-400",
+      "query": "配送方法を三つ並べ、どれか一つだけ丸印で選べるようにする",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "radio"
+      ]
+    },
+    {
+      "id": "natural-401",
+      "query": "都道府県のように数の多い固定候補を一つの欄に畳み、一つだけ選ばせたい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "select"
+      ]
+    },
+    {
+      "id": "natural-402",
+      "query": "商品名を数文字打つと候補が絞られ、そのまま候補の名前を選んで確定できる",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "combobox",
+        "html-datalist"
+      ]
+    },
+    {
+      "id": "natural-403",
+      "query": "担当者を複数人選ぶ。選んだ名前は入力欄に残り、必要なら一人ずつ外せる",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "multi-select"
+      ]
+    },
+    {
+      "id": "natural-404",
+      "query": "キーワードを書いてEnterを押すたびに入力が小さな札に変わって残る",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "tag-input"
+      ]
+    },
+    {
+      "id": "natural-405",
+      "query": "SMSで届いた6桁を一文字ずつ四角い欄に並べて、次の欄へ自動で進ませたい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "otp-input"
+      ]
+    },
+    {
+      "id": "natural-406",
+      "query": "希望日の欄から月間カレンダーを開き、人が日付を間違えず指で選べるようにする",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "date-picker"
+      ]
+    },
+    {
+      "id": "natural-407",
+      "query": "宿泊の開始日と終了日を一つのカレンダーから選び、間の全部の日を色付けする",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "date-range-picker"
+      ]
+    },
+    {
+      "id": "natural-408",
+      "query": "買い物かごの商品点数を隣り合ったマイナスとプラスで一つずつ変えたい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "quantity-stepper"
+      ]
+    },
+    {
+      "id": "natural-409",
+      "query": "予算の最低と最高を一本の棒にある二つのつまみで設定する",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "range-slider"
+      ]
+    },
+    {
+      "id": "natural-410",
+      "query": "感想を投稿する人に星一つから五つを直接押して点を選んでもらう",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "rating"
+      ]
+    },
+    {
+      "id": "natural-411",
+      "query": "履歴書を添付欄へ落とすかファイルを選び、添付したファイル名を送信前に確認したい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "file-upload"
+      ]
+    },
+    {
+      "id": "natural-412",
+      "query": "入力した暗証の文字を必要なときだけ目のボタンで読めるようにしたい",
+      "kind": "natural",
+      "group": "input-widgets",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "password"
+      ]
+    },
+    {
+      "id": "natural-413",
+      "query": "明細一覧の金額欄の見出しを押すたびに多い順と少ない順が入れ替わる",
+      "kind": "natural",
+      "group": "data-views",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "sortable-table"
+      ]
+    },
+    {
+      "id": "natural-414",
+      "query": "何十行もある申請一覧から担当部署の名前に合う行だけ画面に残したい",
+      "kind": "natural",
+      "group": "data-views",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "filterable-table"
+      ]
+    },
+    {
+      "id": "natural-415",
+      "query": "一覧の左端の四角に印をつけた数行をまとめて処理したい",
+      "kind": "natural",
+      "group": "data-views",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "selectable-table"
+      ]
+    },
+    {
+      "id": "natural-416",
+      "query": "社内の予約を月ごとのマス上に置いて同じ日の予定をまとめて見たい",
+      "kind": "natural",
+      "group": "data-views",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "calendar-view"
+      ]
+    },
+    {
+      "id": "natural-417",
+      "query": "訪問者数と先週からの増減が、一つの小さな領域を見ればすぐわかるようにしたい",
+      "kind": "natural",
+      "group": "data-views",
+      "category": "UI・Webパーツ",
+      "expectedSlugs": [
+        "metric-card"
+      ]
+    },
+    {
+      "id": "natural-418",
+      "query": "オンライン相談を申し込んだ人へ、そのあと確認電話と面談がどの順番で来るかを図にして伝える",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-service-process"
+      ]
+    },
+    {
+      "id": "natural-419",
+      "query": "企業の四つのサービスを、横幅がある時は二列で、読みにくくなる幅では一列にして見せたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-service-grid"
+      ]
+    },
+    {
+      "id": "natural-420",
+      "query": "パソコンでは写真の右にサービス説明が来て、スマホでは写真の下に本文が並ぶ紹介欄を作る",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-media-text"
+      ]
+    },
+    {
+      "id": "natural-421",
+      "query": "銀行を想定した架空LPで、開いた人にサービスの用途と相談へ進む入り口を最初の画面に収めたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-service-hero",
+        "hero"
+      ]
+    },
+    {
+      "id": "natural-422",
+      "query": "金融系LPの横長の手数料比較を、スマホは画面内を左右へ動かしてもらいながら読めるようにする",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-plan-comparison"
+      ]
+    },
+    {
+      "id": "natural-423",
+      "query": "プランの表で同じ項目が多いので、料金など違いがある行に絞った見方を用意する",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-difference-table"
+      ]
+    },
+    {
+      "id": "natural-424",
+      "query": "店舗相談とオンライン相談の用意や費用の質問を、聞きたい行を押すとその場で読めるようにする",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-consultation-faq"
+      ]
+    },
+    {
+      "id": "natural-425",
+      "query": "初回相談の日までに用意する書類を、自分でチェックを付けながら確認できるようにしたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-pre-visit-checklist"
+      ]
+    },
+    {
+      "id": "natural-426",
+      "query": "年間の通常受付時間だけでなく、祝日直前の臨時変更を同じ案内のなかでわかりやすく出したい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-availability-window"
+      ]
+    },
+    {
+      "id": "natural-427",
+      "query": "申込ボタンの近くで対象範囲の要点は常に見せ、細かな注意書きは必要な人が開けるようにする",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-conditions-disclosure"
+      ]
+    },
+    {
+      "id": "natural-428",
+      "query": "サービス本文にある小さい「注2」を押すと該当条件へ行き、読んだら同じ場所まで戻れるようにしたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-linked-note"
+      ]
+    },
+    {
+      "id": "natural-429",
+      "query": "補償の相談・書類送付・住所変更を選ぶと使える窓口だけに絞り込み、０件なら選択を解除できる",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-method-selector"
+      ]
+    },
+    {
+      "id": "natural-430",
+      "query": "手続きしたあと、受付と審査と結果通知のどこまで来ているか線の上で示したい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-status-timeline"
+      ]
+    },
+    {
+      "id": "natural-431",
+      "query": "同じページで登場する複数の章のタイトルを、見た目のルールを揃えて読者が区切りと認識できるようにする",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "section-heading"
+      ]
+    },
+    {
+      "id": "natural-432",
+      "query": "製品紹介の一ブロックで、使うと便利な三つの点を見出しと短い解説で順序良く並べる",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "feature-list"
+      ]
+    },
+    {
+      "id": "natural-433",
+      "query": "サービスの月額ごとの使える機能を並べ、購買担当が一目で違いを見比べられるようにしたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "pricing-table"
+      ]
+    },
+    {
+      "id": "natural-434",
+      "query": "導入を検討する人が判断できるよう、利用者のコメントと所属の短い紹介を引用のまとまりで見せたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "testimonial"
+      ]
+    },
+    {
+      "id": "natural-435",
+      "query": "導入企業のロゴを、個別の説明は付けず一か所に揃えてお取引の実績を伝えたい",
+      "kind": "natural",
+      "group": "service-landing-sections",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "logo-cloud"
+      ]
+    },
+    {
+      "id": "natural-436",
+      "query": "必須の連絡先やメール形式を入力の段階で調べ、直してから問い合わせを受け付ける例が見たい",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-contact-validation",
+        "validation"
+      ]
+    },
+    {
+      "id": "natural-437",
+      "query": "申し込みの入力画面と完了画面の間で、書いた名前や連絡先を確認してから送信へ進ませる",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-form-review"
+      ]
+    },
+    {
+      "id": "natural-438",
+      "query": "申し込みが終わった後で、受付番号とこのあと届く連絡の案内をまとめて掲載したい",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-receipt-state"
+      ]
+    },
+    {
+      "id": "natural-439",
+      "query": "送信に失敗したら間違いをページ上部に集約し、一覧の一つを選べば対応する欄に戻れる",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-error-summary"
+      ]
+    },
+    {
+      "id": "natural-440",
+      "query": "資料請求リンクは大きい画面では普通に置き、小さい画面のときだけ下の端から離れないようにする",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-mobile-consultation"
+      ]
+    },
+    {
+      "id": "natural-441",
+      "query": "長い営業ページを読み進めたときも申し込みの入口は見失わないよう、画面下に出しておきたい",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-sticky-cta",
+        "sticky-cta-bar"
+      ]
+    },
+    {
+      "id": "natural-442",
+      "query": "手元で画面を上下させてもお申し込みボタンを常に指の届く場所へ表示する部品が欲しい",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "sticky-cta-bar",
+        "recipe-sticky-cta"
+      ]
+    },
+    {
+      "id": "natural-443",
+      "query": "ページ上部の目次から章へ移る際、共通の固定メニューに隠れない所まで移動する実例",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "recipe-anchor-header"
+      ]
+    },
+    {
+      "id": "natural-444",
+      "query": "見積入力の途中に「1 基本情報、2 詳細、3 確認」の現在地を示して、残りどれくらいかわかるようにする",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "stepper"
+      ]
+    },
+    {
+      "id": "natural-445",
+      "query": "フォームの住所部分を郵便番号・都道府県・市区町村・番地のまとまりで見せたい",
+      "kind": "natural",
+      "group": "application-and-conversion",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "address-form"
+      ]
+    },
+    {
+      "id": "natural-446",
+      "query": "灰色一色のままの会社紹介で、スクロールが各説明へ届くたびに半透明から現れる演出を足す",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "scroll-reveal"
+      ]
+    },
+    {
+      "id": "natural-447",
+      "query": "下に並んだ作品で、初めて表示範囲に入ったものから静かにふわりと見せたい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "scroll-reveal"
+      ]
+    },
+    {
+      "id": "natural-448",
+      "query": "トップの写真を切り替える時、前の写真から次の写真へ透明度を重ねてつなぎたい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "image-crossfade"
+      ]
+    },
+    {
+      "id": "natural-449",
+      "query": "画面に見えた瞬間に導入件数がゼロから実際の数字まで駆け上がるようにしたい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "js-count-up"
+      ]
+    },
+    {
+      "id": "natural-450",
+      "query": "予約の受付が終了する時刻まで、残り時間の「時・分・秒」が減っていく表示を付けたい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "js-countdown"
+      ]
+    },
+    {
+      "id": "natural-451",
+      "query": "CSSにあらかじめ動きの定義は置かず、ボタンが押されたときにJSで動きを組み立てて再生する",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "js-web-animations"
+      ]
+    },
+    {
+      "id": "natural-452",
+      "query": "企業紹介カードへマウスを載せた間だけ少し拡大して、外すと元の大きさへ戻したい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "css-hover-scale"
+      ]
+    },
+    {
+      "id": "natural-453",
+      "query": "「閉じる」を押した後、お知らせがすぐ消えるのではなく薄くなってから消えてほしい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "css-fade-out"
+      ]
+    },
+    {
+      "id": "natural-454",
+      "query": "視差の演出で写真の位置を細かく変える際に、再描画のタイミングへまとめて滑らかにしたい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "js-platform-animation-frame"
+      ]
+    },
+    {
+      "id": "natural-455",
+      "query": "申込ボタンに乗ったとき矢印がするっと動く。速すぎず終わりに減速するよう時間と変化の速さを指定したい",
+      "kind": "natural",
+      "group": "authored-motion-and-interactivity",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "css-transition-duration",
+        "css-timing-function"
+      ]
+    },
+    {
+      "id": "natural-456",
+      "query": "紹介する三つの方針からカードを選ぶと下の説明へ案内し、ナビへの印とページの配色と申込ボタンで同じ方針を示す制作例",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "style-selection-lp"
+      ]
+    },
+    {
+      "id": "natural-457",
+      "query": "説明・料金の比べ方・注意書き・相談を一枚へまとめ、電話とオンラインを選ぶと案内が変わる会社向けの見本を見たい",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "service-introduction-lp"
+      ]
+    },
+    {
+      "id": "natural-458",
+      "query": "いくつか質問に答える申し込みで、回答によって必要な欄が増え、戻って訂正してから確認を経て完了するものを見たい",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "multi-step-application"
+      ]
+    },
+    {
+      "id": "natural-459",
+      "query": "下へ読み進めると今の章が二つのメニューに反映されて背景の色も変わり、メニューを押せば該当の章へ戻る実装を探す",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "scroll-linked-page"
+      ]
+    },
+    {
+      "id": "natural-460",
+      "query": "展示会用の案内ページで、商品カードの選択を上と横のメニューと色にまとめて伝え、ボタンの文言も選択ごとに変えたい",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "style-selection-lp"
+      ]
+    },
+    {
+      "id": "natural-461",
+      "query": "金融サービスを題材とした架空ページに、比較、よくある質問、後から開ける資料案内、スマホにも付いてくる相談ボタンを備えた完成例",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "service-introduction-lp"
+      ]
+    },
+    {
+      "id": "natural-462",
+      "query": "長い記入欄を順番に分割し、前の段階に戻っても内容が残り、提出前に間違いを直せるフォームの見本",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "multi-step-application"
+      ]
+    },
+    {
+      "id": "natural-463",
+      "query": "見出しの近くまで来た時に横と上のリンクの現在位置を揃え、読んでいる場所に応じて下から相談への入口を出す",
+      "kind": "natural",
+      "group": "project-integrated-examples",
+      "category": "実務向けレシピ",
+      "expectedSlugs": [
+        "scroll-linked-page"
+      ]
+    },
+    {
+      "id": "natural-464",
+      "query": "ボタンの見た目は普通なのに、押しても何の反応もない。スタイルとスクリプトのどちらを先に確認するか知りたい",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-click"
+      ]
+    },
+    {
+      "id": "natural-465",
+      "query": "一覧の初期化を二度したあと、一回押すだけでカートの個数が二つ増えてしまう",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-double-event"
+      ]
+    },
+    {
+      "id": "natural-466",
+      "query": "新しい透明バナーを重ねてから、その真下の部分のリンクだけ指が届かなくなった",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-overlay-hit-testing"
+      ]
+    },
+    {
+      "id": "natural-467",
+      "query": "削除ボタンの文字を押すとよいのに隣のゴミ箱の絵を押すと商品の番号が拾えない",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-event-target-icon"
+      ]
+    },
+    {
+      "id": "natural-468",
+      "query": "初回の一覧にあるボタンは動くが、検索を追加するとあとから増えた行のボタンは動かない",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-dynamic-children"
+      ]
+    },
+    {
+      "id": "natural-469",
+      "query": "リンクにしたカードにお気に入りボタンを入れると、押した時にお気に入りとページ遷移が同時に起きる",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-interactive-nesting"
+      ]
+    },
+    {
+      "id": "natural-470",
+      "query": "詳細の小窓を閉じたあと、Enterで開いた位置へ戻らずTabがページ先頭へ飛ぶ",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-focus-return"
+      ]
+    },
+    {
+      "id": "natural-471",
+      "query": "商品一覧の内側をキーボードで進むと、端にあるカードだけ青い枠の半分が見えない",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-focus-clipped"
+      ]
+    },
+    {
+      "id": "natural-472",
+      "query": "iPhoneで入力を始めると、パーツのサイズは変えていないのに表示全体が急に拡大する",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-focus-input-zoom"
+      ]
+    },
+    {
+      "id": "natural-473",
+      "query": "フォームの入力が合っているのに送信で予定の処理が動かない。標準の動作と自分の処理の順序を見たい",
+      "kind": "natural",
+      "group": "troubleshoot-click-focus-and-events",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-submit"
+      ]
+    },
+    {
+      "id": "natural-474",
+      "query": "ソース上に検索欄があるはずなのに、先に読み込まれるJSが「nullのプロパティを読めない」と止まる",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-null",
+        "fix-script-order"
+      ]
+    },
+    {
+      "id": "natural-475",
+      "query": "スクリプトを本文の最後へ移すと直る処理について、移さず読み込みと実行の順を整える方法",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-script-order"
+      ]
+    },
+    {
+      "id": "natural-476",
+      "query": "関数の中で変数を使ったらコンソールに宣言されていない名前だというエラーが出る",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-reference-error"
+      ]
+    },
+    {
+      "id": "natural-477",
+      "query": "変更した行の後から全部のJSが止まった。かっこや引用符の対応が合わないときの調べ方",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-syntax-error"
+      ]
+    },
+    {
+      "id": "natural-478",
+      "query": "一覧から会員を検索し、退会済みのため見つからないと会員名を読むところで実行が止まった",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-js-undefined-result"
+      ]
+    },
+    {
+      "id": "natural-479",
+      "query": "フォームの料金100と数量1を足して表示したら101のはずが1001になった",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-number-string"
+      ]
+    },
+    {
+      "id": "natural-480",
+      "query": "「本」の着信が遅れて「本棚」の結果を出したあとに一覧が前の語へ勝手に戻ってしまう",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-stale-response"
+      ]
+    },
+    {
+      "id": "natural-481",
+      "query": "ネットワークでは500なのに、画面は保存が成功したメッセージを出してしまう",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-fetch-status"
+      ]
+    },
+    {
+      "id": "natural-482",
+      "query": "フォームで誕生日を入れて保存すると、別の地域で見るとカレンダーが前日にずれる",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-date-shift-utc"
+      ]
+    },
+    {
+      "id": "natural-483",
+      "query": "本番のファイルは一行に圧縮されていてバグを見つけづらいので、元の書いた行に対応させてデバッグしたい",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-source-maps"
+      ]
+    },
+    {
+      "id": "natural-484",
+      "query": "どの関数がクリックを受けているか不明なページで、押された直後にデバッガを止めて入口を探したい",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "js-devtools-event-breakpoint"
+      ]
+    },
+    {
+      "id": "natural-485",
+      "query": "計算結果になぜか空の値が入るので、指定した行で止めて手前の変数を読みたい",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "js-devtools-breakpoint"
+      ]
+    },
+    {
+      "id": "natural-486",
+      "query": "同じ関数がどの画面から呼ばれたか追えないので、ログで呼び出し元の階段を並べて見る",
+      "kind": "natural",
+      "group": "troubleshoot-js-failures",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "js-devtools-console-trace"
+      ]
+    },
+    {
+      "id": "natural-487",
+      "query": "スマホで記事全体が右へずらせて白い余白が出てしまう。横に飛び出している要素を探したい",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-horizontal-overflow"
+      ]
+    },
+    {
+      "id": "natural-488",
+      "query": "横一列の説明文が長い場合だけ、親の幅を無視して隣のアイコンを押し出す",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-flex-min-width"
+      ]
+    },
+    {
+      "id": "natural-489",
+      "query": "2列で半分ずつのはずが、商品番号にスペースがないものだけあると片方がどんどん広がる",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-long-grid-text"
+      ]
+    },
+    {
+      "id": "natural-490",
+      "query": "画像を囲った枠の下に一行ぶんには満たない空白があり、余白をゼロにしても詰まらない",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-image-gap"
+      ]
+    },
+    {
+      "id": "natural-491",
+      "query": "上の段落へ外側余白20、下の段落へ外側余白20を付けたのに、間が40にならない",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-clash-margin"
+      ]
+    },
+    {
+      "id": "natural-492",
+      "query": "目一杯大きな前面の数値を指定しても、ヘッダーより小窓が後ろに埋まって見える",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-stacking"
+      ]
+    },
+    {
+      "id": "natural-493",
+      "query": "上端固定したつもりの見出しが一緒に流れる。親のはみ出し設定が原因か調べたい",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-sticky"
+      ]
+    },
+    {
+      "id": "natural-494",
+      "query": "位置固定の設定は有効なのに、親の領域が短くてタイトルが画面につく時間がない",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-sticky-no-scroll"
+      ]
+    },
+    {
+      "id": "natural-495",
+      "query": "画面に固定したはずのボタンが、動きの付いた親要素といっしょにスクロールする",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-fixed-transform"
+      ]
+    },
+    {
+      "id": "natural-496",
+      "query": "左の列と上段を固定した表で、交差する左上の見出しがセルの後ろに隠れる",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-sticky-table-cell"
+      ]
+    },
+    {
+      "id": "natural-497",
+      "query": "スマホ用の幅条件を書いたが実機では文字が縮んだPC版が見えていて切り替わらない",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-media-missing-viewport"
+      ]
+    },
+    {
+      "id": "natural-498",
+      "query": "通信の遅いところで画面を開くと、後から写真が現れて文章が下へずれてしまう",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-picture-size",
+        "html-image-intrinsic-size"
+      ]
+    },
+    {
+      "id": "natural-499",
+      "query": "HTMLにはフォルダ名を書けば画像が出るのに、サブフォルダのCSSに同じ指定を書くと背景が欠ける",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-css-relative-image"
+      ]
+    },
+    {
+      "id": "natural-500",
+      "query": "スタイルを書いた順番では後の指定が優先だと思ったのに、前からある色がどうしても残る",
+      "kind": "natural",
+      "group": "troubleshoot-layout",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "fix-specificity"
+      ]
+    },
+    {
+      "id": "natural-501",
+      "query": "知らないファイルが何度も取りに行かれているので、どのスクリプトやCSSがきっかけか調べたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-network-initiator"
+      ]
+    },
+    {
+      "id": "natural-502",
+      "query": "手元は速い回線だが、電車でつながりにくい条件の待ち画面を再現して見たい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-network-throttling"
+      ]
+    },
+    {
+      "id": "natural-503",
+      "query": "操作の瞬間だけ違うスタイルを、マウスを外しても開発者ツール上でその状態のまま調べたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-styles-force-state"
+      ]
+    },
+    {
+      "id": "natural-504",
+      "query": "ブラウザーに、画面のボタンが何という名前や役割として渡るか開発者ツールで見る",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-accessibility-tree"
+      ]
+    },
+    {
+      "id": "natural-505",
+      "query": "数段あるカードの本当のグリッド線を、ページ上で補助線を重ねて見たい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-layout-grid-overlay"
+      ]
+    },
+    {
+      "id": "natural-506",
+      "query": "送信と同時に別ページへ移動するため、その直前のコンソール記録を消さずに残して見たい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-console-preserve-log"
+      ]
+    },
+    {
+      "id": "natural-507",
+      "query": "ページで実際に使われたCSSファイルの行と残りを調べ、帯域削減の候補を探す",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-style-coverage"
+      ]
+    },
+    {
+      "id": "natural-508",
+      "query": "公開し直した後も一部のブラウザーが古いキャッシュを返すので、サービスワーカーを開発者ツールで調べる",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-service-worker-cache"
+      ]
+    },
+    {
+      "id": "natural-509",
+      "query": "サーバーの下の階層へ公開したとき静的ファイルのURLがルートを指して404になった",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-asset-path-base"
+      ]
+    },
+    {
+      "id": "natural-510",
+      "query": "移転したページの古いURLを、アドレスごと恒久的に新しい場所へ移す",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-permanent-redirect"
+      ]
+    },
+    {
+      "id": "natural-511",
+      "query": "見つからない案内のページなのに応答は成功扱いになって、検索に残るのを調べたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-soft-404"
+      ]
+    },
+    {
+      "id": "natural-512",
+      "query": "JSのURLにアクセスできるのに、モジュールとして読み込みが拒否されて種類が違うと出る",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-script-mime"
+      ]
+    },
+    {
+      "id": "natural-513",
+      "query": "ブラウザーに前に受け取った版だと知らせる合い印を持たせ、変更がなければ本文の再送を省きたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-revalidation-etag"
+      ]
+    },
+    {
+      "id": "natural-514",
+      "query": "個人情報が表示されるページを、ブラウザーや中継装置に保存させないHTTP設定にしたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-cache-no-store"
+      ]
+    },
+    {
+      "id": "natural-515",
+      "query": "後でCSSから読み込まれる書体だけ先に要求して、必要になった時に間に合うようにする",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-resource-preload"
+      ]
+    },
+    {
+      "id": "natural-516",
+      "query": "WordPressの拡張JSが、その前提のライブラリより先に読まれて止まるので順番を登録したい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-theme-script-dependencies"
+      ]
+    },
+    {
+      "id": "natural-517",
+      "query": "親テーマと子テーマの両方に画像がある場合に、子テーマ側の画像URLを組み立てたい",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-theme-uri-child"
+      ]
+    },
+    {
+      "id": "natural-518",
+      "query": "同じ固定ページの一枚だけ見た目が違うので、WordPressで実際に当たるテンプレートを追いかける",
+      "kind": "natural",
+      "group": "diagnose-and-maintain",
+      "category": "トラブル解決",
+      "expectedSlugs": [
+        "maintain-theme-template"
+      ]
+    },
+    {
+      "id": "typo-001",
+      "query": "datset",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-dataset"
+      ],
+      "group": "typo-js-dataset"
+    },
+    {
+      "id": "typo-002",
+      "query": "subgird",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-grid-subgrid"
+      ],
+      "group": "typo-css-grid-subgrid"
+    },
+    {
+      "id": "typo-003",
+      "query": "nomalize",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-string-normalize"
+      ],
+      "group": "typo-js-string-normalize"
+    },
+    {
+      "id": "typo-004",
+      "query": "findIndxe",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-array-find-index"
+      ],
+      "group": "typo-js-array-find-index"
+    },
+    {
+      "id": "typo-005",
+      "query": "AbrotController",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-abort-controller"
+      ],
+      "group": "typo-js-abort-controller"
+    },
+    {
+      "id": "typo-006",
+      "query": "z-inedx",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-z-index"
+      ],
+      "group": "typo-css-z-index"
+    },
+    {
+      "id": "typo-007",
+      "query": "requestAnimationFram",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-platform-animation-frame"
+      ],
+      "group": "typo-js-platform-animation-frame"
+    },
+    {
+      "id": "typo-008",
+      "query": "preventDefualt",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-event-prevent-default"
+      ],
+      "group": "typo-js-event-prevent-default"
+    },
+    {
+      "id": "typo-009",
+      "query": "requsetSubmit",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-form-request-submit"
+      ],
+      "group": "typo-js-form-request-submit"
+    },
+    {
+      "id": "typo-010",
+      "query": "aria-expandded",
+      "kind": "typo",
+      "expectedSlugs": [
+        "html-aria-expanded"
+      ],
+      "group": "typo-html-aria-expanded"
+    },
+    {
+      "id": "typo-011",
+      "query": "pointer-evetns",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-pointer-events"
+      ],
+      "group": "typo-css-pointer-events"
+    },
+    {
+      "id": "typo-012",
+      "query": "line-clmap",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-line-clamp"
+      ],
+      "group": "typo-css-line-clamp"
+    },
+    {
+      "id": "typo-013",
+      "query": "objecrt-fit",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-object-fit",
+        "css-object-fit-values"
+      ],
+      "group": "typo-css-object-fit"
+    },
+    {
+      "id": "typo-014",
+      "query": "ダイアロッグを開く",
+      "kind": "typo",
+      "expectedSlugs": [
+        "modal",
+        "html-dialog"
+      ],
+      "group": "typo-modal"
+    },
+    {
+      "id": "typo-015",
+      "query": "アコーデョンで注意を開閉",
+      "kind": "typo",
+      "expectedSlugs": [
+        "accordion",
+        "html-details"
+      ],
+      "group": "typo-accordion"
+    },
+    {
+      "id": "typo-016",
+      "query": "めがめにゅーう",
+      "kind": "typo",
+      "expectedSlugs": [
+        "mega-menu"
+      ],
+      "group": "typo-mega-menu"
+    },
+    {
+      "id": "typo-017",
+      "query": "flex-warp",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-flex-wrap"
+      ],
+      "group": "typo-css-flex-wrap"
+    },
+    {
+      "id": "typo-018",
+      "query": "toSotred",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-array-to-sorted"
+      ],
+      "group": "typo-js-array-to-sorted"
+    },
+    {
+      "id": "typo-019",
+      "query": "scrollbar-guttre",
+      "kind": "typo",
+      "expectedSlugs": [
+        "css-scrollbar-gutter"
+      ],
+      "group": "typo-css-scrollbar-gutter"
+    },
+    {
+      "id": "typo-020",
+      "query": "img.deocde()",
+      "kind": "typo",
+      "expectedSlugs": [
+        "js-platform-image-decode"
+      ],
+      "group": "typo-js-platform-image-decode"
+    },
+    {
+      "id": "absent-001",
+      "query": "Bluetooth経由でブラウザーから近くの温度計の値を継続して読みたい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-002",
+      "query": "デスクトップブラウザでMIDI鍵盤が発生させたノートをWeb MIDIで受信したい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-003",
+      "query": "振動センサーの傾きをGeneric SensorのAbsoluteOrientationSensorで読む",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-004",
+      "query": "ネットワークに繋ぎ直したらページを閉じていてもBackground Syncで未送信の伝票を再送する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-005",
+      "query": "起動時にカメラの映像をMediaStreamTrackProcessorでフレームごとに受ける",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-006",
+      "query": "不評な配色を避けるため WebGPU のコンピュートシェーダーで画像のヒストグラムを作る",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-007",
+      "query": "WebRTCのRTCDataChannelで二つのブラウザーの間でファイルの断片を直接やり取りしたい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-008",
+      "query": "USB機器の構成をnavigator.usbのselectConfigurationで切り替える記事を確認したい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-009",
+      "query": "ファイル保存領域の一時コピーをnavigator.storage.getDirectoryで管理したい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-010",
+      "query": "PaymentRequestで決済の住所選択ダイアログを立ち上げる使い方",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-011",
+      "query": "画像をクリップボードへ非同期で書き出すClipboardItemのPNG blob指定",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-012",
+      "query": "画面録画用にMediaRecorderのビットレートを調整する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-013",
+      "query": "カメラを使わずBarcodeDetectorで既存画像のQRコードから値を取りたい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-014",
+      "query": "音声合成APIで端末が持つ読み上げの声の候補を取得したい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-015",
+      "query": "Linuxでsystemdのサービスを再起動するコマンド",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-016",
+      "query": "Illustratorでロゴの文字をアウトラインにして納品する",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-017",
+      "query": "iOSのSwiftUIでListの行を長押しして移動する",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-018",
+      "query": "CSSのfont-squish-modeで語尾だけ縦に縮める",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-019",
+      "query": "document.autosyncNavigations()が各ナビへ現在地を配るイベント",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-020",
+      "query": "HTMLの<payment-status-meter>で振込状況を読む標準属性",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-021",
+      "query": "onpastesectionfinishedの発火条件",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-022",
+      "query": "CSS @ambient-compass で読み手の方角ごとに余白を切り替える",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-023",
+      "query": "同じ60pxの見出しに文字の大きさを同時に20pxだけと30pxだけで排他的に指定したい",
+      "kind": "absent",
+      "group": "conflicting",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-024",
+      "query": "マウスを置いた時だけ色を変えるが、マウスを置いたときは一切色を変えたくない",
+      "kind": "absent",
+      "group": "conflicting",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-025",
+      "query": "クリックされるまで必ず非表示、クリックには反応せず表示に変える他の条件もない部品",
+      "kind": "absent",
+      "group": "conflicting",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-026",
+      "query": "うまくなるやつ",
+      "kind": "absent",
+      "group": "vague",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-027",
+      "query": "なんか最初のところをいい感じに",
+      "kind": "absent",
+      "group": "vague",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-028",
+      "query": "あれをああする",
+      "kind": "absent",
+      "group": "vague",
+      "expectedSlugs": []
+    },
+    {
+      "id": "suggest-001",
+      "query": "ほば",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-selector-hover",
+        "css-hover-scale",
+        "css-focus-visible"
+      ],
+      "group": "suggest-css-selector-hover"
+    },
+    {
+      "id": "suggest-002",
+      "query": "すっと出",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-transition-duration",
+        "css-timing-function",
+        "css-fade-in",
+        "css-fade-out"
+      ],
+      "group": "suggest-css-transition-duration"
+    },
+    {
+      "id": "suggest-003",
+      "query": "スクロール",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-scroll-snap",
+        "css-scroll-margin",
+        "css-platform-scroll-behavior",
+        "scroll-linked-page",
+        "scroll-reveal",
+        "sticky-cta-bar",
+        "css-scroll-padding",
+        "scroll-progress"
+      ],
+      "group": "suggest-css-scroll-snap"
+    },
+    {
+      "id": "suggest-004",
+      "query": "ぐり",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-grid-columns",
+        "css-grid-subgrid",
+        "css-grid-minmax",
+        "css-grid-auto-fit-fill"
+      ],
+      "group": "suggest-css-grid-columns"
+    },
+    {
+      "id": "suggest-005",
+      "query": "だた属",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "js-dataset",
+        "html-data-attributes",
+        "css-attribute-selector"
+      ],
+      "group": "suggest-js-dataset"
+    },
+    {
+      "id": "suggest-006",
+      "query": "折りたた",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "accordion",
+        "html-details",
+        "recipe-conditions-disclosure"
+      ],
+      "group": "suggest-accordion"
+    },
+    {
+      "id": "suggest-007",
+      "query": "メニュ",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "mega-menu",
+        "hamburger",
+        "dropdown",
+        "drawer",
+        "fullscreen-menu"
+      ],
+      "group": "suggest-mega-menu"
+    },
+    {
+      "id": "suggest-008",
+      "query": "閉じたら",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "modal",
+        "html-dialog",
+        "confirmation-dialog",
+        "fix-focus-return"
+      ],
+      "group": "suggest-modal"
+    },
+    {
+      "id": "suggest-009",
+      "query": "二重で",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "js-event-listener-once",
+        "fix-double-event",
+        "js-event-listener-remove"
+      ],
+      "group": "suggest-js-event-listener-once"
+    },
+    {
+      "id": "suggest-010",
+      "query": "次の入力へ",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "recipe-form-review",
+        "stepper",
+        "multi-step-application"
+      ],
+      "group": "suggest-recipe-form-review"
+    },
+    {
+      "id": "suggest-011",
+      "query": "下にボタン",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "recipe-sticky-cta",
+        "recipe-mobile-consultation",
+        "sticky-cta-bar",
+        "scroll-linked-page"
+      ],
+      "group": "suggest-recipe-sticky-cta"
+    },
+    {
+      "id": "suggest-012",
+      "query": "検索で前",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "fix-stale-response",
+        "js-abort-controller",
+        "js-debounce"
+      ],
+      "group": "suggest-fix-stale-response"
+    },
+    {
+      "id": "suggest-013",
+      "query": "開いているか",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "html-aria-expanded",
+        "html-detail-aria-controls",
+        "html-details",
+        "accordion"
+      ],
+      "group": "suggest-html-aria-expanded"
+    },
+    {
+      "id": "suggest-014",
+      "query": "いま読ん",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "html-aria-current",
+        "scroll-linked-page",
+        "style-selection-lp",
+        "sidebar-navigation"
+      ],
+      "group": "suggest-html-aria-current"
+    },
+    {
+      "id": "suggest-015",
+      "query": "画面に入っ",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "js-platform-observer-entry",
+        "scroll-reveal",
+        "scroll-linked-page"
+      ],
+      "group": "suggest-js-platform-observer-entry"
+    },
+    {
+      "id": "suggest-016",
+      "query": "文章が長",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-ellipsis",
+        "css-line-clamp",
+        "css-overflow-wrap"
+      ],
+      "group": "suggest-css-ellipsis"
+    },
+    {
+      "id": "suggest-017",
+      "query": "申込欄",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "html-fieldset",
+        "html-label",
+        "validation",
+        "recipe-error-summary",
+        "recipe-contact-validation"
+      ],
+      "group": "suggest-html-fieldset"
+    },
+    {
+      "id": "suggest-018",
+      "query": "こて",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-position-fixed",
+        "css-sticky",
+        "sticky-header",
+        "sticky-sidebar",
+        "sticky-cta-bar"
+      ],
+      "group": "suggest-css-position-fixed"
+    },
+    {
+      "id": "suggest-019",
+      "query": "スマホのアド",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-value-dvh-svh-lvh",
+        "fix-media-missing-viewport",
+        "html-viewport"
+      ],
+      "group": "suggest-css-value-dvh-svh-lvh"
+    },
+    {
+      "id": "suggest-020",
+      "query": "送る前",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "js-event-prevent-default",
+        "fix-submit",
+        "js-form-request-submit",
+        "html-form-element"
+      ],
+      "group": "suggest-js-event-prevent-default"
+    },
+    {
+      "id": "suggest-021",
+      "query": "テーマの色",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-variables",
+        "style-selection-lp",
+        "css-media-color-scheme",
+        "css-value-light-dark"
+      ],
+      "group": "suggest-css-variables"
+    },
+    {
+      "id": "suggest-022",
+      "query": "写真を同じ",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "css-aspect-ratio",
+        "css-object-fit",
+        "css-object-fit-values",
+        "css-object-position"
+      ],
+      "group": "suggest-css-aspect-ratio"
+    },
+    {
+      "id": "suggest-023",
+      "query": "エラーのはず",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "js-fetch",
+        "js-response-ok",
+        "fix-fetch-status",
+        "js-try-catch"
+      ],
+      "group": "suggest-js-fetch"
+    },
+    {
+      "id": "suggest-024",
+      "query": "がぞ",
+      "kind": "suggest",
+      "expectedSlugs": [
+        "html-img-srcset",
+        "html-picture",
+        "html-img-loading",
+        "css-object-fit",
+        "css-object-fit-values"
+      ],
+      "group": "suggest-html-img-srcset"
+    },
+    {
+      "id": "composite-001",
+      "query": "上にある商品を選んだら詳細に送って、今見ている場所に合わせて右の目次と背景色と相談ボタンを揃えたい",
+      "kind": "composite",
+      "group": "compound-style-selection-lp",
+      "expectedSlugs": [
+        "style-selection-lp"
+      ],
+      "roles": [
+        {
+          "name": "クリックの検出",
+          "expectedSlugs": [
+            "js-event-click",
+            "js-event-listener",
+            "js-event-delegation"
+          ]
+        },
+        {
+          "name": "選択先を読み取る",
+          "expectedSlugs": [
+            "js-dataset",
+            "html-data-attributes"
+          ]
+        },
+        {
+          "name": "指定位置へ移動",
+          "expectedSlugs": [
+            "js-scroll-into-view"
+          ]
+        },
+        {
+          "name": "可視区間の観測",
+          "expectedSlugs": [
+            "scroll-reveal",
+            "js-platform-observer-entry"
+          ]
+        },
+        {
+          "name": "共通の選択状態",
+          "expectedSlugs": [
+            "js-practice-state"
+          ]
+        },
+        {
+          "name": "現在地のナビ表示",
+          "expectedSlugs": [
+            "js-practice-scrollspy",
+            "html-aria-current"
+          ]
+        },
+        {
+          "name": "テーマ変更",
+          "expectedSlugs": [
+            "js-practice-theme",
+            "css-variables"
+          ]
+        },
+        {
+          "name": "CTA変更",
+          "expectedSlugs": [
+            "js-practice-cta"
+          ]
+        },
+        {
+          "name": "共通の更新処理",
+          "expectedSlugs": [
+            "js-practice-sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-002",
+      "query": "会社案内をスクロールして現在の見出しを上のバーと横メニューの双方で知らせ、そこで背景と申し込みの表示を変えたい",
+      "kind": "composite",
+      "group": "compound-scroll-linked-page",
+      "expectedSlugs": [
+        "scroll-linked-page"
+      ],
+      "roles": [
+        {
+          "name": "可視区間の観測",
+          "expectedSlugs": [
+            "scroll-reveal",
+            "js-platform-observer-entry"
+          ]
+        },
+        {
+          "name": "現在地のナビ表示",
+          "expectedSlugs": [
+            "js-practice-scrollspy",
+            "html-aria-current"
+          ]
+        },
+        {
+          "name": "位置調整",
+          "expectedSlugs": [
+            "js-scroll-into-view",
+            "css-scroll-padding",
+            "css-scroll-margin",
+            "recipe-anchor-header"
+          ]
+        },
+        {
+          "name": "テーマ変更",
+          "expectedSlugs": [
+            "js-practice-theme",
+            "css-variables"
+          ]
+        },
+        {
+          "name": "CTA表示",
+          "expectedSlugs": [
+            "js-practice-cta",
+            "recipe-sticky-cta",
+            "sticky-cta-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-003",
+      "query": "上のバーで章へ進むと固定ヘッダーの下で止まり、その後は読み進めるたびに右欄の現在地と背景を更新する",
+      "kind": "composite",
+      "group": "compound-scroll-linked-page",
+      "expectedSlugs": [
+        "scroll-linked-page"
+      ],
+      "roles": [
+        {
+          "name": "位置調整",
+          "expectedSlugs": [
+            "css-scroll-margin",
+            "css-scroll-padding",
+            "recipe-anchor-header"
+          ]
+        },
+        {
+          "name": "可視区間の観測",
+          "expectedSlugs": [
+            "scroll-reveal",
+            "js-platform-observer-entry"
+          ]
+        },
+        {
+          "name": "現在地のナビ表示",
+          "expectedSlugs": [
+            "js-practice-scrollspy",
+            "html-aria-current"
+          ]
+        },
+        {
+          "name": "テーマ変更",
+          "expectedSlugs": [
+            "js-practice-theme",
+            "css-variables"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-004",
+      "query": "どのスタイルを押したかでカードの印、上の切り替え、ページの色、相談ボタンの文言をまとめて変えたい",
+      "kind": "composite",
+      "group": "compound-style-selection-lp",
+      "expectedSlugs": [
+        "style-selection-lp"
+      ],
+      "roles": [
+        {
+          "name": "選択先を読み取る",
+          "expectedSlugs": [
+            "js-dataset",
+            "html-data-attributes"
+          ]
+        },
+        {
+          "name": "クラスや選択状態を更新",
+          "expectedSlugs": [
+            "js-class-toggle"
+          ]
+        },
+        {
+          "name": "支援技術へ選択を通知",
+          "expectedSlugs": [
+            "html-aria-pressed",
+            "html-detail-aria-selected"
+          ]
+        },
+        {
+          "name": "テーマ変更",
+          "expectedSlugs": [
+            "js-practice-theme",
+            "css-variables"
+          ]
+        },
+        {
+          "name": "CTA変更",
+          "expectedSlugs": [
+            "js-practice-cta"
+          ]
+        },
+        {
+          "name": "共通の選択状態",
+          "expectedSlugs": [
+            "js-practice-state"
+          ]
+        },
+        {
+          "name": "共通の更新処理",
+          "expectedSlugs": [
+            "js-practice-sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-005",
+      "query": "商品を選ぶと説明を切り替え、案内の小窓は閉じたら元のボタンに戻り、注意事項を別で開閉できるようにしたい",
+      "kind": "composite",
+      "group": "compound-style-selection-lp",
+      "expectedSlugs": [
+        "style-selection-lp"
+      ],
+      "roles": [
+        {
+          "name": "ダイアログ表示",
+          "expectedSlugs": [
+            "html-dialog",
+            "modal"
+          ]
+        },
+        {
+          "name": "フォーカス復帰",
+          "expectedSlugs": [
+            "fix-focus-return",
+            "js-element-focus"
+          ]
+        },
+        {
+          "name": "内容パネル切替",
+          "expectedSlugs": [
+            "tabs"
+          ]
+        },
+        {
+          "name": "注意事項の展開",
+          "expectedSlugs": [
+            "html-details",
+            "accordion"
+          ]
+        },
+        {
+          "name": "CTA表示",
+          "expectedSlugs": [
+            "recipe-sticky-cta",
+            "sticky-cta-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-006",
+      "query": "金融商品の比較とよくある質問と条件を出して、差が気になった人に小窓で説明し、スマホには相談リンクを残したい",
+      "kind": "composite",
+      "group": "compound-service-introduction-lp",
+      "expectedSlugs": [
+        "service-introduction-lp"
+      ],
+      "roles": [
+        {
+          "name": "比較表",
+          "expectedSlugs": [
+            "recipe-plan-comparison",
+            "pricing-table"
+          ]
+        },
+        {
+          "name": "条件の開示",
+          "expectedSlugs": [
+            "recipe-conditions-disclosure",
+            "html-details"
+          ]
+        },
+        {
+          "name": "よくある質問",
+          "expectedSlugs": [
+            "recipe-consultation-faq",
+            "accordion"
+          ]
+        },
+        {
+          "name": "ダイアログ表示",
+          "expectedSlugs": [
+            "html-dialog",
+            "modal"
+          ]
+        },
+        {
+          "name": "CTA表示",
+          "expectedSlugs": [
+            "recipe-mobile-consultation",
+            "recipe-sticky-cta"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-007",
+      "query": "相談サービスのトップから詳細に飛び、料金を比較できて、オンラインか来店かで内容と固定された案内を出し分けたい",
+      "kind": "composite",
+      "group": "compound-service-introduction-lp",
+      "expectedSlugs": [
+        "service-introduction-lp"
+      ],
+      "roles": [
+        {
+          "name": "ファーストビュー",
+          "expectedSlugs": [
+            "recipe-service-hero",
+            "hero"
+          ]
+        },
+        {
+          "name": "相談方法の切替",
+          "expectedSlugs": [
+            "recipe-method-selector",
+            "tabs"
+          ]
+        },
+        {
+          "name": "比較表",
+          "expectedSlugs": [
+            "recipe-plan-comparison",
+            "pricing-table"
+          ]
+        },
+        {
+          "name": "ページ内移動",
+          "expectedSlugs": [
+            "recipe-anchor-header",
+            "html-anchor-link"
+          ]
+        },
+        {
+          "name": "CTA表示",
+          "expectedSlugs": [
+            "recipe-sticky-cta",
+            "sticky-cta-bar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-008",
+      "query": "住所入力を数段に分け、必須を書き忘れた人をその欄に案内し、内容を一度見直してから確認の結果を出す",
+      "kind": "composite",
+      "group": "compound-multi-step-application",
+      "expectedSlugs": [
+        "multi-step-application"
+      ],
+      "roles": [
+        {
+          "name": "ステップ表示",
+          "expectedSlugs": [
+            "stepper"
+          ]
+        },
+        {
+          "name": "入力値の取り出し",
+          "expectedSlugs": [
+            "js-form-data"
+          ]
+        },
+        {
+          "name": "確認画面",
+          "expectedSlugs": [
+            "recipe-form-review"
+          ]
+        },
+        {
+          "name": "入力エラー案内",
+          "expectedSlugs": [
+            "recipe-error-summary",
+            "recipe-contact-validation",
+            "validation"
+          ]
+        },
+        {
+          "name": "受付結果",
+          "expectedSlugs": [
+            "recipe-receipt-state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-009",
+      "query": "フォームを進む途中で本人以外の希望を選んだ場合のみ追加欄を出し、必要な記入を確認しながら前の画面にも戻れるようにする",
+      "kind": "composite",
+      "group": "compound-multi-step-application",
+      "expectedSlugs": [
+        "multi-step-application"
+      ],
+      "roles": [
+        {
+          "name": "ステップ表示",
+          "expectedSlugs": [
+            "stepper"
+          ]
+        },
+        {
+          "name": "選択値の取得",
+          "expectedSlugs": [
+            "js-input-checked",
+            "js-dataset"
+          ]
+        },
+        {
+          "name": "入力チェック",
+          "expectedSlugs": [
+            "js-input-set-custom-validity",
+            "recipe-contact-validation"
+          ]
+        },
+        {
+          "name": "確認画面",
+          "expectedSlugs": [
+            "recipe-form-review"
+          ]
+        },
+        {
+          "name": "受付結果",
+          "expectedSlugs": [
+            "recipe-receipt-state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-010",
+      "query": "語句を打ち終えて日本語の変換が確定した直後だけ問い合わせて、途中の古い問い合わせは止めていまの結果だけ出す",
+      "kind": "composite",
+      "group": "compound-open-010",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "古い通信の中止",
+          "expectedSlugs": [
+            "js-abort-controller"
+          ]
+        },
+        {
+          "name": "応答の順序",
+          "expectedSlugs": [
+            "fix-stale-response"
+          ]
+        },
+        {
+          "name": "IME確定の判定",
+          "expectedSlugs": [
+            "js-event-is-composing"
+          ]
+        },
+        {
+          "name": "処理の集約",
+          "expectedSlugs": [
+            "js-debounce"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-011",
+      "query": "説明の小窓を開いている間は背面へ焦点とスクロールが飛ばず、閉じたら入る前のボタンへ焦点を戻したい",
+      "kind": "composite",
+      "group": "compound-open-011",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "ダイアログ表示",
+          "expectedSlugs": [
+            "html-dialog",
+            "modal"
+          ]
+        },
+        {
+          "name": "背面の操作の無効化",
+          "expectedSlugs": [
+            "html-inert",
+            "js-platform-element-inert"
+          ]
+        },
+        {
+          "name": "フォーカス復帰",
+          "expectedSlugs": [
+            "fix-focus-return"
+          ]
+        },
+        {
+          "name": "スクロールの連鎖を防ぐ",
+          "expectedSlugs": [
+            "css-overscroll-behavior"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-012",
+      "query": "マウスがある機種だけカードをすっと動かして、キーボードの印は残し、動きが苦手な設定ではアニメーションを無効にしたい",
+      "kind": "composite",
+      "group": "compound-open-012",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "動きの軽減",
+          "expectedSlugs": [
+            "css-media-reduced-motion"
+          ]
+        },
+        {
+          "name": "入力機器の判定",
+          "expectedSlugs": [
+            "css-media-hover",
+            "css-media-pointer"
+          ]
+        },
+        {
+          "name": "フォーカス表示",
+          "expectedSlugs": [
+            "css-focus-visible"
+          ]
+        },
+        {
+          "name": "動きの速度や変化",
+          "expectedSlugs": [
+            "css-transition-duration",
+            "css-timing-function"
+          ]
+        }
+      ]
+    }
+  ]
+}
