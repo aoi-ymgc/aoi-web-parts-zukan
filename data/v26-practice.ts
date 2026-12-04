@@ -143,7 +143,7 @@ const guides: readonly PracticeGuide[] = [
     "sectionが変わるたびにルートに一つのキーを書き、CSSで配色をまとめて指定します。",
     "classListによる切り替えでも実現できます。一つのテーマ名を値として持つ場合はdata-themeが読みやすく、複数フラグを独立に追加する用途にはクラスが適します。",
     'root.dataset.theme = state.currentStyle;\n/* CSS: [data-theme="blue"] { --surface: #e8f0f9; } */',
-    htmlRef+"Global_attributes/data-*",["js-dataset","html-data-attributes","js-class-toggle","style-selection-lp"]],
+    apiRef+"HTMLElement/dataset",["js-dataset","html-data-attributes","js-class-toggle","style-selection-lp"]],
   ["js-practice-modal","openModal() / closeModal()","案内ダイアログの開閉とフォーカスを管理","ネイティブdialogを使い、開く処理と閉じる処理を分けます。",
     "openModalという関数は何をしているのか|クリックしたらポップアップを出したい|バツを押したら閉じたい|モーダルが閉じない|閉じた後に押したボタンへ戻す|複数の案内モーダルを切り替える",
     "showModal()はブラウザ標準です。openModal()とcloseModal()は対象や業務条件を決める独自関数の命名例です。",
@@ -212,7 +212,7 @@ const diagnostics: readonly Diagnostic[] = [
     '@media (hover: hover) { .option:hover { background: #eee; } }\n.option:focus-visible { outline: 3px solid; }',
     "視覚効果をホバー対応のときだけ適用します。選択状態はaria-pressedなどで独立して表示します。",
     "タッチ可能なPCでもマウスを併用する場合があります。主要な機能や説明へはタップとキーボードでも到達できるようにします。",
-    "https://developer.mozilla.org/en-US/docs/Web/CSS/@media/hover",["css-selector-hover","css-media-pointer","style-selection-lp"]],
+    "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@media/hover",["css-selector-hover","css-media-pointer","style-selection-lp"]],
 ];
 
 export const practiceDiagnosticsV26: Entry[] = diagnostics.map(([id,name,nameJa,phrases,diagnosis,before,after,change,caution,reference,related]) => ({

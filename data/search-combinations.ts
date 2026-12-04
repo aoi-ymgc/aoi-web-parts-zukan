@@ -68,18 +68,27 @@ const jumpSteps = [
   ["js-scroll-into-view", "指定の詳細セクションへ移動"],
 ] as const;
 const serviceCues = [/法人|企業|事業|金融/u, /比較表|比較|ぷらん|こーす/u, /faq|質問|注意事項/u, /cta|相談|追従|申し込/u];
-const formCues = [/ふぉーむ|申[し込]|問い合わせ|入力欄/u, /確認画面|入力.{0,5}確認|確認してから|内容を確認/u, /完了|戻[するっ]|段階|すてっぷ/u];
-const browseCues = [/すくろーる|現在位置|(?:見|読ん?)[てでい].{0,4}(?:場所|章)|表示中/u,
-  /なび|目次|めにゅー|上.{0,4}たぶ/u, /背景|てーま|配色/u, /cta|ぼたん|申し込|相談/u];
-const pickCues = [/かーど/u, /押|選|くりっく|たっぷ/u, /移動|下.{0,4}(?:飛|進)|すくろーる/u];
+const inputCues = /ふぉーむ|申し?込|問い合わせ|入力|記入欄/u;
+const formCues = [inputCues, /確認画面|入力.{0,5}確認|確認してから|内容を確認|見直|(?:追加|切替).{0,6}欄/u, /完了|戻[するっれ]|段階|すてっぷ|数段/u];
+const navigation = /なび|目次|めにゅー|現在地|上.{0,4}たぶ/u;
+const theme = /背景|てーま|配色|ぺーじの色/u;
+const actionButton = /cta|ぼたん|申し込|相談/u;
+const browseCues = [/すくろーる|現在位置|(?:見|読ん?)[てでい].{0,4}(?:場所|章)|表示中|読み進/u, navigation, theme];
+const selectionCues = [/かーど|商品|すたいる|ぷらん/u, /押|選|くりっく|たっぷ/u];
+const jumpCue = /移動|下.{0,4}(?:飛|進)|すくろーる|詳細.{0,4}(?:送|進|飛)|見出し.{0,4}進む/u;
+const dialogCue = /もーだる|だいあろぐ|小窓|別窓/u;
+const focusReturnCue = /(?:ふぉーかす|焦点).{0,12}戻|元.{0,8}(?:ぼたん|起点).{0,6}戻/u;
 
 function findPracticalCombination(query: string): Omit<Combination, "cues"> | undefined {
   const matches = (cues: readonly RegExp[]) => cues.every((cue) => cue.test(query));
-  if (matches(browseCues)) {
-    const selection = matches(pickCues);
+  const selection = matches(selectionCues);
+  if (matches(browseCues) || (selection && matches([theme, actionButton, /なび|切り替|たぶ|めにゅー/u]))) {
+    const steps = [...(selection ? jumpSteps : [jumpSteps[2]]),
+      ...(/固定.{0,4}へっだー|へっだーの下/u.test(query) ? [["css-scroll-padding", "上端の固定ナビの高さを確保"]] as const : []),
+      ...browseSteps];
     return {
       recipe: selection ? "style-selection-lp" : "scroll-linked-page",
-      steps: [...(selection ? jumpSteps : [jumpSteps[2]]), ...browseSteps],
+      steps,
       summary: selection ? "カードで選んだ状態とスクロールで見えている場所から、メニューと配色、案内ボタンを更新します。"
         : "表示中の章を判定して、ナビ、配色、案内ボタンへ現在の状態を反映します。",
     };
@@ -90,13 +99,36 @@ function findPracticalCombination(query: string): Omit<Combination, "cues"> | un
       ["js-practice-cta", "条件に合う案内ボタンを表示"], ["html-dialog", "詳細案内を表示"]],
     summary: "比較表とFAQでサービスの内容を案内し、現在位置に合わせて相談の導線を表示します。",
   };
+  if (selection && matches([dialogCue, focusReturnCue, /注意|開閉|折り畳/u])) return {
+    recipe: "style-selection-lp",
+    steps: [["js-practice-state", "選択状態を保つ"], ["js-practice-tab", "同じ枠の説明を切り替える"],
+      ["html-dialog", "詳細案内を表示"], ["fix-focus-return", "閉じたら押したボタンに戻る"],
+      ["html-details", "注意事項を個別に開閉"], ["js-practice-cta", "現在の案内を表示"]],
+    summary: "選択状態と案内を同期し、モーダルの開閉とフォーカス、注意事項の表示を扱います。",
+  };
   if (matches(formCues)) return {
     recipe: "multi-step-application",
     steps: [["js-event-submit", "フォームの確認操作を受け取る"], ["recipe-contact-validation", "入力を検証"],
       ["recipe-form-review", "入力内容を確認"], ["js-practice-state", "入力・確認・完了を切り替える"]],
     summary: "入力値を保ちながら、確認画面へ進む、訂正に戻る、完了を表示する処理を組み合わせます。",
   };
-  if (matches(pickCues) && /詳|箇所|ところ|せくしょん|下/u.test(query)) return {
+  if (matches([dialogCue, focusReturnCue, /背面|背景|すくろーる/u])) return {
+    steps: [["html-dialog", "モーダルを開いて背景側の操作を無効にする"],
+      ["fix-focus-return", "閉じたら起点へフォーカスを戻す"],
+      ["css-overflow", "表示中は背景のスクロールを止める"]],
+    summary: "モーダルを開いている間の背景操作と、閉じた後のフォーカスを制御します。",
+  };
+  if (matches([/ime|変換/u, /確定|変換が終/u, /検索|応答|問い合わせ/u, /古[いく]|中止|止め/u])) return {
+    steps: [["js-event-is-composing", "日本語入力が変換中か確認"], ["js-abort-controller", "前のリクエストを中断"],
+      ["fix-stale-response", "新しい入力の結果だけ反映"], ["js-debounce", "連続入力から検索の実行をまとめる"]],
+    summary: "変換中は検索を保留し、確定後に検索します。古いリクエストの中断と、遅れて届く応答の無視を組み合わせます。",
+  };
+  if (matches([/まうす|ほばー/u, /きーぼーど|ふぉーかす/u, /あにめーしょん|動き/u, /動き.{0,8}(?:苦手|減)|reduce/u])) return {
+    steps: [["css-media-hover", "ホバー可能な入力機器を判定"], ["css-focus-visible", "キー操作時のフォーカスを表示"],
+      ["css-transition-duration", "変化にかける時間を設定"], ["css-media-reduced-motion", "利用者の設定に応じて動きを減らす"]],
+    summary: "ホバーの装飾は対応する入力機器に適用し、キーボードの操作位置は別の条件で示します。",
+  };
+  if (selection && jumpCue.test(query) && /詳|箇所|ところ|せくしょん|下/u.test(query)) return {
     steps: jumpSteps,
     summary: "カードに移動先を持たせ、選択したときに対応するセクションへ移動します。",
   };
@@ -105,8 +137,8 @@ function findPracticalCombination(query: string): Omit<Combination, "cues"> | un
 export function findSearchCombination(input: string): Omit<Combination, "cues"> | undefined {
   const query = normalize(input).slice(0, 160);
   const { conceal, noJavaScript } = readSearchConditions(query);
-  if (conceal) return undefined;
   const practical = noJavaScript ? undefined : findPracticalCombination(query);
+  if (conceal && !practical) return undefined;
   if (practical) return practical;
   if (/下|底/u.test(query) && /ぼたん|cta|申し込|資料請求/u.test(query) &&
       /すまほ|もばいる|携帯|狭い画面/u.test(query) && /ふわ|じわ|ふぇーど|透明/u.test(query) &&

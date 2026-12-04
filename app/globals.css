@@ -1975,6 +1975,7 @@ body { color: var(--catalog-text); }
 .card-preview-content { min-height: 100%; }
 
 .practice-notes { grid-column: 1 / -1; min-width: 0; }
+.playground-frame[data-composite] { height: clamp(420px, 66dvh, 560px); }
 .practice-notes summary { cursor: pointer; font-weight: 700; padding: .65rem 0; }
 .practice-notes ol { padding-inline-start: 1.5rem; line-height: 1.7; }
 .practice-table { overflow: auto; max-inline-size: 100%; }

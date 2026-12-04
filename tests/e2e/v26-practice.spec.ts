@@ -139,3 +139,42 @@ test("スクロール連動ページはウィンドウの幅を変えても現�
   await expect(frame.locator('.study-top [data-target="warm"]')).toBeVisible();
   await expect.poll(async () => await scroll.evaluate((element) => element.scrollWidth <= element.clientWidth + 1)).toBe(true);
 });
+
+for (const [slug, selector] of [
+  ["style-selection-lp", "[data-style-study]"],
+  ["service-introduction-lp", "[data-service-demo]"],
+  ["multi-step-application", "[data-application]"],
+  ["scroll-linked-page", "[data-style-study]"],
+] as const) {
+  test(`${slug} のコピーしたHTMLを外部通信なしで再現する`, async ({ page, context, baseURL }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"], { origin: baseURL });
+    await openPart(page, slug);
+    await page.getByRole("button", { name: "すべてコピー", exact: true }).click();
+    const html = await page.evaluate(() => navigator.clipboard.readText());
+    expect(html).toMatch(/^<!doctype html>/i);
+    const standalone = await context.newPage();
+    await standalone.setViewportSize({ width: 320, height: 800 });
+    const requests: string[] = [];
+    const errors: string[] = [];
+    standalone.on("request", (request) => { if (/^https?:/u.test(request.url())) requests.push(request.url()); });
+    standalone.on("pageerror", (error) => errors.push(error.message));
+    await standalone.route(/^https?:/u, (route) => route.abort());
+    await standalone.setContent(html, { waitUntil: "load" });
+    await expect(standalone.locator(selector)).toHaveAttribute("data-ready", "");
+    expect(await standalone.locator("html").evaluate((root) => root.scrollWidth <= root.clientWidth)).toBe(true);
+    if (slug === "multi-step-application") {
+      await standalone.getByLabel("連絡先メール").fill("standalone@example.com");
+      await standalone.getByLabel("連絡先メール").press("Enter");
+      await expect(standalone.locator('[data-value="email"]')).toHaveText("standalone@example.com");
+    } else if (slug === "service-introduction-lp") {
+      await standalone.locator("[data-service-open]").first().click();
+      await expect(standalone.getByRole("dialog")).toBeVisible();
+    } else {
+      await standalone.locator('.study-top [data-target="clear"]').click();
+      await expect(standalone.locator(selector)).toHaveAttribute("data-theme", "clear");
+    }
+    expect(requests).toEqual([]);
+    expect(errors).toEqual([]);
+    await standalone.close();
+  });
+}

@@ -6,6 +6,7 @@ import { preferredSuggestions } from "../data/dictionary.ts";
 import { beginnerPhrases } from "../data/search-phrases.ts";
 import { practiceSearchPhrases } from "../data/search-practice-phrases.ts";
 import { additionalSuggestionGroups } from "../data/search-suggestions-v25.ts";
+import { practicalSuggestionFamilies } from "../data/search-suggestion-intents.ts";
 import evidence from "../data/search-evidence.generated.json" with { type: "json" };
 
 const catalogIds = new Set(partCatalog.map(({ slug }) => slug));
@@ -13,7 +14,8 @@ assert.equal(Object.keys(evidence).length, catalogIds.size);
 const phrases = new Map();
 const beginner = new Map(beginnerPhrases);
 const practice = new Map(practiceSearchPhrases);
-for (const group of additionalSuggestionGroups) {
+const suggestionGroups = [...additionalSuggestionGroups, ...practicalSuggestionFamilies];
+for (const group of suggestionGroups) {
   for (const [label, slug] of group.options) assert(catalogIds.has(slug), label + ": " + slug);
 }
 for (const part of partCatalog) {
@@ -35,7 +37,7 @@ for (const part of partCatalog) {
 const dictionary = new Set([
   ...phrases.keys(), ...legacySearchIntents.flatMap(({ phrases }) => phrases), ...extraSearchPhrases,
   ...preferredSuggestions.map(([label]) => label), ...codeAliases.map(([label]) => label),
-  ...additionalSuggestionGroups.flatMap(({ options }) => options.map(([label]) => label)),
+  ...suggestionGroups.flatMap(({ options }) => options.map(([label]) => label)),
 ].map(normalize));
 const inventoryPath = process.argv[2];
 assert(inventoryPath, "Provide the generated inventory path.");

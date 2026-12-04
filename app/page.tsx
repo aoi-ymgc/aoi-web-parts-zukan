@@ -726,6 +726,7 @@ export default function Home() {
               <iframe
                 key={`${selectedSlug}-${previewVersion}`}
                 className={narrowPreview ? "playground-frame narrow-preview" : "playground-frame"}
+                data-composite={Boolean(selectedPart.entry?.practice) || undefined}
                 title={`${selectedPart.name} のライブプレビュー`}
                 sandbox="allow-scripts"
                 referrerPolicy="no-referrer"

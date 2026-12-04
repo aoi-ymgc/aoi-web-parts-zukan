@@ -1,4 +1,6 @@
 import { strict as assert } from "node:assert";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { partCatalog, searchDocuments, legacySearchIntents } from "../data/catalog.ts";
 import { codeAliases, createSearch, extraSearchPhrases, normalize } from "../data/search.ts";
 import { preferredSuggestions } from "../data/dictionary.ts";
@@ -12,15 +14,20 @@ import { v21Final } from "../tests/search/v21-final.mjs";
 import { v21Independent } from "../tests/search/v21-independent.mjs";
 
 const engine = createSearch(searchDocuments, legacySearchIntents);
+const baselinePath = process.argv.find((arg) => arg.startsWith("--baseline-corpus="))?.slice(18);
+const baseline = baselinePath ? pathToFileURL(resolve(baselinePath) + "/") : undefined;
+const corpusCatalog = baseline ? await import(new URL("data/catalog.ts", baseline)) : { partCatalog, legacySearchIntents };
+const corpusSearch = baseline ? await import(new URL("data/search.ts", baseline)) : { codeAliases, extraSearchPhrases };
+const corpusDictionary = baseline ? await import(new URL("data/dictionary.ts", baseline)) : { preferredSuggestions };
 const dictionary = new Set([
-  ...partCatalog.flatMap((item) => item.aliases),
-  ...legacySearchIntents.flatMap((item) => item.phrases),
-  ...preferredSuggestions.map(([label]) => label),
-  ...codeAliases.map(([phrase]) => phrase),
-  ...extraSearchPhrases,
+  ...corpusCatalog.partCatalog.flatMap((item) => item.aliases),
+  ...corpusCatalog.legacySearchIntents.flatMap((item) => item.phrases),
+  ...corpusDictionary.preferredSuggestions.map(([label]) => label),
+  ...corpusSearch.codeAliases.map(([phrase]) => phrase),
+  ...corpusSearch.extraSearchPhrases,
 ].map(normalize));
 const official = new Map();
-for (const item of partCatalog) {
+for (const item of corpusCatalog.partCatalog) {
   for (const name of [item.name, item.nameJa, item.slug]) {
     const key = normalize(name);
     official.set(key, { query: name, accepted: [...new Set([...(official.get(key)?.accepted ?? []), item.slug])] });

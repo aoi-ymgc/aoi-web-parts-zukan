@@ -15,10 +15,12 @@ const existing = [new Map(beginnerPhrases), new Map(practiceSearchPhrases)];
 const out = process.argv.find((arg) => arg.startsWith("--inventory="))?.slice(12);
 for (const file of readdirSync(directory).filter((file) => file.endsWith(".txt")).sort()) {
   const lines = readFileSync(new URL(file, directory), "utf8").trim().split("\n");
+  const batchSlugs = new Set();
   for (const [i, raw] of lines.entries()) {
     if (!raw.trim() || raw.startsWith("#")) continue;
     const [slug, words, extra] = raw.split("|");
-    assert(bySlug.has(slug) && words && !extra && (file.includes("-v26-") || !editorial.has(slug)), file + ":" + (i + 1));
+    assert(bySlug.has(slug) && words && !extra && !batchSlugs.has(slug), file + ":" + (i + 1));
+    batchSlugs.add(slug);
     const phrases = words.split("｜").map((phrase) => phrase.trim());
     const unique = new Set(phrases.map(normalize));
     assert(phrases.length === unique.size && phrases.every((phrase) => phrase.length >= 3 && phrase.length <= 100), slug);

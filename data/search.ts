@@ -8,6 +8,7 @@ import { practiceSearchPhrases } from "./search-practice-phrases.ts";
 import { compileSearchProfiles } from "./search-profiles.ts";
 import { normalize, readSearchConditions } from "./search-query.ts";
 import { additionalSuggestionGroups } from "./search-suggestions-v25.ts";
+import { practicalSuggestionFamilies } from "./search-suggestion-intents.ts";
 import { findSearchCombination } from "./search-combinations.ts";
 import { typoDistance } from "./search-typos.ts";
 
@@ -33,9 +34,12 @@ export type SearchTrace = {
   record: (stage: string, evidence: unknown) => void;
 };
 const articleEvidence: SupplementaryEvidence = evidenceRows as SupplementaryEvidence;
+const upgradedSuggestionGroups = [...additionalSuggestionGroups, ...practicalSuggestionFamilies]
+  .map(({ stems, options }) => ({ stems: stems.map(normalize), options }));
 export const editorialSearchPhrases = [
   ...Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []),
   ...additionalSuggestionGroups.flatMap(({ options }) => options.map(([label]) => label)),
+  ...practicalSuggestionFamilies.flatMap(({ options }) => options.map(([label]) => label)),
 ];
 
 // NFKC expands the ellipsis to three dots. Preserve its literal meaning in a cue.
@@ -245,7 +249,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const id = ids.get(slug);
     if (id !== undefined) addEvidence(exact, normalize(phrase), { id, score: 126, reason: phrase });
   }
-  for (const { options } of [...suggestionGroups, ...(v25 ? additionalSuggestionGroups : [])]) {
+  for (const { options } of [...suggestionGroups, ...(v25 ? upgradedSuggestionGroups : [])]) {
     for (const [label, slug] of options) {
       const id = ids.get(slug);
       if (id !== undefined) addEvidence(exact, normalize(label), { id, score: 126, reason: label });
@@ -284,8 +288,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (!v25) return false;
     const property = /(?:^|[^a-z])css\s*(?:の|で使う)\s*([a-z]+(?:-[a-z0-9]+)+)(?=$|[^a-z0-9-])/u.exec(query)?.[1];
     if (property && !exact.has(property) && !codeIndex.has(property)) return true;
-    return /(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose)(?![a-z])/u.test(query) &&
-      !webSubject.test(query);
+    if (/(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose)(?![a-z])/u.test(query) && !webSubject.test(query)) return true;
+    const requested = /(?:^|[^a-z])(?:navigator[.]storage[.])?(getdirectory|clipboarditem|speechsynthesis(?:[.]getvoices)?|filesystemdirectoryhandle|webserial)(?![a-z])/u.exec(query)?.[1];
+    if (requested && !exact.has(requested) && !codeIndex.has(requested)) return true;
+    if (/音声合成(?:api)?.{0,35}(?:読み上げ|声).{0,15}(?:一覧|候補|取得)/u.test(query) && !exact.has("speechsynthesis")) return true;
+    return /(?:ほばー|まうすを(?:置|乗せ)).{0,35}(?:色を変[えわ]|色が変[えわ]).{1,35}(?:ほばー|まうすを(?:置|乗せ)).{0,15}(?:色を変えたくない|色を変えない)/u.test(query) ||
+      /(?:押される|くりっくされる).{0,12}まで.{0,15}非表示.{0,20}(?:くりっく|押し).{0,10}反応せず.{0,24}他の条件(?:も|が)ない/u.test(query);
   }
 
   function isUnlisted(input: string) {
@@ -586,15 +594,16 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         collectedSlugs.add(slug);
       }
     };
+    const equivalentStem = v25 ? query.replace(/^(?:だた|でーだ)(?=属|せっと)/u, "でーた") : query;
     const matchesGroup = (includeOneCharacter: boolean) => ({ stems }: { stems: readonly string[] }) => stems.some((stem) => {
       const key = normalize(stem);
-      if (includeOneCharacter && query.length === 1 && key.startsWith(query)) return true;
-      return key === query || (query.length >= 2 && key.startsWith(query)) ||
-        (useProfiles && key.length >= 2 && query.startsWith(key) &&
-          (v25 ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(query.slice(key.length)));
+      if (includeOneCharacter && equivalentStem.length === 1 && key.startsWith(equivalentStem)) return true;
+      return key === equivalentStem || (equivalentStem.length >= 2 && key.startsWith(equivalentStem)) ||
+        (useProfiles && key.length >= 2 && equivalentStem.startsWith(key) &&
+          (v25 ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(equivalentStem.slice(key.length)));
     });
     const targeted = v25 && !/^(?:文字|文章|てきすと)を$/u.test(query)
-      ? additionalSuggestionGroups.filter(matchesGroup(true)) : [];
+      ? upgradedSuggestionGroups.filter(matchesGroup(true)) : [];
     const groups = targeted.length ? targeted : suggestionGroups.filter(matchesGroup(v25));
     if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
       for (const [label, slug] of groups[0].options) {
@@ -628,8 +637,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     if (!collected.size && query.length >= 2) {
       const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(query, allowed, limit);
+      const confidentLead = ranked[0] && ranked[0].score >= 83 && ranked[0].score - (ranked[1]?.score ?? 0) >= 7;
       for (const hit of ranked) {
-        if (hit.score < 96) continue;
+        if (hit.score < 96 && !(v25 && confidentLead && hit === ranked[0])) continue;
         const doc = rows[ids.get(hit.slug)!].doc;
         add(doc.nameJa, doc.slug);
       }

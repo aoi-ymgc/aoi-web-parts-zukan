@@ -14,18 +14,28 @@ import { v21Final } from "../tests/search/v21-final.mjs";
 import { v21Independent } from "../tests/search/v21-independent.mjs";
 import { normalize } from "../data/search-query.ts";
 
-const fixture = readFileSync(new URL("../tests/search/v26-holdout.json", import.meta.url));
+const args = process.argv.slice(2);
+const fixtureName = args.find((arg) => arg.startsWith("--fixture="))?.slice(10) ?? "v26-holdout.json";
+assert(/^v26-holdout[\w-]*[.]json$/u.test(fixtureName), "Pass the name of a frozen file in tests/search.");
+const fixture = readFileSync(new URL("../tests/search/" + fixtureName, import.meta.url));
 const digest = createHash("sha256").update(fixture).digest("hex");
-assert.equal(digest, "e56ac830e0f03be6c78eaf60b8c7e853d4c5fbda4fed96219e11262a424bbb5f");
+const fixedDigests = {
+  "v26-holdout.json": "e56ac830e0f03be6c78eaf60b8c7e853d4c5fbda4fed96219e11262a424bbb5f",
+  "v26-holdout2-supplement.json": "92aaf94ce8050bee24acdf49c45af35bd5ce4536a58cddefcd1b10dcd23d4da0",
+  "v26-holdout2-natural.json": "909ab77f53e4ffb7b890fd9159ecd5d966103587fc9479d5e187a495c191a78c",
+};
+assert.equal(digest, fixedDigests[fixtureName]);
 const { cases: authored, method } = JSON.parse(fixture);
 const prior = new Set([
   ...corpus.map(({ query }) => query), ...absent,
   ...[...natural, ...typos, ...suggestions, ...freshNatural, ...v21Natural, ...v21Final, ...v21Independent].map(([query]) => query),
   ...[loadCases(), loadCases(true), loadV24Cases(), loadV25Cases(), loadV25Cases("v25-expanded-final.txt")]
     .flatMap(({ cases }) => cases.map(({ query }) => query)),
+  ...(fixtureName === "v26-holdout.json" ? [] : JSON.parse(readFileSync(
+    new URL("../tests/search/v26-holdout.json", import.meta.url))).cases.map(({ query }) => query)),
 ].map(normalize));
 
-const roots = process.argv.slice(2).filter((arg) => !arg.startsWith("--"));
+const roots = args.filter((arg) => !arg.startsWith("--"));
 assert.equal(roots.length, 3, "Pass production, V2.5 and candidate checkout roots in order.");
 const versions = [];
 for (const [index, path] of roots.entries()) {
@@ -129,7 +139,7 @@ const reports = versions.map(({ index, label, catalog, engine, indexMs }) => {
     if (row.kind === "suggest") result.useful = top.filter((slug) => row.expectedSlugs.includes(slug)).length;
     return result;
   });
-  const summary = Object.groupBy(rows, ({ kind }) => kind);
+  const summary = { natural: [], typo: [], absent: [], composite: [], suggest: [], ...Object.groupBy(rows, ({ kind }) => kind) };
   const named = new Map();
   for (const article of catalog.searchDocuments) {
     for (const label of [article.name, article.nameJa, article.slug]) {
