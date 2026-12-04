@@ -65,11 +65,35 @@ type Posting = { id: number; weight: number };
 type Match = { sum: number; words: number; triples: number; concepts: number; specific: number };
 type RankedMatch = { id: number; score: number };
 
+export function compileFacetRanking(documents: readonly RankedDocument[], metadata: SupplementaryEvidence) {
+  const names = new Map(documents.map(({ slug }, id) => [slug, id]));
+  const profiles = documents.flatMap(({ slug }, id) => {
+    const fields = metadata[slug]?.facets;
+    if (!fields) return [];
+    const phrases = new Map(roles.flatMap((role) => {
+      const labels = fields[role];
+      return labels ? [[role, labels.map(normalize)]] : [];
+    }));
+    const contrasts = (metadata[slug]?.contrasts ?? []).flatMap((other) => {
+      const neighbor = names.get(other);
+      return neighbor === undefined ? [] : [neighbor];
+    });
+    return [{ id, phrases, contrasts }];
+  });
+  return (query: string) => {
+    const matches = new Map(profiles.map(({ id, phrases }) => [id, facetScore(query, phrases)]));
+    return new Map(profiles.flatMap(({ id, contrasts }): [number, number][] => {
+      const value = matches.get(id) ?? 0;
+      const closest = Math.max(0, ...contrasts.map((other) => matches.get(other) ?? 0));
+      return value > closest ? [[id, 99 + value + 6]] : value || closest ? [[id, -12]] : [];
+    }));
+  };
+}
+
 export function createSupplementaryRanking(documents: readonly RankedDocument[], metadata: SupplementaryEvidence) {
   const index = new Map<string, Posting[]>();
   const names = new Map(documents.map(({ slug }, id) => [slug, id]));
-  const facets = new Map<number, Map<FacetRole, string[]>>();
-  const contrasts = new Map<number, number[]>();
+  const rankFacets = compileFacetRanking(documents, metadata);
   const clusters = new Map(documents.map(({ slug }, id) => [id, slug]));
   const keywords = new Map<number, string[]>();
   const conceptsByDoc = new Map<number, number>();
@@ -99,25 +123,13 @@ export function createSupplementaryRanking(documents: readonly RankedDocument[],
     const labels = [...weights.keys()].filter((key) => key.startsWith("concept:"));
     conceptsByDoc.set(id, labels.length);
     keywords.set(id, (extra?.phrases ?? []).map(normalize));
-    if (extra?.facets) {
-      facets.set(id, new Map(roles.flatMap((role) => {
-        const labels = extra.facets?.[role];
-        return labels ? [[role, labels.map(normalize)]] : [];
-      })));
-    }
-    if (extra?.contrasts) {
-      contrasts.set(id, extra.contrasts.flatMap((slug) => {
-        const other = names.get(slug);
-        return other === undefined ? [] : [other];
-      }));
-    }
     const aliasCluster = doc.slug.replace(/-(?:values|variants)$/u, "");
     if (names.has(aliasCluster)) clusters.set(id, aliasCluster);
   }
 
   function rank(input: string, corrected: string, baseline: readonly RankHit[], admitted: (id: number) => boolean, mode: RankMode) {
     const weights = new Map<number, Match>();
-    const meaning = new Map<number, number>();
+    const meaning = mode === "fielded" ? new Map<number, number>() : rankFacets(corrected);
     const searchConcepts = new Map<number, number>();
     let available = 0;
     let conceptWeight = 0;
@@ -145,12 +157,6 @@ export function createSupplementaryRanking(documents: readonly RankedDocument[],
         datum.specific += Number(!pair && !triple && !concept && !common);
         weights.set(id, datum);
         if (concept) searchConcepts.set(id, (searchConcepts.get(id) ?? 0) + weight * field);
-      }
-    }
-    if (mode !== "fielded") {
-      for (const [id, fields] of facets) {
-        const score = facetScore(corrected, fields);
-        if (score) meaning.set(id, score);
       }
     }
     const raw = new Map<number, RankedMatch>();
@@ -194,17 +200,16 @@ export function createSupplementaryRanking(documents: readonly RankedDocument[],
       const semanticScore = semantic.get(id)?.score ?? 0;
       const semanticFallback = mode === "semantic" ? semanticScore : 0;
       const cues = meaning.get(id) ?? 0;
-      const strongestContrast = Math.max(0, ...(contrasts.get(id) ?? []).map((other) => meaning.get(other) ?? 0));
-      const pairedDifference = cues > strongestContrast ? 6 : strongestContrast > cues ? -12 : 0;
+
       const oldScore = historic?.score ?? 0;
       const component = Math.max(oldScore, mode === "semantic" ? 0 : text, semanticFallback,
-        cues ? Math.min(117, 99 + cues + pairedDifference) : 0);
+        Math.max(0, Math.min(117, cues)));
       if (!component) continue;
       const consensus = mode === "fusion" ?
         (text > 0 && oldScore > 0 ? rankCredit(textOrder.get(id)) + rankCredit(legacyOrder.get(id)) : 0) +
         (text > 0 ? rankCredit(semanticOrder.get(id)) / 2 : 0) : 0;
-      const score = Math.min(117, component + consensus + (pairedDifference < 0 ? pairedDifference : 0));
-      const reason = cues && component > Math.max(text, oldScore) ? "対象と目的、条件が一致"
+      const score = Math.min(117, component + consensus + Math.min(0, cues));
+      const reason = cues > 0 && component > Math.max(text, oldScore) ? "対象と目的、条件が一致"
         : directPhrase.has(id) && text >= oldScore ? "目的の表現が一致"
         : semanticFallback > Math.max(oldScore, text) ? "関連する目的の候補"
         : text > oldScore ? "目的や使い方に近い候補" : historic?.reason ?? "関連する基礎技術";

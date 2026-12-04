@@ -5,7 +5,7 @@ const destination = process.argv[2] ?? "outputs/quality/v25/experiments";
 mkdirSync(destination, { recursive: true });
 const methods = [
   ["A", "combined"], ["B", "dictionary"], ["C", "fielded"],
-  ["D", "intent"], ["E", "fusion"], ["F", "semantic"],
+  ["D", "intent"], ["E", "fusion"], ["F", "semantic"], ["B+D", "contextual"],
 ];
 for (const [label, rank] of methods) {
   const run = spawnSync(process.execPath, [

@@ -1,5 +1,5 @@
 import evidenceRows from "./search-evidence.generated.json" with { type: "json" };
-import { createSupplementaryRanking, type RankMode, type SupplementaryEvidence } from "./search-ranking.ts";
+import { compileFacetRanking, createSupplementaryRanking, type RankMode, type SupplementaryEvidence } from "./search-ranking.ts";
 import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts";
 import { semanticRoutes } from "./semantic-routes.ts";
 import { createLexicalSearch } from "./search-lexical.ts";
@@ -7,6 +7,7 @@ import { beginnerPhrases, suggestionGroups } from "./search-phrases.ts";
 import { practiceSearchPhrases } from "./search-practice-phrases.ts";
 import { compileSearchProfiles } from "./search-profiles.ts";
 import { normalize, readSearchConditions } from "./search-query.ts";
+import { additionalSuggestionGroups } from "./search-suggestions-v25.ts";
 import { findSearchCombination } from "./search-combinations.ts";
 
 export { normalize, readSearchConditions };
@@ -24,9 +25,12 @@ type Rule = { phrases: readonly string[]; slugs: readonly string[] };
 type Hit = { slug: string; reason: string; score: number };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
-type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | RankMode;
+type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | "contextual" | RankMode;
 const articleEvidence: SupplementaryEvidence = evidenceRows as SupplementaryEvidence;
-export const editorialSearchPhrases = Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []);
+export const editorialSearchPhrases = [
+  ...Object.values(articleEvidence).flatMap((entry) => entry?.phrases ?? []),
+  ...additionalSuggestionGroups.flatMap(({ options }) => options.map(([label]) => label)),
+];
 
 // NFKC expands the ellipsis to three dots. Preserve its literal meaning in a cue.
 export const compileSearchCue = (pattern: string) =>
@@ -124,17 +128,21 @@ export const extraSearchPhrases = [
   ...practiceSearchPhrases.flatMap(([, phrases]) => phrases),
 ];
 
-export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "fusion") {
+export function createSearch(documents: readonly Document[], rules: readonly Rule[] = [], ranking: Ranking = "contextual") {
   const rankMode = ranking === "fielded" || ranking === "intent" || ranking === "fusion" || ranking === "semantic" ? ranking : undefined;
-  const expanded = ranking === "expanded" || ranking === "combined" || ranking === "dictionary" || Boolean(rankMode);
-  const useProfiles = ranking === "profile" || ranking === "combined" || ranking === "dictionary" || Boolean(rankMode);
+  const contextual = ranking === "contextual";
+  const v25 = contextual || Boolean(rankMode);
+  const expanded = ranking === "expanded" || ranking === "combined" || ranking === "dictionary" || v25;
+  const useProfiles = ranking === "profile" || ranking === "combined" || ranking === "dictionary" || v25;
   const additions = new Map<string, readonly string[]>(expanded ? practiceSearchPhrases : []);
   for (const [slug, phrases] of beginnerPhrases) additions.set(slug, [...phrases, ...(additions.get(slug) ?? [])]);
+  const indexedContext = contextual || ranking === "dictionary";
   const rowsWithAliases = documents.map((doc) => ({
-    ...doc, description: ranking === "dictionary" ? [doc.description, ...(articleEvidence[doc.slug]?.context ?? [])].join(" ") : doc.description,
+    ...doc, description: indexedContext ? [doc.description, ...(articleEvidence[doc.slug]?.context ?? [])].join(" ") : doc.description,
     aliases: [...doc.aliases, ...(additions.get(doc.slug) ?? []),
-      ...(ranking === "dictionary" ? articleEvidence[doc.slug]?.phrases ?? [] : [])],
+      ...(indexedContext ? articleEvidence[doc.slug]?.phrases ?? [] : [])],
   }));
+  const rankFacets = contextual ? compileFacetRanking(documents, articleEvidence) : undefined;
   const supplementary = rankMode && createSupplementaryRanking(rowsWithAliases, articleEvidence);
   const lexical = ranking === "corrected" ? undefined : createLexicalSearch(rowsWithAliases, normalize);
   const ids = new Map(documents.map((doc, index) => [doc.slug, index]));
@@ -154,11 +162,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const intents = new Map<string, Set<number>>();
   const rulesByPhrase = new Map<string, number[]>();
   const typoBuckets = new Map<number, Set<string>>();
-  const rows = rowsWithAliases.map((doc) => {
+  const rows = rowsWithAliases.map((doc, id) => {
     const names = [doc.name, doc.nameJa, doc.slug];
     const fields = [...names, ...doc.aliases].filter(Boolean);
     const text = normalize([...fields, doc.description].join(" "));
-    return { doc, names, fields, normalizedFields: fields.map(normalize), text, meanings: new Set(signals(text)), terms: new Set(keywords(text)) };
+    const primary = contextual ? new Set(keywords(normalize([...fields, documents[id].description].join(" ")))) : undefined;
+    return { doc, names, fields, normalizedFields: fields.map(normalize), text, primary, meanings: new Set(signals(text)), terms: new Set(keywords(text)) };
   });
 
   function addEvidence(index: Map<string, Evidence[]>, key: string, hit: Evidence) {
@@ -242,7 +251,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const id = ids.get(slug);
     if (id !== undefined) addEvidence(exact, normalize(phrase), { id, score: 126, reason: phrase });
   }
-  for (const { options } of suggestionGroups) {
+  for (const { options } of [...suggestionGroups, ...(v25 ? additionalSuggestionGroups : [])]) {
     for (const [label, slug] of options) {
       const id = ids.get(slug);
       if (id !== undefined) addEvidence(exact, normalize(label), { id, score: 126, reason: label });
@@ -277,9 +286,17 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
   }
 
+  function explicitlyUnlisted(query: string) {
+    if (!v25) return false;
+    const property = /(?:^|[^a-z])css\s*(?:の|で使う)\s*([a-z]+(?:-[a-z0-9]+)+)(?=$|[^a-z0-9-])/u.exec(query)?.[1];
+    if (property && !exact.has(property) && !codeIndex.has(property)) return true;
+    return /(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose)(?![a-z])/u.test(query) &&
+      !webSubject.test(query);
+  }
+
   function search(input: string, allowed?: ReadonlySet<string>, limit = 96): Hit[] {
     const inputKey = normalize(input.slice(0, 160));
-    if (!inputKey || readUnsupportedSubject(inputKey)) return [];
+    if (!inputKey || readUnsupportedSubject(inputKey) || explicitlyUnlisted(inputKey)) return [];
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
     const hits = new Map<number, Evidence>();
     const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = readSearchConditions(query);
@@ -340,14 +357,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
       const combination = useProfiles ? findSearchCombination(query) : undefined;
       const recipe = combination?.recipe;
-      if (rankMode && combination && !recipe) {
+      if (v25 && combination && !recipe) {
         for (const [index, [slug, role]] of combination.steps.entries()) {
           const id = ids.get(slug);
           if (id !== undefined) offer(id, 123 - index / 10, "構成技術：" + role);
         }
       }
       const recipeId = recipe ? ids.get(recipe) : undefined;
-      if (recipeId !== undefined) offer(recipeId, rankMode ? 124 : 117, "複数の条件を一つの実装例で確認できます");
+      if (recipeId !== undefined) offer(recipeId, v25 ? 124 : 117, "複数の条件を一つの実装例で確認できます");
     }
     if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
@@ -367,6 +384,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const row = rows[id];
         if (row.doc.slug === "context-menu" && !navigationIntent.test(query) && !query.includes("context")) continue;
         const matchingTerms = terms.filter((word) => row.terms.has(word) || (word.length >= 3 && row.text.includes(word)));
+        if (row.primary && !hits.has(id) && matchingTerms.length && !matchingTerms.some((word) => row.primary?.has(word))) continue;
         const coverage = count / Math.max(1, queryGrams.size);
         const meaningCount = queryIntents.filter((intent) => row.meanings.has(intent)).length;
         const intentConflict = Number(queryIntents.includes("broken") && !row.doc.topics.includes("エラー・トラブル解決")) +
@@ -399,6 +417,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const short = lexicalResult.wordCount <= 1 && hit.wordMatches === 1 && ratio >= .64;
         if (ratio < .25 || !(literal || connected || fragment || short)) continue;
         const row = rows[id];
+        if (row.primary && !hits.has(id) && !hit.text.some((word) => row.primary?.has(word)) &&
+            (hit.trigrams < 3 || hit.strong < 2)) continue;
         const subjectMatch = row.meanings.has("hide") && conceal;
         const conditionMatch = (smallScreen || largeScreen) && row.doc.topics.includes("レスポンシブ");
         const conflict = conceal && row.meanings.has("show") && !subjectMatch;
@@ -434,6 +454,15 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
     }
+    if (rankFacets && query.length >= 4 && ![...hits.values()].some(({ score }) => score >= 118)) {
+      for (const [id, score] of rankFacets(query)) {
+        if (score > 0) offer(id, Math.min(117, score), "対象と目的、条件が一致");
+        else {
+          const hit = hits.get(id);
+          if (hit) hit.score += score;
+        }
+      }
+    }
     const baseline = [...hits.values()].sort((left, right) => right.score - left.score || left.id - right.id);
     const useSupplementary = rankMode && supplementary && baseline[0]?.score !== 170 &&
       /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query) && query.length >= 3;
@@ -445,11 +474,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       .map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason }));
   }
 
-  function suggest(input: string, allowed?: ReadonlySet<string>, limit = 6): Suggestion[] {
+  function suggest(input: string, allowed?: ReadonlySet<string>, limit = v25 ? 7 : 6): Suggestion[] {
     const inputKey = normalize(input.slice(0, 160));
     const corrected = Object.hasOwn(knownTypos, inputKey);
     const query = corrected ? knownTypos[inputKey] : inputKey;
-    if (!query || readUnsupportedSubject(query)) return [];
+    if (!query || readUnsupportedSubject(query) || explicitlyUnlisted(query)) return [];
     const collected = new Map<string, Suggestion>();
     const { noJavaScript } = readSearchConditions(query);
     const admitted = (slug: string) => ids.has(slug) && (!allowed || allowed.has(slug)) &&
@@ -462,12 +491,16 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         collected.set(key, { label, slug, name: nameJa, technique: name });
       }
     };
-    const groups = suggestionGroups.filter(({ stems }) => stems.some((stem) => {
+    const matchesGroup = (includeOneCharacter: boolean) => ({ stems }: { stems: readonly string[] }) => stems.some((stem) => {
       const key = normalize(stem);
+      if (includeOneCharacter && query.length === 1 && key.startsWith(query)) return true;
       return key === query || (query.length >= 2 && key.startsWith(query)) ||
         (useProfiles && key.length >= 2 && query.startsWith(key) &&
-          /^(?:を|す|する|した|したい)$/u.test(query.slice(key.length)));
-    }));
+          (v25 ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(query.slice(key.length)));
+    });
+    const targeted = v25 && !/^(?:文字|文章|てきすと)を$/u.test(query)
+      ? additionalSuggestionGroups.filter(matchesGroup(true)) : [];
+    const groups = targeted.length ? targeted : suggestionGroups.filter(matchesGroup(v25));
     if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
       for (const [label, slug] of groups[0].options) {
         if (admitted(slug)) add(label, slug);

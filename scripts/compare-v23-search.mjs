@@ -16,9 +16,10 @@ const final = args.includes("--final") || v24 || v25;
 const audit = args.includes("--audit-admission");
 const firstRound = args.includes("--first-round");
 const ranking = option("--ranking");
-assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined", "dictionary", "fielded", "intent", "fusion", "semantic"].includes(ranking), "Unknown ranking experiment");
+assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined", "dictionary", "contextual", "fielded", "intent", "fusion", "semantic"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
-const { cases: sourceCases, digest } = v25 ? (await import("../tests/search/v25-assessment.mjs")).loadV25Cases() : v24 ? loadV24Cases() : current
+const v25Rules = v25 ? await import("../tests/search/v25-assessment.mjs") : undefined;
+const { cases: sourceCases, digest } = v25Rules ? v25Rules.loadV25Cases() : v24 ? loadV24Cases() : current
   ? current.loadCases(firstRound)
   : { cases: corpus, digest: sha256 };
 
@@ -167,24 +168,27 @@ if (args.includes("--preflight")) {
 }
 const reports = [];
 const details = [];
+const commonIds = new Set(versions[0].catalog.searchDocuments.map(({ slug }) => slug));
+const restrictCommon = v25 && versions.some((version) => version.catalog.searchDocuments.length !== commonIds.size);
 async function compare({ catalog, search, engine, indexingMs }, label) {
   const rows = [];
   const bySlug = new Map(catalog.searchDocuments.map((row) => [row.slug, row]));
   for (const item of cases) {
     const suggestion = item.category === "サジェスト";
     const start = performance.now();
-    const got = suggestion ? engine.suggest(item.query, undefined, 5)
+    const suggestionLimit = v25 ? 7 : 5;
+    const got = suggestion ? engine.suggest(item.query, undefined, suggestionLimit)
       : engine.search(item.query, undefined, 5);
     const ms = performance.now() - start;
     const trace = { retrieved: new Set(), scored: [], paths: [], expected: new Set(item.expected) };
     activeTrace = trace;
     const results = suggestion ? got : engine.search(item.query, undefined, bySlug.size);
     activeTrace = undefined;
-    assert.deepEqual(results.slice(0, 5), got, "Tracing altered the top five");
+    assert.deepEqual(results.slice(0, suggestion ? suggestionLimit : 5), got, "Tracing altered the results");
     const rank = results.findIndex(({ slug }) => item.expected.includes(slug)) + 1;
     const present = item.expected.filter((slug) => bySlug.has(slug));
     const topics = new Set(present.flatMap((slug) => bySlug.get(slug).topics));
-    const top = results.slice(0, 5);
+    const top = results.slice(0, suggestion ? suggestionLimit : 5);
     const expectedRanks = item.expected.map((slug) => ({
       slug,
       present: bySlug.has(slug),
@@ -194,13 +198,29 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
       score: trace.scored.find((hit) => hit.slug === slug)?.score ?? null,
     }));
     const retrieved = expectedRanks.some((hit) => hit.retrieved || hit.beforeThreshold);
+    const commonExpected = item.expected.filter((slug) => commonIds.has(slug));
+    let common;
+    if (restrictCommon && commonExpected.length && !special.has(item.category)) {
+      const commonTrace = { retrieved: new Set(), scored: [], paths: [], expected: new Set(commonExpected) };
+      activeTrace = commonTrace;
+      const startCommon = performance.now();
+      const commonResults = engine.search(item.query, commonIds, commonIds.size);
+      const commonMs = performance.now() - startCommon;
+      activeTrace = undefined;
+      common = {
+        expected: commonExpected, rank: commonResults.findIndex(({ slug }) => commonExpected.includes(slug)) + 1,
+        results: commonResults, top: commonResults.slice(0, 5), ms: commonMs, offTopic: 0,
+        retrieved: commonExpected.some((slug) => commonTrace.retrieved.has(slug) || commonTrace.scored.some((row) => row.slug === slug)),
+        unjudged: commonResults.slice(0, 5).filter(({ slug }) => !commonExpected.includes(slug)).length,
+      };
+    }
     const failure = rank && rank <= 5 ? undefined
       : !present.length ? (item.expected.length ? "missing" : undefined)
       : !retrieved ? "retrieval"
       : expectedRanks.some((hit) => hit.rank) ? "below-top-five"
       : expectedRanks.some((hit) => hit.beforeThreshold) ? "below-output-threshold" : "rejected-during-scoring";
     rows.push({
-      ...item, rank, retrieved, returned: results.length, results, top, failure, expectedRanks, ms,
+      ...item, rank, retrieved, returned: results.length, results, top, failure, expectedRanks, ms, common,
       ...(audit ? { candidateIds: [...new Set([...trace.retrieved, ...trace.scored.map(({ slug }) => slug)])],
         expectedEvidence: trace.paths, scored: trace.scored } : {}),
       unjudged: top.filter((hit) => !item.expected.includes(hit.slug)).length,
@@ -229,8 +249,11 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     label, catalog: bySlug.size, indexingMs,
     official: share(official.length, named.size),
     natural: metrics(positives),
-    commonCatalogNatural: metrics(positives.filter(({ expected }) => expected.some((slug) =>
-      versions[0].catalog.catalogBySlug.has(slug)))),
+    commonCatalogNatural: metrics(positives.filter(({ expected }) => expected.some((slug) => commonIds.has(slug)))),
+    ...(restrictCommon && {
+      commonRestrictedNatural: metrics(positives.flatMap(({ common }) => common ? [common] : [])),
+      commonCatalogSize: commonIds.size,
+    }),
     retrievalForListed: share(positives.filter(({ retrieved }) => retrieved).length,
       positives.filter(({ expected }) => expected.some((slug) => bySlug.has(slug))).length),
     categories: Object.fromEntries(Object.entries(Object.groupBy(positives, ({ category }) => category))
@@ -247,17 +270,23 @@ async function compare({ catalog, search, engine, indexingMs }, label) {
     outOfScopeEmpty: negative("対象外"),
     unlistedEmpty: negative("未掲載"),
     ...((v24 || v25) && {
-      compoundTop5: share(rows.filter((row) => row.requirements && compoundMatch(row)).length,
+      compoundTop5: share(rows.filter((row) => row.requirements && (v25Rules?.meetsV25Requirements(row) ?? compoundMatch(row))).length,
         rows.filter((row) => row.requirements).length),
       unlistedFalsePresent: share(rows.filter(({ category, returned }) => category === "未掲載" && returned > 0).length,
         rows.filter(({ category }) => category === "未掲載").length),
     }),
-    overallTop5OrAppropriateEmpty: share(rows.filter(({ category, rank, returned }) =>
-      category === "対象外" || category === "未掲載" ? !returned : rank > 0 && rank <= 5).length, rows.length),
+    overallTop5OrAppropriateEmpty: share(rows.filter((row) => {
+      if (row.category === "対象外" || row.category === "未掲載") return !row.returned;
+      if (v25 && row.requirements) return v25Rules.meetsV25Requirements(row);
+      return row.rank > 0 && row.rank <= 5;
+    }).length, rows.length),
     searchTiming: timing(rows.filter(({ category }) => category !== "サジェスト")),
   };
   reports.push(report);
-  details.push({ label, rows: rows.map(({ results, ...row }) => ({ ...row, tail: results.length - row.top.length })) });
+  details.push({ label, rows: rows.map(({ results, common, ...row }) => ({
+    ...row, tail: results.length - row.top.length,
+    ...(common && { common: { ...common, results: undefined } }),
+  })) });
 }
 
 for (const version of versions) await compare(version, decodeURIComponent(version.base.pathname.split("/").at(-2)));
@@ -285,6 +314,10 @@ if (args.includes("--gate")) {
     ["サジェスト入力", candidate.suggestion.withUseful.percent >= 90],
     ["誤入力 Top 5", candidate.typo.top5.percent >= 85],
     ["検索 p95", candidate.searchTiming.p95 <= 100],
+    ...(v25 && reports.length >= 2 ? [
+      ["本番基準の自然文 Top 3 から改善", candidate.natural.top3.percent > reports[0].natural.top3.percent],
+      ["本番基準の共通対象 Top 5 から改善", candidate.commonCatalogNatural.top5.percent > reports[0].commonCatalogNatural.top5.percent],
+    ] : []),
   ];
   for (const [label, pass] of minimums) if (!pass) console.error("未達 " + label);
   if (minimums.some(([, pass]) => !pass)) process.exitCode = 1;

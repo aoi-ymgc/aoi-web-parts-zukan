@@ -27,7 +27,8 @@
     "test:references": "node scripts/check-reference-links.mjs",
     "generate:search": "node scripts/generate-search-evidence.mjs",
     "validate:search": "node scripts/generate-search-evidence.mjs --check",
-    "compare:search": "node scripts/compare-v25-development.mjs"
+    "compare:search": "node scripts/compare-v25-development.mjs",
+    "audit:search": "node scripts/audit-v25-coverage.mjs"
   },
   "dependencies": {
     "next": "16.5.0",
