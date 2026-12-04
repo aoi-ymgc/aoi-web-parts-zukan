@@ -1,0 +1,29 @@
+
+Running 8 tests using 1 worker
+
+(node:62213) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (3.7s)
+(node:62419) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  2 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (3.8s)
+(node:62585) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  3 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (3.6s)
+(node:62791) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  4 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (2.2s)
+(node:62948) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  5 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (2.2s)
+(node:63108) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  6 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (2.1s)
+(node:63270) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  7 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (2.3s)
+(node:63431) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  8 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (1.9s)
+
+  8 passed (29.3s)

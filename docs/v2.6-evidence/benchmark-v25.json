@@ -1,0 +1,31 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "linux",
+  "measurement": "search + suggest per operation; synthetic rows are for load only",
+  "actual": {
+    "entries": 1000,
+    "indexMs": 1094.5,
+    "heapDeltaMiB": 40.28,
+    "bufferDeltaMiB": 1.66,
+    "indexSize": {
+      "lexicalKeys": 62737,
+      "postingCount": 217697,
+      "postingBytes": 1741576
+    },
+    "gzipDataBytes": 108633,
+    "rounds": 608,
+    "medianMs": 3.77,
+    "p95Ms": 6.44,
+    "maxMs": 120.04,
+    "search": {
+      "p50Ms": 1.81,
+      "p95Ms": 3.04,
+      "maxMs": 111.05
+    },
+    "suggest": {
+      "p50Ms": 1.92,
+      "p95Ms": 3.27,
+      "maxMs": 74.53
+    }
+  }
+}

@@ -110,7 +110,9 @@ document.querySelectorAll("[data-service-demo]").forEach((root, index) => {
     link.addEventListener("click", (event) => {
       event.preventDefault();
       section.focus({ preventScroll: true });
-      section.scrollIntoView({ block: "start" });
+      const padding = parseFloat(getComputedStyle(scroll).scrollPaddingBlockStart) || 0;
+      const top = scroll.scrollTop + section.getBoundingClientRect().top - scroll.getBoundingClientRect().top - padding;
+      scroll.scrollTo({ top, behavior: "instant" });
     }, { signal });
   }
   for (const button of root.querySelectorAll("[data-service-open]")) {

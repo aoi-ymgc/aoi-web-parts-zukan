@@ -1,0 +1,16 @@
+
+Running 9 tests using 1 worker
+
+(node:61470) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/v26-practice.spec.ts:4:1 › スタイル選択からカード・ナビ・CTA・テーマを同期し、詳細も操作できる (4.0s)
+  ✓  2 [chromium] › tests/e2e/v26-practice.spec.ts:73:1 › 320pxの企業LPで用途選択・比較表・相談・FAQを確認する (1.9s)
+  ✓  3 [chromium] › tests/e2e/v26-practice.spec.ts:98:1 › 申し込みフォームのエラー・条件分岐・訂正・完了・再開 (3.2s)
+  ✓  4 [chromium] › tests/e2e/v26-practice.spec.ts:128:1 › スクロール連動ページはウィンドウの幅を変えても現在の章を同期する (1.6s)
+  ✓  5 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › style-selection-lp のコピーしたHTMLを外部通信なしで再現する (2.0s)
+  ✓  6 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › service-introduction-lp のコピーしたHTMLを外部通信なしで再現する (1.9s)
+  ✓  7 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › multi-step-application のコピーしたHTMLを外部通信なしで再現する (3.1s)
+  ✓  8 [chromium] › tests/e2e/v26-practice.spec.ts:149:3 › scroll-linked-page のコピーしたHTMLを外部通信なしで再現する (3.0s)
+  ✓  9 [chromium] › tests/e2e/v26-practice.spec.ts:182:1 › ホバー・フォーカス・背景色の動きをCSSで表現し、動きの軽減設定を守る (4.3s)
+
+  9 passed (26.3s)

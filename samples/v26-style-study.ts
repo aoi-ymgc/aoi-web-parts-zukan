@@ -264,7 +264,10 @@ const javascript = `
         pending = key;
         updateCurrentStyle(key);
         target.focus({ preventScroll: true });
-        target.scrollIntoView({ behavior: reducedMotion.matches ? "instant" : "smooth", block: "start" });
+        const margin = parseFloat(getComputedStyle(target).scrollMarginBlockStart) || 0;
+        const offset = target.getBoundingClientRect().top - scrollRoot.getBoundingClientRect().top;
+        const topPosition = scrollRoot.scrollTop + offset - top.offsetHeight - margin;
+        scrollRoot.scrollTo({ top: topPosition, behavior: reducedMotion.matches ? "instant" : "smooth" });
         markScroll();
       }
 

@@ -40,7 +40,9 @@ try {
         const navigation = performance.getEntriesByType("navigation")[0];
         const resources = performance.getEntriesByType("resource");
         return { initialBytes: navigation.transferSize + resources.reduce((sum, entry) => sum + entry.transferSize, 0),
-          workerFetch: resources.filter((entry) => entry.name.includes("/workers/")).map((entry) => ({ durationMs: entry.duration, bytes: entry.transferSize })),
+          workerFetch: resources.filter((entry) => entry.name.includes("/workers/")).map((entry) => ({
+            durationMs: entry.duration >= 0 ? entry.duration : null, bytes: entry.transferSize,
+          })),
           overflow: document.documentElement.scrollWidth > innerWidth };
       });
       samples.push({ version: response.headers()["x-web-parts-version"], width, browser: browser.version(), throttle,

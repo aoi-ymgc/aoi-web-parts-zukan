@@ -1,8 +1,12 @@
 import { gzipSync } from "node:zlib";
-import { searchDocuments, legacySearchIntents } from "../data/catalog.ts";
-import { createSearch } from "../data/search.ts";
+import { resolve } from "node:path";
+import { pathToFileURL } from "node:url";
 import { natural } from "../tests/search/holdout.mjs";
 
+const checkout = process.argv.slice(2).find((arg) => arg.startsWith("--checkout="))?.slice(11);
+const root = checkout ? pathToFileURL(resolve(checkout) + "/") : new URL("../", import.meta.url);
+const { searchDocuments, legacySearchIntents } = await import(new URL("data/catalog.ts", root));
+const { createSearch } = await import(new URL("data/search.ts", root));
 function survey(documents, iterations) {
   globalThis.gc?.();
   const memory = process.memoryUsage().heapUsed;
@@ -55,6 +59,7 @@ function synthetic(size) {
 
 console.log(JSON.stringify({
   runtime: process.version, platform: process.platform, measurement: "search + suggest per operation; synthetic rows are for load only",
-  actual: survey(searchDocuments, 8), synthetic1000: survey(synthetic(1000), 8), synthetic3000: survey(synthetic(3000), 3),
+  actual: survey(searchDocuments, 8),
+  ...(!process.argv.includes("--actual-only") && { synthetic1000: survey(synthetic(1000), 8), synthetic3000: survey(synthetic(3000), 3) }),
   ...(process.argv.includes("--scale") && { synthetic10000: survey(synthetic(10000), 1) }),
 }, null, 2));
