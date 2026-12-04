@@ -10,7 +10,9 @@ const args = process.argv.slice(2);
 const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key.length + 1);
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
-const v25 = args.includes("--v25-final");
+const v25Regression = args.includes("--v25-regression");
+const v25 = args.includes("--v25-final") || v25Regression;
+assert(!(v25Regression && args.includes("--gate")), "A regression corpus cannot determine release eligibility");
 const v24 = args.includes("--v24-final");
 const final = args.includes("--final") || v24 || v25;
 const audit = args.includes("--audit-admission");
@@ -158,7 +160,7 @@ const cases = sourceCases.filter((item) => {
   }
   return true;
 });
-assert(!v25 || !overlaps.length, "Final input overlaps registered phrases or evaluation cases: " + JSON.stringify(overlaps));
+assert(!v25 || v25Regression || !overlaps.length, "Final input overlaps registered phrases or evaluation cases: " + JSON.stringify(overlaps));
 const special = new Set(["誤入力", "対象外", "サジェスト", "未掲載"]);
 if (args.includes("--preflight")) {
   console.log(JSON.stringify({ digest, sourceCount: sourceCases.length, accepted: cases.length, overlaps,
@@ -304,7 +306,8 @@ if (args.includes("--same-engine")) {
     indexingMs: null,
   }, "V2.2 engine, V2.1.2 IDs, V2.2 metadata");
 }
-const report = { digest, sourceCount: sourceCases.length, overlaps: overlaps.length, cases: cases.length, node: process.version, reports };
+const report = { digest, sourceCount: sourceCases.length, overlaps: overlaps.length, cases: cases.length,
+  ...(v25Regression && { protocol: "regression", exactOverlapCasesRetained: true }), node: process.version, reports };
 if (option("--details")) writeFileSync(option("--details"), JSON.stringify({ ...report, overlaps, details }) + "\n");
 console.log(JSON.stringify(report, null, 2));
 if (args.includes("--gate")) {
