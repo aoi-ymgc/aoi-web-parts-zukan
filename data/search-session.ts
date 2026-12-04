@@ -10,4 +10,5 @@ export type CatalogSearchOutput = {
   results: ReturnType<Engine["search"]>;
   suggestions: Suggestion[];
   alternatives: Suggestion[];
+  unlisted: boolean;
 };

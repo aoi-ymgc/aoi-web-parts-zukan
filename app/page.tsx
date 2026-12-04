@@ -207,7 +207,7 @@ export default function Home() {
     (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
   )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
-  const { results, suggestions, alternatives, pending: searchPending, failed: searchFailed } =
+  const { results, suggestions, alternatives, unlisted, pending: searchPending, failed: searchFailed } =
     useCatalogSearch(favoriteSearch ? "" : query, scope);
   const { noJavaScript } = readSearchConditions(query);
   const combination = query && !favoriteSearch && findSearchCombination(query);
@@ -217,7 +217,7 @@ export default function Home() {
     const part = catalogBySlug.get(slug);
     return part && scope.has(slug) && (!noJavaScript || !part.javascriptRequired) ? [{ part, role }] : [];
   }) : [];
-  const matchReasons = useMemo(() => new Map(results.map((result) => [result.slug, result.reason])), [results]);
+  const searchMatches = useMemo(() => new Map(results.map((result) => [result.slug, result])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
   useEffect(() => {
     const restoreFavorites = () => {
@@ -564,7 +564,7 @@ export default function Home() {
                 </button>
               </div>
             )}
-            {results.length > 0 && results[0].score < 96 && (
+            {(results[0]?.relevance === "near" || results[0]?.relevance === "foundation") && (
               <p className="search-context">近い言い回しを含む記事です。目的に合うか、各記事の説明とサンプルで確認できます。</p>
             )}
             {combination && combinationParts.length > 1 && (
@@ -584,51 +584,55 @@ export default function Home() {
               </section>
             )}
             <div className={showPreviews && !query ? "parts-grid preview-grid" : "parts-grid has-query"} data-app-ready={routeReady} data-parts-total={partCatalog.length}>
-              {filtered.slice(0, visibleCount).map((part) => (
-                <article
-                  className="part-card"
-                  data-part-slug={part.slug}
-                  key={part.slug}
-                >
-                  <div className="card-top">
-                    <button
-                      className="favorite"
-                      aria-label={
-                        favorites.includes(part.name)
-                          ? `${part.name}をお気に入りから外す`
-                          : `${part.name}をお気に入りに追加`
-                      }
-                      aria-pressed={favorites.includes(part.name)}
-                      onClick={() => toggleFavorite(part.name)}
-                    >
-                      {favorites.includes(part.name) ? "★" : "☆"}
-                    </button>
-                  </div>
-                  <div className="card-copy">
-                    <p>{part.category}</p>
-                    <h3>{part.nameJa === part.name ? part.name : <>{part.nameJa} <small>{part.name}</small></>}</h3>
-                    <span>{part.description}</span>
-                    {matchReasons.has(part.slug) && <span className="match-reason">{matchReasons.get(part.slug)}</span>}
-                  </div>
-                  {showPreviews && !query && part.entryKind === "legacy" && <div className="card-preview"><PartPreview part={part} /></div>}
-                  <div className="card-footer">
-                    <span className={`level level-${part.level}`}>
-                      {part.level}
-                    </span>
-                    <a
-                      className="code-link"
-                      href={`#parts/${part.slug}`}
-                      onClick={(event) => {
-                        if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
-                        event.preventDefault();
-                        showDetails(part.slug);
-                      }}
-                    >
-                      詳細を見る <b aria-hidden="true">→</b>
-                    </a>
-                  </div>
-                </article>
-              ))}
+              {filtered.slice(0, visibleCount).map((part) => {
+                const match = searchMatches.get(part.slug);
+                const badge = match?.relevance === "foundation" ? "関連する基礎技術" : match?.relevance === "near" ? "近い技術" : undefined;
+                return (
+                  <article
+                    className="part-card"
+                    data-part-slug={part.slug}
+                    key={part.slug}
+                  >
+                    <div className="card-top">
+                      <button
+                        className="favorite"
+                        aria-label={
+                          favorites.includes(part.name)
+                            ? `${part.name}をお気に入りから外す`
+                            : `${part.name}をお気に入りに追加`
+                        }
+                        aria-pressed={favorites.includes(part.name)}
+                        onClick={() => toggleFavorite(part.name)}
+                      >
+                        {favorites.includes(part.name) ? "★" : "☆"}
+                      </button>
+                    </div>
+                    <div className="card-copy">
+                      <p>{part.category}</p>
+                      <h3>{part.nameJa === part.name ? part.name : <>{part.nameJa} <small>{part.name}</small></>}</h3>
+                      <span>{part.description}</span>
+                      {match && <span className="match-reason">{badge ? badge + " · " : ""}{match.reason}</span>}
+                    </div>
+                    {showPreviews && !query && part.entryKind === "legacy" && <div className="card-preview"><PartPreview part={part} /></div>}
+                    <div className="card-footer">
+                      <span className={`level level-${part.level}`}>
+                        {part.level}
+                      </span>
+                      <a
+                        className="code-link"
+                        href={`#parts/${part.slug}`}
+                        onClick={(event) => {
+                          if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+                          event.preventDefault();
+                          showDetails(part.slug);
+                        }}
+                      >
+                        詳細を見る <b aria-hidden="true">→</b>
+                      </a>
+                    </div>
+                  </article>
+                );
+              })}
             </div>
             {visibleCount < filtered.length && <button type="button" className="load-more" onClick={() => setVisibleCount((count) => count + pageSize)}>さらに表示 <span>（残り {filtered.length - visibleCount} 件）</span></button>}
             {filtered.length === 0 && !searchPending && !searchFailed && (
@@ -636,9 +640,10 @@ export default function Home() {
                 <p>
                   {favoritesOnly || favoriteSearch
                     ? "お気に入りに登録したパーツはまだありません。☆を押して登録できます。"
+                    : unlisted ? "指定された技術はこの図鑑に掲載されていません。"
                     : `「${query}」に一致するパーツは見つかりませんでした。`}
                 </p>
-                {!favoritesOnly && !favoriteSearch && <p>対象と動きを短く入力するか、絞り込みを解除してください。探している技術が未掲載の場合もあります。</p>}
+                {!favoritesOnly && !favoriteSearch && <p>{unlisted ? "同じ目的をWebで実現する場合は、対象と操作を入力してください。" : "対象と動きを短く入力するか、絞り込みを解除してください。"}</p>}
                 {!favoritesOnly && <div className="suggestion-links">
                   {alternatives.map((option) => (
                     <button key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>

@@ -12,6 +12,7 @@ self.addEventListener("message", (event: MessageEvent<CatalogSearchInput>) => {
   const scope = new Set(input.slugs);
   const results = engine.search(input.query, scope);
   const suggestions = engine.suggest(input.query, scope);
-  const alternatives = results.length ? [] : engine.suggest(input.query, undefined, 3);
-  self.postMessage({ id: input.id, results, suggestions, alternatives } satisfies CatalogSearchOutput);
+  const unlisted = engine.isUnlisted(input.query);
+  const alternatives = results.length || unlisted ? [] : engine.suggest(input.query, undefined, 3);
+  self.postMessage({ id: input.id, results, suggestions, alternatives, unlisted } satisfies CatalogSearchOutput);
 });

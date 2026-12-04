@@ -1,4 +1,4 @@
-import evidenceRows from "./search-evidence.generated.json" with { type: "json" };
+import evidenceRows from "./search-runtime.generated.json" with { type: "json" };
 import { compileFacetRanking, createSupplementaryRanking, type RankMode, type SupplementaryEvidence } from "./search-ranking.ts";
 import { intentGroups, knownTypos, preferredSuggestions } from "./dictionary.ts";
 import { semanticRoutes } from "./semantic-routes.ts";
@@ -22,7 +22,7 @@ type Document = {
   javascriptRequired?: boolean;
 };
 type Rule = { phrases: readonly string[]; slugs: readonly string[] };
-type Hit = { slug: string; reason: string; score: number };
+type Hit = { slug: string; reason: string; score: number; relevance?: "direct" | "near" | "foundation" | "partial" };
 export type Suggestion = { label: string; slug: string; name: string; technique: string };
 type Evidence = { id: number; reason: string; score: number };
 type Ranking = "corrected" | "lexical" | "hybrid" | "expanded" | "profile" | "combined" | "dictionary" | "contextual" | RankMode;
@@ -294,13 +294,19 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       !webSubject.test(query);
   }
 
+  function isUnlisted(input: string) {
+    const query = normalize(input.slice(0, 160));
+    return readUnsupportedSubject(query) || explicitlyUnlisted(query);
+  }
+
   function search(input: string, allowed?: ReadonlySet<string>, limit = 96): Hit[] {
     const inputKey = normalize(input.slice(0, 160));
-    if (!inputKey || readUnsupportedSubject(inputKey) || explicitlyUnlisted(inputKey)) return [];
+    if (!inputKey || isUnlisted(inputKey)) return [];
     const query = Object.hasOwn(knownTypos, inputKey) ? knownTypos[inputKey] : inputKey;
     const hits = new Map<number, Evidence>();
     const { noJavaScript, conceal, stopScroll, smallScreen, largeScreen } = readSearchConditions(query);
     const technicalName = /^[a-z][a-z\d_-]+$/u.test(query);
+    const combination = useProfiles ? findSearchCombination(query) : undefined;
     const issue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗/u.test(query);
     const admitted = (id: number) => (!allowed || allowed.has(rows[id].doc.slug)) &&
       (!noJavaScript || !rows[id].doc.javascriptRequired);
@@ -355,7 +361,6 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (fixed !== undefined) offer(fixed, 106, "画面の同じ位置にずっと固定する場合");
         if (sticky !== undefined) offer(sticky, 105, "指定位置に達したあと、親の範囲内で貼り付く場合");
       }
-      const combination = useProfiles ? findSearchCombination(query) : undefined;
       const recipe = combination?.recipe;
       if (v25 && combination && !recipe) {
         for (const [index, [slug, role]] of combination.steps.entries()) {
@@ -471,7 +476,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const highest = ordered[0]?.score ?? 0;
     const threshold = highest >= 118 ? 76 : Math.max(56, highest * 0.55);
     return ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
-      .map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason }));
+      .map(({ id, score, reason }): Hit => {
+        const slug = rows[id].doc.slug;
+        if (!v25) return { slug, score, reason };
+        const relevance = reason.startsWith("構成技術：") ? "partial"
+          : slug === combination?.recipe || score >= 126 || reason === "対象と目的、条件が一致" ? "direct"
+          : combination || score < 76 ? "foundation" : "near";
+        return { slug, score, reason, relevance };
+      });
   }
 
   function suggest(input: string, allowed?: ReadonlySet<string>, limit = v25 ? 7 : 6): Suggestion[] {
@@ -540,5 +552,5 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     return [...collected.values()];
   }
-  return { search, suggest, indexSize: { ...lexical?.indexSize, ...(supplementary ? supplementary.indexSize : {}) } };
+  return { search, suggest, isUnlisted, indexSize: { ...lexical?.indexSize, ...(supplementary ? supplementary.indexSize : {}) } };
 }

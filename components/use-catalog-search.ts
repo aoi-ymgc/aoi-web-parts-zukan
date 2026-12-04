@@ -3,7 +3,7 @@ import { legacySearchIntents, searchDocuments } from "../data/catalog-summary";
 import type { createSearch } from "../data/search";
 import type { CatalogSearchInput, CatalogSearchOutput } from "../data/search-session";
 
-const empty = { results: [], suggestions: [], alternatives: [] } satisfies Omit<CatalogSearchOutput, "id">;
+const empty = { results: [], suggestions: [], alternatives: [], unlisted: false } satisfies Omit<CatalogSearchOutput, "id">;
 
 export function useCatalogSearch(query: string, scope: ReadonlySet<string>) {
   const worker = useRef<Worker | undefined>(undefined);
@@ -56,8 +56,9 @@ export function useCatalogSearch(query: string, scope: ReadonlySet<string>) {
       if (!active) return;
       const engine = fallback.current ??= createSearch(searchDocuments, legacySearchIntents);
       const results = engine.search(query, scope);
-      receive({ id, results, suggestions: engine.suggest(query, scope),
-        alternatives: results.length ? [] : engine.suggest(query, undefined, 3) });
+      const unlisted = engine.isUnlisted(query);
+      receive({ id, results, suggestions: engine.suggest(query, scope), unlisted,
+        alternatives: results.length || unlisted ? [] : engine.suggest(query, undefined, 3) });
     }).catch(() => { if (active) setFailure({ query, scope }); });
     return () => { active = false; };
   }, [query, scope, local]);

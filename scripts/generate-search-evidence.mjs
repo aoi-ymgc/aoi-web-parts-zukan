@@ -85,12 +85,18 @@ function evidenceOf(part) {
 }
 
 const rows = Object.fromEntries(partCatalog.map((part) => [part.slug, evidenceOf(part)]));
-const destination = new URL("data/search-evidence.generated.json", root);
-const json = "{\n" + Object.entries(rows).map(([slug, entry]) => JSON.stringify(slug) + ":" + JSON.stringify(entry)).join(",\n") + "\n}\n";
-if (process.argv.includes("--check")) {
-  assert.equal(readFileSync(destination, "utf8"), json, "Search evidence is stale. Run npm run generate:search");
-} else {
-  writeFileSync(destination, json);
+const runtime = Object.fromEntries(Object.entries(rows).map(([slug, row]) => {
+  const { kind, phrases, context, facets, contrasts } = row;
+  return [slug, { kind, phrases, context, facets, contrasts, symptom: row.symptom }];
+}));
+for (const [file, data] of [["search-evidence.generated.json", rows], ["search-runtime.generated.json", runtime]]) {
+  const destination = new URL("data/" + file, root);
+  const json = "{\n" + Object.entries(data).map(([slug, entry]) => JSON.stringify(slug) + ":" + JSON.stringify(entry)).join(",\n") + "\n}\n";
+  if (process.argv.includes("--check")) {
+    assert.equal(readFileSync(destination, "utf8"), json, file + " is stale. Run npm run generate:search");
+  } else {
+    writeFileSync(destination, json);
+  }
 }
 const coverage = partCatalog.map(({ slug, category, aliases, name, nameJa }) => ({
   slug, category, kind: rows[slug].kind,
