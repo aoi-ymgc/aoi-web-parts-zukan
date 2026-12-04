@@ -1,0 +1,1615 @@
+{
+  "version": 2,
+  "method": "synthetic-manual-by-independent-agent",
+  "counts": {
+    "suggest": 56,
+    "absent": 34,
+    "composite": 22
+  },
+  "cases": [
+    {
+      "id": "suggest-001",
+      "query": "印",
+      "kind": "suggest",
+      "group": "print-layout",
+      "expectedSlugs": [
+        "css-media-print",
+        "css-value-print-color-adjust",
+        "css-value-page",
+        "css-value-break-inside-avoid"
+      ]
+    },
+    {
+      "id": "suggest-002",
+      "query": "枠",
+      "kind": "suggest",
+      "group": "border-drawing",
+      "expectedSlugs": [
+        "css-border",
+        "css-outline",
+        "css-border-radius"
+      ]
+    },
+    {
+      "id": "suggest-003",
+      "query": "回転",
+      "kind": "suggest",
+      "group": "image-transforms",
+      "expectedSlugs": [
+        "css-rotate",
+        "css-transform-origin",
+        "svg-transform"
+      ]
+    },
+    {
+      "id": "suggest-004",
+      "query": "縦書",
+      "kind": "suggest",
+      "group": "vertical-reading",
+      "expectedSlugs": [
+        "css-writing-mode",
+        "css-text-orientation",
+        "css-value-text-combine-upright"
+      ]
+    },
+    {
+      "id": "suggest-005",
+      "query": "らじ",
+      "kind": "suggest",
+      "group": "button-choice",
+      "expectedSlugs": [
+        "radio",
+        "html-default-checked",
+        "js-input-checked"
+      ]
+    },
+    {
+      "id": "suggest-006",
+      "query": "じこ",
+      "kind": "suggest",
+      "group": "form-time-control",
+      "expectedSlugs": [
+        "time-picker",
+        "html-input-time",
+        "html-input-datetime-local"
+      ]
+    },
+    {
+      "id": "suggest-007",
+      "query": "ふと",
+      "kind": "suggest",
+      "group": "font-emphasis",
+      "expectedSlugs": [
+        "css-font-weight",
+        "html-strong"
+      ]
+    },
+    {
+      "id": "suggest-008",
+      "query": "横線",
+      "kind": "suggest",
+      "group": "horizontal-rules",
+      "expectedSlugs": [
+        "html-hr",
+        "svg-line",
+        "css-border"
+      ]
+    },
+    {
+      "id": "suggest-009",
+      "query": "影",
+      "kind": "suggest",
+      "group": "soft-shadow-effects",
+      "expectedSlugs": [
+        "css-shadow",
+        "css-text-shadow",
+        "css-value-inset-box-shadow"
+      ]
+    },
+    {
+      "id": "suggest-010",
+      "query": "字下",
+      "kind": "suggest",
+      "group": "first-line-space",
+      "expectedSlugs": [
+        "css-text-indent",
+        "css-white-space"
+      ]
+    },
+    {
+      "id": "suggest-011",
+      "query": "引用",
+      "kind": "suggest",
+      "group": "speech-and-quote",
+      "expectedSlugs": [
+        "html-q",
+        "html-blockquote",
+        "html-cite"
+      ]
+    },
+    {
+      "id": "suggest-012",
+      "query": "境目にマウスが入った",
+      "kind": "suggest",
+      "group": "event-hover-entry",
+      "expectedSlugs": [
+        "js-event-mouse-enter",
+        "js-event-pointer-enter",
+        "js-event-mouse-over",
+        "css-selector-hover"
+      ]
+    },
+    {
+      "id": "suggest-013",
+      "query": "マウスが要素から外れ",
+      "kind": "suggest",
+      "group": "event-hover-exit",
+      "expectedSlugs": [
+        "js-event-mouse-leave",
+        "js-event-pointer-leave",
+        "js-event-mouse-out",
+        "css-selector-hover"
+      ]
+    },
+    {
+      "id": "suggest-014",
+      "query": "子に載せたときも親でマウス",
+      "kind": "suggest",
+      "group": "event-bubble-enter",
+      "expectedSlugs": [
+        "js-event-mouse-over",
+        "js-event-mouse-out",
+        "term-event-bubbling"
+      ]
+    },
+    {
+      "id": "suggest-015",
+      "query": "全画像が読み込めた後で寸法を",
+      "kind": "suggest",
+      "group": "first-paint",
+      "expectedSlugs": [
+        "js-event-page-load",
+        "js-platform-image-decode",
+        "fix-picture-size"
+      ]
+    },
+    {
+      "id": "suggest-016",
+      "query": "画像は待たずタグが出そろったら",
+      "kind": "suggest",
+      "group": "dom-ready",
+      "expectedSlugs": [
+        "js-event-dom-ready",
+        "js-document-ready-state",
+        "html-script-defer"
+      ]
+    },
+    {
+      "id": "suggest-017",
+      "query": "ドラッグを始めた指を離して",
+      "kind": "suggest",
+      "group": "pointer-drag-end",
+      "expectedSlugs": [
+        "js-event-pointer-up",
+        "js-event-pointer-down",
+        "css-platform-touch-action"
+      ]
+    },
+    {
+      "id": "suggest-018",
+      "query": "指が触れた瞬間から位置",
+      "kind": "suggest",
+      "group": "pointer-drag-start",
+      "expectedSlugs": [
+        "js-event-pointer-down",
+        "js-event-pointer-up",
+        "css-platform-touch-action"
+      ]
+    },
+    {
+      "id": "suggest-019",
+      "query": "同じカードを素早く二度",
+      "kind": "suggest",
+      "group": "rapid-click",
+      "expectedSlugs": [
+        "js-event-double-click",
+        "js-event-click"
+      ]
+    },
+    {
+      "id": "suggest-020",
+      "query": "欄に書くたび残り文字を",
+      "kind": "suggest",
+      "group": "form-name-change",
+      "expectedSlugs": [
+        "js-event-input",
+        "html-maxlength"
+      ]
+    },
+    {
+      "id": "suggest-021",
+      "query": "値を選んで決まった時点で",
+      "kind": "suggest",
+      "group": "form-committed-value",
+      "expectedSlugs": [
+        "js-event-change",
+        "js-event-input"
+      ]
+    },
+    {
+      "id": "suggest-022",
+      "query": "欄から別の欄へ出たら検",
+      "kind": "suggest",
+      "group": "field-exit",
+      "expectedSlugs": [
+        "js-event-blur",
+        "js-event-focus",
+        "js-platform-form-validity-state"
+      ]
+    },
+    {
+      "id": "suggest-023",
+      "query": "入力する欄に入った時点で説明を",
+      "kind": "suggest",
+      "group": "field-enter",
+      "expectedSlugs": [
+        "js-event-focus",
+        "css-selector-focus-within",
+        "html-aria-describedby"
+      ]
+    },
+    {
+      "id": "suggest-024",
+      "query": "ショートカットのキーから手を離",
+      "kind": "suggest",
+      "group": "key-release",
+      "expectedSlugs": [
+        "js-event-key-up",
+        "js-event-key-down",
+        "js-keyboard-event-key"
+      ]
+    },
+    {
+      "id": "suggest-025",
+      "query": "キーを押し込んだ瞬間に",
+      "kind": "suggest",
+      "group": "key-press",
+      "expectedSlugs": [
+        "js-event-key-down",
+        "js-event-key-up",
+        "js-keyboard-event-key"
+      ]
+    },
+    {
+      "id": "suggest-026",
+      "query": "最後のコマに到達した時だけ",
+      "kind": "suggest",
+      "group": "animation-complete",
+      "expectedSlugs": [
+        "js-event-animation-end",
+        "js-event-transition-end",
+        "css-animation-fill-mode"
+      ]
+    },
+    {
+      "id": "suggest-027",
+      "query": "遅延を経て動き始めたことを",
+      "kind": "suggest",
+      "group": "animation-commence",
+      "expectedSlugs": [
+        "js-event-animation-start",
+        "css-platform-animation-delay"
+      ]
+    },
+    {
+      "id": "suggest-028",
+      "query": "配色が変化し終わってから",
+      "kind": "suggest",
+      "group": "transition-complete",
+      "expectedSlugs": [
+        "js-event-transition-end",
+        "css-transition-duration"
+      ]
+    },
+    {
+      "id": "suggest-029",
+      "query": "慣性で動いた分も止まったら",
+      "kind": "suggest",
+      "group": "settled-scroll",
+      "expectedSlugs": [
+        "js-event-scroll-end",
+        "js-event-scroll",
+        "css-scroll-snap"
+      ]
+    },
+    {
+      "id": "suggest-030",
+      "query": "ブラウザーの窓幅が変化した回数を",
+      "kind": "suggest",
+      "group": "changing-window",
+      "expectedSlugs": [
+        "js-event-resize",
+        "js-resize-window",
+        "js-resize-observer"
+      ]
+    },
+    {
+      "id": "suggest-031",
+      "query": "目次で飛んだ直後に監視が上書きする",
+      "kind": "suggest",
+      "group": "scroll-collision",
+      "expectedSlugs": [
+        "fix-competing-scroll",
+        "js-practice-scrollspy",
+        "js-scroll-into-view"
+      ]
+    },
+    {
+      "id": "suggest-032",
+      "query": "独自属性のfalseが真になる",
+      "kind": "suggest",
+      "group": "boolean-data",
+      "expectedSlugs": [
+        "fix-dataset-string",
+        "js-dataset",
+        "js-practice-data"
+      ]
+    },
+    {
+      "id": "suggest-033",
+      "query": "下の固定ボタンで最後の欄が隠",
+      "kind": "suggest",
+      "group": "fixed-bar-obstruction",
+      "expectedSlugs": [
+        "fix-hidden-cta",
+        "js-practice-cta",
+        "recipe-sticky-cta"
+      ]
+    },
+    {
+      "id": "suggest-034",
+      "query": "スマホでタップした後もカーソルの色が残",
+      "kind": "suggest",
+      "group": "touch-hover-stuck",
+      "expectedSlugs": [
+        "fix-touch-hover",
+        "css-media-hover",
+        "css-media-pointer"
+      ]
+    },
+    {
+      "id": "suggest-035",
+      "query": "ボタンにどの説明欄を開くか番号を持た",
+      "kind": "suggest",
+      "group": "attribute-target-indirection",
+      "expectedSlugs": [
+        "js-practice-data",
+        "js-dataset",
+        "html-data-attributes",
+        "css-attribute-selector"
+      ]
+    },
+    {
+      "id": "suggest-036",
+      "query": "関数を呼ぶとき省いた引数に",
+      "kind": "suggest",
+      "group": "optional-arguments",
+      "expectedSlugs": [
+        "js-default-parameters",
+        "js-nullish"
+      ]
+    },
+    {
+      "id": "suggest-037",
+      "query": "同じ値が混ざる一覧から重複を",
+      "kind": "suggest",
+      "group": "array-duplicates",
+      "expectedSlugs": [
+        "js-set",
+        "js-array-includes"
+      ]
+    },
+    {
+      "id": "suggest-038",
+      "query": "添付を選ぶ窓でPDFだけ出",
+      "kind": "suggest",
+      "group": "file-input-extension",
+      "expectedSlugs": [
+        "html-input-accept",
+        "file-upload"
+      ]
+    },
+    {
+      "id": "suggest-039",
+      "query": "選択した添付画像を送らずに表示",
+      "kind": "suggest",
+      "group": "local-preview-files",
+      "expectedSlugs": [
+        "js-platform-object-url",
+        "file-upload"
+      ]
+    },
+    {
+      "id": "suggest-040",
+      "query": "今見えている絞り込みをURLに",
+      "kind": "suggest",
+      "group": "query-parameter-write",
+      "expectedSlugs": [
+        "js-url-params-update",
+        "js-history-replace-state",
+        "js-url-params"
+      ]
+    },
+    {
+      "id": "suggest-041",
+      "query": "日本語文書を開くと四角と英数字で",
+      "kind": "suggest",
+      "group": "utf8-document",
+      "expectedSlugs": [
+        "html-charset"
+      ]
+    },
+    {
+      "id": "suggest-042",
+      "query": "個人ページを読み込んだ内容を保存させ",
+      "kind": "suggest",
+      "group": "cached-private-response",
+      "expectedSlugs": [
+        "maintain-cache-no-store"
+      ]
+    },
+    {
+      "id": "suggest-043",
+      "query": "本文が日本語だと翻訳機能に教え",
+      "kind": "suggest",
+      "group": "document-language",
+      "expectedSlugs": [
+        "html-lang-attribute",
+        "html-detail-link-alternate-language"
+      ]
+    },
+    {
+      "id": "suggest-044",
+      "query": "フォームの標準部品まで端末の配色に合",
+      "kind": "suggest",
+      "group": "light-dark-native",
+      "expectedSlugs": [
+        "css-color-scheme",
+        "css-media-color-scheme",
+        "css-value-light-dark"
+      ]
+    },
+    {
+      "id": "suggest-045",
+      "query": "ロード中は灰色の仮のカードを",
+      "kind": "suggest",
+      "group": "skeleton-card-waiting",
+      "expectedSlugs": [
+        "skeleton",
+        "spinner"
+      ]
+    },
+    {
+      "id": "suggest-046",
+      "query": "意味を知らない用語にそっと乗ると",
+      "kind": "suggest",
+      "group": "hover-glossary",
+      "expectedSlugs": [
+        "tooltip",
+        "popover",
+        "html-detail-popover-native"
+      ]
+    },
+    {
+      "id": "suggest-047",
+      "query": "希望する年の第何週かを選",
+      "kind": "suggest",
+      "group": "calendar-week-input",
+      "expectedSlugs": [
+        "html-input-week",
+        "calendar-view",
+        "date-picker"
+      ]
+    },
+    {
+      "id": "suggest-048",
+      "query": "負の小数で数字の整数部分だけを",
+      "kind": "suggest",
+      "group": "rounding-negative-values",
+      "expectedSlugs": [
+        "js-math-trunc",
+        "js-math-floor"
+      ]
+    },
+    {
+      "id": "suggest-049",
+      "query": "アラビア語の箇所だけ右から",
+      "kind": "suggest",
+      "group": "right-to-left-text",
+      "expectedSlugs": [
+        "html-dir-attribute",
+        "html-detail-bdo",
+        "html-bdi"
+      ]
+    },
+    {
+      "id": "suggest-050",
+      "query": "スマホの決定キーの文字を次へに",
+      "kind": "suggest",
+      "group": "native-enter-label",
+      "expectedSlugs": [
+        "html-detail-enterkeyhint",
+        "html-inputmode"
+      ]
+    },
+    {
+      "id": "suggest-051",
+      "query": "開き戸の奥の面が裏返った時に見えなく",
+      "kind": "suggest",
+      "group": "combining-three-dimensions",
+      "expectedSlugs": [
+        "css-backface-visibility",
+        "css-value-transform-style-preserve-3d",
+        "css-value-perspective"
+      ]
+    },
+    {
+      "id": "suggest-052",
+      "query": "小さなドット絵を拡大してもぼや",
+      "kind": "suggest",
+      "group": "image-pixelation",
+      "expectedSlugs": [
+        "css-platform-image-rendering"
+      ]
+    },
+    {
+      "id": "suggest-053",
+      "query": "ロード中だけ領域がまだ更新中だと",
+      "kind": "suggest",
+      "group": "speech-status-loading",
+      "expectedSlugs": [
+        "html-aria-busy",
+        "html-aria-live",
+        "term-status-message"
+      ]
+    },
+    {
+      "id": "suggest-054",
+      "query": "押した横に小窓を出して外を押すと",
+      "kind": "suggest",
+      "group": "button-menu-proximity",
+      "expectedSlugs": [
+        "popover",
+        "html-detail-popover-native",
+        "dropdown"
+      ]
+    },
+    {
+      "id": "suggest-055",
+      "query": "クリックで移動するか処理するかタグを",
+      "kind": "suggest",
+      "group": "anchor-has-meaning",
+      "expectedSlugs": [
+        "html-anchor-link",
+        "html-button",
+        "button"
+      ]
+    },
+    {
+      "id": "suggest-056",
+      "query": "重ねた小窓がある間裏側にタブが",
+      "kind": "suggest",
+      "group": "section-untouchable",
+      "expectedSlugs": [
+        "html-inert",
+        "js-platform-element-inert",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "absent-001",
+      "query": "W3C GeolocationのwatchPositionで移動速度を連続的に地図へ反映したい",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-002",
+      "query": "WebHIDで工場のレバーから入力レポートを取得する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-003",
+      "query": "Web NFCのNDEFReaderで展示会タグを読み取る記事",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-004",
+      "query": "分割された表示の各領域へウィンドウを配置する getScreenDetails() の使い方",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-005",
+      "query": "Web SpeechのSpeechRecognitionで音声から文字を起こす",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-006",
+      "query": "Screen Wake Lockで会場案内表示中だけ端末の自動消灯を止める",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-007",
+      "query": "Web Serialのreadableから測定器の行単位の値を受け取る",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-008",
+      "query": "WebTransportの双方向ストリームを開きチャットの短いメッセージを運ぶ",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-009",
+      "query": "FileSystemObserverでユーザーが選んだフォルダから変更の通知を受ける",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-010",
+      "query": "HTMLCanvasElement.captureStreamで描画中の画面を配信用ストリームへ渡す",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-011",
+      "query": "Picture-in-Picture APIを使い動画を別のウィンドウに浮かせる",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-012",
+      "query": "Document Picture-in-Picture APIで動画でなく自分のHTMLを小窓に表示する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-013",
+      "query": "オンライン対戦のゲームパッドをGamepad APIで毎フレーム読む",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-014",
+      "query": "WebXRのimmersive-arセッションで床に3Dモデルを配置する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-015",
+      "query": "まだ開いていないページからBadging APIでタスクバーへ未読件数を表示する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-016",
+      "query": "navigator.shareのfilesを指定し、選んだ画像を端末標準の共有シートへ送る",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-017",
+      "query": "EyeDropper APIでブラウザー全体から一画素の色を取得する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-018",
+      "query": "Window Controls Overlay APIでインストール済みアプリのタイトルバー領域を取得する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-019",
+      "query": "Web AuthenticationのPublicKeyCredentialでパスキー登録を始める",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-020",
+      "query": "OPFSに書くSQLite WASMでブラウザーに表データを持たせる",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-021",
+      "query": "SVGのfeTurbulenceでノイズのテクスチャを生成する",
+      "kind": "absent",
+      "group": "web-runtime",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-022",
+      "query": "Figmaのオートレイアウトでデザインの余白を変えるショートカット",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-023",
+      "query": "PowerPointのスライドを発表者ビューのままPDFで出力する",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-024",
+      "query": "OracleのSELECT文から分析関数PERCENTILE_CONTを使う",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-025",
+      "query": "Blenderで腕のボーンを逆運動学にして先端に合わせる",
+      "kind": "absent",
+      "group": "other-platform",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-026",
+      "query": "CSSのflex-hug-contentsで伸びながら折り返さないようにする",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-027",
+      "query": "HTMLのdialog属性exit-keyをスペースにして閉じるキーを設定したい",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-028",
+      "query": "window.onsectionthemecommitがブラウザ標準の埋め込みでいつ発火するか",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-029",
+      "query": "CSSのoutline-autocolorで背景と反対の色を自動選択する",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-030",
+      "query": "JavaScriptのArray.prototype.sortJapaneseColumns()で文字の行と列を同時に並べたい",
+      "kind": "absent",
+      "group": "invented",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-031",
+      "query": "同じ同じ位置のカードを開いたままにして、同時に開いている状態が絶対に存在しないようにする",
+      "kind": "absent",
+      "group": "conflicting",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-032",
+      "query": "全てのテキストは非表示のまま、同一の画面で同じ文字を同じ位置に通常表示したい",
+      "kind": "absent",
+      "group": "conflicting",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-033",
+      "query": "やつ",
+      "kind": "absent",
+      "group": "vague",
+      "expectedSlugs": []
+    },
+    {
+      "id": "absent-034",
+      "query": "いつもの感じに",
+      "kind": "absent",
+      "group": "vague",
+      "expectedSlugs": []
+    },
+    {
+      "id": "composite-001",
+      "query": "最初の記入欄を押した時に説明を出し、入力欄を出たときだけ検査して、送信時に不正な欄へ戻る",
+      "kind": "composite",
+      "group": "form-failure-review",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "欄に入るイベント",
+          "expectedSlugs": [
+            "js-event-focus"
+          ]
+        },
+        {
+          "name": "欄から出るイベント",
+          "expectedSlugs": [
+            "js-event-blur"
+          ]
+        },
+        {
+          "name": "値の検査",
+          "expectedSlugs": [
+            "js-platform-form-validity-state",
+            "js-input-set-custom-validity"
+          ]
+        },
+        {
+          "name": "送信イベント",
+          "expectedSlugs": [
+            "js-event-submit"
+          ]
+        },
+        {
+          "name": "入力位置へ復帰",
+          "expectedSlugs": [
+            "js-element-focus",
+            "recipe-error-summary"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-002",
+      "query": "来店とオンラインを選ぶと補足が出て、名前の残り文字数だけは一文字入力するたびに変わる",
+      "kind": "composite",
+      "group": "form-input-commit",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "選択値が確定するイベント",
+          "expectedSlugs": [
+            "js-event-change"
+          ]
+        },
+        {
+          "name": "入力ごとのイベント",
+          "expectedSlugs": [
+            "js-event-input"
+          ]
+        },
+        {
+          "name": "入力値の取得",
+          "expectedSlugs": [
+            "js-form-data",
+            "js-dataset"
+          ]
+        },
+        {
+          "name": "上限の指定",
+          "expectedSlugs": [
+            "html-maxlength"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-003",
+      "query": "管理表のアイコンを二度クリックしたら編集し、同じ行を一回だけ押した場合は先に詳細へ進ませたくない",
+      "kind": "composite",
+      "group": "button-special-click",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "ダブルクリック検出",
+          "expectedSlugs": [
+            "js-event-double-click"
+          ]
+        },
+        {
+          "name": "通常クリック",
+          "expectedSlugs": [
+            "js-event-click"
+          ]
+        },
+        {
+          "name": "処理の延期",
+          "expectedSlugs": [
+            "js-window-set-timeout",
+            "js-platform-cancel-timeout"
+          ]
+        },
+        {
+          "name": "イベント元の取得",
+          "expectedSlugs": [
+            "js-event-current-target",
+            "js-element-closest"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-004",
+      "query": "商品カードにマウスやペンを載せた時だけ説明を出し、指が押して離した場合の処理は別の切り替えにする",
+      "kind": "composite",
+      "group": "pointer-id-and-hover",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "ホバー境界",
+          "expectedSlugs": [
+            "js-event-pointer-enter",
+            "js-event-pointer-leave"
+          ]
+        },
+        {
+          "name": "接触開始",
+          "expectedSlugs": [
+            "js-event-pointer-down"
+          ]
+        },
+        {
+          "name": "接触終了",
+          "expectedSlugs": [
+            "js-event-pointer-up"
+          ]
+        },
+        {
+          "name": "情報表示",
+          "expectedSlugs": [
+            "tooltip",
+            "popover"
+          ]
+        },
+        {
+          "name": "タッチの判定",
+          "expectedSlugs": [
+            "css-media-hover",
+            "css-media-pointer"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-005",
+      "query": "古い一覧で親一つでマウス出入りを読むが、カード内のアイコンを横切るだけでは出入り扱いにしたくない",
+      "kind": "composite",
+      "group": "legacy-hover-bubbling",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "バブルするイベント",
+          "expectedSlugs": [
+            "js-event-mouse-over",
+            "js-event-mouse-out"
+          ]
+        },
+        {
+          "name": "委譲",
+          "expectedSlugs": [
+            "js-event-delegation",
+            "term-event-bubbling"
+          ]
+        },
+        {
+          "name": "子孫判定",
+          "expectedSlugs": [
+            "js-node-contains",
+            "js-element-closest"
+          ]
+        },
+        {
+          "name": "境界イベントとの比較",
+          "expectedSlugs": [
+            "js-event-mouse-enter",
+            "js-event-mouse-leave"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-006",
+      "query": "フォームの初期操作は画面の部品が並んだ時点で登録し、写真を何枚も使う段だけすべての読み込み後に寸法を測る",
+      "kind": "composite",
+      "group": "page-image-initialization",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "文書準備イベント",
+          "expectedSlugs": [
+            "js-event-dom-ready"
+          ]
+        },
+        {
+          "name": "画像込みの読み込み",
+          "expectedSlugs": [
+            "js-event-page-load",
+            "js-platform-image-decode"
+          ]
+        },
+        {
+          "name": "寸法測定",
+          "expectedSlugs": [
+            "js-element-get-rect"
+          ]
+        },
+        {
+          "name": "複数の完了待ち",
+          "expectedSlugs": [
+            "js-promise-all"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-007",
+      "query": "CSSの開始に合わせて表示を伝え、再生し終えたら一度だけ補助のクラスを外して操作できるようにする",
+      "kind": "composite",
+      "group": "animation-cleanup",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "開始イベント",
+          "expectedSlugs": [
+            "js-event-animation-start"
+          ]
+        },
+        {
+          "name": "終了イベント",
+          "expectedSlugs": [
+            "js-event-animation-end"
+          ]
+        },
+        {
+          "name": "一回きりの監視",
+          "expectedSlugs": [
+            "js-event-listener-once"
+          ]
+        },
+        {
+          "name": "クラス更新",
+          "expectedSlugs": [
+            "js-element-class-remove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-008",
+      "query": "小さいお知らせを薄く消してから一覧の行を消し、端末で動きを減らす設定のときも行が残らないようにする",
+      "kind": "composite",
+      "group": "transition-for-notice",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "透明度の遷移",
+          "expectedSlugs": [
+            "css-opacity",
+            "css-fade-out"
+          ]
+        },
+        {
+          "name": "変化の終了イベント",
+          "expectedSlugs": [
+            "js-event-transition-end"
+          ]
+        },
+        {
+          "name": "動きの軽減",
+          "expectedSlugs": [
+            "css-media-reduced-motion"
+          ]
+        },
+        {
+          "name": "行の削除",
+          "expectedSlugs": [
+            "js-remove"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-009",
+      "query": "横に流した作品がスナップして慣性が止まってから、一番近くにある写真の説明を画面へ反映したい",
+      "kind": "composite",
+      "group": "snap-after-momentum",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "スナップ",
+          "expectedSlugs": [
+            "css-scroll-snap",
+            "css-scroll-snap-align"
+          ]
+        },
+        {
+          "name": "スクロール終了",
+          "expectedSlugs": [
+            "js-event-scroll-end"
+          ]
+        },
+        {
+          "name": "位置を読む",
+          "expectedSlugs": [
+            "js-element-get-rect"
+          ]
+        },
+        {
+          "name": "内容の反映",
+          "expectedSlugs": [
+            "js-node-text-content"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-010",
+      "query": "普通の画面幅の切り替えと、同じ画面内で横板を狭くしたことを別々に検出し、記事の表示個数を調整する",
+      "kind": "composite",
+      "group": "resize-window-vs-component",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "ウィンドウ幅の変化",
+          "expectedSlugs": [
+            "js-event-resize",
+            "js-resize-window"
+          ]
+        },
+        {
+          "name": "部品幅の観測",
+          "expectedSlugs": [
+            "js-resize-observer"
+          ]
+        },
+        {
+          "name": "横板の変更UI",
+          "expectedSlugs": [
+            "resizable-split-pane"
+          ]
+        },
+        {
+          "name": "一覧の置換",
+          "expectedSlugs": [
+            "js-platform-replace-children"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-011",
+      "query": "上の設定切替で矢印を押すと隣の項目へ移り、押したキーといま選択中だという情報を音声にも表示にも揃える",
+      "kind": "composite",
+      "group": "tab-roving-focus",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "実際のタブ",
+          "expectedSlugs": [
+            "js-practice-tab",
+            "tabs"
+          ]
+        },
+        {
+          "name": "キーの検出",
+          "expectedSlugs": [
+            "js-event-key-down",
+            "js-keyboard-event-key"
+          ]
+        },
+        {
+          "name": "フォーカス移動",
+          "expectedSlugs": [
+            "js-element-focus",
+            "html-tabindex"
+          ]
+        },
+        {
+          "name": "選択を通知",
+          "expectedSlugs": [
+            "html-detail-aria-selected"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-012",
+      "query": "HTMLで有効か無効かを保存し、書いてない場合とfalseとtrueを区別した状態でボタンの押し込みを同期する",
+      "kind": "composite",
+      "group": "data-string-and-boolean",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "独自属性",
+          "expectedSlugs": [
+            "js-practice-data",
+            "html-data-attributes"
+          ]
+        },
+        {
+          "name": "属性値の取得",
+          "expectedSlugs": [
+            "js-dataset"
+          ]
+        },
+        {
+          "name": "文字と状態値の区別",
+          "expectedSlugs": [
+            "fix-dataset-string"
+          ]
+        },
+        {
+          "name": "状態を支援技術へ伝える",
+          "expectedSlugs": [
+            "html-aria-pressed"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-013",
+      "query": "スマホで画面下に相談の入口を残し、いちばん下の入力欄とホームインジケーターに被せず、幅が広い場合は固定を解除する",
+      "kind": "composite",
+      "group": "fixed-cta-viewport",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "固定案内",
+          "expectedSlugs": [
+            "js-practice-cta",
+            "recipe-mobile-consultation"
+          ]
+        },
+        {
+          "name": "本文の隠れ対策",
+          "expectedSlugs": [
+            "fix-hidden-cta"
+          ]
+        },
+        {
+          "name": "端末の安全領域",
+          "expectedSlugs": [
+            "css-value-env"
+          ]
+        },
+        {
+          "name": "幅で切替",
+          "expectedSlugs": [
+            "css-media-width-range"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-014",
+      "query": "利用者の選択をアドレスに覚えさせ、更新したときはURLの値でカードを選び直すが、戻る履歴は何度も増やしたくない",
+      "kind": "composite",
+      "group": "dynamic-route-card",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "URLから値取得",
+          "expectedSlugs": [
+            "js-url-params"
+          ]
+        },
+        {
+          "name": "URLの項目変更",
+          "expectedSlugs": [
+            "js-url-params-update"
+          ]
+        },
+        {
+          "name": "履歴の上書き",
+          "expectedSlugs": [
+            "js-history-replace-state"
+          ]
+        },
+        {
+          "name": "選択状態の反映",
+          "expectedSlugs": [
+            "js-practice-state",
+            "js-practice-sync"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-015",
+      "query": "よくある注意事項を一件だけ開くようにして、色と記号を切り替え、キーボードでも開閉の状態を把握できるようにしたい",
+      "kind": "composite",
+      "group": "onboarding-accordion",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "注意事項の本体",
+          "expectedSlugs": [
+            "js-practice-accordion",
+            "html-details"
+          ]
+        },
+        {
+          "name": "一つだけ開く設定",
+          "expectedSlugs": [
+            "html-detail-details-name-group",
+            "js-practice-accordion"
+          ]
+        },
+        {
+          "name": "見た目の制御",
+          "expectedSlugs": [
+            "css-attribute-selector",
+            "css-pseudo-after"
+          ]
+        },
+        {
+          "name": "支援技術の開閉案内",
+          "expectedSlugs": [
+            "html-aria-expanded",
+            "html-details"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-016",
+      "query": "操作ボタンのSpaceを押した瞬間は見た目を変え、離したら確定する。押しっぱなしで確定が重ならないようにする",
+      "kind": "composite",
+      "group": "holding-key",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "押すイベント",
+          "expectedSlugs": [
+            "js-event-key-down"
+          ]
+        },
+        {
+          "name": "離すイベント",
+          "expectedSlugs": [
+            "js-event-key-up"
+          ]
+        },
+        {
+          "name": "キー名の判定",
+          "expectedSlugs": [
+            "js-keyboard-event-key"
+          ]
+        },
+        {
+          "name": "選択の管理",
+          "expectedSlugs": [
+            "js-practice-state"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-017",
+      "query": "スマホでは縦に切った写真を出し、高精細の端末へは解像度も上げ、届くまで本文が上下に跳ねないようにしたい",
+      "kind": "composite",
+      "group": "image-density-and-shift",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "構図の切替",
+          "expectedSlugs": [
+            "html-picture",
+            "term-art-direction-picture"
+          ]
+        },
+        {
+          "name": "解像度を選ばせる",
+          "expectedSlugs": [
+            "html-img-srcset",
+            "term-image-density-srcset"
+          ]
+        },
+        {
+          "name": "表示領域の確保",
+          "expectedSlugs": [
+            "html-image-intrinsic-size",
+            "fix-picture-size"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-018",
+      "query": "最初にすぐ読めるフォントを表示し、あとで会社の書体に寄せる。紙出力では色を保ちつつ大項目の途中で切らない",
+      "kind": "composite",
+      "group": "font-display-print",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "読み込み時の書体",
+          "expectedSlugs": [
+            "css-value-font-display"
+          ]
+        },
+        {
+          "name": "印刷用の条件",
+          "expectedSlugs": [
+            "css-media-print"
+          ]
+        },
+        {
+          "name": "印刷配色",
+          "expectedSlugs": [
+            "css-value-print-color-adjust"
+          ]
+        },
+        {
+          "name": "改ページ制御",
+          "expectedSlugs": [
+            "css-value-break-inside-avoid"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-019",
+      "query": "数字欄で人数を選んだら合計料金を計算し、見積番号を編集できないがコピーできる欄にして確認を押しても送信に含める",
+      "kind": "composite",
+      "group": "readonly-calculation-form",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "数値を読む",
+          "expectedSlugs": [
+            "js-input-value-as-number",
+            "html-input-number"
+          ]
+        },
+        {
+          "name": "計算結果表示",
+          "expectedSlugs": [
+            "html-output"
+          ]
+        },
+        {
+          "name": "編集中だけ禁止",
+          "expectedSlugs": [
+            "html-readonly"
+          ]
+        },
+        {
+          "name": "送信値の取得",
+          "expectedSlugs": [
+            "js-form-data"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-020",
+      "query": "支払明細の見出しを押して金額の順を変え、どっち向きに並べたか読み上げに伝え、値は円の表記で揃えたい",
+      "kind": "composite",
+      "group": "sortable-summary-for-voice",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "並べ替えの表",
+          "expectedSlugs": [
+            "sortable-table"
+          ]
+        },
+        {
+          "name": "昇順と降順の通知",
+          "expectedSlugs": [
+            "html-detail-aria-sort"
+          ]
+        },
+        {
+          "name": "数の整形",
+          "expectedSlugs": [
+            "js-intl-number"
+          ]
+        },
+        {
+          "name": "内容の並べ替え",
+          "expectedSlugs": [
+            "js-array-to-sorted",
+            "js-sort",
+            "js-array-sort-in-place"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-021",
+      "query": "広い画面と狭い画面で同じ要素を使い、システム配色と訪問者の選んだ状態を画面全体へ反映し、配色の変化をゆっくりにする",
+      "kind": "composite",
+      "group": "background-css-and-state",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "システム配色",
+          "expectedSlugs": [
+            "css-media-color-scheme",
+            "css-color-scheme"
+          ]
+        },
+        {
+          "name": "テーマ状態の管理",
+          "expectedSlugs": [
+            "js-practice-theme",
+            "js-practice-state"
+          ]
+        },
+        {
+          "name": "変数の設計",
+          "expectedSlugs": [
+            "css-variables"
+          ]
+        },
+        {
+          "name": "色の遷移",
+          "expectedSlugs": [
+            "css-transition-duration",
+            "css-timing-function"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "composite-022",
+      "query": "引用した人の名前の中に右書きの言語が混ざる。通常表示は前後を乱さず、印刷したときには引用のまとまりを紙の途中で切りたくない",
+      "kind": "composite",
+      "group": "quote-language-print",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "長い引用",
+          "expectedSlugs": [
+            "html-blockquote"
+          ]
+        },
+        {
+          "name": "他言語の並びを保つ",
+          "expectedSlugs": [
+            "html-bdi"
+          ]
+        },
+        {
+          "name": "印刷条件",
+          "expectedSlugs": [
+            "css-media-print"
+          ]
+        },
+        {
+          "name": "引用の改ページ制御",
+          "expectedSlugs": [
+            "css-value-break-inside-avoid"
+          ]
+        }
+      ]
+    }
+  ]
+}
