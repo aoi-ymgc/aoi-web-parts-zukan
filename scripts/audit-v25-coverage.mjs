@@ -40,6 +40,23 @@ const dictionary = new Set([
 const inventoryPath = process.argv[2];
 assert(inventoryPath, "Provide the generated inventory path.");
 const inventory = JSON.parse(readFileSync(inventoryPath, "utf8"));
+assert.deepEqual(inventory.coverage.map(({ slug }) => slug), [...catalogIds],
+  "Regenerate the catalog inventory before auditing it.");
+const semanticFields = ["context", "result", "limitations", "related", "interaction", "operation", "symptom", "facets", "contrasts"];
+const semanticByKind = new Map();
+const coverage = inventory.coverage.map((article) => {
+  const row = evidence[article.slug];
+  assert(row?.kind === article.kind, article.slug + ": stale article inventory");
+  const fields = semanticFields.filter((field) => Object.hasOwn(row, field));
+  const kind = semanticByKind.get(row.kind) ?? {
+    articles: 0,
+    fields: Object.fromEntries(semanticFields.map((field) => [field, 0])),
+  };
+  kind.articles++;
+  for (const field of fields) kind.fields[field]++;
+  semanticByKind.set(row.kind, kind);
+  return { ...article, semanticFields: fields, facetRoles: Object.keys(row.facets ?? {}) };
+});
 const engine = createSearch(searchDocuments, legacySearchIntents);
 const batchSize = 50;
 const batches = [];
@@ -79,6 +96,8 @@ for (let start = 0; start < partCatalog.length; start += batchSize) {
 }
 const summary = {
   ...inventory,
+  coverage,
+  semanticByKind: Object.fromEntries(semanticByKind),
   distinctRegistered: dictionary.size,
   withStructuredRecord: Object.keys(evidence).length,
   editorialRemaining: inventory.articles - inventory.editorialArticles,
