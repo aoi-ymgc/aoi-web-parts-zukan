@@ -1,6 +1,6 @@
 # Webパーツ図鑑
 
-- 共通ワークスペースルールと最新の依頼を参照する。V2.6は `web-parts-zukan-v2.6` のGitHub上の先端とV2.5起点 `f78a10a` の包含を確認する。 [V2.6検収・再開手順](docs/v2.6-progress.md) [V2.4検収記録](docs/v2.4-release-review.md) [Cloudセットアップ](docs/codex-cloud.md) [運用ガイド](docs/v2.2-operations.md)
+- 共通ワークスペースルールと最新の依頼を参照する。V2.6は `web-parts-zukan-v2.6` のGitHub上の先端とV2.5起点 `f78a10a` の包含を確認する。 [V2.6最新の検収・再開手順](docs/v2.6-resume.md) [前回の検収](docs/v2.6-progress.md) [Cloudセットアップ](docs/codex-cloud.md) [運用ガイド](docs/v2.2-operations.md)
 - `#parts/<slug>`、お気に入りのブラウザ保存キー、既存サンプルを維持する。識別子を変更する場合は移行手順と回帰テストを用意する。
 - 追加記事は `data/` の技術別ファイルに置き、[編集ガイド](docs/editorial-guide.md)に従う。同じ技術の配色や題材の違いはサンプルの別版として管理する。
 - 辞書・調整用入力・回帰用入力・最終評価を分ける。V2.2独立セットとV2.3の既評価セットは調整・回帰に使える。新しい最終評価用の入力と期待IDは採点前にコミットして固定し、正規化した登録語・過去評価との重複を点検する。実際の検索ログや機密情報は扱わない。

@@ -1,0 +1,642 @@
+[
+  {
+    "protocol": "regression",
+    "reports": [
+      {
+        "label": "production-record",
+        "natural": {
+          "top1": {
+            "pass": 15,
+            "all": 506,
+            "percent": 2.96
+          },
+          "top3": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "top5": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "mrr": 0.0346,
+          "nDcgAt5": 0.0359,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 247,
+            "all": 506,
+            "percent": 48.81
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 13,
+          "all": 34,
+          "percent": 38.24
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 3,
+          "all": 9,
+          "percent": 33.33
+        },
+        "suggestionInputSuccess": {
+          "pass": 3,
+          "all": 56,
+          "percent": 5.36
+        }
+      },
+      {
+        "label": "V2.6-d6c1507",
+        "natural": {
+          "top1": {
+            "pass": 186,
+            "all": 506,
+            "percent": 36.76
+          },
+          "top3": {
+            "pass": 298,
+            "all": 506,
+            "percent": 58.89
+          },
+          "top5": {
+            "pass": 322,
+            "all": 506,
+            "percent": 63.64
+          },
+          "mrr": 0.485,
+          "nDcgAt5": 0.5191,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 54,
+            "all": 506,
+            "percent": 10.67
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 10,
+          "all": 34,
+          "percent": 29.41
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 30,
+          "all": 71,
+          "percent": 42.25
+        },
+        "suggestionInputSuccess": {
+          "pass": 21,
+          "all": 56,
+          "percent": 37.5
+        }
+      },
+      {
+        "label": "V2.6",
+        "natural": {
+          "top1": {
+            "pass": 186,
+            "all": 506,
+            "percent": 36.76
+          },
+          "top3": {
+            "pass": 299,
+            "all": 506,
+            "percent": 59.09
+          },
+          "top5": {
+            "pass": 322,
+            "all": 506,
+            "percent": 63.64
+          },
+          "mrr": 0.4856,
+          "nDcgAt5": 0.5196,
+          "rankAdmission": {
+            "pass": 358,
+            "all": 506,
+            "percent": 70.75
+          },
+          "candidateRecall": {
+            "pass": 506,
+            "all": 506,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 54,
+            "all": 506,
+            "percent": 10.67
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 1,
+          "all": 34,
+          "percent": 2.94
+        },
+        "compositesAllRoles": {
+          "pass": 15,
+          "all": 22,
+          "percent": 68.18
+        },
+        "suggestionUseful": {
+          "pass": 52,
+          "all": 82,
+          "percent": 63.41
+        },
+        "suggestionInputSuccess": {
+          "pass": 39,
+          "all": 56,
+          "percent": 69.64
+        }
+      }
+    ]
+  },
+  {
+    "protocol": "regression",
+    "reports": [
+      {
+        "label": "production-record",
+        "natural": {
+          "top1": {
+            "pass": 15,
+            "all": 506,
+            "percent": 2.96
+          },
+          "top3": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "top5": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "mrr": 0.0346,
+          "nDcgAt5": 0.0359,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 247,
+            "all": 506,
+            "percent": 48.81
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 13,
+          "all": 34,
+          "percent": 38.24
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 3,
+          "all": 9,
+          "percent": 33.33
+        },
+        "suggestionInputSuccess": {
+          "pass": 3,
+          "all": 56,
+          "percent": 5.36
+        }
+      },
+      {
+        "label": "V2.6-d6c1507",
+        "natural": {
+          "top1": {
+            "pass": 186,
+            "all": 506,
+            "percent": 36.76
+          },
+          "top3": {
+            "pass": 298,
+            "all": 506,
+            "percent": 58.89
+          },
+          "top5": {
+            "pass": 322,
+            "all": 506,
+            "percent": 63.64
+          },
+          "mrr": 0.485,
+          "nDcgAt5": 0.5191,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 54,
+            "all": 506,
+            "percent": 10.67
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 10,
+          "all": 34,
+          "percent": 29.41
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 30,
+          "all": 71,
+          "percent": 42.25
+        },
+        "suggestionInputSuccess": {
+          "pass": 21,
+          "all": 56,
+          "percent": 37.5
+        }
+      },
+      {
+        "label": "V2.6",
+        "natural": {
+          "top1": {
+            "pass": 190,
+            "all": 506,
+            "percent": 37.55
+          },
+          "top3": {
+            "pass": 304,
+            "all": 506,
+            "percent": 60.08
+          },
+          "top5": {
+            "pass": 326,
+            "all": 506,
+            "percent": 64.43
+          },
+          "mrr": 0.4913,
+          "nDcgAt5": 0.5259,
+          "rankAdmission": {
+            "pass": 361,
+            "all": 506,
+            "percent": 71.34
+          },
+          "candidateRecall": {
+            "pass": 506,
+            "all": 506,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 52,
+            "all": 506,
+            "percent": 10.28
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 1,
+          "all": 34,
+          "percent": 2.94
+        },
+        "compositesAllRoles": {
+          "pass": 15,
+          "all": 22,
+          "percent": 68.18
+        },
+        "suggestionUseful": {
+          "pass": 52,
+          "all": 82,
+          "percent": 63.41
+        },
+        "suggestionInputSuccess": {
+          "pass": 39,
+          "all": 56,
+          "percent": 69.64
+        }
+      }
+    ]
+  },
+  {
+    "protocol": "regression",
+    "reports": [
+      {
+        "label": "production-record",
+        "natural": {
+          "top1": {
+            "pass": 15,
+            "all": 506,
+            "percent": 2.96
+          },
+          "top3": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "top5": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "mrr": 0.0346,
+          "nDcgAt5": 0.0359,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 247,
+            "all": 506,
+            "percent": 48.81
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 13,
+          "all": 34,
+          "percent": 38.24
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 3,
+          "all": 9,
+          "percent": 33.33
+        },
+        "suggestionInputSuccess": {
+          "pass": 3,
+          "all": 56,
+          "percent": 5.36
+        }
+      },
+      {
+        "label": "V2.6-d6c1507",
+        "natural": {
+          "top1": {
+            "pass": 186,
+            "all": 506,
+            "percent": 36.76
+          },
+          "top3": {
+            "pass": 298,
+            "all": 506,
+            "percent": 58.89
+          },
+          "top5": {
+            "pass": 322,
+            "all": 506,
+            "percent": 63.64
+          },
+          "mrr": 0.485,
+          "nDcgAt5": 0.5191,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 54,
+            "all": 506,
+            "percent": 10.67
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 10,
+          "all": 34,
+          "percent": 29.41
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 30,
+          "all": 71,
+          "percent": 42.25
+        },
+        "suggestionInputSuccess": {
+          "pass": 21,
+          "all": 56,
+          "percent": 37.5
+        }
+      },
+      {
+        "label": "V2.6",
+        "natural": {
+          "top1": {
+            "pass": 192,
+            "all": 506,
+            "percent": 37.94
+          },
+          "top3": {
+            "pass": 302,
+            "all": 506,
+            "percent": 59.68
+          },
+          "top5": {
+            "pass": 327,
+            "all": 506,
+            "percent": 64.62
+          },
+          "mrr": 0.4942,
+          "nDcgAt5": 0.5282,
+          "rankAdmission": {
+            "pass": 365,
+            "all": 506,
+            "percent": 72.13
+          },
+          "candidateRecall": {
+            "pass": 506,
+            "all": 506,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 49,
+            "all": 506,
+            "percent": 9.68
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 1,
+          "all": 34,
+          "percent": 2.94
+        },
+        "compositesAllRoles": {
+          "pass": 15,
+          "all": 22,
+          "percent": 68.18
+        },
+        "suggestionUseful": {
+          "pass": 51,
+          "all": 81,
+          "percent": 62.96
+        },
+        "suggestionInputSuccess": {
+          "pass": 39,
+          "all": 56,
+          "percent": 69.64
+        }
+      }
+    ]
+  },
+  {
+    "protocol": "regression",
+    "reports": [
+      {
+        "label": "production-record",
+        "natural": {
+          "top1": {
+            "pass": 15,
+            "all": 506,
+            "percent": 2.96
+          },
+          "top3": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "top5": {
+            "pass": 20,
+            "all": 506,
+            "percent": 3.95
+          },
+          "mrr": 0.0346,
+          "nDcgAt5": 0.0359,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 247,
+            "all": 506,
+            "percent": 48.81
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 13,
+          "all": 34,
+          "percent": 38.24
+        },
+        "compositesAllRoles": {
+          "pass": 0,
+          "all": 22,
+          "percent": 0
+        },
+        "suggestionUseful": {
+          "pass": 3,
+          "all": 9,
+          "percent": 33.33
+        },
+        "suggestionInputSuccess": {
+          "pass": 3,
+          "all": 56,
+          "percent": 5.36
+        }
+      },
+      {
+        "label": "V2.6-747430f",
+        "natural": {
+          "top1": {
+            "pass": 192,
+            "all": 506,
+            "percent": 37.94
+          },
+          "top3": {
+            "pass": 302,
+            "all": 506,
+            "percent": 59.68
+          },
+          "top5": {
+            "pass": 327,
+            "all": 506,
+            "percent": 64.62
+          },
+          "mrr": 0.4942,
+          "nDcgAt5": 0.5282,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 49,
+            "all": 506,
+            "percent": 9.68
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 1,
+          "all": 34,
+          "percent": 2.94
+        },
+        "compositesAllRoles": {
+          "pass": 15,
+          "all": 22,
+          "percent": 68.18
+        },
+        "suggestionUseful": {
+          "pass": 51,
+          "all": 81,
+          "percent": 62.96
+        },
+        "suggestionInputSuccess": {
+          "pass": 39,
+          "all": 56,
+          "percent": 69.64
+        }
+      },
+      {
+        "label": "V2.6",
+        "natural": {
+          "top1": {
+            "pass": 192,
+            "all": 506,
+            "percent": 37.94
+          },
+          "top3": {
+            "pass": 302,
+            "all": 506,
+            "percent": 59.68
+          },
+          "top5": {
+            "pass": 327,
+            "all": 506,
+            "percent": 64.62
+          },
+          "mrr": 0.4942,
+          "nDcgAt5": 0.5282,
+          "rankAdmission": {
+            "pass": 365,
+            "all": 506,
+            "percent": 72.13
+          },
+          "candidateRecall": {
+            "pass": 506,
+            "all": 506,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 49,
+            "all": 506,
+            "percent": 9.68
+          }
+        },
+        "falseResultsForAbsent": {
+          "pass": 1,
+          "all": 34,
+          "percent": 2.94
+        },
+        "compositesAllRoles": {
+          "pass": 15,
+          "all": 22,
+          "percent": 68.18
+        },
+        "suggestionUseful": {
+          "pass": 51,
+          "all": 81,
+          "percent": 62.96
+        },
+        "suggestionInputSuccess": {
+          "pass": 39,
+          "all": 56,
+          "percent": 69.64
+        }
+      }
+    ]
+  }
+]

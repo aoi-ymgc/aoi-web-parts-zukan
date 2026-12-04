@@ -1,0 +1,13 @@
+
+Running 6 tests using 1 worker
+
+(node:95008) Warning: The 'NO_COLOR' env is ignored due to the 'FORCE_COLOR' env being set.
+(Use `node --trace-warnings ...` to show where the warning was created)
+  ✓  1 [chromium] › tests/e2e/v25.spec.ts:4:1 › 文字から複数の目的を選び、320pxでもコード表示に移動できる (10.7s)
+  ✓  2 [chromium] › tests/e2e/v25.spec.ts:22:1 › 未掲載の明示的な技術名では無関係なカードを出さない (6.4s)
+  ✓  3 [chromium] › tests/e2e/v25.spec.ts:31:1 › 全項目の検証と一部の検証を区別する (6.4s)
+  ✓  4 [chromium] › tests/e2e/v26-search.spec.ts:3:1 › 組み合わせ検索で追加条件の分からない完成例を断定しない (7.2s)
+  ✓  5 [chromium] › tests/e2e/v26-search.spec.ts:20:1 › 曖昧な入力と矛盾した条件を区別し、掲載済みのAPIを案内する (5.9s)
+  ✓  6 [chromium] › tests/e2e/v26-search.spec.ts:38:1 › 検索Workerの読み込み前から途中入力の候補をキーで選べる (5.1s)
+
+  6 passed (45.0s)
