@@ -65,13 +65,20 @@ try {
       const query = page.getByRole("combobox", { name: "Webパーツを検索" });
       await query.fill(task.query); actions++;
       await query.press("Enter"); actions++;
+      await page.getByRole("heading", { name: "検索結果", exact: true }).waitFor({ timeout: 15000 });
+      await page.locator(".result-count b").waitFor({ timeout: 15000 });
       const expected = page.locator('[data-part-slug="' + task.expected + '"]');
+      const more = page.getByRole("button", { name: /さらに表示/ });
+      if (!(await expected.count()) && await more.count()) {
+        await more.click(); actions++;
+      }
       await expected.waitFor({ timeout: 4500 });
       rank = await page.locator("[data-part-slug]").evaluateAll((hits, slug) =>
         hits.findIndex((hit) => hit.getAttribute("data-part-slug") === slug) + 1, task.expected);
       await expected.getByRole("link", { name: /詳細を見る/ }).click(); actions++;
       await page.locator("#preview").filter({ has: page.locator(".detail-heading h2") }).waitFor();
       detail = new URL(page.url()).hash === "#parts/" + task.expected;
+      await page.locator(".static-example, .playground-frame").first().waitFor({ timeout: 15000 });
       if (await page.locator(".static-example").count()) {
         code = await page.locator(".static-example pre code").first().isVisible();
       } else {

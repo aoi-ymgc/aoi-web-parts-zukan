@@ -1,5 +1,16 @@
 import { expect, test } from "@playwright/test";
 
+test("ホバーの装飾とマウス進入を契機にする処理を区別する", async ({ page }) => {
+  await page.goto("/");
+  const input = page.getByRole("combobox", { name: "Webパーツを検索" });
+  await input.fill("ボタンにマウスを乗せたら矢印を動かしたい");
+  await input.press("Enter");
+  await expect(page.locator(".part-card").first()).toHaveAttribute("data-part-slug", "css-transition-duration");
+  await input.fill("マウスを乗せたタイミングで関数を実行したい");
+  await input.press("Enter");
+  await expect(page.locator(".part-card").first()).toHaveAttribute("data-part-slug", "js-event-mouse-enter");
+});
+
 test("組み合わせ検索で追加条件の分からない完成例を断定しない", async ({ page }) => {
   await page.goto("/");
   const input = page.getByRole("combobox", { name: "Webパーツを検索" });

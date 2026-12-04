@@ -7,6 +7,8 @@ type Capability = {
   excludes?: RegExp;
 };
 
+const visualHover = /^(?!.*(?:いべんと|たいみんぐ|検知|実行|通知|関数|ろぐ)).*(?:強調|色|矢印|見た目|拡大|影)/u;
+
 const capabilities: readonly Capability[] = [
   { slug: "js-event-dom-ready", label: "DOMの組み立て後に初期化", cues: [/dom|html|たぐ|要素|画面の部品/u, /構築|揃[うっ]|そろ[うっ]|組み立|並んだ|解析/u, /初期|登録|処理|待たず|後|時点/u] },
   { slug: "js-event-page-load", label: "ページと画像の読み込みを待つ", cues: [/画像|写真|ふぁいる|りそーす/u, /すべて|全部|全画像|一式|読み込み(?:後|完)|読み込め/u, /読[み込]|取得|読了/u], excludes: /画像.{0,6}待たず/u },
@@ -25,6 +27,8 @@ const capabilities: readonly Capability[] = [
   { slug: "js-event-double-click", label: "続けて二回クリックしたときを処理", cues: [/押[すし]|くりっく|かーど|あいこん|表/u, /二度|二回|2度|2回|だぶる/u] },
   { slug: "js-window-set-timeout", label: "短時間待って一度だけ処理", cues: [/一度|一回|先に.{0,10}進ませたくない|短時間|しばらく|時間差/u, /遅延|待[たちつっ]|時間|判定|だぶる|くりっく/u] },
   { slug: "js-event-current-target", label: "リスナーを付けた行やボタンを取得", cues: [/親|行|外側|あいこん|入れ子/u, /押[すし]|くりっく|たっぷ|りすなー/u, /子|同じ行|行全体|あいこん|親/u] },
+  { slug: "css-selector-hover", label: "ポインターを置いた間にCSSで強調", cues: [/まうす|かーそる|ぽいんたー|ほばー/u, /乗[せるっ]|置[くい]|重ね|かざ|ほばー/u, /強調|色|影|見た目|拡大|矢印/u], excludes: /効かない|たっち端末/u },
+  { slug: "css-transition-duration", label: "ボタンの装飾が変化する時間を調整", cues: [/まうす|ほばー|ぽいんたー/u, /矢印|背景色|はいらいと/u, /動[くか]|移動|滑らか|ゆっくり|なめらか/u] },
   { slug: "js-event-mouse-enter", label: "マウスが領域に入るときを処理", cues: [/まうす|かーそる|ぽいんたー/u, /入[るっ]|乗[るっせ]|載せ|境目|重ね/u], excludes: /たっち|ぺん/u },
   { slug: "js-event-mouse-leave", label: "マウスが領域から出るときを処理", cues: [/まうす|かーそる/u, /外[れす]|離[すれ]|領域を出|範囲から出/u] },
   { slug: "js-event-mouse-over", label: "子要素へのマウス移動を親で受け取る", cues: [/まうす|かーそる/u, /親|子|あいこん|委譲|入れ子/u, /入[るっ]|出入り|出た|乗[るっせ]|載せ|横切/u] },
@@ -103,6 +107,7 @@ export function detectSearchCapabilities(query: string, allowContext = true) {
   const matches = new Map<string, { slug: string; label: string; strength: number; clause: number }>();
   for (const { slug, label, cues, excludes } of capabilities) {
     if (excludes?.test(query)) continue;
+    if ((slug === "js-event-mouse-enter" || slug === "js-event-pointer-enter") && visualHover.test(query)) continue;
     const local = clauses.findIndex((clause) => cues.every((cue) => cue.test(clause)));
     if (local >= 0) {
       const strength = cues.length + 2;
