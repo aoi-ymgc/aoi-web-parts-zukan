@@ -1,0 +1,26 @@
+[
+  {
+    "label": "baseline",
+    "indexMs": 3675,
+    "checked": 250,
+    "digest": "471436cd31cb24e37ecc6cb9d18641e186754e67753192b98f0000aac430371d"
+  },
+  {
+    "label": "tokens-once",
+    "indexMs": 1987,
+    "checked": 250,
+    "digest": "471436cd31cb24e37ecc6cb9d18641e186754e67753192b98f0000aac430371d"
+  },
+  {
+    "label": "tokens-once",
+    "indexMs": 2402,
+    "checked": 250,
+    "digest": "471436cd31cb24e37ecc6cb9d18641e186754e67753192b98f0000aac430371d"
+  },
+  {
+    "label": "baseline",
+    "indexMs": 3255,
+    "checked": 250,
+    "digest": "471436cd31cb24e37ecc6cb9d18641e186754e67753192b98f0000aac430371d"
+  }
+]

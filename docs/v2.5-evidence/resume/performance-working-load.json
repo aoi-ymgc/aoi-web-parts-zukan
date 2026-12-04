@@ -1,0 +1,83 @@
+{
+  "runtime": "v24.22.3",
+  "platform": "linux",
+  "measurement": "search + suggest per operation; synthetic rows are for load only",
+  "actual": {
+    "entries": 1000,
+    "indexMs": 4037.92,
+    "heapDeltaMiB": 40.29,
+    "bufferDeltaMiB": 1.66,
+    "indexSize": {
+      "lexicalKeys": 62737,
+      "postingCount": 217697,
+      "postingBytes": 1741576
+    },
+    "gzipDataBytes": 108633,
+    "rounds": 608,
+    "medianMs": 11.56,
+    "p95Ms": 62.01,
+    "maxMs": 104.66,
+    "search": {
+      "p50Ms": 5.01,
+      "p95Ms": 40.28,
+      "maxMs": 67.02
+    },
+    "suggest": {
+      "p50Ms": 5.06,
+      "p95Ms": 41.73,
+      "maxMs": 73.14
+    }
+  },
+  "synthetic1000": {
+    "entries": 1000,
+    "indexMs": 4290.45,
+    "heapDeltaMiB": 40.02,
+    "bufferDeltaMiB": 1.66,
+    "indexSize": {
+      "lexicalKeys": 62737,
+      "postingCount": 217697,
+      "postingBytes": 1741576
+    },
+    "gzipDataBytes": 108633,
+    "rounds": 608,
+    "medianMs": 9.04,
+    "p95Ms": 58.45,
+    "maxMs": 176.89,
+    "search": {
+      "p50Ms": 3.84,
+      "p95Ms": 34.8,
+      "maxMs": 92.54
+    },
+    "suggest": {
+      "p50Ms": 4.15,
+      "p95Ms": 40.32,
+      "maxMs": 89.13
+    }
+  },
+  "synthetic3000": {
+    "entries": 3000,
+    "indexMs": 8837.18,
+    "heapDeltaMiB": 75.85,
+    "bufferDeltaMiB": 1.11,
+    "indexSize": {
+      "lexicalKeys": 62737,
+      "postingCount": 445363,
+      "postingBytes": 3562904
+    },
+    "gzipDataBytes": 330820,
+    "rounds": 228,
+    "medianMs": 25.81,
+    "p95Ms": 96.74,
+    "maxMs": 190.54,
+    "search": {
+      "p50Ms": 9.43,
+      "p95Ms": 57.24,
+      "maxMs": 100.33
+    },
+    "suggest": {
+      "p50Ms": 11.17,
+      "p95Ms": 63.12,
+      "maxMs": 90.21
+    }
+  }
+}

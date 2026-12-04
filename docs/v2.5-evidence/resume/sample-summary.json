@@ -1,0 +1,11 @@
+{
+  "browser": "156.0.8078.79",
+  "samples": 701,
+  "renders": 1402,
+  "rendersByWidth": {
+    "355": 701,
+    "700": 701
+  },
+  "outputAssertions": 368,
+  "flagged": []
+}
