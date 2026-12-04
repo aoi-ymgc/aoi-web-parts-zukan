@@ -58,11 +58,12 @@ function signals(text: string) {
   })).map(([id]) => id);
 }
 
-function keywords(text: string) {
+function keywords(text: string, keepScript = false) {
   const segments = segmenter
     ? Array.from(segmenter.segment(text)).filter((item) => item.isWordLike).map((item) => item.segment)
     : text.split(/\s+/u);
-  return [...new Set(segments.filter((word) => (word.length >= 2 || meaningfulCharacters.has(word)) && !ignore.has(word)))];
+  const words = keepScript ? segments.map(normalize).filter((word) => word !== "作る" && word !== "つくる") : segments;
+  return [...new Set(words.filter((word) => (word.length >= 2 || meaningfulCharacters.has(word)) && !ignore.has(word)))];
 }
 
 // Technical fragments are used as lookup keys. Pasted text is never evaluated.
@@ -165,9 +166,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const rows = rowsWithAliases.map((doc, id) => {
     const names = [doc.name, doc.nameJa, doc.slug];
     const fields = [...names, ...doc.aliases].filter(Boolean);
-    const text = normalize([...fields, doc.description].join(" "));
-    const primary = contextual ? new Set(keywords(normalize([...fields, documents[id].description].join(" ")))) : undefined;
-    return { doc, names, fields, normalizedFields: fields.map(normalize), text, primary, meanings: new Set(signals(text)), terms: new Set(keywords(text)) };
+    const rawText = [...fields, doc.description].join(" ");
+    const text = normalize(rawText);
+    const primary = contextual ? new Set(keywords([...fields, documents[id].description].join(" "), true)) : undefined;
+    return { doc, names, fields, normalizedFields: fields.map(normalize), text, primary, meanings: new Set(signals(text)),
+      terms: new Set(keywords(contextual ? rawText : text, contextual)) };
   });
 
   function addEvidence(index: Map<string, Evidence[]>, key: string, hit: Evidence) {
@@ -373,8 +376,13 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     if (query.length >= 2 && ranking !== "lexical") {
       const queryGrams = grams(query);
-      const terms = keywords(query);
-      const termWeight = new Map(terms.map((word) => [word, Math.log1p(rows.length / (termIndex.get(word)?.size ?? rows.length))]));
+      const terms = keywords(contextual && query === inputKey ? input.slice(0, 160) : query, contextual);
+      const termWeight = new Map(terms.map((word) => {
+        const frequency = termIndex.get(word)?.size;
+        return [word, contextual && !frequency ? Math.min(4.5, Math.log1p(rows.length)) :
+          Math.log1p(rows.length / (frequency ?? rows.length))];
+      }));
+      const hasUnindexedTerm = contextual && terms.some((word) => !termIndex.has(word));
       const availableWeight = [...termWeight.values()].reduce((sum, weight) => sum + weight, 0);
       const queryIntents = signals(query).filter((intent) => intent !== "show" || !conceal);
       const candidates = new Map<number, number>();
@@ -396,10 +404,15 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           Number(conceal && row.meanings.has("show") && !row.meanings.has("hide"));
         const partialIndex = row.normalizedFields.findIndex((field) => field.includes(query));
         const contains = row.fields[partialIndex];
-        const wordMatch = matchingTerms.length >= 2 && matchingTerms.length === terms.length;
+        const independentEvidence = !contextual || matchingTerms.length !== 2 || coverage >= 0.57 ||
+          (!query.includes(matchingTerms.join("")) && !query.includes(matchingTerms[1] + matchingTerms[0]));
+        const wordMatch = matchingTerms.length >= 2 && matchingTerms.length === terms.length && independentEvidence;
         const matchedWeight = matchingTerms.reduce((sum, word) => sum + (termWeight.get(word) ?? 0), 0);
-        if (matchingTerms.some((word) => word.length > 1) && matchingTerms.length >= 2 && matchedWeight >= 4.2 && coverage >= (matchingTerms.length > 2 ? 0.23 : 0.32)) {
-          const score = 43 + 36 * matchedWeight / Math.max(1, availableWeight) + 15 * coverage - 10 * intentConflict;
+        const termCoverage = matchedWeight / Math.max(1, availableWeight);
+        if (matchingTerms.some((word) => word.length > 1) && matchingTerms.length >= 2 && independentEvidence &&
+            (!hasUnindexedTerm || termCoverage >= 0.53) && matchedWeight >= 4.2 &&
+            coverage >= (matchingTerms.length > 2 ? 0.23 : 0.32)) {
+          const score = 43 + 36 * termCoverage + 15 * coverage - 10 * intentConflict;
           offer(id, score, "「" + matchingTerms.join("」「") + "」が一致");
         }
         if (contains) offer(id, 74 + Math.min(18, query.length) - intentConflict * 12, "「" + contains + "」の一部と一致");
@@ -422,6 +435,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const short = lexicalResult.wordCount <= 1 && hit.wordMatches === 1 && ratio >= .64;
         if (ratio < .25 || !(literal || connected || fragment || short)) continue;
         const row = rows[id];
+        if (contextual && hit.strong === 0 && (hits.get(id)?.score ?? 0) < 96) continue;
         if (row.primary && !hits.has(id) && !hit.text.some((word) => row.primary?.has(word)) &&
             (hit.trigrams < 3 || hit.strong < 2)) continue;
         const subjectMatch = row.meanings.has("hide") && conceal;
