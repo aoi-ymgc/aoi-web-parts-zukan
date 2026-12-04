@@ -51,8 +51,15 @@ for (let start = 0; start < partCatalog.length; start += batchSize) {
   let top5 = 0;
   let contextTests = 0;
   let contextTop5 = 0;
-  for (const { slug } of parts) {
+  let existingTests = 0;
+  let existingTop5 = 0;
+  for (const { slug, aliases } of parts) {
     const current = evidence[slug];
+    const previous = new Set([...aliases, ...(beginner.get(slug) ?? []), ...(practice.get(slug) ?? [])].map(normalize));
+    for (const phrase of previous) {
+      existingTests++;
+      if (engine.search(phrase, undefined, 5).some((hit) => hit.slug === slug)) existingTop5++;
+    }
     for (const phrase of current.context ?? []) {
       contextTests++;
       if (engine.search(phrase, undefined, 5).some((hit) => hit.slug === slug)) contextTop5++;
@@ -67,6 +74,7 @@ for (let start = 0; start < partCatalog.length; start += batchSize) {
   }
   batches.push({ from: start + 1, to: start + parts.length, startId: parts[0].slug, endId: parts.at(-1).slug,
     scanned: parts.length, manuallyEdited: parts.filter(({ slug }) => (evidence[slug].phrases ?? []).length).length,
+    priorPhraseChecks: { tests: existingTests, top5: existingTop5 },
     authoredPhraseChecks: { tests, top1, top5 }, indexedContextChecks: { tests: contextTests, top5: contextTop5 } });
 }
 const summary = {

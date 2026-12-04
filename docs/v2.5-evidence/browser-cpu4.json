@@ -1,0 +1,78 @@
+[
+  {
+    "name": "desktop",
+    "viewport": {
+      "width": 1440,
+      "height": 1000
+    },
+    "readyMs": 4101,
+    "firstSuggestionsMs": 4667,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 424002
+    },
+    "cpuSlowdown": 4,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3163/",
+      "http://127.0.0.1:3163/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3163/_next/static/chunks/C_ntCrAE.js",
+      "http://127.0.0.1:3163/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3163/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3163/_next/static/chunks/D1_X8KfJ.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BuQJanZW.js",
+      "http://127.0.0.1:3163/_next/static/chunks/DW2u1TpY.js",
+      "http://127.0.0.1:3163/favicon.svg",
+      "http://127.0.0.1:3163/_next/static/workers/731ada5b-eI3jhI4v.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BLCc0BXN.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 91,
+      "domContentLoadedMs": 1708,
+      "documentTransferBytes": 8449,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  },
+  {
+    "name": "mobile",
+    "viewport": {
+      "width": 390,
+      "height": 844
+    },
+    "readyMs": 3602,
+    "firstSuggestionsMs": 3583,
+    "initialResources": {
+      "transfers": 11,
+      "bytes": 424002
+    },
+    "cpuSlowdown": 4,
+    "browser": "156.0.8078.79",
+    "errors": [],
+    "requests": [
+      "http://127.0.0.1:3163/",
+      "http://127.0.0.1:3163/_next/static/css/MNRjA6ER.css",
+      "http://127.0.0.1:3163/_next/static/chunks/C_ntCrAE.js",
+      "http://127.0.0.1:3163/_next/static/chunks/D1LBcbs1.js",
+      "http://127.0.0.1:3163/_next/static/chunks/DJwgMQOg.js",
+      "http://127.0.0.1:3163/_next/static/chunks/D1_X8KfJ.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BAJcaMjz.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BuQJanZW.js",
+      "http://127.0.0.1:3163/_next/static/chunks/DW2u1TpY.js",
+      "http://127.0.0.1:3163/favicon.svg",
+      "http://127.0.0.1:3163/_next/static/workers/731ada5b-eI3jhI4v.js",
+      "http://127.0.0.1:3163/_next/static/chunks/BLCc0BXN.js"
+    ],
+    "external": [],
+    "navigation": {
+      "responseStartMs": 82,
+      "domContentLoadedMs": 2112,
+      "documentTransferBytes": 8449,
+      "documentDecodedBytes": 37363
+    },
+    "horizontalOverflow": false
+  }
+]
