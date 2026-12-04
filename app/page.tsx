@@ -276,7 +276,7 @@ export default function Home() {
         setActiveCodeTab("html");
         setEditing(false);
         setPreviewVersion((current) => current + 1);
-        window.requestAnimationFrame(() => document.getElementById("preview")?.scrollIntoView({ block: "start" }));
+        window.requestAnimationFrame(() => document.getElementById("preview")?.scrollIntoView({ block: "start", behavior: "instant" }));
       }
       if (hash === "#parts" || hash.startsWith("#parts?")) {
         const params = new URLSearchParams(hash.split("?")[1]);
@@ -366,7 +366,7 @@ export default function Home() {
     );
     window.requestAnimationFrame(() => {
       const title = document.getElementById("detail-title");
-      document.getElementById("preview")?.scrollIntoView({ block: "start" });
+      document.getElementById("preview")?.scrollIntoView({ block: "start", behavior: "instant" });
       title?.focus({ preventScroll: true });
     });
   };

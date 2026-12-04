@@ -15,23 +15,28 @@ import { v21Independent } from "../tests/search/v21-independent.mjs";
 import { normalize } from "../data/search-query.ts";
 
 const args = process.argv.slice(2);
-const fixtureName = args.find((arg) => arg.startsWith("--fixture="))?.slice(10) ?? "v26-holdout.json";
-assert(/^v26-holdout[\w-]*[.]json$/u.test(fixtureName), "Pass the name of a frozen file in tests/search.");
-const fixture = readFileSync(new URL("../tests/search/" + fixtureName, import.meta.url));
-const digest = createHash("sha256").update(fixture).digest("hex");
+const fixtureNames = (args.find((arg) => arg.startsWith("--fixture="))?.slice(10) ?? "v26-holdout.json").split(",");
+assert(fixtureNames.every((name) => /^v26-holdout[\w-]*[.]json$/u.test(name)), "Pass a frozen file in tests/search.");
 const fixedDigests = {
   "v26-holdout.json": "e56ac830e0f03be6c78eaf60b8c7e853d4c5fbda4fed96219e11262a424bbb5f",
   "v26-holdout2-supplement.json": "92aaf94ce8050bee24acdf49c45af35bd5ce4536a58cddefcd1b10dcd23d4da0",
   "v26-holdout2-natural.json": "909ab77f53e4ffb7b890fd9159ecd5d966103587fc9479d5e187a495c191a78c",
 };
-assert.equal(digest, fixedDigests[fixtureName]);
-const { cases: authored, method } = JSON.parse(fixture);
+const fixtures = fixtureNames.map((name) => {
+  const fixture = readFileSync(new URL("../tests/search/" + name, import.meta.url));
+  const digest = createHash("sha256").update(fixture).digest("hex");
+  assert.equal(digest, fixedDigests[name]);
+  return { ...JSON.parse(fixture), name, digest };
+});
+const authored = fixtures.flatMap(({ cases }) => cases);
+const digest = fixtures.length === 1 ? fixtures[0].digest : Object.fromEntries(fixtures.map(({ name, digest }) => [name, digest]));
+const method = fixtures[0].method;
 const prior = new Set([
   ...corpus.map(({ query }) => query), ...absent,
   ...[...natural, ...typos, ...suggestions, ...freshNatural, ...v21Natural, ...v21Final, ...v21Independent].map(([query]) => query),
   ...[loadCases(), loadCases(true), loadV24Cases(), loadV25Cases(), loadV25Cases("v25-expanded-final.txt")]
     .flatMap(({ cases }) => cases.map(({ query }) => query)),
-  ...(fixtureName === "v26-holdout.json" ? [] : JSON.parse(readFileSync(
+  ...(fixtureNames.includes("v26-holdout.json") ? [] : JSON.parse(readFileSync(
     new URL("../tests/search/v26-holdout.json", import.meta.url))).cases.map(({ query }) => query)),
 ].map(normalize));
 
@@ -59,6 +64,7 @@ for (const [index, path] of roots.entries()) {
     indexMs: performance.now() - start });
 }
 const byKind = Object.groupBy(authored, ({ kind }) => kind);
+assert.equal(new Set(authored.map(({ id }) => id)).size, authored.length, "Duplicate case ID across fixtures");
 const checks = new Set();
 const excluded = new Set();
 const known = new Set(versions[2].catalog.searchDocuments.map(({ slug }) => slug));
@@ -182,7 +188,7 @@ const gates = {
   formalTop1: last.formal.percent >= 98,
   suggestionUseful: last.suggestionUseful.percent >= 90,
   suggestionInputSuccess: last.suggestionInputSuccess.percent >= 90,
-  typoTop5: last.typoTop5.percent >= 85,
+  typoTop5: last.typoTop5.all ? last.typoTop5.percent >= 85 : null,
   searchP95: last.searchTiming.p95 <= 100,
   improvedNaturalTop3: last.natural.top3.percent > production.natural.top3.percent,
   improvedCommon294Top5: last.common294.top5.percent > production.common294.top5.percent,
@@ -192,4 +198,4 @@ const report = { method, digest, authored: Object.fromEntries(Object.entries(byK
 const destination = process.argv.find((arg) => arg.startsWith("--details="))?.slice(10);
 if (destination) writeFileSync(destination, JSON.stringify({ ...report, details }) + "\n");
 console.log(JSON.stringify(report, null, 2));
-if (process.argv.includes("--gate") && Object.values(gates).some((pass) => !pass)) process.exitCode = 1;
+if (args.includes("--gate") && Object.values(gates).some((pass) => pass !== true)) process.exitCode = 1;

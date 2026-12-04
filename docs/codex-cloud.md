@@ -99,3 +99,7 @@ Cloudで上のdry runが通過した。ローカルのWorkersランタイムで�
 過去の運用ではWranglerで対象Workerにバージョンをアップロードし、プレビュー検証後に配信した。最後の確認記録ではV2.1.2（Git `10e0a85`、Worker `fc7c755a-a3ec-4d06-a51a-05aad6c561b4`）が100%配信。今回のCloudでは `wrangler whoami` が未認証を返し、Cloudflare APIと本番URLへの接続もネットワーク設定で拒否された。配信履歴のライブ照合には、Cloud設定での接続許可と、対象アカウントの権限が必要。
 
 Cloudから配信する場合は、`api.cloudflare.com` と検証対象のWorkersホストへの接続を許可し、対象アカウントに限定した `Workers Scripts: Edit` のAPIトークンをCloudのシークレットとして `CLOUDFLARE_API_TOKEN` に割り当てる。必要に応じて `CLOUDFLARE_ACCOUNT_ID` もCloud設定に登録する。トークン値はリポジトリやログに出力しない。設定後は `wrangler whoami` と `wrangler deployments list --name aoi-web-parts-zukan` で接続先と配信状況を確認し、公開判断は既存の手順に従う。 [プレビュー・公開・切り戻し](v2.2-operations.md#プレビューと本番) [CloudflareのAPIトークン認証](https://developers.cloudflare.com/workers/wrangler/commands/general/#authentication)
+
+## V2.6の再開
+
+GitHubの `web-parts-zukan-v2.6` の現在の先端を使用します。比較用に `f78a10a` と `10e0a85` を別々のworktreeに展開します。ビルド成果物を検収するときは `dist` を別のパスにコピーし、その中の `server/wrangler.json` でローカルWorkerを起動します。検索・配信の判定と再開工程は[V2.6検収](v2.6-progress.md)に記録します。

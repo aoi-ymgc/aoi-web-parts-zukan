@@ -1,0 +1,522 @@
+{
+  "articles": 1043,
+  "editorialArticles": 1000,
+  "withNewPhrases": 1000,
+  "newPhrases": 2908,
+  "withContext": 905,
+  "withFacets": 36,
+  "bands": {
+    "0–4": 25,
+    "5–9": 853,
+    "10–19": 152,
+    "20–29": 11,
+    "30–50": 2,
+    "51–∞": 0
+  },
+  "semanticByKind": {
+    "interface": {
+      "articles": 92,
+      "fields": {
+        "context": 0,
+        "result": 0,
+        "limitations": 92,
+        "related": 92,
+        "interaction": 0,
+        "operation": 0,
+        "symptom": 0,
+        "facets": 9,
+        "contrasts": 9
+      }
+    },
+    "recipe": {
+      "articles": 43,
+      "fields": {
+        "context": 35,
+        "result": 35,
+        "limitations": 43,
+        "related": 39,
+        "interaction": 35,
+        "operation": 0,
+        "symptom": 0,
+        "facets": 5,
+        "contrasts": 5
+      }
+    },
+    "reference": {
+      "articles": 871,
+      "fields": {
+        "context": 853,
+        "result": 733,
+        "limitations": 871,
+        "related": 233,
+        "interaction": 0,
+        "operation": 871,
+        "symptom": 0,
+        "facets": 22,
+        "contrasts": 22
+      }
+    },
+    "troubleshooting": {
+      "articles": 37,
+      "fields": {
+        "context": 17,
+        "result": 0,
+        "limitations": 37,
+        "related": 37,
+        "interaction": 0,
+        "operation": 37,
+        "symptom": 37,
+        "facets": 0,
+        "contrasts": 0
+      }
+    }
+  },
+  "distinctRegistered": 7942,
+  "withStructuredRecord": 1043,
+  "editorialRemaining": 43,
+  "intentionalOrPendingCollisions": 24,
+  "batches": [
+    {
+      "from": 1,
+      "to": 50,
+      "startId": "button",
+      "endId": "footer",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 317,
+        "top5": 317
+      },
+      "authoredPhraseChecks": {
+        "tests": 245,
+        "top1": 245,
+        "top5": 245
+      },
+      "indexedContextChecks": {
+        "tests": 0,
+        "top5": 0
+      }
+    },
+    {
+      "from": 51,
+      "to": 100,
+      "startId": "logo-cloud",
+      "endId": "tree-view",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 224,
+        "top5": 224
+      },
+      "authoredPhraseChecks": {
+        "tests": 228,
+        "top1": 228,
+        "top5": 228
+      },
+      "indexedContextChecks": {
+        "tests": 0,
+        "top5": 0
+      }
+    },
+    {
+      "from": 101,
+      "to": 150,
+      "startId": "html-details",
+      "endId": "js-if",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 394,
+        "top5": 394
+      },
+      "authoredPhraseChecks": {
+        "tests": 217,
+        "top1": 217,
+        "top5": 217
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 151,
+      "to": 200,
+      "startId": "js-switch",
+      "endId": "fix-sticky",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 304,
+        "top5": 304
+      },
+      "authoredPhraseChecks": {
+        "tests": 174,
+        "top1": 174,
+        "top5": 174
+      },
+      "indexedContextChecks": {
+        "tests": 56,
+        "top5": 56
+      }
+    },
+    {
+      "from": 201,
+      "to": 250,
+      "startId": "fix-image-gap",
+      "endId": "css-cascade-layer",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 245,
+        "top5": 245
+      },
+      "authoredPhraseChecks": {
+        "tests": 142,
+        "top1": 142,
+        "top5": 142
+      },
+      "indexedContextChecks": {
+        "tests": 36,
+        "top5": 36
+      }
+    },
+    {
+      "from": 251,
+      "to": 300,
+      "startId": "css-selector-where",
+      "endId": "recipe-media-text",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 264,
+        "top5": 264
+      },
+      "authoredPhraseChecks": {
+        "tests": 142,
+        "top1": 142,
+        "top5": 142
+      },
+      "indexedContextChecks": {
+        "tests": 64,
+        "top5": 61
+      }
+    },
+    {
+      "from": 301,
+      "to": 350,
+      "startId": "recipe-mobile-consultation",
+      "endId": "term-landmarks",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 259,
+        "top5": 259
+      },
+      "authoredPhraseChecks": {
+        "tests": 154,
+        "top1": 154,
+        "top5": 154
+      },
+      "indexedContextChecks": {
+        "tests": 37,
+        "top5": 37
+      }
+    },
+    {
+      "from": 351,
+      "to": 400,
+      "startId": "term-label-in-name",
+      "endId": "css-value-hsl",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 194,
+        "top5": 194
+      },
+      "authoredPhraseChecks": {
+        "tests": 130,
+        "top1": 130,
+        "top5": 130
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 401,
+      "to": 450,
+      "startId": "css-value-oklch",
+      "endId": "html-detail-translate-attribute",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 151,
+        "top5": 151
+      },
+      "authoredPhraseChecks": {
+        "tests": 124,
+        "top1": 124,
+        "top5": 124
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 451,
+      "to": 500,
+      "startId": "html-detail-autocapitalize",
+      "endId": "maintain-console-preserve-log",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 163,
+        "top5": 163
+      },
+      "authoredPhraseChecks": {
+        "tests": 112,
+        "top1": 112,
+        "top5": 112
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 501,
+      "to": 550,
+      "startId": "maintain-computed-box-model",
+      "endId": "html-samp",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 150,
+        "top5": 150
+      },
+      "authoredPhraseChecks": {
+        "tests": 112,
+        "top1": 112,
+        "top5": 112
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 551,
+      "to": 600,
+      "startId": "html-sub",
+      "endId": "html-meta-robots",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 160,
+        "top5": 160
+      },
+      "authoredPhraseChecks": {
+        "tests": 118,
+        "top1": 118,
+        "top5": 118
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 49
+      }
+    },
+    {
+      "from": 601,
+      "to": 650,
+      "startId": "html-link-stylesheet",
+      "endId": "css-fit-content",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 167,
+        "top5": 167
+      },
+      "authoredPhraseChecks": {
+        "tests": 136,
+        "top1": 136,
+        "top5": 136
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 651,
+      "to": 700,
+      "startId": "css-max-content",
+      "endId": "css-font-weight",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 182,
+        "top5": 182
+      },
+      "authoredPhraseChecks": {
+        "tests": 136,
+        "top1": 136,
+        "top5": 136
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 49
+      }
+    },
+    {
+      "from": 701,
+      "to": 750,
+      "startId": "css-line-height",
+      "endId": "css-selector-empty",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 156,
+        "top5": 156
+      },
+      "authoredPhraseChecks": {
+        "tests": 112,
+        "top1": 112,
+        "top5": 112
+      },
+      "indexedContextChecks": {
+        "tests": 50,
+        "top5": 50
+      }
+    },
+    {
+      "from": 751,
+      "to": 800,
+      "startId": "css-selector-hover",
+      "endId": "js-array-index-of",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 176,
+        "top5": 176
+      },
+      "authoredPhraseChecks": {
+        "tests": 124,
+        "top1": 124,
+        "top5": 124
+      },
+      "indexedContextChecks": {
+        "tests": 55,
+        "top5": 54
+      }
+    },
+    {
+      "from": 801,
+      "to": 850,
+      "startId": "js-array-last-index-of",
+      "endId": "js-math-trunc",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 252,
+        "top5": 252
+      },
+      "authoredPhraseChecks": {
+        "tests": 100,
+        "top1": 100,
+        "top5": 100
+      },
+      "indexedContextChecks": {
+        "tests": 64,
+        "top5": 60
+      }
+    },
+    {
+      "from": 851,
+      "to": 900,
+      "startId": "js-math-abs",
+      "endId": "js-set-intersection",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 250,
+        "top5": 250
+      },
+      "authoredPhraseChecks": {
+        "tests": 136,
+        "top1": 136,
+        "top5": 136
+      },
+      "indexedContextChecks": {
+        "tests": 64,
+        "top5": 59
+      }
+    },
+    {
+      "from": 901,
+      "to": 950,
+      "startId": "js-set-difference",
+      "endId": "js-event-prevent-default",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 253,
+        "top5": 253
+      },
+      "authoredPhraseChecks": {
+        "tests": 148,
+        "top1": 148,
+        "top5": 148
+      },
+      "indexedContextChecks": {
+        "tests": 89,
+        "top5": 86
+      }
+    },
+    {
+      "from": 951,
+      "to": 1000,
+      "startId": "js-event-stop-propagation",
+      "endId": "js-devtools-paint-flashing",
+      "scanned": 50,
+      "manuallyEdited": 50,
+      "priorPhraseChecks": {
+        "tests": 250,
+        "top5": 250
+      },
+      "authoredPhraseChecks": {
+        "tests": 118,
+        "top1": 118,
+        "top5": 118
+      },
+      "indexedContextChecks": {
+        "tests": 100,
+        "top5": 100
+      }
+    },
+    {
+      "from": 1001,
+      "to": 1043,
+      "startId": "js-event-dom-ready",
+      "endId": "fix-touch-hover",
+      "scanned": 43,
+      "manuallyEdited": 0,
+      "priorPhraseChecks": {
+        "tests": 217,
+        "top5": 217
+      },
+      "authoredPhraseChecks": {
+        "tests": 0,
+        "top1": 0,
+        "top5": 0
+      },
+      "indexedContextChecks": {
+        "tests": 82,
+        "top5": 58
+      }
+    }
+  ],
+  "failures": []
+}

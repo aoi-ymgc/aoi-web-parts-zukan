@@ -121,7 +121,7 @@ const guides: readonly PracticeGuide[] = [
     'const state = { selected: null, section: "quiet", currentStyle: "quiet", tab: "brief", cta: false, modal: false, accordion: false, form: {}, errors: {} };',
     "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Working_with_objects",["js-practice-sync","html-data-attributes","style-selection-lp","multi-step-application"]],
   ["js-practice-sync","updateCurrentStyle() / render()","共通関数でカード・ナビ・CTAを同期する","選択とスクロールの両方から同じ状態更新関数を呼び、ナビ、テーマとCTAをまとめて反映します。",
-    "複数の処理を一つの関数にまとめたい|updateNavigationの役割|bindEventsでイベントをまとめる|共通更新関数は何をする|スクロールとクリックの処理が競合する|updateCurrentStyleを読む|状態管理を通して複数を同期",
+    "複数の処理を一つの関数にまとめたい|updateNavigationの役割|bindEventsでイベントをまとめる|共通更新関数は何をする|スクロールとクリックの処理が競合する|updateCurrentStyleを読む|状態管理を通して複数を同期|init|bindEvents|updateNavigation|resetState",
     "状態の値を検証した後、updateNavigation()・updateTheme()・updateCTA()・render()の順で呼びます。",
     "これらは独自関数の命名例です。特定のプロジェクトで何を変更するかは定義・呼び出し・引数をソースコードで確認します。",
     'function updateCurrentStyle(key) {\n  if (!sectionFor(key)) return;\n  state.currentStyle = key;\n  updateNavigation();\n  updateTheme();\n  updateCTA();\n  render();\n}',

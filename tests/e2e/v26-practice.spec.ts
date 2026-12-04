@@ -178,3 +178,33 @@ for (const [slug, selector] of [
     await standalone.close();
   });
 }
+
+test("ホバー・フォーカス・背景色の動きをCSSで表現し、動きの軽減設定を守る", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 1000 });
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await openPart(page, "style-selection-lp");
+  const frame = page.frameLocator(".playground-frame");
+  const root = frame.locator("[data-style-study]");
+  await expect(frame.locator(".study-hero")).toHaveCSS("animation-name", "study-arrive");
+  const card = frame.locator('[data-pick="clear"]');
+  const before = await card.evaluate((button) => getComputedStyle(button).borderTopColor);
+  await card.hover();
+  await expect.poll(() => card.evaluate((button) => getComputedStyle(button).borderTopColor)).not.toBe(before);
+  await card.click();
+  const cta = frame.locator("[data-floating]");
+  await expect(cta).toBeVisible();
+  await cta.hover();
+  await expect.poll(() => cta.locator("span").evaluate((arrow) => getComputedStyle(arrow).transform)).not.toBe("none");
+  const scroll = frame.locator("[data-scroll-root]");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await scroll.evaluate((element) => { element.scrollTo({ top: element.scrollHeight, behavior: "instant" }); });
+  await expect(cta).toBeHidden();
+  const notice = frame.locator(".study-extra summary");
+  await notice.hover({ position: { x: 10, y: 12 } });
+  await expect.poll(() => notice.evaluate((item) => getComputedStyle(item, "::before").color)).toBe("rgb(163, 49, 20)");
+  await page.emulateMedia({ reducedMotion: "no-preference" });
+  await expect(root).toHaveCSS("transition-property", "background-color, color");
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await expect(frame.locator(".study-hero")).toHaveCSS("animation-name", "none");
+  await expect(root).toHaveCSS("transition-duration", "0s");
+});

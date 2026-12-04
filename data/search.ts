@@ -103,6 +103,10 @@ export const codeAliases = [
   ["Event.preventDefault()", "js-event-prevent-default"],
   ["preventDefault", "js-event-prevent-default"],
   ["classlist.toggle", "js-class-toggle"],
+  ["init()", "js-practice-sync"],
+  ["bindEvents()", "js-practice-sync"],
+  ["updateNavigation()", "js-practice-sync"],
+  ["resetState()", "js-practice-sync"],
 ] as const;
 
 const unsupportedSubject = /^(python|pandas|django|flask|postgresql|mysql|sqlite|excel|vba|kotlin|rust|swift|fortran|godot|unity|unreal engine|c\+\+|c#)(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u;
@@ -604,7 +608,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     });
     const targeted = v25 && !/^(?:文字|文章|てきすと)を$/u.test(query)
       ? upgradedSuggestionGroups.filter(matchesGroup(true)) : [];
-    const groups = targeted.length ? targeted : suggestionGroups.filter(matchesGroup(v25));
+    const originalGroups = suggestionGroups.filter(matchesGroup(v25));
+    const exactGroup = ({ stems }: { stems: readonly string[] }) => stems.some((stem) => normalize(stem) === equivalentStem);
+    const groups = targeted.some(exactGroup) ? targeted.filter(exactGroup)
+      : originalGroups.some(exactGroup) ? originalGroups.filter(exactGroup)
+      : targeted.length ? targeted : originalGroups;
     if (groups.length === 1 && !exact.get(query)?.some(({ score }) => score === 170)) {
       for (const [label, slug] of groups[0].options) {
         if (admitted(slug)) add(label, slug);
