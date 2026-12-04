@@ -11,7 +11,8 @@ const option = (key) => args.find((arg) => arg.startsWith(key + "="))?.slice(key
 const roots = args.filter((arg) => !arg.startsWith("--"));
 assert(roots.length, "Pass checkout directories in version order.");
 const v25Regression = args.includes("--v25-regression");
-const v25 = args.includes("--v25-final") || v25Regression;
+const expandedFinal = args.includes("--v25-expanded-final");
+const v25 = args.includes("--v25-final") || expandedFinal || v25Regression;
 assert(!(v25Regression && args.includes("--gate")), "A regression corpus cannot determine release eligibility");
 const v24 = args.includes("--v24-final");
 const final = args.includes("--final") || v24 || v25;
@@ -21,7 +22,7 @@ const ranking = option("--ranking");
 assert(!ranking || ["corrected", "lexical", "hybrid", "expanded", "profile", "combined", "dictionary", "contextual", "fielded", "intent", "fusion", "semantic"].includes(ranking), "Unknown ranking experiment");
 const current = final || firstRound ? await import("../tests/search/v23-final.mjs") : undefined;
 const v25Rules = v25 ? await import("../tests/search/v25-assessment.mjs") : undefined;
-const { cases: sourceCases, digest } = v25Rules ? v25Rules.loadV25Cases() : v24 ? loadV24Cases() : current
+const { cases: sourceCases, digest } = v25Rules ? v25Rules.loadV25Cases(expandedFinal ? "v25-expanded-final.txt" : undefined) : v24 ? loadV24Cases() : current
   ? current.loadCases(firstRound)
   : { cases: corpus, digest: sha256 };
 
@@ -123,6 +124,9 @@ for (const root of roots) {
     ...(search.codeAliases ?? []).map(([phrase]) => phrase),
     ...(search.extraSearchPhrases ?? []),
     ...(v25 ? search.editorialSearchPhrases ?? [] : []),
+    ...(expandedFinal ? catalog.partCatalog.flatMap(({ description, entry }) =>
+      [description, entry?.example, entry?.expected].filter(Boolean)
+        .flatMap((text) => [text, text.replace(/。$/u, "")])) : []),
   ].map(search.normalize));
   versions.push({ base, catalog, search, engine, indexingMs, dictionary });
 }
@@ -140,6 +144,7 @@ const prior = new Set([
     ...(final && !firstRound ? current.loadCases(true).cases.map(({ query }) => [query]) : []),
     ...(v24 || v25 ? current.loadCases().cases.map(({ query }) => [query]) : []),
     ...(v25 ? loadV24Cases().cases.map(({ query }) => [query]) : []),
+    ...(expandedFinal ? v25Rules.loadV25Cases().cases.map(({ query }) => [query]) : []),
   ].map(([query]) => query), ...absent,
 ].map(normalize));
 const seen = new Set();

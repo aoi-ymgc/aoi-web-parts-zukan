@@ -23,8 +23,7 @@ const compound = {
   },
 };
 
-export function loadV25Cases() {
-  const file = "v25-final.txt";
+export function loadV25Cases(file = "v25-final.txt") {
   const text = readFileSync(new URL(file, import.meta.url), "utf8").replaceAll("\r\n", "\n");
   const digest = createHash("sha256").update(text).digest("hex");
   let category;
