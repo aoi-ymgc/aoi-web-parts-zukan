@@ -62,8 +62,9 @@ function contextTexts({ name, nameJa, description, entry }) {
 }
 
 function evidenceOf(part) {
-  const { slug, description, entry } = part;
+  const { slug, entry } = part;
   const context = contextTexts(part);
+  const result = entry && "expected" in entry && useful(entry.expected) ? entry.expected : undefined;
   const phrases = uniqueTexts(editorial.get(slug)?.phrases ?? [],
     [part.name, part.nameJa, slug, ...part.aliases, ...existing.flatMap((map) => map.get(slug) ?? [])]);
   const kind = part.topics.includes("実務向けレシピ") ? "recipe" : !entry ? "interface" :
@@ -73,8 +74,7 @@ function evidenceOf(part) {
     kind,
     ...(phrases.length && { phrases }),
     ...(context.length && { context }),
-    ...(entry && "expected" in entry && useful(entry.expected) && !context.includes(entry.expected.replace(/。$/u, "")) &&
-      normalize(entry.expected) !== normalize(description) && { result: entry.expected }),
+    ...(result && { result }),
     ...(useful(entry?.caution ?? part.reason) && { limitations: entry?.caution ?? part.reason }),
     ...(related.length && { related }),
     ...(kind === "troubleshooting" && { symptom: entry.diagnosis }),

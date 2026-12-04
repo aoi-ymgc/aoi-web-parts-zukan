@@ -24,7 +24,8 @@
     "explicitFacetProfiles": 21,
     "fullTechnicalAndRightsReview": "pending",
     "addedPhrases": 2204,
-    "withFewerThan20ArticlePhrases": 995
+    "withFewerThan20ArticlePhrases": 995,
+    "structuredExpectedResults": 729
   },
   "phases": {
     "1": "baseline-retrieval-and-scoring-traced-label-review-partial",
