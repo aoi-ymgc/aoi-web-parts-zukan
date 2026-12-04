@@ -3,13 +3,13 @@ type Option = readonly [label: string, slug: string];
 // Longer stems preserve the difference between an object and a partially entered task.
 export const additionalSuggestionGroups: readonly { stems: readonly string[]; options: readonly Option[] }[] = [
   { stems: ["文字", "もじ", "テキスト", "文章"], options: [
-    ["段落内の文字を中央に揃える", "css-text-align"],
+    ["文字を中央に揃える", "css-center"],
+    ["文字を一行に省略する", "css-ellipsis"],
+    ["文字が長いときに改行する", "css-overflow-wrap"],
     ["文字の色を変える", "css-color"],
-    ["長い文字を一行で省略する", "css-ellipsis"],
     ["文字の間隔を調整する", "css-letter-spacing"],
     ["段落の行間を調整する", "css-line-height"],
     ["文字やリンクに下線を付ける", "css-text-decoration"],
-    ["表示される文字を透明な状態から出す", "css-fade-in"],
   ] },
   { stems: ["折り返し", "おりかえし", "改行"], options: [
     ["長いURLや単語を枠内で折り返す", "css-overflow-wrap"],
