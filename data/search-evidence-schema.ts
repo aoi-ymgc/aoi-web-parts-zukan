@@ -1,6 +1,7 @@
 export type SearchEvidence = {
   phrases?: string[];
   context?: string[];
+  detail?: string[];
   result?: string;
   limitations?: string;
   related?: string[];

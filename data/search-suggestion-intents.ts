@@ -106,4 +106,41 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["fetchでHTTPの失敗が例外にならない原因を調べる", "fix-fetch-status"],
     ["失敗をtry・catchで扱う", "js-try-catch"],
   ] },
+  { stems: ["枠", "枠線", "わく"], options: [
+    ["要素の境界線を描く", "css-border"],
+    ["要素の外側に寸法を変えない輪郭線を付ける", "css-outline"],
+    ["境界線の角を丸める", "css-border-radius"],
+  ] },
+  { stems: ["回転", "かいてん", "傾ける"], options: [
+    ["要素を決めた角度だけ回転する", "css-rotate"],
+    ["回転や拡大の基準点を決める", "css-transform-origin"],
+    ["SVG図形を回転・変形する", "svg-transform"],
+  ] },
+  { stems: ["縦書", "縦書き", "たてがき"], options: [
+    ["文章を縦書き・横書きに切り替える", "css-writing-mode"],
+    ["縦書きの中の英数字の向きを整える", "css-text-orientation"],
+    ["縦書きの中で数字を横に並べる", "css-value-text-combine-upright"],
+  ] },
+  { stems: ["じこ", "時刻", "時間を選ぶ"], options: [
+    ["時刻をブラウザの入力欄で選ぶ", "html-input-time"],
+    ["時間ピッカーで時刻を選択する", "time-picker"],
+    ["日付と時刻をまとめて入力する", "html-input-datetime-local"],
+  ] },
+  { stems: ["ふと", "太字", "文字の太さ"], options: [
+    ["文字の太さを指定する", "css-font-weight"],
+    ["文中の重要な箇所をマークアップで示す", "html-strong"],
+  ] },
+  { stems: ["字下", "字下げ", "インデント"], options: [
+    ["段落の1行目を字下げする", "css-text-indent"],
+    ["空白や改行の扱いを指定する", "css-white-space"],
+  ] },
+  { stems: ["透明", "とうめい", "半透明", "透け"], options: [
+    ["要素の透明度を調整する", "css-opacity"],
+    ["透明な色を指定する", "css-value-transparent"],
+    ["マスクで段階的に透過させる", "svg-mask"],
+  ] },
+  { stems: ["省略", "しょうりゃく", "三点"], options: [
+    ["長い文字を1行で省略する", "css-ellipsis"],
+    ["指定した行数で文字を省略する", "css-line-clamp"],
+  ] },
 ];

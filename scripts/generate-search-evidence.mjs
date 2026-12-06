@@ -64,9 +64,33 @@ function contextTexts({ name, nameJa, description, entry }) {
   return uniqueTexts(facts.filter(useful).map((text) => text.replace(/。$/u, "")), [name, nameJa, description.replace(/。$/u, "")]);
 }
 
+function detailTexts({ name, nameJa, description, reason, accessibility, keyboard, entry }, context) {
+  if (!entry) {
+    const legacyFacts = [
+      reason,
+      ...(accessibility ?? []),
+      ...(keyboard ?? []).map(({ key, action }) => `${key} ${action}`),
+    ];
+    return uniqueTexts(
+      legacyFacts.filter(useful).map((text) => text.replace(/。$/u, "")),
+      [name, nameJa, description.replace(/。$/u, ""), ...context],
+    );
+  }
+  const facts = [
+    entry.change,
+    "comparison" in entry && entry.comparison,
+    ...(entry.explanation ?? []).map(({ title, text }) => title + " " + text),
+  ];
+  return uniqueTexts(
+    facts.filter(useful).map((text) => text.replace(/。$/u, "")),
+    [name, nameJa, description.replace(/。$/u, ""), ...context],
+  );
+}
+
 function evidenceOf(part) {
   const { slug, entry } = part;
   const context = contextTexts(part);
+  const detail = detailTexts(part, context);
   const result = entry && "expected" in entry && useful(entry.expected) ? entry.expected : undefined;
   const phrases = uniqueTexts(editorial.get(slug)?.phrases ?? [],
     [part.name, part.nameJa, slug, ...part.aliases, ...existing.flatMap((map) => map.get(slug) ?? [])]);
@@ -77,6 +101,7 @@ function evidenceOf(part) {
     kind,
     ...(phrases.length && { phrases }),
     ...(context.length && { context }),
+    ...(detail.length && { detail }),
     ...(result && { result }),
     ...(useful(entry?.caution ?? part.reason) && { limitations: entry?.caution ?? part.reason }),
     ...(related.length && { related }),
@@ -89,8 +114,8 @@ function evidenceOf(part) {
 
 const rows = Object.fromEntries(partCatalog.map((part) => [part.slug, evidenceOf(part)]));
 const runtime = Object.fromEntries(Object.entries(rows).map(([slug, row]) => {
-  const { kind, phrases, context, facets, contrasts } = row;
-  return [slug, { kind, phrases, context, facets, contrasts, symptom: row.symptom }];
+  const { kind, phrases, context, detail, facets, contrasts } = row;
+  return [slug, { kind, phrases, context, ...(detail?.length ? { detail } : {}), facets, contrasts, symptom: row.symptom }];
 }));
 for (const [file, data] of [["search-evidence.generated.json", rows], ["search-runtime.generated.json", runtime]]) {
   const destination = new URL("data/" + file, root);
