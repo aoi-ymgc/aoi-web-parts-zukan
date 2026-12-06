@@ -1,0 +1,31 @@
+{
+  "runtime": "v24.15.0",
+  "platform": "win32",
+  "measurement": "search + suggest per operation; synthetic rows are for load only",
+  "actual": {
+    "entries": 1043,
+    "indexMs": 1332.91,
+    "heapDeltaMiB": 137,
+    "bufferDeltaMiB": 2.66,
+    "indexSize": {
+      "lexicalKeys": 88548,
+      "postingCount": 375822,
+      "postingBytes": 3006576
+    },
+    "gzipDataBytes": 114479,
+    "rounds": 608,
+    "medianMs": 3.14,
+    "p95Ms": 5.42,
+    "maxMs": 7.57,
+    "search": {
+      "p50Ms": 1.78,
+      "p95Ms": 3.05,
+      "maxMs": 4.18
+    },
+    "suggest": {
+      "p50Ms": 1.35,
+      "p95Ms": 2.57,
+      "maxMs": 4.54
+    }
+  }
+}

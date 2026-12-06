@@ -94,13 +94,13 @@ document.querySelector("#close-check").onclick = () => dialog.close();`,
 </dialog>
 <p class="booking-status" role="status"></p>
 </section>`,
-      css: `.booking-dialog { box-sizing: border-box; inline-size: min(28rem, calc(100% - 24px)); max-block-size: calc(100% - 24px); padding: clamp(12px, 5vw, 20px); border: 1px solid #aabcd0; border-radius: 8px; color: #172f47; }
+      css: `.booking-dialog { box-sizing: border-box; inline-size: min(28rem, calc(100% - 24px)); max-block-size: calc(100% - 20px); overflow: auto; padding: clamp(10px, 4vw, 18px); border: 1px solid #aabcd0; border-radius: 8px; color: #172f47; }
 .booking-dialog::backdrop { background: rgba(15, 29, 46, .56); }
 html:has(.booking-dialog[open]) { overflow: hidden; }
-.booking-dialog h2 { font-size: 1.13rem; margin: 0 0 12px; }
-.booking-dialog dl { background: #eef3f8; padding: 8px 12px; }
+.booking-dialog h2 { font-size: 1.06rem; line-height: 1.35; margin: 0 0 8px; }
+.booking-dialog dl { background: #eef3f8; padding: 6px 10px; margin: 0 0 8px; }
 .booking-dialog dd { margin: 0; font-weight: 700; }
-.booking-dialog p { font-size: .875rem; }
+.booking-dialog p { font-size: .875rem; line-height: 1.45; margin: 0 0 10px; }
 .booking-actions { display: flex; justify-content: end; gap: 8px; flex-wrap: wrap; }
 .booking-open, .booking-actions button { min-height: 44px; padding: 8px 14px; border: 1px solid #193953; border-radius: 4px; }
 .booking-open, .booking-actions [value="confirm"] { background: #193953; color: white; }

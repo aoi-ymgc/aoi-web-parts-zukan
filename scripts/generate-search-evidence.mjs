@@ -80,6 +80,7 @@ function detailTexts({ name, nameJa, description, reason, accessibility, keyboar
     entry.change,
     "comparison" in entry && entry.comparison,
     ...(entry.explanation ?? []).map(({ title, text }) => title + " " + text),
+    ...(entry.practice?.features ?? []).map(({ name, handler, api }) => [name, handler, api].filter(Boolean).join(" ")),
   ];
   return uniqueTexts(
     facts.filter(useful).map((text) => text.replace(/。$/u, "")),

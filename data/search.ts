@@ -108,6 +108,12 @@ export const codeAliases = [
   ["bindEvents()", "js-practice-sync"],
   ["updateNavigation()", "js-practice-sync"],
   ["resetState()", "js-practice-sync"],
+  ["updateCTA()", "js-practice-cta"],
+  ["updateCTA", "js-practice-cta"],
+  ["openModal()", "js-practice-modal"],
+  ["switchTab()", "js-practice-tab"],
+  ["updateTheme()", "js-practice-theme"],
+  ["updateCurrentStyle()", "js-practice-sync"],
   ["navigator.clipboard.writeText()", "term-clipboard"],
   ["writeText", "term-clipboard"],
 ] as const;
@@ -183,9 +189,19 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const rulesByPhrase = new Map<string, number[]>();
   const typoBuckets = new Map<number, Set<string>>();
   const fuzzyKanaIndex = new Map<string, Evidence[]>();
+  const fuzzyKanaBuckets = new Map<number, Set<string>>();
   const smallKanaMap: Record<string, string> = { ぁ: "あ", ぃ: "い", ぅ: "う", ぇ: "え", ぉ: "お", ゃ: "や", ゅ: "ゆ", ょ: "よ", ゎ: "わ" };
   const fuzzyKanaKey = (value: string) =>
     value.replace(/[ーっ]/gu, "").replace(/[ぁぃぅぇぉゃゅょゎ]/gu, (c) => smallKanaMap[c] ?? c);
+  const registerFuzzyKana = (word: string, hit: Evidence) => {
+    const fk = fuzzyKanaKey(word);
+    if (fk.length < 3) return;
+    addEvidence(fuzzyKanaIndex, fk, hit);
+    if (fk.length <= 24) {
+      if (!fuzzyKanaBuckets.has(fk.length)) fuzzyKanaBuckets.set(fk.length, new Set());
+      fuzzyKanaBuckets.get(fk.length)?.add(fk);
+    }
+  };
   const nonContentTerm = /^(?:html|css|javascript|js|svg|操作|設定|追加|変更|確認|指定|表示|説明|画面|要素|方法|処理|使い|検索|実装|した|する|れる|たい|できる|作成|いう|教え|ページ|ぱーつ|ぺーじ)$/u;
   const rows = rowsWithAliases.map((doc, id) => {
     const names = [doc.name, doc.nameJa, doc.slug];
@@ -250,8 +266,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
       addEvidence(exact, word, hit);
       if (word.length >= 4 && /^[\p{Script=Hiragana}ー]+$/u.test(word)) {
-        const fk = fuzzyKanaKey(word);
-        if (fk.length >= 3 && fk !== word) addEvidence(fuzzyKanaIndex, fk, hit);
+        registerFuzzyKana(word, hit);
+      }
+      // Also index standalone katakana technical terms inside fields for kana typo matching
+      for (const match of raw.matchAll(/[ァ-ヶー]{4,}/gu)) {
+        const kanaTerm = normalize(match[0]);
+        if (kanaTerm.length >= 4) registerFuzzyKana(kanaTerm, { id, score: Math.min(score, 126), reason: match[0] });
       }
       if (offset < row.names.length) {
         for (const key of codeKeys(word)) {
@@ -327,18 +347,34 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
   }
 
-  const catalogTechnicalTokens = new Set<string>();
-  for (const row of rows) {
-    const source = [...row.fields, row.doc.description].join(" ");
+  const catalogTechnicalTokens = new Map<string, number[]>();
+  const techTokenBuckets = new Map<number, Set<string>>();
+  for (const [id, row] of rows.entries()) {
+    const source = [...row.fields, row.doc.description, row.doc.lexicalContext ?? ""].join(" ");
+    const seenForDoc = new Set<string>();
+    const addTech = (token: string) => {
+      if (seenForDoc.has(token)) return;
+      seenForDoc.add(token);
+      const list = catalogTechnicalTokens.get(token);
+      if (list) list.push(id);
+      else catalogTechnicalTokens.set(token, [id]);
+      if (token.length >= 5 && token.length <= 36 && /^[a-z][a-z0-9_-]+$/u.test(token)) {
+        if (!techTokenBuckets.has(token.length)) techTokenBuckets.set(token.length, new Set());
+        techTokenBuckets.get(token.length)?.add(token);
+      }
+    };
     for (const match of source.matchAll(/<([a-z][a-z0-9-]*)>/giu)) {
-      catalogTechnicalTokens.add("<" + match[1].toLowerCase() + ">");
-      catalogTechnicalTokens.add(match[1].toLowerCase());
+      addTech("<" + match[1].toLowerCase() + ">");
+      addTech(match[1].toLowerCase());
     }
     for (const match of source.matchAll(/(?:^|[\s;{(])(@[a-z][a-z0-9-]*)/giu)) {
-      catalogTechnicalTokens.add(match[1].toLowerCase());
+      addTech(match[1].toLowerCase());
+    }
+    for (const match of source.matchAll(/(?:^|[\s;{(])(::?[a-z][a-z0-9-]*)/giu)) {
+      addTech(match[1].toLowerCase());
     }
     for (const match of source.matchAll(/\b([a-z][a-z0-9_-]{2,})\b/giu)) {
-      catalogTechnicalTokens.add(match[1].toLowerCase());
+      addTech(match[1].toLowerCase());
     }
   }
 
@@ -355,6 +391,10 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const delta = key.length >= 12 ? 2 : 1;
     for (let length = key.length - delta; length <= key.length + delta; length++) {
       for (const word of typoBuckets.get(length) ?? []) {
+        if (word[0] !== key[0] && word.at(-1) !== key.at(-1)) continue;
+        if (Number.isFinite(typoDistance(key, word))) return true;
+      }
+      for (const word of techTokenBuckets.get(length) ?? []) {
         if (word[0] !== key[0] && word.at(-1) !== key.at(-1)) continue;
         if (Number.isFinite(typoDistance(key, word))) return true;
       }
@@ -375,9 +415,10 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     return restrict(normalize(raw), raw);
   }
 
-  const compositeClauseSplit = /[。！？、，；;\n]+|(?:しつつ|しながら|したあと|そのあと|その後|次に|さらに|加えて|かつ|一方で|同時に|それから|だけでなく|ではなく|ともに|と一緒に|別々に|それぞれ|ようにして|ようにし)(?=.{4,})/u;
+  const compositeClauseSplit = /[。！？、，；;\n]+|(?<=しつつ|しながら|したあと|そのあと|その後|次に|さらに|加えて|かつ|一方で|同時に|それから|だけでなく|ではなく|ともに|と一緒に|別々に|それぞれ|ようにして|ようにし)(?=.{4,})/u;
+  const subClauseSplit = /(?<=して|閉じて|開いて|選んで|押して|動かして|変えて|付けて|出して|入れて|送って|読んで|書いて|見て|来て|って|んで|たら|ると|れば|のに|ので|よう)(?=.{5,})/u;
   const compositeConnector = /[。！？、，；;]|つつ|ながら|かつ|同時|一方|さらに|加えて|それから|だけで|ではなく|別々|それぞれ|し、|て、|たら.{5,}|とき.{5,}(?:別|違|変|止|防|戻|出|隠|切|保|残)/u;
-  const sharedTopicPattern = /(?:スマホ|スマートフォン|モバイル|表|比較表|テーブル|フォーム|入力欄|画像|写真|ボタン|モーダル|ダイアログ|小窓|カード|メニュー|ナビ|タブ|一覧|配列|文字列|キー|マウス|スクロール|印刷|引用|SVG|CSS|HTML|URL)/gu;
+  const sharedTopicPattern = /(?:スマホ|スマートフォン|モバイル|表|比較表|テーブル|フォーム|入力欄|画像|写真|ボタン|モーダル|ダイアログ|小窓|カード|メニュー|ナビ|タブ|一覧|配列|文字列|キー|マウス|スクロール|印刷|引用|縦書き|SVG|CSS|HTML|URL)/gu;
 
   let previousCombination: { query: string; deep: boolean; plan: ReturnType<typeof findSearchCombination> } | undefined;
   let inClauseSearch = false;
@@ -385,24 +426,38 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (!useProfiles || restrict(query, raw)) return undefined;
     if (previousCombination?.query !== query || (deep && !previousCombination.deep)) {
       let plan = findSearchCombination(query, candidateOptions?.capabilities);
-      if (deep && candidateOptions?.capabilities && !inClauseSearch && raw.length >= 16 && compositeConnector.test(raw)) {
-        const rawClauses = raw.split(compositeClauseSplit).map((part) => part.trim()).filter((part) => part.length >= 5);
+      const keepExistingPlan = Boolean(
+        plan && ((plan.recipe && !plan.partial) || plan.summary.includes("特定できませんでした") || plan.steps.length >= 3),
+      );
+      if (deep && !keepExistingPlan && candidateOptions?.capabilities && !inClauseSearch && raw.length >= 16 && compositeConnector.test(raw)) {
+        const majorClauses = raw.split(compositeClauseSplit).map((part) => part.trim()).filter((part) => part.length >= 5);
+        const rawClauses: string[] = [];
+        for (const major of majorClauses) {
+          rawClauses.push(major);
+          if (major.length >= 15) {
+            const subs = major.split(subClauseSplit).map((p) => p.trim()).filter((p) => p.length >= 5);
+            if (subs.length >= 2) {
+              for (const sub of subs) if (sub !== major) rawClauses.push(sub);
+            }
+          }
+        }
         if (rawClauses.length >= 2) {
-          const leadTopics = [...new Set((rawClauses[0].match(sharedTopicPattern) ?? []).slice(0, 2))];
+          let activeTopics = [...new Set((majorClauses[0]?.match(sharedTopicPattern) ?? []).slice(0, 2))];
           const derivedSteps = new Map<string, string>(plan?.steps ?? []);
           inClauseSearch = true;
           try {
-            for (const [clauseIndex, clause] of rawClauses.slice(0, 5).entries()) {
-              const hasTopic = sharedTopicPattern.test(clause);
+            for (const clause of rawClauses.slice(0, 12)) {
+              const foundTopics = clause.match(sharedTopicPattern) ?? [];
               sharedTopicPattern.lastIndex = 0;
-              const enriched = clauseIndex > 0 && !hasTopic && leadTopics.length ? leadTopics.join(" ") + " " + clause : clause;
-              const clauseHits = search(enriched, allowed, 3);
+              if (foundTopics.length) activeTopics = [...new Set(foundTopics.slice(0, 2))];
+              const enriched = !foundTopics.length && activeTopics.length ? activeTopics.join(" ") + " " + clause : clause;
+              const clauseHits = search(enriched, allowed, 4);
               const best = clauseHits[0];
-              if (best && best.score >= 82 && !derivedSteps.has(best.slug)) {
+              if (best && best.score >= 72 && !derivedSteps.has(best.slug)) {
                 derivedSteps.set(best.slug, rows[ids.get(best.slug)!].doc.nameJa);
               }
               const second = clauseHits[1];
-              if (best && second && second.score >= 88 && best.score - second.score <= 5 && !derivedSteps.has(second.slug)) {
+              if (best && second && second.score >= 76 && best.score - second.score <= 12 && !derivedSteps.has(second.slug)) {
                 derivedSteps.set(second.slug, rows[ids.get(second.slug)!].doc.nameJa);
               }
             }
@@ -414,7 +469,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
             const exactRecipe = Boolean(plan?.recipe && !plan.partial &&
               [...derivedSteps.keys()].every((slug) => existingSteps.some(([covered]) => covered === slug)));
             plan = {
-              steps: [...derivedSteps],
+              steps: [...derivedSteps].slice(0, 12),
               ...(exactRecipe && plan?.recipe ? { recipe: plan.recipe } : {}),
               partial: !exactRecipe,
               summary: exactRecipe && plan ? plan.summary : "入力から読み取れた条件ごとに、実装で使える技術を確認できます。",
@@ -533,7 +588,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           for (const { slug, label, strength } of matches) {
             const id = ids.get(slug);
             if (id !== undefined && (strength >= 5 || slug.startsWith("js-event-"))) {
-              offer(id, strength >= 5 ? 108 : 102, "操作と条件：「" + label + "」");
+              offer(id, strength >= 5 ? 116 : 102, "操作と条件：「" + label + "」");
             }
           }
         }
@@ -703,15 +758,58 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       ...(techWithSuffix ? [techWithSuffix[1]] : []),
       ...(twoWords ? [twoWords[1] + ": " + twoWords[2], hyphenJoined!] : []),
     ]);
-    if (query.length >= 3 && query.length <= 36 && (query.length <= 20 || !query.includes(" ")) &&
-      ![...hits.values()].some((hit) => hit.score >= 118)) {
-      if (/^[\p{Script=Hiragana}ー]{4,}$/u.test(query)) {
-        const fk = fuzzyKanaKey(query);
-        for (const hit of fuzzyKanaIndex.get(fk) ?? []) {
-          offer(hit.id, 117, "「" + hit.reason + "」に近い表記");
+    if (query.length >= 3 && query.length <= 36 && ![...hits.values()].some((hit) => hit.score >= 118)) {
+      // 1) Whole-query and inline katakana/long-hiragana fuzzy kana matching ONLY for misspellings (not already-valid terms)
+      const kanaCandidates = new Set<string>();
+      if (/^[\p{Script=Hiragana}ー]{4,}$/u.test(query)) kanaCandidates.add(query);
+      if (query.length <= 24) {
+        for (const m of rawInput.matchAll(/[ァ-ヶー]{4,}/gu)) kanaCandidates.add(normalize(m[0]));
+        const leadKana = /^([\p{Script=Hiragana}ー]{5,})(?=\s|$|を|が|の|に|で|は|って何|とは)/u.exec(query)?.[1];
+        if (leadKana) kanaCandidates.add(leadKana);
+      }
+      for (const kana of kanaCandidates) {
+        // Skip valid catalog terms so normal natural sentences are never hijacked by typo scores
+        if (exact.has(kana) || termIndex.has(kana)) continue;
+        const fk = fuzzyKanaKey(kana);
+        if (fk.length < 3) continue;
+        const fkHits = fuzzyKanaIndex.get(fk);
+        if (fkHits?.length) {
+          const uniqueIds = new Set(fkHits.map((h) => h.id));
+          if (uniqueIds.size <= 3) {
+            for (const hit of fkHits) offer(hit.id, 117, "「" + hit.reason + "」に近い表記");
+          }
+          continue;
+        }
+        // 1-edit distance on normalized fuzzy kana (e.g. どろあめにゆ -> どろわめにゆ, おばすくる -> おばすくろる)
+        if (fk.length >= 4 && fk.length <= 20) {
+          for (let len = fk.length - 1; len <= fk.length + 1; len++) {
+            for (const word of fuzzyKanaBuckets.get(len) ?? []) {
+              if (word[0] !== fk[0] && word.at(-1) !== fk.at(-1)) continue;
+              const dist = typoDistance(fk, word);
+              if (dist <= 1) {
+                const hitsForWord = fuzzyKanaIndex.get(word) ?? [];
+                const uniqueIds = new Set(hitsForWord.map((h) => h.id));
+                if (uniqueIds.size <= 3) {
+                  for (const hit of hitsForWord) {
+                    offer(hit.id, 114, "「" + hit.reason + "」に近い表記");
+                  }
+                }
+              }
+            }
+          }
         }
       }
-      for (const key of typoKeys) {
+
+      // 2) Whole-query and inline ASCII technical identifier typo matching
+      const inlineAscii = [...query.matchAll(/\b([a-z][a-z0-9_-]{4,35})\b/gu)]
+        .map((m) => m[1])
+        .filter((tok) => !exact.has(tok) && !codeIndex.has(tok) && !catalogTechnicalTokens.has(tok));
+      const allTypoKeys = new Set<string>([
+        ...(query.length <= 20 || !query.includes(" ") ? typoKeys : []),
+        ...inlineAscii,
+      ]);
+      for (const key of allTypoKeys) {
+        if (key.length < 3 || key.length > 36) continue;
         const delta = key.length >= 12 ? 2 : 1;
         for (let length = key.length - delta; length <= key.length + delta; length++) {
           for (const word of typoBuckets.get(length) ?? []) {
@@ -721,6 +819,19 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
             for (const hit of exact.get(word) ?? []) {
               const typoScore = distance === 1 ? 117 : 108;
               offer(hit.id, typoScore + (hit.score === 170 ? 1 : 0), "「" + hit.reason + "」に近い表記");
+            }
+          }
+          // Also match typos against technical tokens appearing in descriptions/context (e.g. intersectonRatio -> intersectionRatio)
+          if (/^[a-z][a-z0-9_-]{5,}$/u.test(key)) {
+            for (const word of techTokenBuckets.get(length) ?? []) {
+              if (word[0] !== key[0] && word.at(-1) !== key.at(-1)) continue;
+              const distance = typoDistance(key, word);
+              if (distance <= 1) {
+                const idsForWord = catalogTechnicalTokens.get(word) ?? [];
+                if (idsForWord.length <= 5) {
+                  for (const id of idsForWord) offer(id, 115, "「" + word + "」に近い表記");
+                }
+              }
             }
           }
         }
@@ -783,7 +894,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
     };
     const grouped = lookupSuggestionGroup(query, useProfiles, v25);
-    if (grouped && !exact.get(query)?.some(({ score }) => score === 170)) {
+    const hasExactEnglishFormal = exact.get(query)?.some(({ score, reason }) => score === 170 && /^[a-z<@:]/iu.test(reason));
+    if (grouped && !hasExactEnglishFormal) {
       for (const [label, slug] of grouped) if (admitted(slug)) add(label, slug);
       if (collected.size || !useProfiles) return [...collected.values()];
     }
@@ -798,49 +910,46 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     if (collected.size >= 2) return [...collected.values()];
     const seenSlugs = new Set([...collected.values()].map((option) => option.slug));
-    const variants = lexical?.equivalents(query) ?? [];
-    const candidates = variants.length ? [...new Set([query, ...variants].flatMap((key) =>
-      suggestionPrefixes.get(key.slice(0, 3)) ?? []))] : editorOptions;
-    const prefixMatches = candidates.filter((option) =>
-      (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug));
-    prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || a.key.length - b.key.length);
-    for (const option of prefixMatches) {
-      if (collected.size >= limit) break;
-      if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;
-      if (collected.size > 0 && !option.formal && option.key.length > query.length + 7) continue;
-      add(option.label, option.slug);
-      seenSlugs.add(option.slug);
-    }
-    if (!collected.size && query.length >= 2 && query.length <= 5) {
-      // Mid-string match on formal names/aliases for short non-prefix keywords (e.g. "回転", "縦書")
-      const infixMatches = suggestions.filter((option) =>
-        option.key.includes(query) && !seenSlugs.has(option.slug) && admitted(option.slug));
-      infixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || a.key.length - b.key.length);
-      for (const option of infixMatches.slice(0, 4)) {
-        if (collected.size >= Math.min(limit, 4)) break;
-        if (seenSlugs.has(option.slug)) continue;
+    const directPrefix = editorOptions.filter((option) => option.key.startsWith(query) && admitted(option.slug));
+    // For short 1-3 char prefixes or exact formal prefixes, use prefix matching;
+    // for longer unfinished natural phrases (4+ chars) without a strong formal prefix, prefer BM25 search().
+    const usePrefixMatches = query.length <= 3 || directPrefix.some((option) => option.formal || option.editorial);
+    if (usePrefixMatches) {
+      const variants = directPrefix.length || query.length > 4 ? [] : (lexical?.equivalents(query) ?? []).slice(0, 4);
+      const candidates = variants.length ? [...new Set([query, ...variants].flatMap((key) =>
+        suggestionPrefixes.get(key.slice(0, 3)) ?? []))] : editorOptions;
+      const prefixMatches = candidates.filter((option) =>
+        (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug));
+      prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || Number(b.editorial) - Number(a.editorial) || a.key.length - b.key.length);
+      const prefixCap = query.length <= 3 ? Math.min(limit, 3) : Math.min(limit, 4);
+      for (const option of prefixMatches) {
+        if (collected.size >= prefixCap) break;
+        if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;
+        if (collected.size > 0 && !option.formal && option.key.length > query.length + 7) continue;
         add(option.label, option.slug);
         seenSlugs.add(option.slug);
+      }
+    }
+    if (!collected.size && query.length >= 2) {
+      const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(rawInput, allowed, limit);
+      const best = ranked[0];
+      if (best && best.score >= 56) {
+        const isLongPartial = query.length >= 6;
+        const maxSuggest = isLongPartial ? 2 : 3;
+        const margin = isLongPartial ? 3.0 : 6.0;
+        const relFloor = isLongPartial ? 0.97 : 0.92;
+        const minSecond = isLongPartial ? 82 : 74;
+        for (const hit of ranked.slice(0, maxSuggest)) {
+          if (hit !== best && (hit.score < minSecond || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
+          const doc = rows[ids.get(hit.slug)!].doc;
+          add(doc.nameJa, doc.slug);
+        }
       }
     }
     if (!collected.size && query.length >= 6 && candidateOptions?.completion) {
       const roles = getCapabilitySuggestions(query).filter(({ slug }) => admitted(slug));
       if (roles.length && roles.length <= 2) {
         for (const { slug } of roles) add(rows[ids.get(slug)!].doc.nameJa, slug);
-      }
-    }
-    if (!collected.size && query.length >= 3) {
-      const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(rawInput, allowed, limit);
-      const best = ranked[0];
-      if (best && best.score >= 74) {
-        const maxSuggest = query.length >= 8 ? 2 : 3;
-        const margin = query.length >= 8 ? 4.5 : 7;
-        const relFloor = query.length >= 8 ? 0.95 : 0.91;
-        for (const hit of ranked.slice(0, maxSuggest)) {
-          if (hit !== best && (hit.score < 82 || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
-          const doc = rows[ids.get(hit.slug)!].doc;
-          add(doc.nameJa, doc.slug);
-        }
       }
     }
     return [...collected.values()];

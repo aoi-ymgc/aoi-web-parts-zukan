@@ -1,0 +1,42 @@
+[
+  {
+    "version": "2.6",
+    "width": 1440,
+    "browser": "151.0.7922.34",
+    "throttle": 4,
+    "domReadyMs": 869,
+    "appReadyMs": 1151,
+    "workerCreatedMs": 1120,
+    "firstSuggestionMs": 127,
+    "external": [],
+    "errors": [],
+    "initialBytes": 585001,
+    "workerFetch": [
+      {
+        "durationMs": 6.399999998509884,
+        "bytes": 229444
+      }
+    ],
+    "overflow": false
+  },
+  {
+    "version": "2.6",
+    "width": 390,
+    "browser": "151.0.7922.34",
+    "throttle": 4,
+    "domReadyMs": 49,
+    "appReadyMs": 1043,
+    "workerCreatedMs": 983,
+    "firstSuggestionMs": 92,
+    "external": [],
+    "errors": [],
+    "initialBytes": 585001,
+    "workerFetch": [
+      {
+        "durationMs": null,
+        "bytes": 229444
+      }
+    ],
+    "overflow": false
+  }
+]

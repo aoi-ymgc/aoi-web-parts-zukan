@@ -143,4 +143,203 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["長い文字を1行で省略する", "css-ellipsis"],
     ["指定した行数で文字を省略する", "css-line-clamp"],
   ] },
+  { stems: ["るー", "るーぷ", "ループ", "繰り返し処理"], options: [
+    ["回数を決めて処理を繰り返す", "js-statement-for"],
+    ["条件を満たす間だけ繰り返す", "js-statement-while"],
+    ["配列や一覧の要素を順に処理する", "js-for-of"],
+  ] },
+  { stems: ["冒頭", "ぼうとう", "ファーストビュー"], options: [
+    ["ページ冒頭に主見出しと行動ボタンを置く", "hero"],
+    ["企業・法人サービスの冒頭導入を作る", "recipe-service-hero"],
+    ["ページやセクションのヘッダーを定義する", "html-header-element"],
+  ] },
+  { stems: ["faq", "よくある質問"], options: [
+    ["質問を押して回答を開閉するアコーディオン", "accordion"],
+    ["標準HTMLだけで質問と回答を開閉する", "html-details"],
+    ["相談や手続きのFAQ一覧を作る", "recipe-consultation-faq"],
+  ] },
+  { stems: ["目次", "もくじ"], options: [
+    ["ページ内の見出し一覧とジャンプ目次", "table-of-contents"],
+    ["固定ヘッダーで見出しが隠れないページ内リンク", "recipe-anchor-header"],
+    ["指定した見出しへリンクで移動する", "html-anchor-link"],
+  ] },
+  { stems: ["等幅", "とうはば", "ソースコード表示"], options: [
+    ["改行と空白を保ったまま等幅で表示する", "html-pre"],
+    ["文章中のプログラムコードを等幅で示す", "html-code"],
+    ["コピーボタン付きのコード表示枠を作る", "code-block"],
+  ] },
+  { stems: ["個数", "こすう", "数量"], options: [
+    ["プラスとマイナスで個数を増減する", "quantity-stepper"],
+    ["数値だけを入力できるフォーム欄を作る", "html-input-number"],
+    ["入力欄の値を数値として取得する", "js-input-value-as-number"],
+  ] },
+  { stems: ["箇条", "かじょう", "箇条書き"], options: [
+    ["順番のない項目を点で並べる", "html-ul"],
+    ["番号付きで手順や順序を並べる", "html-ol"],
+    ["箇条書きマーカーの種類を変える", "css-list-style"],
+  ] },
+  { stems: ["幅", "はば", "横幅"], options: [
+    ["画面幅に合わせて文字や要素サイズを滑らかに変える", "css-clamp"],
+    ["親や候補のうち小さい幅を採用する", "css-value-min"],
+    ["幅の最小値を確保する", "css-min-width"],
+    ["幅の上限を決める", "css-max-width"],
+  ] },
+  { stems: ["高", "高さ", "たかさ"], options: [
+    ["内容の高さに上限を付ける", "css-max-height"],
+    ["内容量が少なくても高さを確保する", "css-min-height"],
+    ["画面の高さいっぱいに合わせる", "css-value-dvh-svh-lvh"],
+  ] },
+  { stems: ["横", "よこ", "横並び"], options: [
+    ["複数の要素を横に並べる", "css-flex-row"],
+    ["カード一覧を格子状に並べる", "css-grid-columns"],
+    ["表だけを横にスクロールできるようにする", "css-overflow-inline"],
+    ["ページが横にはみ出す原因を調べる", "fix-horizontal-overflow"],
+  ] },
+  { stems: ["角", "角丸", "かどまる"], options: [
+    ["要素や枠の角を丸める", "css-border-radius"],
+    ["画像を丸く切り抜く", "css-round-image"],
+  ] },
+  { stems: ["隠", "かくす", "非表示", "消す", "消したい"], options: [
+    ["初期状態で内容を隠す", "html-hidden-attribute"],
+    ["スマホのときだけ要素を隠す", "css-mobile-hide"],
+    ["要素がふわっと消える動きを作る", "css-fade-out"],
+    ["装飾要素を音声読み上げから隠す", "html-aria-hidden"],
+  ] },
+  { stems: ["戻", "もどる", "もどす"], options: [
+    ["長いページの先頭へ戻る固定ボタン", "back-to-top"],
+    ["モーダルを閉じた後に元のボタンへフォーカスを戻す", "fix-focus-return"],
+    ["戻る履歴を増やさずURLを更新する", "js-history-replace-state"],
+  ] },
+  { stems: ["動", "うごく", "アニメーション", "あにめーしょん"], options: [
+    ["要素をふわっと表示する", "css-fade-in"],
+    ["アニメーションの変化を段階ごとに書く", "css-platform-animation-keyframes"],
+    ["変化の速度や緩急を調整する", "css-timing-function"],
+    ["動きを減らす端末設定に対応する", "css-media-reduced-motion"],
+  ] },
+  { stems: ["押", "くりっく", "クリック", "タップ"], options: [
+    ["クリックしたときに処理を実行する", "js-event-click"],
+    ["押すたびにクラスを付け外しする", "js-class-toggle"],
+    ["ボタンが反応しない原因を調べる", "fix-click"],
+  ] },
+  { stems: ["配列", "はいれつ"], options: [
+    ["条件に合う要素だけを配列から抽出する", "js-filter"],
+    ["配列の各要素を変換して新しい配列を作る", "js-map"],
+    ["配列の要素を並べ替える", "js-sort"],
+    ["配列に指定の値が含まれるか調べる", "js-array-includes"],
+  ] },
+  { stems: ["日付", "ひづけ", "カレンダー"], options: [
+    ["カレンダーから日付を選択するピッカー", "date-picker"],
+    ["ブラウザ標準の日時入力欄を作る", "html-input-datetime-local"],
+    ["開始日と終了日の期間を選ぶ", "date-range-picker"],
+    ["日付を見やすい形式に整える", "js-datetimeformat"],
+  ] },
+  { stems: ["ボーダー", "ぼーだー"], options: [
+    ["要素の境界線を描く", "css-border"],
+    ["境界線の角を丸める", "css-border-radius"],
+    ["要素の外側に寸法を変えない輪郭線を付ける", "css-outline"],
+  ] },
+  { stems: ["パディング", "ぱでぃんぐ"], options: [
+    ["要素内側の余白を指定する", "css-padding"],
+    ["書字方向に沿って左右の内側余白をまとめる", "css-logical-padding"],
+  ] },
+  { stems: ["マージン", "まーじん"], options: [
+    ["要素外側の余白を指定する", "css-margin"],
+    ["段落の前後余白をまとめて指定する", "css-logical-margin"],
+    ["左右の余白を自動にして中央へ寄せる", "css-margin-inline-auto"],
+  ] },
+  { stems: ["トランジション", "とらんじしょん"], options: [
+    ["スタイルが変化する時間を指定する", "css-transition-duration"],
+    ["変化の進む速さや緩急を調整する", "css-timing-function"],
+    ["トランジション終了後に処理を実行する", "js-event-transition-end"],
+  ] },
+  { stems: ["フレックス", "ふれっくす"], options: [
+    ["複数の要素を横に並べる", "css-flex-row"],
+    ["Flexの並びを縦・横に切り替える", "css-flex-direction"],
+    ["入りきらないFlex項目を折り返す", "css-flex-wrap"],
+    ["Flexの子が縮まず横にはみ出す原因を直す", "fix-flex-min-width"],
+  ] },
+  { stems: ["ポジション", "ぽじしょん"], options: [
+    ["要素をどの基準で配置するか決める", "css-position"],
+    ["画面上の同じ位置に固定する", "css-position-fixed"],
+    ["スクロール途中で親の範囲内に貼り付ける", "css-sticky"],
+  ] },
+  { stems: ["オパシティ", "おぱしてぃ"], options: [
+    ["要素の透明度を調整する", "css-opacity"],
+    ["透明な状態からふわっと表示する", "css-fade-in"],
+  ] },
+  { stems: ["グラデーション", "ぐらでーしょん"], options: [
+    ["背景に線形グラデーションを付ける", "css-gradient"],
+    ["SVGの線形グラデーションを定義する", "svg-linear-gradient"],
+  ] },
+  { stems: ["フォーカス", "ふぉーかす"], options: [
+    ["キーボード操作時だけフォーカス枠を表示する", "css-focus-visible"],
+    ["中の入力欄にフォーカスしたとき親枠を強調する", "css-selector-focus-within"],
+    ["モーダルを閉じた後に元のボタンへフォーカスを戻す", "fix-focus-return"],
+  ] },
+  { stems: ["プロミス", "ぷろみす"], options: [
+    ["あとで完了する非同期処理を扱う", "js-promise"],
+    ["複数の非同期処理の完了をまとめて待つ", "js-promise-all"],
+    ["最初に終わった非同期処理の結果を使う", "js-promise-race"],
+  ] },
+  { stems: ["フェッチ", "ふぇっち"], options: [
+    ["サーバーからデータを非同期に取得する", "js-fetch"],
+    ["fetchでHTTPエラーが例外にならない理由と対策", "fix-fetch-status"],
+    ["通信の応答ステータスが成功か確認する", "js-response-ok"],
+  ] },
+  { stems: ["バリデーション", "ばりでーしょん"], options: [
+    ["入力内容に応じてエラーや成功を伝えるUI", "validation"],
+    ["問い合わせフォームの入力を検証する", "recipe-contact-validation"],
+    ["ブラウザ標準の検証状態を読み取る", "js-platform-form-validity-state"],
+  ] },
+  { stems: ["フォント", "ふぉんと"], options: [
+    ["使える書体を優先順で指定する", "css-font-family"],
+    ["文字の太さを指定する", "css-font-weight"],
+    ["フォント読込中の文字表示を制御する", "css-value-font-display"],
+  ] },
+  { stems: ["アコーディオン", "あこーでぃおん"], options: [
+    ["情報を折りたたんで必要なときだけ開くUI", "accordion"],
+    ["標準HTMLだけで詳細を開閉する", "html-details"],
+    ["注意事項やFAQの開閉を連動させる", "js-practice-accordion"],
+  ] },
+  { stems: ["カルーセル", "かろーせる", "スライダー", "すらいだー"], options: [
+    ["複数の画像やバナーを横に送るカルーセル", "carousel"],
+    ["つまみを動かして数値を調整するスライダー", "slider"],
+    ["二つのつまみで範囲を指定するスライダー", "range-slider"],
+  ] },
+  { stems: ["ツールチップ", "つーるちっぷ", "ポップオーバー", "ぽっぷおーばー"], options: [
+    ["ホバーやフォーカス時に短い補足を表示する", "tooltip"],
+    ["ボタンの近くに補助情報の小窓を浮かせる", "popover"],
+    ["標準HTMLのpopover属性で小窓を開く", "html-detail-popover-native"],
+  ] },
+  { stems: ["ボタン", "ぼたん"], options: [
+    ["行動を明確に伝える基本ボタン", "button"],
+    ["HTMLのbutton要素の基本とtype属性", "html-button"],
+    ["送信中など処理中を示すローディングボタン", "loading-button"],
+    ["画面隅に浮かせるフローティングボタン", "floating"],
+  ] },
+  { stems: ["リンク", "りんく"], options: [
+    ["別ページや見出しへ移動するリンク", "html-anchor-link"],
+    ["新しいタブで安全にリンクを開く", "html-link-target-blank"],
+    ["固定ヘッダーで見出しが隠れないページ内リンク", "recipe-anchor-header"],
+  ] },
+  { stems: ["タブ", "たぶ"], options: [
+    ["同じ階層の内容を切り替えて比較するタブUI", "tabs"],
+    ["タブとパネルの状態をJavaScriptで同期する", "js-practice-tab"],
+    ["選択中のタブを支援技術に伝える", "html-detail-aria-selected"],
+  ] },
+  { stems: ["カード", "かーど"], options: [
+    ["関連情報をひとまとまりに見せるカードUI", "card"],
+    ["カード一覧を格子状に並べる", "css-grid-columns"],
+    ["重要な数値を大きく見せる数値カード", "metric-card"],
+  ] },
+  { stems: ["ダークモード", "だーくもーど"], options: [
+    ["端末の明暗テーマ設定をCSSで読み取る", "css-media-color-scheme"],
+    ["ライトとダークの色を一つの記述で切り替える", "css-value-light-dark"],
+    ["配色スキームの対応を宣言する", "css-color-scheme"],
+  ] },
+  { stems: ["レスポンシブ", "れすぽんしぶ"], options: [
+    ["画面幅ごとにCSSの条件を切り替える", "css-media-width-range"],
+    ["親要素の幅に合わせてレイアウトを変える", "css-container"],
+    ["スマホで表だけを横にスクロールさせる", "css-overflow-inline"],
+  ] },
 ];
