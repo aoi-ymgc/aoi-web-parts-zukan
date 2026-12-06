@@ -1,0 +1,185 @@
+{
+  "version": 1,
+  "catalogRevision": "fa4a5bec1b70299f4a5d2236005efeee7af5e347",
+  "method": "synthetic-manual-by-independent-agent",
+  "counts": {
+    "typo": 25
+  },
+  "cases": [
+    {
+      "id": "h4-typo-001",
+      "query": "jusitfy-content",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-justify-content", "compare-justify-content"]
+    },
+    {
+      "id": "h4-typo-002",
+      "query": "bakdrop-filter",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-value-backdrop-filter"]
+    },
+    {
+      "id": "h4-typo-003",
+      "query": "border-raduis",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-border-radius", "css-round-image"]
+    },
+    {
+      "id": "h4-typo-004",
+      "query": "positon sticky",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-sticky", "fix-sticky"]
+    },
+    {
+      "id": "h4-typo-005",
+      "query": "gridtemplatecolumns",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-grid-columns"]
+    },
+    {
+      "id": "h4-typo-006",
+      "query": "text-overflwo ellipsis",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-ellipsis"]
+    },
+    {
+      "id": "h4-typo-007",
+      "query": "aspcet-ratio",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-aspect-ratio"]
+    },
+    {
+      "id": "h4-typo-008",
+      "query": "acccent-color",
+      "kind": "typo",
+      "group": "typo-en-css",
+      "expectedSlugs": ["css-accent-color"]
+    },
+    {
+      "id": "h4-typo-009",
+      "query": "autocomplte",
+      "kind": "typo",
+      "group": "typo-en-html",
+      "expectedSlugs": ["html-autocomplete", "term-input-purpose-autofill"]
+    },
+    {
+      "id": "h4-typo-010",
+      "query": "aria-discribedby",
+      "kind": "typo",
+      "group": "typo-en-html",
+      "expectedSlugs": ["html-aria-describedby"]
+    },
+    {
+      "id": "h4-typo-011",
+      "query": "conteneditable",
+      "kind": "typo",
+      "group": "typo-en-html",
+      "expectedSlugs": ["html-detail-contenteditable"]
+    },
+    {
+      "id": "h4-typo-012",
+      "query": "addEventListner",
+      "kind": "typo",
+      "group": "typo-en-js",
+      "expectedSlugs": ["js-event-listener"]
+    },
+    {
+      "id": "h4-typo-013",
+      "query": "qureySelectorAll",
+      "kind": "typo",
+      "group": "typo-en-js",
+      "expectedSlugs": ["js-query-all"]
+    },
+    {
+      "id": "h4-typo-014",
+      "query": "URLSerachParams",
+      "kind": "typo",
+      "group": "typo-en-js",
+      "expectedSlugs": ["js-url-params", "js-url-params-update"]
+    },
+    {
+      "id": "h4-typo-015",
+      "query": "structuredCloen",
+      "kind": "typo",
+      "group": "typo-en-js",
+      "expectedSlugs": ["js-structured-clone"]
+    },
+    {
+      "id": "h4-typo-016",
+      "query": "IntesectionObserver",
+      "kind": "typo",
+      "group": "typo-en-js",
+      "expectedSlugs": ["scroll-reveal", "js-platform-observer-entry", "js-platform-observer-disconnect"]
+    },
+    {
+      "id": "h4-typo-017",
+      "query": "アコディオン",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["accordion", "html-details", "js-practice-accordion"]
+    },
+    {
+      "id": "h4-typo-018",
+      "query": "カルセル",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["carousel"]
+    },
+    {
+      "id": "h4-typo-019",
+      "query": "ツールチプ",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["tooltip"]
+    },
+    {
+      "id": "h4-typo-020",
+      "query": "トグルスイチ",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["toggle"]
+    },
+    {
+      "id": "h4-typo-021",
+      "query": "ペジネーション",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["pagination"]
+    },
+    {
+      "id": "h4-typo-022",
+      "query": "ホップオーバー",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["popover", "html-detail-popover-native"]
+    },
+    {
+      "id": "h4-typo-023",
+      "query": "ドロワメニュー",
+      "kind": "typo",
+      "group": "typo-ja-katakana",
+      "expectedSlugs": ["drawer"]
+    },
+    {
+      "id": "h4-typo-024",
+      "query": "ちぇくぼっくす",
+      "kind": "typo",
+      "group": "typo-ja-hiragana",
+      "expectedSlugs": ["checkbox"]
+    },
+    {
+      "id": "h4-typo-025",
+      "query": "よこすくろる はみだし",
+      "kind": "typo",
+      "group": "typo-ja-hiragana",
+      "expectedSlugs": ["fix-horizontal-overflow"]
+    }
+  ]
+}
