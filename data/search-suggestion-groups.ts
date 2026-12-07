@@ -11,8 +11,11 @@ const originalGroups = suggestionGroups.map(({ stems, options }) => ({ stems: st
 export function lookupSuggestionGroup(query: string, useProfiles: boolean, expanded: boolean) {
   if (!query) return undefined;
   const equivalentStem = expanded ? query.replace(/^(?:だた|でーだ)(?=属|せっと)/u, "でーた") : query;
+  const asciiOnly = /^[a-z0-9_.:<>@-]+$/u.test(equivalentStem);
   const matchesGroup = (oneCharacter: boolean) => ({ stems }: { stems: readonly string[] }) => stems.some((key) =>
-    key === equivalentStem || ((oneCharacter || equivalentStem.length >= 2) && key.startsWith(equivalentStem)) ||
+    key === equivalentStem ||
+    ((oneCharacter || equivalentStem.length >= 2) && key.startsWith(equivalentStem) &&
+      (!asciiOnly || /^[a-z0-9_.:<>@-]+$/u.test(key))) ||
     (useProfiles && key.length >= 2 && equivalentStem.startsWith(key) &&
       (expanded ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(equivalentStem.slice(key.length))));
   const targeted = expanded && !/^(?:文字|文章|てきすと)を$/u.test(query) ? upgradedSuggestionGroups.filter(matchesGroup(true)) : [];

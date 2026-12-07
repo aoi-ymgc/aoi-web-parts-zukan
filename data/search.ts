@@ -340,7 +340,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (id === undefined || !label) return [];
     const formal = rows[id].names.includes(label);
     const editorial = editorialPairs.has(label + "\0" + slug);
-    return [{ label, slug, key: normalize(label), formal, editorial }];
+    const nonDiagnostic = !slug.startsWith("fix-") && !slug.startsWith("compare-") && !slug.startsWith("maintain-");
+    const core = nonDiagnostic && !slug.includes("-detail-") && !slug.includes("-platform-") && id < 450;
+    const key = normalize(label);
+    const stripped = formal ? key.replace(/^[<:@.]+/u, "") : key;
+    const baseEntry = { label, slug, id, key, formal, editorial, core, nonDiagnostic, isBaseTech: formal && !key.includes(": ") };
+    return stripped && stripped !== key
+      ? [baseEntry, { ...baseEntry, key: stripped, isBaseTech: !stripped.includes(": ") }]
+      : [baseEntry];
   });
   const suggestionPrefixes = new Map<string, typeof suggestions>();
   for (const option of suggestions) {
@@ -703,7 +710,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
     }
-    if (lexical && query.length >= 3 && /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query)) {
+    if (lexical && (query.length >= 3 || (partial && query.length >= 2)) && /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query)) {
       if (trace) trace.record("lexical-start", {});
       const lexicalResult = lexical.retrieve(query, query === inputKey ? input.slice(0, 160) : query, partial);
       trace?.record("lexical-features", { words: [...lexicalResult.words], grams: [...lexicalResult.grams], expansion: lexicalResult.concepts });
@@ -929,7 +936,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const directPrefix = editorOptions.filter((option) => option.key.startsWith(query) && admitted(option.slug));
     // For short 1-3 char prefixes or exact formal prefixes, use prefix matching;
     // for longer unfinished natural phrases (4+ chars) without a strong formal prefix, prefer BM25 search().
-    const usePrefixMatches = query.length <= 3 || directPrefix.some((option) => option.formal || option.editorial);
+    const usePrefixMatches = query.length <= 3 || directPrefix.some((option) => option.formal || option.editorial || option.key.length <= query.length + 4);
     if (usePrefixMatches) {
       const variants = directPrefix.length || query.length > 4 ? [] : (lexical?.equivalents(query) ?? []).slice(0, 4);
       const candidates = variants.length ? [...new Set([query, ...variants].flatMap((key) =>
@@ -937,8 +944,19 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const prefixMatches = candidates.filter((option) =>
         (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug) &&
         (option.formal || option.editorial || option.key.length <= query.length + 5));
-      prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || Number(b.editorial) - Number(a.editorial) || a.key.length - b.key.length);
-      const prefixCap = query.length <= 3 ? Math.min(limit, 3) : Math.min(limit, 3);
+      const asciiPrefix = /^[a-z<@:][a-z0-9_.:<>@-]*$/u.test(query);
+      prefixMatches.sort((a, b) =>
+        Number(b.key === query) - Number(a.key === query) ||
+        Number(b.editorial) - Number(a.editorial) ||
+        Number(b.formal) - Number(a.formal) ||
+        (asciiPrefix
+          ? (Number(b.nonDiagnostic) - Number(a.nonDiagnostic) ||
+             Number(b.isBaseTech) - Number(a.isBaseTech) ||
+             Number(b.core) - Number(a.core) ||
+             a.key.length - b.key.length ||
+             a.id - b.id)
+          : a.key.length - b.key.length));
+      const prefixCap = !asciiPrefix && query.length >= 5 ? 2 : Math.min(limit, 3);
       for (const option of prefixMatches) {
         if (collected.size >= prefixCap) break;
         if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;

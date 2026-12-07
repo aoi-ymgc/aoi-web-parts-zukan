@@ -178,8 +178,11 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
     const trailingOov = new Set<string>();
     const norm = normalize(normalizeDigits(rawQuery)).trim();
     if (norm.length < 2) return { extraKeys, trailingOov };
-    const tailMatch = /([\p{Script=Han}\p{Script=Hiragana}a-z0-9_-]{1,8})$/u.exec(norm);
-    const tail = tailMatch?.[1] ?? "";
+    // Split on spaces and common Japanese particles/boundaries to isolate the truly trailing incomplete word
+    const pieces = norm.split(/(?:[\s、。]|を|が|に|で|は|の|も|と|へ|だけ|から|まで|って|して|ると|たら|とき)+/u).filter(Boolean);
+    const lastPiece = pieces.at(-1) ?? "";
+    const segs = segmenter ? [...segmenter.segment(lastPiece)].filter(({ isWordLike }) => isWordLike).map(({ segment }) => segment) : [lastPiece];
+    const tail = (segs.at(-1) ?? lastPiece).slice(-8);
     if (!tail) return { extraKeys, trailingOov };
     // Try completing an unfinished trailing token (or trailing 1-3 char fragment of a compound like 画面遷 -> 画面 + 遷移)
     const candidates: string[] = [];
@@ -187,27 +190,46 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
       candidates.push(tail);
       if (words.has(tail)) trailingOov.add(tail);
     }
-    for (const splitLen of [1, 2, 3]) {
-      if (tail.length > splitLen) {
-        const head = tail.slice(0, tail.length - splitLen);
-        const frag = tail.slice(tail.length - splitLen);
-        if (head.length >= 2 && index.has(head) && !index.has(frag)) {
-          if (!words.has(head)) extraKeys.push([head, 1.0]);
-          candidates.push(frag);
-          if (words.has(tail)) trailingOov.add(tail);
-          break;
+    if (lastPiece !== tail && !index.has(lastPiece)) {
+      for (const splitLen of [1, 2, 3]) {
+        if (lastPiece.length > splitLen) {
+          const head = lastPiece.slice(0, lastPiece.length - splitLen);
+          const frag = lastPiece.slice(lastPiece.length - splitLen);
+          if (head.length >= 2 && index.has(head) && !index.has(frag)) {
+            if (!words.has(head)) extraKeys.push([head, 1.0]);
+            if (!candidates.includes(frag)) candidates.push(frag);
+            if (words.has(lastPiece)) trailingOov.add(lastPiece);
+            break;
+          }
+        }
+      }
+    }
+    if (!candidates.length && tail.length >= 2 && !index.has(tail)) candidates.push(tail);
+    if (tail.length >= 2) {
+      // Also allow prefix completion if tail is a short 1-2 char kanji/kana stem (e.g. 非 -> 非表示, ぼか -> ぼかし)
+      for (const splitLen of [1, 2]) {
+        if (tail.length > splitLen) {
+          const head = tail.slice(0, tail.length - splitLen);
+          const frag = tail.slice(tail.length - splitLen);
+          if (head.length >= 2 && index.has(head) && !index.has(frag)) {
+            if (!words.has(head)) extraKeys.push([head, 1.0]);
+            if (!candidates.includes(frag)) candidates.push(frag);
+            if (words.has(tail)) trailingOov.add(tail);
+            break;
+          }
         }
       }
     }
     const seen = new Set<string>(words);
     for (const frag of candidates) {
+      if (frag.length === 1 && /^\p{Script=Hiragana}$/u.test(frag)) continue;
       const bucketKey = frag.length >= 2 ? frag.slice(0, 2) : frag[0];
       const matches = (prefixBuckets.get(bucketKey) ?? [])
-        .filter((word) => word.length > frag.length && word.length <= frag.length + 6 && word.startsWith(frag) && !seen.has(word))
-        .sort((a, b) => a.length - b.length || ((index.get(b)?.end ?? 0) - (index.get(b)?.start ?? 0)) - ((index.get(a)?.end ?? 0) - (index.get(a)?.start ?? 0)))
+        .filter((word) => word.length > frag.length && word.length <= frag.length + 5 && word.startsWith(frag) && !seen.has(word))
+        .sort((a, b) => ((index.get(b)?.end ?? 0) - (index.get(b)?.start ?? 0)) - ((index.get(a)?.end ?? 0) - (index.get(a)?.start ?? 0)) || a.length - b.length)
         .slice(0, 6);
       if (matches.length) {
-        const weightFactor = 0.72 / Math.sqrt(matches.length);
+        const weightFactor = 0.85 / Math.sqrt(matches.length);
         for (const word of matches) {
           seen.add(word);
           extraKeys.push([word, weightFactor]);

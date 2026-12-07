@@ -1,7 +1,7 @@
 export type SearchRestriction = "outside" | "unlisted" | "clarify" | "conflict";
 
-const nonWebStart = /^(?:python|pandas|django|flask|postgresql|mysql|sqlite|oracle|mongodb|redis|excel|vba|kotlin|rust|swift|fortran|godot|unity|unreal engine|c\+\+|c#|figma|after effects|premiere pro|davinci resolve|final cut|photoshop|illustrator|indesign|blender|canva|sketch|powerpoint|linux|systemd|docker|kubernetes|terraform|ansible|nginx|apache|powershell|bash|zsh|ruby|rails|php|laravel|java|spring|golang|scala|elixir|dart|flutter|react native|electron|tauri|graphql|prisma|firebase|supabase|gsapの編集ソフト)(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u;
-const nonWebAnywhere = /(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose|systemd|docker|kubernetes|terraform|postgresql|mysql|sqlite|oracle|mongodb|redis|pandas|django|flask|unreal engine|after effects|premiere pro|davinci resolve|final cut|illustrator|photoshop|indesign|blender|react native|flutter|c\+\+|c#|vba|excel(?:関数|まくろ)?|graphql|prisma)(?![a-z])/u;
+const nonWebStart = /^(?:python|pandas|django|flask|postgresql|mysql|sqlite|oracle|mongodb|redis|excel|vba|kotlin|rust|swift|fortran|godot|unity|unreal engine|c\+\+|c#|figma|after effects|premiere pro|davinci resolve|final cut|photoshop|illustrator|indesign|blender|canva|sketch|powerpoint|linux|systemd|docker|kubernetes|terraform|ansible|nginx|apache|powershell|bash|zsh|ruby|rails|php|laravel|java|spring|golang|scala|elixir|dart|flutter|react native|electron|tauri|graphql|prisma|firebase|supabase|git|gsapの編集ソフト)(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u;
+const nonWebAnywhere = /(?:^|[^a-z])(?:swiftui|deno deploy|jetpack compose|kotlin compose|systemd|docker|kubernetes|terraform|postgresql|mysql|sqlite|oracle|mongodb|redis|pandas|django|flask|unreal engine|after effects|premiere pro|davinci resolve|final cut|illustrator|photoshop|indesign|blender|react native|flutter|c\+\+|c#|vba|excel(?:関数|まくろ)?|graphql|prisma|git(?:の|で|\s+(?:rebase|merge|commit|push|pull|cherry-pick|reset|stash|branch)))(?![a-z])/u;
 const web = /(?:^|[^a-z])(?:javascript|js|css|html|svg|jquery|sass|scss|wordpress)(?![a-z])/u;
 
 const htmlRubyContext = /^(?:ruby)$|るび|ふりがな|振り仮名|読み仮名|囲い文字|要素|たぐ|<ruby|\brp\b|\brt\b/u;
@@ -16,6 +16,13 @@ export function isOutsideSearchScope(query: string) {
 const explicitCss = /(?:^|[^a-z])css\s*(?:の|で使う|ぷろぱてぃ(?:の)?)\s*([a-z]+(?:-[a-z0-9]+)+)(?=$|[^a-z0-9-])/u;
 const explicitCssTrailing = /(?<![a-z0-9-])([a-z]+(?:-[a-z0-9]+)+)\s*(?:ぷろぱてぃ|という(?:css|指定))/u;
 const explicitCssPseudo = /(?:^|[^a-z0-9])(::?[a-z][a-z0-9]*(?:-[a-z0-9]+)+)(?=$|[^a-z0-9-])/u;
+const explicitDisplayValue = /\bdisplay\s*:\s*([a-z][a-z0-9-]{2,})/u;
+const knownDisplayValues = new Set([
+  "block", "inline", "inline-block", "flex", "inline-flex", "grid", "inline-grid", "none",
+  "contents", "flow-root", "table", "inline-table", "table-row", "table-cell", "table-caption",
+  "table-column", "table-row-group", "table-header-group", "table-footer-group", "list-item",
+  "ruby", "ruby-base", "ruby-text", "run-in", "flow", "initial", "inherit", "unset", "revert",
+]);
 const explicitInputType = /<input[^>]*\btype\s*=\s*["']?([a-z][a-z0-9_-]{2,})["']?/u;
 const knownInputTypes = new Set([
   "text", "password", "email", "url", "tel", "number", "range", "date", "time", "datetime-local",
@@ -51,13 +58,15 @@ function explicitConflict(query: string) {
   if (/(?:同じ|同一|常に|同時|まったく同じ).{0,28}(\d+(?:px|em|rem|%|vw|vh)).{0,36}(\d+(?:px|em|rem|%|vw|vh))/u.test(query) &&
       !/(?:画面幅(?:に応じ|ごと|で変|によって)|ぶれいくぽいんと|狭い|広い|すまほ|pc|最小|最大|から|まで|切り替え|変える|変わ|のとき)/u.test(query)) return true;
   if (/(?:javascript|js).{0,16}(?:禁止|使わず|なし|不可|無効)|静的htmlだけ/u.test(query) &&
-      /(?:動的dom|りあるたいむ計算|くらいあんと.{0,12}動的|jsで動か)/u.test(query)) return true;
+      /(?:動的dom|りあるたいむ計算|くらいあんと.{0,12}動的|jsで動か|外部でーたべーす.{0,12}(?:更新|書き込み|保存|直接))/u.test(query)) return true;
+  if (/(?:固定したまま|絶対固定)/u.test(query) && /(?:画面外へ流れ|一緒に流れ|通常どおり.{0,12}流れ)/u.test(query)) return true;
+  if (/(?:1行に収め|折り返さない)/u.test(query) && /(?:複数行|(?:\d|三|二)行に折り返)/u.test(query) && /同時|同じ/u.test(query)) return true;
   // Look for an explicitly shared condition and the same UI state on both sides.
   // Temporal toggles and settings applied in different contexts remain valid.
   if (!/同じ|同時|常に|絶対|一切|ずっと|排他的/u.test(query) ||
       /(?:押|選|たっぷ|くりっく|入力|変[えわ]|確認)し?(?:たら|とき|てから)|場合|条件に応じ|ときだけ|先に|後から|最初は|代わり|比較/u.test(query)) return false;
-  const display = /非表示|表示しない|表示させない|隠[すし]|見せない|display\s*:?\s*none|完全に.{0,8}消[しす]/u.test(query) &&
-    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|可視|操作できる|くりっくも?できる/u.test(query);
+  const display = /非表示|表示しない|表示させない|隠[すし]|見せない|一切描画しない|display\s*:?\s*none|完全に.{0,8}消[しす]/u.test(query) &&
+    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|見せて|見せる|可視|操作できる|くりっくも?(?:できる|させ)/u.test(query);
   const open = /開いたまま|開きっぱなし|常に開|開いてお/u.test(query) &&
     /開いている状態が.{0,8}存在しない|開かない|常に閉|開いていない/u.test(query);
   const enable = /(?:無効|操作できない|押せない|入力できない|くりっく不可|くりっくできない)/u.test(query) &&
@@ -88,6 +97,9 @@ export function readSearchRestriction(
 
   const property = explicitCss.exec(query)?.[1] ?? explicitCssTrailing.exec(query)?.[1];
   if (property && !known(property)) return "unlisted";
+
+  const displayVal = explicitDisplayValue.exec(query)?.[1];
+  if (displayVal && !knownDisplayValues.has(displayVal) && !known(displayVal)) return "unlisted";
 
   if (/(?:^|[^a-z])css(?![a-z])/u.test(query)) {
     const pseudo = explicitCssPseudo.exec(query)?.[1];

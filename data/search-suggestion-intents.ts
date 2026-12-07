@@ -318,10 +318,14 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["二つのつまみで範囲を指定するスライダー", "range-slider"],
     ["複数の画像やバナーを横に送るカルーセル", "carousel"],
   ] },
-  { stems: ["ツールチップ", "つーるちっぷ", "ポップオーバー", "ぽっぷおーばー"], options: [
+  { stems: ["ツールチップ", "つーるちっぷ"], options: [
     ["ホバーやフォーカス時に短い補足を表示する", "tooltip"],
     ["ボタンの近くに補助情報の小窓を浮かせる", "popover"],
+  ] },
+  { stems: ["ポップオーバー", "ぽっぷおーばー"], options: [
+    ["ボタンの近くに補助情報の小窓を浮かせる", "popover"],
     ["標準HTMLのpopover属性で小窓を開く", "html-detail-popover-native"],
+    ["ホバーやフォーカス時に短い補足を表示する", "tooltip"],
   ] },
   { stems: ["ボタン", "ぼたん"], options: [
     ["行動を明確に伝える基本ボタン", "button"],
@@ -381,5 +385,79 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["コピーボタン付きのコード表示枠を作る", "code-block"],
     ["ボタンを押して文字をクリップボードへコピーする", "term-clipboard"],
     ["元データを壊さずにオブジェクトや配列を深く複製する", "js-structured-clone"],
+  ] },
+  { stems: ["背景", "はいけい"], options: [
+    ["箱やページの背景色を変える", "css-background-color"],
+    ["要素に背景画像を設定する", "css-background-image"],
+    ["背景画像の表示サイズを調整する", "css-background-size"],
+    ["背景に線形グラデーションを付ける", "css-gradient"],
+  ] },
+  { stems: ["中央", "ちゅうおう", "真ん中"], options: [
+    ["要素や文字を縦と横の中央に揃える", "css-center"],
+    ["Flexboxで要素を中央揃えにする", "css-flex-center"],
+    ["左右の余白を自動にしてブロックを中央へ寄せる", "css-margin-inline-auto"],
+  ] },
+  { stems: ["保存", "ほぞん", "ストレージ"], options: [
+    ["ブラウザに設定や状態を保存する（localStorage）", "term-local-storage"],
+    ["タブを閉じるまで一時的に設定を保存する（sessionStorage）", "term-session-storage"],
+  ] },
+  { stems: ["通信", "つうしん", "リクエスト"], options: [
+    ["サーバーからデータを非同期に取得する（fetch）", "js-fetch"],
+    ["通信の応答ステータスが成功か確認する", "js-response-ok"],
+    ["前の通信リクエストを途中で中断する", "js-abort-controller"],
+  ] },
+  { stems: ["音声", "おんせい", "オーディオ"], options: [
+    ["標準操作で音声ファイルを再生する（audio）", "html-audio-element"],
+    ["ボタンや画面の更新を音声読み上げで伝える", "html-aria-live"],
+  ] },
+  { stems: ["動画", "どうが", "ビデオ"], options: [
+    ["再生操作付きのビデオプレーヤーを埋め込む", "video-player"],
+    ["動画に字幕やキャプションを付ける", "html-video-tracks"],
+    ["再生前に動画の表紙画像を表示する", "html-video-poster"],
+  ] },
+  { stems: ["印刷", "いんさつ"], options: [
+    ["印刷時の用紙向けに表示を切り替える", "css-media-print"],
+    ["印刷の用紙サイズと余白を指定する", "css-value-page"],
+    ["印刷時に背景色の扱いを指定する", "css-value-print-color-adjust"],
+  ] },
+  { stems: ["関数", "かんすう"], options: [
+    ["処理をまとめて再利用する関数を定義する", "js-function"],
+    ["アロー関数で短く関数を書く", "js-arrow"],
+    ["関数が外部変数を保持するクロージャの仕組み", "term-closure"],
+  ] },
+  { stems: ["変数", "へんすう"], options: [
+    ["再代入できる変数を宣言する（let）", "js-let"],
+    ["再代入しない定数を宣言する（const）", "js-const"],
+    ["共通の色や余白をCSS変数で管理する", "css-variables"],
+  ] },
+  { stems: ["遅延", "ちえん"], options: [
+    ["画面外の画像を遅延読み込みする", "html-img-loading"],
+    ["指定時間だけ遅れて処理を実行する", "js-window-set-timeout"],
+    ["連続入力を間引いて落ち着いてから実行する", "js-debounce"],
+  ] },
+  { stems: ["拡大", "かくだい", "ズーム"], options: [
+    ["画像をクリックして手前で大きく表示する", "lightbox"],
+    ["マウスを乗せたときに要素を少し拡大する", "css-hover-scale"],
+    ["拡大や回転の基準点を指定する", "css-transform-origin"],
+  ] },
+  { stems: ["見出し", "みだし"], options: [
+    ["文書の階層構造をh1〜h6の見出しで表す", "html-heading-elements"],
+    ["見出し付きのセクションで内容を区切る", "html-section"],
+    ["ページ内の見出し一覧と目次を作る", "table-of-contents"],
+  ] },
+  { stems: ["引用", "いんよう"], options: [
+    ["まとまった引用文をブロックで示す", "html-blockquote"],
+    ["文中の短い引用をインラインで示す", "html-q"],
+    ["引用元の作品名や出典を示す", "html-cite"],
+  ] },
+  { stems: ["非同期", "ひどうき"], options: [
+    ["async/awaitで非同期処理の完了を待つ", "js-async"],
+    ["あとで完了する非同期処理をPromiseで扱う", "js-promise"],
+    ["複数の非同期処理の完了をまとめて待つ", "js-promise-all"],
+  ] },
+  { stems: ["エラー", "えらー"], options: [
+    ["読み込み失敗時のエラー画面と再試行UI", "error-state"],
+    ["フォーム送信時のエラー要約と該当欄への移動", "recipe-error-summary"],
+    ["処理中の例外をtry・catchで捕捉する", "js-try-catch"],
   ] },
 ];
