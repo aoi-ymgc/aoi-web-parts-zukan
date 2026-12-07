@@ -1,0 +1,2302 @@
+{
+  "method": "synthetic-manual-by-independent-agent",
+  "cases": [
+    {
+      "id": "h10-nat-001",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "長い見出しやカードタイトルを2行や3行で三点リーダーにして収めたい",
+      "expectedSlugs": [
+        "css-line-clamp"
+      ]
+    },
+    {
+      "id": "h10-nat-002",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ブランドカラーに白を少し混ぜた薄い背景色をCSSだけで作りたい",
+      "expectedSlugs": [
+        "css-value-color-mix"
+      ]
+    },
+    {
+      "id": "h10-nat-003",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ライトモードとダークモードで使う色を1つのプロパティの中で切り替えたい",
+      "expectedSlugs": [
+        "css-value-light-dark",
+        "css-media-color-scheme",
+        "css-color-scheme"
+      ]
+    },
+    {
+      "id": "h10-nat-004",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "すりガラスみたいにパネルの後ろ側だけぼかす表現",
+      "expectedSlugs": [
+        "css-value-backdrop-filter"
+      ]
+    },
+    {
+      "id": "h10-nat-005",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "スマホのアドレスバーが出入りしても画面いっぱいの高さが崩れない単位",
+      "expectedSlugs": [
+        "css-value-dvh-svh-lvh"
+      ]
+    },
+    {
+      "id": "h10-nat-006",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "iPhoneのノッチやホームバーを避けて安全領域の余白を取りたい",
+      "expectedSlugs": [
+        "css-value-env"
+      ]
+    },
+    {
+      "id": "h10-nat-007",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "料金表や金額の数字が縦に揃うように数字だけ等幅にしたい",
+      "expectedSlugs": [
+        "css-tabular-nums",
+        "css-value-font-feature-settings"
+      ]
+    },
+    {
+      "id": "h10-nat-008",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "見出しが2行に折り返したとき最後の行だけ1文字残るのをバランスよく整えたい",
+      "expectedSlugs": [
+        "css-text-wrap-balance",
+        "css-value-text-wrap-pretty"
+      ]
+    },
+    {
+      "id": "h10-nat-009",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "モーダルや横スクロール欄を端まで動かしたとき後ろのページまで一緒に動かないようにしたい",
+      "expectedSlugs": [
+        "css-overscroll-behavior"
+      ]
+    },
+    {
+      "id": "h10-nat-010",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "スクロールバーが出たり消えたりして画面全体がガタッと横にずれるのを防ぎたい",
+      "expectedSlugs": [
+        "css-scrollbar-gutter"
+      ]
+    },
+    {
+      "id": "h10-nat-011",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "カードの中に特定の要素が入っているときだけ親カードの枠線色を変えたい",
+      "expectedSlugs": [
+        "css-selector-has"
+      ]
+    },
+    {
+      "id": "h10-nat-012",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "リセットCSSの優先度を低く保って後からクラスで上書きしやすくしたい",
+      "expectedSlugs": [
+        "css-cascade-layer",
+        "css-selector-where"
+      ]
+    },
+    {
+      "id": "h10-nat-013",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "チェックボックスやラジオボタンの標準の青色をサイトのテーマカラーに変える",
+      "expectedSlugs": [
+        "css-accent-color"
+      ]
+    },
+    {
+      "id": "h10-nat-014",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "マウスでクリックしたときは青い枠を出さずTabキー操作のときだけフォーカス枠を見せたい",
+      "expectedSlugs": [
+        "css-focus-visible"
+      ]
+    },
+    {
+      "id": "h10-nat-015",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "フォーム入力欄のカーソルの点滅棒の色を変えたい",
+      "expectedSlugs": [
+        "css-caret-color"
+      ]
+    },
+    {
+      "id": "h10-nat-016",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "画像の上に置いた飾りのレイヤーが邪魔で下のボタンが押せないのを透過させたい",
+      "expectedSlugs": [
+        "css-pointer-events",
+        "fix-overlay-hit-testing"
+      ]
+    },
+    {
+      "id": "h10-nat-017",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ボタンやアイコンをダブルクリックしても文字が青く選択されないようにする",
+      "expectedSlugs": [
+        "css-user-select"
+      ]
+    },
+    {
+      "id": "h10-nat-018",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "縦書きレイアウトの中で2桁の日付や数字だけ横向きに並べて収める",
+      "expectedSlugs": [
+        "css-value-text-combine-upright",
+        "css-writing-mode",
+        "css-text-orientation"
+      ]
+    },
+    {
+      "id": "h10-nat-019",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "日本語の強調したい単語の上に小さな丸やゴマ点を付けたい",
+      "expectedSlugs": [
+        "css-value-text-emphasis"
+      ]
+    },
+    {
+      "id": "h10-nat-020",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ページを印刷したときだけナビやボタンを隠して用紙向けにレイアウトを整えたい",
+      "expectedSlugs": [
+        "css-media-print",
+        "css-value-page",
+        "css-value-break-inside-avoid",
+        "css-value-print-color-adjust"
+      ]
+    },
+    {
+      "id": "h10-nat-021",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "OS側でアニメーションを減らす設定にしている人には動きを止めたい",
+      "expectedSlugs": [
+        "css-media-reduced-motion"
+      ]
+    },
+    {
+      "id": "h10-nat-022",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ドット絵やピクセルアートを拡大してもぼやけずくっきり表示したい",
+      "expectedSlugs": [
+        "css-platform-image-rendering"
+      ]
+    },
+    {
+      "id": "h10-nat-023",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "テキストエリアを入力した文字数に合わせて自動で広げたいCSS",
+      "expectedSlugs": [
+        "css-platform-field-sizing"
+      ]
+    },
+    {
+      "id": "h10-nat-024",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "display:noneから表示した直後でもふわっとトランジションを効かせたい",
+      "expectedSlugs": [
+        "css-platform-starting-style"
+      ]
+    },
+    {
+      "id": "h10-nat-025",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "height:0からheight:autoへなめらかに開くアニメーションをCSSだけでやりたい",
+      "expectedSlugs": [
+        "css-platform-interpolate-size"
+      ]
+    },
+    {
+      "id": "h10-nat-026",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "JSを使わずスクロール量に連動してバーや要素を動かしたい",
+      "expectedSlugs": [
+        "css-platform-scroll-animation-timeline",
+        "scroll-progress"
+      ]
+    },
+    {
+      "id": "h10-nat-027",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "親グリッドの行ラインに合わせてカード同士の見出しとボタンの高さをそろえたい",
+      "expectedSlugs": [
+        "css-grid-subgrid"
+      ]
+    },
+    {
+      "id": "h10-nat-028",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "横並びのカード一覧で画面幅に応じて上下限付きで文字サイズをなめらかに変えたい",
+      "expectedSlugs": [
+        "css-clamp"
+      ]
+    },
+    {
+      "id": "h10-nat-029",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "写真の一部分を切り抜くとき顔が見切れないように上側基準で合わせたい",
+      "expectedSlugs": [
+        "css-object-position",
+        "css-object-fit"
+      ]
+    },
+    {
+      "id": "h10-nat-030",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "リストの先頭の黒丸や番号の色とサイズだけ本文と変えたい",
+      "expectedSlugs": [
+        "css-pseudo-marker",
+        "css-list-style"
+      ]
+    },
+    {
+      "id": "h10-nat-031",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "リンクの下線が文字のgやyにぶつかって見づらいので少し下に離したい",
+      "expectedSlugs": [
+        "css-text-underline-offset",
+        "css-value-text-underline-position",
+        "css-value-text-decoration-skip-ink"
+      ]
+    },
+    {
+      "id": "h10-nat-032",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "要素を斜めや六角形など多角形の形に切り抜いて見せたい",
+      "expectedSlugs": [
+        "css-clip-path"
+      ]
+    },
+    {
+      "id": "h10-nat-033",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "ボックスの内側に向かって影を落としてくぼんだ感じにしたい",
+      "expectedSlugs": [
+        "css-value-inset-box-shadow",
+        "css-shadow"
+      ]
+    },
+    {
+      "id": "h10-nat-034",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "アイコンと文字の色を別々に書かず文字色を変えたら枠線も自動で追従させたい",
+      "expectedSlugs": [
+        "css-currentcolor"
+      ]
+    },
+    {
+      "id": "h10-nat-035",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "画面外にある長い記事のレンダリングを後回しにして初期表示を軽くしたい",
+      "expectedSlugs": [
+        "css-content-visibility",
+        "css-value-contain-intrinsic-size"
+      ]
+    },
+    {
+      "id": "h10-nat-036",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "カードを3Dでひっくり返したとき裏返った表面が見えないように隠したい",
+      "expectedSlugs": [
+        "css-backface-visibility",
+        "css-value-transform-style-preserve-3d",
+        "css-value-perspective"
+      ]
+    },
+    {
+      "id": "h10-nat-037",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "Sassで@importが非推奨と言われたので新しいモジュール読み込みへ書き換えたい",
+      "expectedSlugs": [
+        "scss-import-migration",
+        "term-scss-use",
+        "scss-forward"
+      ]
+    },
+    {
+      "id": "h10-nat-038",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "SCSSでブレイクポイントなどのマップから値を取り出してクラスを自動生成したい",
+      "expectedSlugs": [
+        "scss-maps",
+        "scss-control-each"
+      ]
+    },
+    {
+      "id": "h10-nat-039",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "フォームに入力してフォーカスを外した後にエラーのときだけ赤い枠を付けたい",
+      "expectedSlugs": [
+        "css-selector-user-invalid"
+      ]
+    },
+    {
+      "id": "h10-nat-040",
+      "kind": "natural",
+      "category": "CSS",
+      "query": "部品のスタイルが中の別コンポーネントまで漏れないように適用範囲の上限と下限を決めたい",
+      "expectedSlugs": [
+        "css-scope"
+      ]
+    },
+    {
+      "id": "h10-nat-041",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "スマホで郵便番号や認証番号を打つときに最初から数字テンキーが開くようにしたい",
+      "expectedSlugs": [
+        "html-inputmode"
+      ]
+    },
+    {
+      "id": "h10-nat-042",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "JavaScriptを書かずにボタン一つで補足パネルを開いて外をクリックしたら閉じたい",
+      "expectedSlugs": [
+        "html-detail-popover-native",
+        "popover"
+      ]
+    },
+    {
+      "id": "h10-nat-043",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "よくある質問の開閉をHTMLだけで作って1つ開いたら他を自動で閉じたい",
+      "expectedSlugs": [
+        "html-detail-details-name-group",
+        "html-details"
+      ]
+    },
+    {
+      "id": "h10-nat-044",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "モーダルが開いているあいだ背後の画面をクリックもTab移動もできない状態にしたい",
+      "expectedSlugs": [
+        "html-inert",
+        "js-platform-element-inert",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "h10-nat-045",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "商品名や型番がブラウザの自動翻訳で勝手に日本語訳されないようにしたい",
+      "expectedSlugs": [
+        "html-detail-translate-attribute"
+      ]
+    },
+    {
+      "id": "h10-nat-046",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "スマホのキーボード右下の完了ボタンを「検索」や「送信」の表示に変えたい",
+      "expectedSlugs": [
+        "html-detail-enterkeyhint"
+      ]
+    },
+    {
+      "id": "h10-nat-047",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "下書き保存ボタンを押したときだけ必須チェックをスキップして送信できるようにしたい",
+      "expectedSlugs": [
+        "html-detail-form-no-validate"
+      ]
+    },
+    {
+      "id": "h10-nat-048",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "1つのフォームの中に確認用と一時保存用で別々の送信先URLを持つボタンを置きたい",
+      "expectedSlugs": [
+        "html-detail-button-form-action"
+      ]
+    },
+    {
+      "id": "h10-nat-049",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "フォームタグの外側にある送信ボタンから中身を送信できるように紐付けたい",
+      "expectedSlugs": [
+        "html-form-attribute"
+      ]
+    },
+    {
+      "id": "h10-nat-050",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "自由に入力もできるけど候補リストからも選べる入力欄を標準タグで作りたい",
+      "expectedSlugs": [
+        "html-datalist",
+        "combobox"
+      ]
+    },
+    {
+      "id": "h10-nat-051",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "漢字の上にふりがなを振って非対応の環境では括弧付きで読めるようにしたい",
+      "expectedSlugs": [
+        "html-ruby",
+        "html-detail-ruby-pronunciation"
+      ]
+    },
+    {
+      "id": "h10-nat-052",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "PCでは横長・スマホでは正方形など画面幅ごとに別の切り抜き画像を出し分けたい",
+      "expectedSlugs": [
+        "html-picture",
+        "term-art-direction-picture"
+      ]
+    },
+    {
+      "id": "h10-nat-053",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "Retinaディスプレイなど高解像度端末向けに2倍サイズの画像をブラウザに選ばせたい",
+      "expectedSlugs": [
+        "html-img-srcset",
+        "term-image-density-srcset"
+      ]
+    },
+    {
+      "id": "h10-nat-054",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "ページ下部の画像をスクロールで近づくまで読み込まないように遅延させたい",
+      "expectedSlugs": [
+        "html-img-loading"
+      ]
+    },
+    {
+      "id": "h10-nat-055",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "ファーストビューのメインビジュアルを他の画像より最優先で読み込ませたい",
+      "expectedSlugs": [
+        "html-fetchpriority-image",
+        "maintain-resource-preload"
+      ]
+    },
+    {
+      "id": "h10-nat-056",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "動画に日本語の字幕ファイルを表示できるように組み込みたい",
+      "expectedSlugs": [
+        "html-video-tracks"
+      ]
+    },
+    {
+      "id": "h10-nat-057",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "文字のない虫眼鏡ボタンや閉じるバツボタンをスクリーンリーダーに正しく読ませたい",
+      "expectedSlugs": [
+        "html-aria-label",
+        "term-accessible-name"
+      ]
+    },
+    {
+      "id": "h10-nat-058",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "入力欄の下に書いた注意書きやエラー文をスクリーンリーダーで一緒に読み上げさせたい",
+      "expectedSlugs": [
+        "html-aria-describedby"
+      ]
+    },
+    {
+      "id": "h10-nat-059",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "検索件数が変わったことや保存完了メッセージをフォーカスを動かさずに読み上げたい",
+      "expectedSlugs": [
+        "html-aria-live",
+        "term-status-message",
+        "html-detail-aria-atomic"
+      ]
+    },
+    {
+      "id": "h10-nat-060",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "アイコンだけの飾りを音声読み上げで無視させる属性はどれ？",
+      "expectedSlugs": [
+        "html-aria-hidden",
+        "svg-decorative"
+      ]
+    },
+    {
+      "id": "h10-nat-061",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "リンクをクリックしたらブラウザで開かずに指定したファイル名でそのまま保存させたい",
+      "expectedSlugs": [
+        "html-detail-link-download"
+      ]
+    },
+    {
+      "id": "h10-nat-062",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "外部サイトを別タブで開くときに元ページを乗っ取られない安全な書き方",
+      "expectedSlugs": [
+        "html-link-target-blank",
+        "html-detail-page-noopener"
+      ]
+    },
+    {
+      "id": "h10-nat-063",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "外部JSを読み込むときにHTMLの解析を止めずに順番どおり実行させる属性",
+      "expectedSlugs": [
+        "html-script-defer"
+      ]
+    },
+    {
+      "id": "h10-nat-064",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "同じ内容のページが複数URLであるときに検索エンジンへ正規URLを伝えたい",
+      "expectedSlugs": [
+        "html-canonical"
+      ]
+    },
+    {
+      "id": "h10-nat-065",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "日本語版と英語版など多言語の対応ページを検索エンジンへ関連付けたい",
+      "expectedSlugs": [
+        "html-detail-link-alternate-language"
+      ]
+    },
+    {
+      "id": "h10-nat-066",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "入力欄に画像ファイルだけ、またはPDFだけ選べるようにファイル選択ダイアログを絞りたい",
+      "expectedSlugs": [
+        "html-input-accept"
+      ]
+    },
+    {
+      "id": "h10-nat-067",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "値は送信したいけど画面上ではユーザーが書き換えられないように固定したい",
+      "expectedSlugs": [
+        "html-readonly"
+      ]
+    },
+    {
+      "id": "h10-nat-068",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "クレジットカードの有効期限みたいに年と月だけ選ぶ標準の入力欄",
+      "expectedSlugs": [
+        "html-input-month"
+      ]
+    },
+    {
+      "id": "h10-nat-069",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "バッテリー残量やディスク使用率など範囲に対する割合を表す適切なHTMLタグ",
+      "expectedSlugs": [
+        "html-meter"
+      ]
+    },
+    {
+      "id": "h10-nat-070",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "HTMLの中で<や>などのタグ記号をコード例としてそのまま文字表示したい",
+      "expectedSlugs": [
+        "html-entities",
+        "html-code"
+      ]
+    },
+    {
+      "id": "h10-nat-071",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "検索結果でヒットしたキーワードの部分だけ意味的にハイライトするタグ",
+      "expectedSlugs": [
+        "html-mark"
+      ]
+    },
+    {
+      "id": "h10-nat-072",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "長いURLや品番の途中で不自然な改行にならないよう折り返していい位置だけ指定したい",
+      "expectedSlugs": [
+        "html-wbr"
+      ]
+    },
+    {
+      "id": "h10-nat-073",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "表の見出しセルが行に対するものか列に対するものか支援技術に明確に伝えたい",
+      "expectedSlugs": [
+        "html-table-scope",
+        "html-detail-explicit-table-headers"
+      ]
+    },
+    {
+      "id": "h10-nat-074",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "SVGアイコンを拡大縮小しても枠線の太さだけは一定の細さに保ちたい",
+      "expectedSlugs": [
+        "svg-units-vector-effect"
+      ]
+    },
+    {
+      "id": "h10-nat-075",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "同じSVGアイコンをページ内で何度も使い回したいので一度定義して参照したい",
+      "expectedSlugs": [
+        "svg-reuse-symbol",
+        "svg-defs"
+      ]
+    },
+    {
+      "id": "h10-nat-076",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "SVGの枠線や塗りの色をCSSのcolorプロパティと自動で同じ色にしたい",
+      "expectedSlugs": [
+        "svg-stroke-currentcolor"
+      ]
+    },
+    {
+      "id": "h10-nat-077",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "SVGの線の先に矢印の先端マークを付けて図解を作りたい",
+      "expectedSlugs": [
+        "svg-marker-end"
+      ]
+    },
+    {
+      "id": "h10-nat-078",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "インラインSVGで意味のあるグラフや図にスクリーンリーダー向けの名前を付けたい",
+      "expectedSlugs": [
+        "svg-inline-accessible"
+      ]
+    },
+    {
+      "id": "h10-nat-079",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "WordPressの子テーマ内にある画像やCSSファイルのURLを正しく取得したい",
+      "expectedSlugs": [
+        "maintain-theme-uri-child",
+        "maintain-theme-style-queue"
+      ]
+    },
+    {
+      "id": "h10-nat-080",
+      "kind": "natural",
+      "category": "HTML",
+      "query": "WordPressでデータベースから取った文字列をHTML属性に安全にエスケープして出したい",
+      "expectedSlugs": [
+        "maintain-theme-escape-attribute",
+        "maintain-theme-escape-text"
+      ]
+    },
+    {
+      "id": "h10-nat-081",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "検索ボックスに入力している間は待って打ち終わってからAPIを呼ぶようにしたい",
+      "expectedSlugs": [
+        "js-debounce",
+        "js-window-set-timeout",
+        "js-platform-cancel-timeout"
+      ]
+    },
+    {
+      "id": "h10-nat-082",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "元の配列を壊さずに数値の小さい順に並べ替えた新しい配列が欲しい",
+      "expectedSlugs": [
+        "js-sort",
+        "js-array-to-sorted"
+      ]
+    },
+    {
+      "id": "h10-nat-083",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "入れ子になったオブジェクトを元のデータに影響しないよう丸ごとディープコピーしたい",
+      "expectedSlugs": [
+        "js-structured-clone"
+      ]
+    },
+    {
+      "id": "h10-nat-084",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "価格や数量を日本円表示や3桁カンマ区切りに自動で整形したい",
+      "expectedSlugs": [
+        "js-intl-number"
+      ]
+    },
+    {
+      "id": "h10-nat-085",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "投稿日時を「3分前」「2日前」みたいに相対的な表現で出したい",
+      "expectedSlugs": [
+        "js-intl-relative-time"
+      ]
+    },
+    {
+      "id": "h10-nat-086",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "絵文字を含む日本語の文字数をサロゲートペアで壊れずに見た目の文字数で数えたい",
+      "expectedSlugs": [
+        "js-intl-segmenter"
+      ]
+    },
+    {
+      "id": "h10-nat-087",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "「item2」の次に「item10」が来るように数字込みのファイル名を自然な順で並べたい",
+      "expectedSlugs": [
+        "js-intl-collator"
+      ]
+    },
+    {
+      "id": "h10-nat-088",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "配列データをカテゴリ名ごとにグループ分けしたオブジェクトへ一気にまとめたい",
+      "expectedSlugs": [
+        "js-object-group-by"
+      ]
+    },
+    {
+      "id": "h10-nat-089",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "日本語入力の変換確定でEnterを押したときに誤ってフォーム送信や検索が走らないようにしたい",
+      "expectedSlugs": [
+        "js-event-is-composing"
+      ]
+    },
+    {
+      "id": "h10-nat-090",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "ユーザーが別タブへ移動している間だけタイマーやアニメーションの更新を一時停止したい",
+      "expectedSlugs": [
+        "js-platform-document-visibility"
+      ]
+    },
+    {
+      "id": "h10-nat-091",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "ファイル入力で選んだ画像をサーバーへ送る前にその場でサムネイル表示したい",
+      "expectedSlugs": [
+        "js-platform-object-url"
+      ]
+    },
+    {
+      "id": "h10-nat-092",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "ボタンを押したときに指定テキストをクリップボードへコピーして完了表示したい",
+      "expectedSlugs": [
+        "term-clipboard"
+      ]
+    },
+    {
+      "id": "h10-nat-093",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "途中の非同期通信が不要になったときにfetchリクエストを途中キャンセルしたい",
+      "expectedSlugs": [
+        "js-abort-controller",
+        "fix-stale-response"
+      ]
+    },
+    {
+      "id": "h10-nat-094",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "複数のAPIリクエストを並列で投げて一部が失敗しても全部の結果を受け取りたい",
+      "expectedSlugs": [
+        "js-promise-all-settled"
+      ]
+    },
+    {
+      "id": "h10-nat-095",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "ページを再読み込みせずにURLのクエリパラメータだけ静かに書き換えたい",
+      "expectedSlugs": [
+        "js-history-replace-state",
+        "js-url-params-update"
+      ]
+    },
+    {
+      "id": "h10-nat-096",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "URLのハテナ以降にある検索条件パラメータをJSで取り出したい",
+      "expectedSlugs": [
+        "js-url-params"
+      ]
+    },
+    {
+      "id": "h10-nat-097",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "ブラウザを閉じてもダークモード設定や入力途中のメモを残しておきたい",
+      "expectedSlugs": [
+        "term-local-storage"
+      ]
+    },
+    {
+      "id": "h10-nat-098",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "タブを閉じるまでの間だけ一時的に画面の状態をブラウザに覚えておきたい",
+      "expectedSlugs": [
+        "term-session-storage"
+      ]
+    },
+    {
+      "id": "h10-nat-099",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "全角の英数字やスペースが混ざった入力値を半角に統一して検索しやすくしたい",
+      "expectedSlugs": [
+        "js-string-normalize"
+      ]
+    },
+    {
+      "id": "h10-nat-100",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "注文番号や月日を「01」「005」みたいに先頭ゼロ埋めで桁数をそろえたい",
+      "expectedSlugs": [
+        "js-string-pad-start"
+      ]
+    },
+    {
+      "id": "h10-nat-101",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "配列から重複するタグやIDを取り除いて一意なリストにしたい",
+      "expectedSlugs": [
+        "js-set"
+      ]
+    },
+    {
+      "id": "h10-nat-102",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "二つの選択済みリストに共通して入っている項目だけ取り出したい",
+      "expectedSlugs": [
+        "js-set-intersection"
+      ]
+    },
+    {
+      "id": "h10-nat-103",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "チェックボックスが一部だけ選ばれている親チェックをハイフンの中間状態にしたい",
+      "expectedSlugs": [
+        "js-input-indeterminate"
+      ]
+    },
+    {
+      "id": "h10-nat-104",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "同じnameが付いた複数チェックボックスの選択値をフォームから配列で全部取得したい",
+      "expectedSlugs": [
+        "js-form-data-get-all",
+        "js-form-data"
+      ]
+    },
+    {
+      "id": "h10-nat-105",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "フォーム外の別ボタンから標準のバリデーションを走らせた上で送信イベントを発火させたい",
+      "expectedSlugs": [
+        "js-form-request-submit"
+      ]
+    },
+    {
+      "id": "h10-nat-106",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "画面スクロールが完全に止まったタイミングだけ検知して処理したい",
+      "expectedSlugs": [
+        "js-event-scroll-end"
+      ]
+    },
+    {
+      "id": "h10-nat-107",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "要素の横幅が変わった瞬間をウィンドウリサイズではなくその要素単位で監視したい",
+      "expectedSlugs": [
+        "js-resize-observer"
+      ]
+    },
+    {
+      "id": "h10-nat-108",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "DOMの中に新しい子要素が追加されたり属性が変わったりしたのを自動で検知したい",
+      "expectedSlugs": [
+        "js-mutation-observer"
+      ]
+    },
+    {
+      "id": "h10-nat-109",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "要素が画面上のどの位置にあって縦横何ピクセルか座標を調べたい",
+      "expectedSlugs": [
+        "js-element-get-rect"
+      ]
+    },
+    {
+      "id": "h10-nat-110",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "CSSカスタムプロパティの値をJavaScriptから動的に書き換えたい",
+      "expectedSlugs": [
+        "js-inline-style-property",
+        "css-variables"
+      ]
+    },
+    {
+      "id": "h10-nat-111",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "たくさんのリスト項目をDOMに追加するとき画面の再描画を減らしてまとめて差し込みたい",
+      "expectedSlugs": [
+        "js-platform-dom-fragment",
+        "js-platform-replace-children"
+      ]
+    },
+    {
+      "id": "h10-nat-112",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "nullやundefinedのときだけ初期値を使い0や空文字はそのまま生かしたい",
+      "expectedSlugs": [
+        "js-nullish",
+        "js-logical-nullish-assignment"
+      ]
+    },
+    {
+      "id": "h10-nat-113",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "深いネストのプロパティを読むとき途中にnullがあってもエラーで落ちないようにしたい",
+      "expectedSlugs": [
+        "js-optional-chain"
+      ]
+    },
+    {
+      "id": "h10-nat-114",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "重いデータ計算で画面操作が固まらないようにバックグラウンドスレッドへ逃がしたい",
+      "expectedSlugs": [
+        "js-platform-worker-message"
+      ]
+    },
+    {
+      "id": "h10-nat-115",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "初期表示を軽くするために大きなJSファイルをボタンクリック後に遅延インポートしたい",
+      "expectedSlugs": [
+        "js-dynamic-import"
+      ]
+    },
+    {
+      "id": "h10-nat-116",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "コロンやドットが入ったID文字列を安全にquerySelectorへ渡したい",
+      "expectedSlugs": [
+        "js-platform-escape-selector"
+      ]
+    },
+    {
+      "id": "h10-nat-117",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "Cmd+KやCtrl+Sのような修飾キー付きショートカットを判定したい",
+      "expectedSlugs": [
+        "js-platform-keyboard-modifiers",
+        "js-keyboard-event-key"
+      ]
+    },
+    {
+      "id": "h10-nat-118",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "既存のjQuery案件で後から追加された要素にもクリックイベントが効く書き方を確認したい",
+      "expectedSlugs": [
+        "term-jquery-delegated-on"
+      ]
+    },
+    {
+      "id": "h10-nat-119",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "jQueryでチェックボックスの今のオンオフを読むときattrとpropのどちらを使うべき？",
+      "expectedSlugs": [
+        "js-jquery-attr-prop"
+      ]
+    },
+    {
+      "id": "h10-nat-120",
+      "kind": "natural",
+      "category": "JavaScript",
+      "query": "指定した見出しまでボタン一つでスムーズにスクロール移動させたい",
+      "expectedSlugs": [
+        "js-scroll-into-view",
+        "css-platform-scroll-behavior"
+      ]
+    },
+    {
+      "id": "h10-nat-121",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "スマホで親指が届く画面一番下に主要メニューを並べて固定したい",
+      "expectedSlugs": [
+        "bottom-navigation"
+      ]
+    },
+    {
+      "id": "h10-nat-122",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "スマホ画面で下からにゅっとせり上がってくる補助メニューやフィルター画面",
+      "expectedSlugs": [
+        "bottom-sheet"
+      ]
+    },
+    {
+      "id": "h10-nat-123",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "キーボードのショートカットで開いて機能やページをすぐ検索移動できるパレット",
+      "expectedSlugs": [
+        "command-palette"
+      ]
+    },
+    {
+      "id": "h10-nat-124",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "削除ボタンを押したあと本当に消してよいか念押しするポップアップ",
+      "expectedSlugs": [
+        "confirmation-dialog",
+        "modal",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "h10-nat-125",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "SMSで届く6桁の確認コードを1マスずつ入力できるフォーム部品",
+      "expectedSlugs": [
+        "otp-input"
+      ]
+    },
+    {
+      "id": "h10-nat-126",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "旅行予約サイトみたいにチェックイン日とチェックアウト日をまとめて選べるカレンダー",
+      "expectedSlugs": [
+        "date-range-picker",
+        "date-picker"
+      ]
+    },
+    {
+      "id": "h10-nat-127",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "価格帯の下限と上限をつまみ2つでドラッグ指定できる絞り込みUI",
+      "expectedSlugs": [
+        "range-slider",
+        "slider"
+      ]
+    },
+    {
+      "id": "h10-nat-128",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ECサイトのカートで商品の個数をマイナスとプラスボタンで増減させるパーツ",
+      "expectedSlugs": [
+        "quantity-stepper"
+      ]
+    },
+    {
+      "id": "h10-nat-129",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "修正前と修正後の2枚の写真を真ん中のバーを動かして見比べられるパーツ",
+      "expectedSlugs": [
+        "image-comparison"
+      ]
+    },
+    {
+      "id": "h10-nat-130",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "処理が終わったときに画面下に少し出て「元に戻す」ボタンも押せる通知バー",
+      "expectedSlugs": [
+        "snackbar",
+        "toast"
+      ]
+    },
+    {
+      "id": "h10-nat-131",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "データ取得待ちのあいだ真っ白にせず灰色の枠が光る読み込みプレースホルダーを出したい",
+      "expectedSlugs": [
+        "skeleton"
+      ]
+    },
+    {
+      "id": "h10-nat-132",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "検索結果が0件のときやまだ登録データがないときに次の操作を案内する画面",
+      "expectedSlugs": [
+        "empty-state"
+      ]
+    },
+    {
+      "id": "h10-nat-133",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "送信ボタンを押した直後にボタン自体がくるくる回って二重送信を防ぐ表現",
+      "expectedSlugs": [
+        "loading-button",
+        "spinner"
+      ]
+    },
+    {
+      "id": "h10-nat-134",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "星マークをクリックして5段階の評価を付けられるレビュー入力パーツ",
+      "expectedSlugs": [
+        "rating"
+      ]
+    },
+    {
+      "id": "h10-nat-135",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "キーワードを打ってEnterを押すと小さなラベルがどんどん増えてバツで消せる入力UI",
+      "expectedSlugs": [
+        "tag-input",
+        "chip"
+      ]
+    },
+    {
+      "id": "h10-nat-136",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "選択肢が多いプルダウンで文字を打ちながら候補をリアルタイム絞り込みして選びたい",
+      "expectedSlugs": [
+        "combobox"
+      ]
+    },
+    {
+      "id": "h10-nat-137",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "「日」「週」「月」など2〜4個の表示モードを横並びの連結ボタンで切り替えるUI",
+      "expectedSlugs": [
+        "segmented-control",
+        "tabs"
+      ]
+    },
+    {
+      "id": "h10-nat-138",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "カードの右上にある三点リーダーを押すと編集や削除の小メニューが開くパーツ",
+      "expectedSlugs": [
+        "context-menu",
+        "dropdown"
+      ]
+    },
+    {
+      "id": "h10-nat-139",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "階層が深いカテゴリを大きなパネルで一気に並べて見せるPC向けヘッダーメニュー",
+      "expectedSlugs": [
+        "mega-menu"
+      ]
+    },
+    {
+      "id": "h10-nat-140",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "キーボード利用者が長いヘッダーを飛ばしてすぐ本文へ飛べる先頭の隠しリンク",
+      "expectedSlugs": [
+        "skip-link"
+      ]
+    },
+    {
+      "id": "h10-nat-141",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "長い記事をどこまで読み進めたか画面上端の細いゲージでリアルタイム表示したい",
+      "expectedSlugs": [
+        "scroll-progress"
+      ]
+    },
+    {
+      "id": "h10-nat-142",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ページの途中までスクロールしたら右下に出てワンクリックで先頭へ戻れるボタン",
+      "expectedSlugs": [
+        "back-to-top",
+        "floating"
+      ]
+    },
+    {
+      "id": "h10-nat-143",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "サムネイル画像をクリックしたとき背景を暗くして写真を大きく拡大表示したい",
+      "expectedSlugs": [
+        "lightbox"
+      ]
+    },
+    {
+      "id": "h10-nat-144",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ソースコードを見やすく枠に収めてワンクリックでクリップボードへコピーできるパーツ",
+      "expectedSlugs": [
+        "code-block"
+      ]
+    },
+    {
+      "id": "h10-nat-145",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "長文の説明を最初は数行だけ見せて押したら全文が広がる折りたたみ表示",
+      "expectedSlugs": [
+        "read-more",
+        "accordion"
+      ]
+    },
+    {
+      "id": "h10-nat-146",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "未対応・進行中・完了のようにタスクカードを列ごとに並べて管理するボード画面",
+      "expectedSlugs": [
+        "kanban-board"
+      ]
+    },
+    {
+      "id": "h10-nat-147",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ファイル一覧みたいにフォルダ構造を入れ子で開いたり閉じたりできる階層UI",
+      "expectedSlugs": [
+        "tree-view"
+      ]
+    },
+    {
+      "id": "h10-nat-148",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "数千件ある一覧でも画面に見えている行だけ描画して動作を軽くするスクロールリスト",
+      "expectedSlugs": [
+        "virtualized-list"
+      ]
+    },
+    {
+      "id": "h10-nat-149",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "左右に2分割された画面の境界線をドラッグして幅を自由に変えられるレイアウトパーツ",
+      "expectedSlugs": [
+        "resizable-split-pane"
+      ]
+    },
+    {
+      "id": "h10-nat-150",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "リストの項目をドラッグ＆ドロップで順番を入れ替えられるUIパーツ",
+      "expectedSlugs": [
+        "sortable-list"
+      ]
+    },
+    {
+      "id": "h10-nat-151",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "表の見出しセルをクリックするたびに昇順・降順でデータを並べ替えたい",
+      "expectedSlugs": [
+        "sortable-table"
+      ]
+    },
+    {
+      "id": "h10-nat-152",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "一覧テーブルの各行にチェックボックスを置いて複数行まとめて削除や操作をしたい",
+      "expectedSlugs": [
+        "selectable-table"
+      ]
+    },
+    {
+      "id": "h10-nat-153",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ベルアイコンを押すと未読のお知らせ履歴が一覧で開く通知パネル",
+      "expectedSlugs": [
+        "notification-center",
+        "badge"
+      ]
+    },
+    {
+      "id": "h10-nat-154",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "初回訪問時にプライバシー同意やCookie設定を選んでもらう画面下部の帯",
+      "expectedSlugs": [
+        "cookie-banner"
+      ]
+    },
+    {
+      "id": "h10-nat-155",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "導入企業のロゴマークを横並びにずらっと並べて信頼感を出すセクション",
+      "expectedSlugs": [
+        "logo-cloud"
+      ]
+    },
+    {
+      "id": "h10-nat-156",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "今見ているページがサイトのどの階層にいるかトップから矢印でたどれる案内",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "h10-nat-157",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "入力欄のすぐ下に注意文やエラー理由を控えめに差し込むメッセージパーツ",
+      "expectedSlugs": [
+        "inline-message",
+        "validation"
+      ]
+    },
+    {
+      "id": "h10-nat-158",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "ダッシュボードで今月の売上やユーザー数などKPI数字を大きく強調するカード",
+      "expectedSlugs": [
+        "metric-card",
+        "card"
+      ]
+    },
+    {
+      "id": "h10-nat-159",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "右下に常駐していてクリックするとサポート問い合わせウィンドウが開くボタン",
+      "expectedSlugs": [
+        "chat-widget",
+        "floating"
+      ]
+    },
+    {
+      "id": "h10-nat-160",
+      "kind": "natural",
+      "category": "UI・Webパーツ",
+      "query": "郵便番号や都道府県・番地をまとめて入力しやすい配送先フォーム部品",
+      "expectedSlugs": [
+        "address-form"
+      ]
+    },
+    {
+      "id": "h10-nat-161",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "画面をスクロールして要素が視界に入ったタイミングでふわっと浮かび上がらせたい",
+      "expectedSlugs": [
+        "scroll-reveal",
+        "js-platform-observer-entry"
+      ]
+    },
+    {
+      "id": "h10-nat-162",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "実績の数字が0から目標値まで滑らかにカウントアップする演出を作りたい",
+      "expectedSlugs": [
+        "js-count-up"
+      ]
+    },
+    {
+      "id": "h10-nat-163",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "画面幅ではなく親ボックスの幅に応じてカードの縦横レイアウトを切り替えたい",
+      "expectedSlugs": [
+        "css-container",
+        "css-container-name",
+        "css-value-cqi-unit"
+      ]
+    },
+    {
+      "id": "h10-nat-164",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "メディアクエリを書かずに画面幅に合わせてカードの列数を自動で増減させたい",
+      "expectedSlugs": [
+        "css-grid-columns",
+        "recipe-service-grid",
+        "css-grid-auto-fit-fill",
+        "css-grid-minmax"
+      ]
+    },
+    {
+      "id": "h10-nat-165",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "リストの子要素がたくさんあるので親要素1か所でクリックをまとめて拾いたい",
+      "expectedSlugs": [
+        "js-event-delegation",
+        "js-element-closest"
+      ]
+    },
+    {
+      "id": "h10-nat-166",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "LPで画面下部に問い合わせボタンを常時表示しつつ下の本文が隠れないようにしたい",
+      "expectedSlugs": [
+        "recipe-sticky-cta",
+        "sticky-cta-bar",
+        "recipe-mobile-consultation"
+      ]
+    },
+    {
+      "id": "h10-nat-167",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "スマホで閲覧しているときだけ下部に資料請求バーを固定して余白も確保したい",
+      "expectedSlugs": [
+        "recipe-mobile-consultation",
+        "recipe-sticky-cta",
+        "sticky-cta-bar"
+      ]
+    },
+    {
+      "id": "h10-nat-168",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "金融やSaaSの比較表でスマホでは左端の項目名を固定したまま横スクロールさせたい",
+      "expectedSlugs": [
+        "recipe-plan-comparison",
+        "pricing-table"
+      ]
+    },
+    {
+      "id": "h10-nat-169",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "料金プラン比較表で全プラン共通の行を隠して違いがある項目だけ見比べられるようにしたい",
+      "expectedSlugs": [
+        "recipe-difference-table"
+      ]
+    },
+    {
+      "id": "h10-nat-170",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "固定ヘッダーがあるページで目次リンクを押しても見出しがヘッダーの下に隠れない構成",
+      "expectedSlugs": [
+        "recipe-anchor-header",
+        "css-scroll-margin",
+        "css-scroll-padding"
+      ]
+    },
+    {
+      "id": "h10-nat-171",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "入力・確認・完了の3ステップで戻るボタンを押しても入力内容が消えないフォーム構成",
+      "expectedSlugs": [
+        "recipe-form-review",
+        "multi-step-application"
+      ]
+    },
+    {
+      "id": "h10-nat-172",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "選択肢によって追加の入力項目が増えつつ入力検証と確認画面まである申し込みフォーム全体",
+      "expectedSlugs": [
+        "multi-step-application",
+        "recipe-form-review"
+      ]
+    },
+    {
+      "id": "h10-nat-173",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "フォーム送信失敗時にエラー一覧を上にまとめて出しクリックで該当欄へジャンプさせたい",
+      "expectedSlugs": [
+        "recipe-error-summary"
+      ]
+    },
+    {
+      "id": "h10-nat-174",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "HTML標準の必須やメール形式チェックを使って入力チェック付きお問い合わせフォームを組みたい",
+      "expectedSlugs": [
+        "recipe-contact-validation",
+        "validation"
+      ]
+    },
+    {
+      "id": "h10-nat-175",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "写真と解説文のセットをPCでは横並び2カラム・スマホでは縦積みにする定番セクション",
+      "expectedSlugs": [
+        "recipe-media-text"
+      ]
+    },
+    {
+      "id": "h10-nat-176",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "手続き完了画面で受付番号の控えと次にやってほしい行動をわかりやすく並べる構成",
+      "expectedSlugs": [
+        "recipe-receipt-state",
+        "success-state"
+      ]
+    },
+    {
+      "id": "h10-nat-177",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "サービスの相談から契約までの3ステップを番号付きで見やすく案内するセクション",
+      "expectedSlugs": [
+        "recipe-service-process",
+        "timeline"
+      ]
+    },
+    {
+      "id": "h10-nat-178",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "キャンペーンの適用条件や注釈を読み落としにくくしつつ詳細を折りたたみで載せたい",
+      "expectedSlugs": [
+        "recipe-conditions-disclosure"
+      ]
+    },
+    {
+      "id": "h10-nat-179",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "本文中の※注釈リンクから下部の詳しい説明へ飛んで読み終えたら元の場所へ戻れる仕組み",
+      "expectedSlugs": [
+        "recipe-linked-note"
+      ]
+    },
+    {
+      "id": "h10-nat-180",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "通常の営業時間と年末年始などの臨時変更・更新日時を混同せず一緒に案内するパターン",
+      "expectedSlugs": [
+        "recipe-availability-window"
+      ]
+    },
+    {
+      "id": "h10-nat-181",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "来店や手続きの前に必要な持ち物をチェックしていき完了数がすぐわかる準備リスト",
+      "expectedSlugs": [
+        "recipe-pre-visit-checklist"
+      ]
+    },
+    {
+      "id": "h10-nat-182",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "問い合わせ窓口を目的とキーワードで絞り込めて0件になったときリセットできる構成",
+      "expectedSlugs": [
+        "recipe-method-selector"
+      ]
+    },
+    {
+      "id": "h10-nat-183",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "申し込み審査が今どの段階にいるか過去・現在・次をaria-current付きで示す進行表示",
+      "expectedSlugs": [
+        "recipe-status-timeline",
+        "stepper",
+        "timeline"
+      ]
+    },
+    {
+      "id": "h10-nat-184",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "予約前と当日に分かれた相談向けFAQをJavaScript少なめのネイティブ開閉で作りたい",
+      "expectedSlugs": [
+        "recipe-consultation-faq",
+        "html-details"
+      ]
+    },
+    {
+      "id": "h10-nat-185",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "サービスの対象者と導入相談ボタンをファーストビューの最初で迷わず伝えるヒーロー構成",
+      "expectedSlugs": [
+        "recipe-service-hero",
+        "hero"
+      ]
+    },
+    {
+      "id": "h10-nat-186",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "スクロールしている今の章を自動判定して目次の現在地リンクをハイライトするScrollSpy",
+      "expectedSlugs": [
+        "js-practice-scrollspy",
+        "scroll-linked-page"
+      ]
+    },
+    {
+      "id": "h10-nat-187",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "スクロール位置に合わせて上部ナビ・側面ナビ・背景配色・追従ボタンをまとめて連動させるページ",
+      "expectedSlugs": [
+        "scroll-linked-page",
+        "js-practice-scrollspy",
+        "js-practice-theme",
+        "js-practice-sync"
+      ]
+    },
+    {
+      "id": "h10-nat-188",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "複数のスタイルカードから選んだ内容に合わせてナビと背景テーマとCTAボタンを連動させるLP",
+      "expectedSlugs": [
+        "style-selection-lp",
+        "js-practice-sync",
+        "js-practice-cta",
+        "js-practice-theme"
+      ]
+    },
+    {
+      "id": "h10-nat-189",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "BtoBや金融系サービス紹介LPで比較表・FAQ・詳細モーダル・追従CTAを一体で組む例",
+      "expectedSlugs": [
+        "service-introduction-lp"
+      ]
+    },
+    {
+      "id": "h10-nat-190",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "ページ内の選択状態や現在セクションを1つの状態オブジェクトで管理してDOMへ反映したい",
+      "expectedSlugs": [
+        "js-practice-state",
+        "js-practice-sync"
+      ]
+    },
+    {
+      "id": "h10-nat-191",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "選んだプランや閲覧中のセクションに応じてCTAボタンの文言とリンク先を動的に差し替えたい",
+      "expectedSlugs": [
+        "js-practice-cta"
+      ]
+    },
+    {
+      "id": "h10-nat-192",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "セクションごとにdata-themeを切り替えてCSS変数で背景やボタンの色を丸ごと変えたい",
+      "expectedSlugs": [
+        "js-practice-theme",
+        "css-variables"
+      ]
+    },
+    {
+      "id": "h10-nat-193",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "ネイティブdialogで開く関数と閉じる関数を分けてフォーカス管理まで整えるモーダル実装",
+      "expectedSlugs": [
+        "js-practice-modal",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "h10-nat-194",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "data-tab属性を使ってaria-selected・tabindex・hiddenを同期させるアクセシブルなタブ切替",
+      "expectedSlugs": [
+        "js-practice-tab",
+        "tabs"
+      ]
+    },
+    {
+      "id": "h10-nat-195",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "details要素のtoggleイベントを拾ってアコーディオンの開閉状態を他表示と同期したい",
+      "expectedSlugs": [
+        "js-practice-accordion",
+        "html-details"
+      ]
+    },
+    {
+      "id": "h10-nat-196",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "data-activeやdata-stateなどdata属性の命名ルールを決めてUI状態と対象を管理したい",
+      "expectedSlugs": [
+        "js-practice-data",
+        "html-data-attributes",
+        "js-dataset"
+      ]
+    },
+    {
+      "id": "h10-nat-197",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "重ねた2枚の画像を前面の透明度だけ切り替えてなめらかにクロスフェードさせたい",
+      "expectedSlugs": [
+        "image-crossfade"
+      ]
+    },
+    {
+      "id": "h10-nat-198",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "SVGのイラストやロゴの輪郭線がペンで描かれていくようなアニメーションを作りたい",
+      "expectedSlugs": [
+        "svg-line-draw",
+        "svg-stroke-dasharray",
+        "svg-path-length"
+      ]
+    },
+    {
+      "id": "h10-nat-199",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "WordPressテーマのfunctions.phpから依存関係を保って安全にJavaScriptを読み込みたい",
+      "expectedSlugs": [
+        "term-wordpress-enqueue",
+        "maintain-theme-script-dependencies"
+      ]
+    },
+    {
+      "id": "h10-nat-200",
+      "kind": "natural",
+      "category": "実務レシピ・パターン",
+      "query": "画面スクロールに合わせて画像を差し替える前にデコード完了を待ってチラつきを防ぎたい",
+      "expectedSlugs": [
+        "js-platform-image-decode"
+      ]
+    },
+    {
+      "id": "h10-nat-201",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "スマホで見たときだけページ全体が横にわずかにスクロールできてしまう原因を直したい",
+      "expectedSlugs": [
+        "fix-horizontal-overflow"
+      ]
+    },
+    {
+      "id": "h10-nat-202",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "z-indexを9999にしたのに別の要素の後ろに潜り込んで前に出てこない",
+      "expectedSlugs": [
+        "fix-stacking",
+        "css-z-index",
+        "css-isolation"
+      ]
+    },
+    {
+      "id": "h10-nat-203",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "position: stickyを書いたのにスクロールしてもまったく上に張り付かない",
+      "expectedSlugs": [
+        "fix-sticky",
+        "fix-sticky-no-scroll"
+      ]
+    },
+    {
+      "id": "h10-nat-204",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "position: fixedのボタンが親にtransformを付けたせいで画面固定されず一緒に動いてしまう",
+      "expectedSlugs": [
+        "fix-fixed-transform"
+      ]
+    },
+    {
+      "id": "h10-nat-205",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "imgタグの下に数ピクセルの謎の隙間が空いて背景が見えてしまうのを消したい",
+      "expectedSlugs": [
+        "fix-image-gap"
+      ]
+    },
+    {
+      "id": "h10-nat-206",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "フォーム内のただの開閉ボタンを押しただけなのにページがリロード送信されてしまう",
+      "expectedSlugs": [
+        "fix-submit",
+        "html-button"
+      ]
+    },
+    {
+      "id": "h10-nat-207",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "1回クリックしただけなのにイベント処理が2回も3回も重複実行されてしまう",
+      "expectedSlugs": [
+        "fix-double-event"
+      ]
+    },
+    {
+      "id": "h10-nat-208",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "コンソールにCannot read properties of nullと出てDOM操作が止まる原因",
+      "expectedSlugs": [
+        "fix-null",
+        "fix-script-order"
+      ]
+    },
+    {
+      "id": "h10-nat-209",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "headに書いたJSからHTMLの要素を取得しようとすると必ずnullになる",
+      "expectedSlugs": [
+        "fix-script-order",
+        "fix-null",
+        "html-script-defer"
+      ]
+    },
+    {
+      "id": "h10-nat-210",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "ボタンの中のアイコン部分をクリックしたときだけdata属性が取れず動かない",
+      "expectedSlugs": [
+        "fix-event-target-icon",
+        "js-event-current-target",
+        "js-element-closest"
+      ]
+    },
+    {
+      "id": "h10-nat-211",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "JavaScriptで後から追加したリストの削除ボタンだけクリックしても反応しない",
+      "expectedSlugs": [
+        "fix-dynamic-children",
+        "js-event-delegation"
+      ]
+    },
+    {
+      "id": "h10-nat-212",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "入力欄の数字を足し算したら「1020」みたいに文字列がつながってしまった",
+      "expectedSlugs": [
+        "fix-number-string",
+        "js-number-conversion",
+        "js-input-value-as-number"
+      ]
+    },
+    {
+      "id": "h10-nat-213",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "カレンダーで選んだ日付をISO文字列にして保存したら時差で1日前にずれる",
+      "expectedSlugs": [
+        "fix-date-shift-utc"
+      ]
+    },
+    {
+      "id": "h10-nat-214",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "fetchでサーバーが404や500を返したのにcatchに入らず成功扱いになってしまう",
+      "expectedSlugs": [
+        "fix-fetch-status",
+        "js-response-ok"
+      ]
+    },
+    {
+      "id": "h10-nat-215",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "検索文字を素早く打つと先に送った古いAPI結果が後から届いて画面を上書きしてしまう",
+      "expectedSlugs": [
+        "fix-stale-response",
+        "js-abort-controller"
+      ]
+    },
+    {
+      "id": "h10-nat-216",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "iPhoneでフォームの入力欄をタップすると画面が勝手にズーム拡大されて戻らない",
+      "expectedSlugs": [
+        "fix-focus-input-zoom"
+      ]
+    },
+    {
+      "id": "h10-nat-217",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "スマホでカードをタップしたあともマウスホバー時の背景色が消えずに残り続ける",
+      "expectedSlugs": [
+        "fix-touch-hover",
+        "css-media-hover"
+      ]
+    },
+    {
+      "id": "h10-nat-218",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "カードをクリックしてスクロール移動した直後にScrollSpyが元の選択へ戻してしまう",
+      "expectedSlugs": [
+        "fix-competing-scroll"
+      ]
+    },
+    {
+      "id": "h10-nat-219",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "datasetにfalseを入れたつもりなのに文字列扱いになって全部アクティブに見える",
+      "expectedSlugs": [
+        "fix-dataset-string"
+      ]
+    },
+    {
+      "id": "h10-nat-220",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "画面下の追従CTAボタンがスクロール境界付近でチカチカ出たり消えたりする",
+      "expectedSlugs": [
+        "fix-hidden-cta"
+      ]
+    },
+    {
+      "id": "h10-nat-221",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "Flexboxの子に長い英単語が入ると縮んでくれず親枠から右にはみ出す",
+      "expectedSlugs": [
+        "fix-flex-min-width",
+        "css-min-inline-zero",
+        "css-overflow-wrap"
+      ]
+    },
+    {
+      "id": "h10-nat-222",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "Gridの1fr列に長いコード番号が入って片方のカラムが押し広げられて崩れる",
+      "expectedSlugs": [
+        "fix-long-grid-text",
+        "css-min-inline-zero"
+      ]
+    },
+    {
+      "id": "h10-nat-223",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "上下に並べた要素のmargin-bottomとmargin-topが足されず大きい方しか効かない",
+      "expectedSlugs": [
+        "fix-clash-margin"
+      ]
+    },
+    {
+      "id": "h10-nat-224",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "スマホ対応のメディアクエリを書いたのに実機で見るとPC画面がそのまま縮小表示される",
+      "expectedSlugs": [
+        "fix-media-missing-viewport",
+        "html-viewport"
+      ]
+    },
+    {
+      "id": "h10-nat-225",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "画像が読み込まれた瞬間に下の文章がガクッと下にズレるレイアウトシフトを直したい",
+      "expectedSlugs": [
+        "fix-picture-size",
+        "html-image-intrinsic-size",
+        "term-cumulative-layout-shift"
+      ]
+    },
+    {
+      "id": "h10-nat-226",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "リンクカードの中に別のボタンを入れ子にしたらクリック操作が競合しておかしくなった",
+      "expectedSlugs": [
+        "fix-interactive-nesting"
+      ]
+    },
+    {
+      "id": "h10-nat-227",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "モーダルを閉じたあとTabキーを押すとページ先頭に戻ってしまい元のボタンへ戻らない",
+      "expectedSlugs": [
+        "fix-focus-return",
+        "js-element-focus"
+      ]
+    },
+    {
+      "id": "h10-nat-228",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "HTMLからimgで出せるのにCSSのbackground-imageに同じパスを書くと画像が表示されない",
+      "expectedSlugs": [
+        "fix-css-relative-image"
+      ]
+    },
+    {
+      "id": "h10-nat-229",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "サイトをサブディレクトリにデプロイしたらスラッシュ始まりの画像やJSが全部404になった",
+      "expectedSlugs": [
+        "maintain-asset-path-base"
+      ]
+    },
+    {
+      "id": "h10-nat-230",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "別ドメインのAPIへfetchするとCORSエラーでブロックされてレスポンスを読めない",
+      "expectedSlugs": [
+        "maintain-cross-origin-fetch"
+      ]
+    },
+    {
+      "id": "h10-nat-231",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "Cache-Controlのno-cacheとno-storeの違いや使い分けを確認したい",
+      "expectedSlugs": [
+        "maintain-cache-revalidate",
+        "maintain-cache-no-store"
+      ]
+    },
+    {
+      "id": "h10-nat-232",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "object-fitのcontainとcoverで画像の見え方がどう違うのか比べて決めたい",
+      "expectedSlugs": [
+        "compare-object-fit",
+        "css-object-fit-values"
+      ]
+    },
+    {
+      "id": "h10-nat-233",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "overflow: hiddenとautoの違いをはみ出しとスクロール挙動で比較したい",
+      "expectedSlugs": [
+        "compare-overflow",
+        "css-overflow"
+      ]
+    },
+    {
+      "id": "h10-nat-234",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "justify-contentのcenterとspace-betweenの余白の付き方を比較して選びたい",
+      "expectedSlugs": [
+        "compare-justify-content",
+        "css-justify-content"
+      ]
+    },
+    {
+      "id": "h10-nat-235",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "positionのrelativeとabsoluteで元の場所が残るかどうかの違いを整理したい",
+      "expectedSlugs": [
+        "compare-position",
+        "css-position"
+      ]
+    },
+    {
+      "id": "h10-nat-236",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "ページ遷移した瞬間にConsoleのエラーログが消えてしまうので残したまま調査したい",
+      "expectedSlugs": [
+        "maintain-console-preserve-log"
+      ]
+    },
+    {
+      "id": "h10-nat-237",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "マウスを離すと消えてしまうhoverやfocusのスタイルをDevToolsで固定して検査したい",
+      "expectedSlugs": [
+        "maintain-styles-force-state"
+      ]
+    },
+    {
+      "id": "h10-nat-238",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "本番サイトを触らずにDevTools上でローカルのCSSに差し替えて修正案を試したい",
+      "expectedSlugs": [
+        "maintain-devtools-overrides"
+      ]
+    },
+    {
+      "id": "h10-nat-239",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "JavaScriptで要素の寸法読み取りとスタイル変更を交互に繰り返して動作が重くなる原因",
+      "expectedSlugs": [
+        "term-layout-thrashing",
+        "term-render-pipeline"
+      ]
+    },
+    {
+      "id": "h10-nat-240",
+      "kind": "natural",
+      "category": "トラブル・比較・設計",
+      "query": "レスポンシブでCSSのorderだけ変えるとキーボード移動や読み上げ順が崩れる設計上の注意点",
+      "expectedSlugs": [
+        "term-responsive-content-order",
+        "term-focus-order"
+      ]
+    }
+  ]
+}
