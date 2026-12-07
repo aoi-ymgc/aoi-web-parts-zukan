@@ -1,0 +1,485 @@
+{
+  "method": "synthetic-manual-by-independent-agent",
+  "cases": [
+    {
+      "id": "h9-typo-001",
+      "kind": "typo",
+      "group": "en",
+      "query": "acordion",
+      "expectedSlugs": [
+        "accordion",
+        "html-details"
+      ]
+    },
+    {
+      "id": "h9-typo-002",
+      "kind": "typo",
+      "group": "en",
+      "query": "carosel",
+      "expectedSlugs": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "h9-typo-003",
+      "kind": "typo",
+      "group": "en",
+      "query": "breadcrum",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "h9-typo-004",
+      "kind": "typo",
+      "group": "en",
+      "query": "paginaton",
+      "expectedSlugs": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "h9-typo-005",
+      "kind": "typo",
+      "group": "en",
+      "query": "skelton",
+      "expectedSlugs": [
+        "skeleton"
+      ]
+    },
+    {
+      "id": "h9-typo-006",
+      "kind": "typo",
+      "group": "en",
+      "query": "dropdwon",
+      "expectedSlugs": [
+        "dropdown"
+      ]
+    },
+    {
+      "id": "h9-typo-007",
+      "kind": "typo",
+      "group": "en",
+      "query": "toolitp",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "h9-typo-008",
+      "kind": "typo",
+      "group": "en",
+      "query": "hamberger",
+      "expectedSlugs": [
+        "hamburger"
+      ]
+    },
+    {
+      "id": "h9-typo-009",
+      "kind": "typo",
+      "group": "en",
+      "query": "combox",
+      "expectedSlugs": [
+        "combobox"
+      ]
+    },
+    {
+      "id": "h9-typo-010",
+      "kind": "typo",
+      "group": "en",
+      "query": "popver",
+      "expectedSlugs": [
+        "popover",
+        "html-detail-popover-native"
+      ]
+    },
+    {
+      "id": "h9-typo-011",
+      "kind": "typo",
+      "group": "en",
+      "query": "positon sticky",
+      "expectedSlugs": [
+        "css-sticky",
+        "fix-sticky"
+      ]
+    },
+    {
+      "id": "h9-typo-012",
+      "kind": "typo",
+      "group": "en",
+      "query": "justifycontent",
+      "expectedSlugs": [
+        "css-justify-content",
+        "css-flex-center",
+        "compare-justify-content"
+      ]
+    },
+    {
+      "id": "h9-typo-013",
+      "kind": "typo",
+      "group": "en",
+      "query": "backgroud-color",
+      "expectedSlugs": [
+        "css-background-color"
+      ]
+    },
+    {
+      "id": "h9-typo-014",
+      "kind": "typo",
+      "group": "en",
+      "query": "boder-radius",
+      "expectedSlugs": [
+        "css-border-radius",
+        "css-round-image"
+      ]
+    },
+    {
+      "id": "h9-typo-015",
+      "kind": "typo",
+      "group": "en",
+      "query": "text-overlfow",
+      "expectedSlugs": [
+        "css-ellipsis"
+      ]
+    },
+    {
+      "id": "h9-typo-016",
+      "kind": "typo",
+      "group": "en",
+      "query": "backdropfilter",
+      "expectedSlugs": [
+        "css-value-backdrop-filter"
+      ]
+    },
+    {
+      "id": "h9-typo-017",
+      "kind": "typo",
+      "group": "en",
+      "query": "aspectratio",
+      "expectedSlugs": [
+        "css-aspect-ratio"
+      ]
+    },
+    {
+      "id": "h9-typo-018",
+      "kind": "typo",
+      "group": "en",
+      "query": "lineclamp",
+      "expectedSlugs": [
+        "css-line-clamp"
+      ]
+    },
+    {
+      "id": "h9-typo-019",
+      "kind": "typo",
+      "group": "en",
+      "query": "zindex",
+      "expectedSlugs": [
+        "css-z-index",
+        "fix-stacking"
+      ]
+    },
+    {
+      "id": "h9-typo-020",
+      "kind": "typo",
+      "group": "en",
+      "query": "objec-fit",
+      "expectedSlugs": [
+        "css-object-fit",
+        "css-object-fit-values",
+        "compare-object-fit"
+      ]
+    },
+    {
+      "id": "h9-typo-021",
+      "kind": "typo",
+      "group": "en",
+      "query": "scrollsnap",
+      "expectedSlugs": [
+        "css-scroll-snap",
+        "css-scroll-snap-align"
+      ]
+    },
+    {
+      "id": "h9-typo-022",
+      "kind": "typo",
+      "group": "en",
+      "query": "focusvisble",
+      "expectedSlugs": [
+        "css-focus-visible"
+      ]
+    },
+    {
+      "id": "h9-typo-023",
+      "kind": "typo",
+      "group": "en",
+      "query": "querrySelector",
+      "expectedSlugs": [
+        "js-query-selector",
+        "js-query-all"
+      ]
+    },
+    {
+      "id": "h9-typo-024",
+      "kind": "typo",
+      "group": "en",
+      "query": "addEventListner",
+      "expectedSlugs": [
+        "js-event-listener",
+        "js-event-listener-once"
+      ]
+    },
+    {
+      "id": "h9-typo-025",
+      "kind": "typo",
+      "group": "en",
+      "query": "localStroage",
+      "expectedSlugs": [
+        "term-local-storage"
+      ]
+    },
+    {
+      "id": "h9-typo-026",
+      "kind": "typo",
+      "group": "en",
+      "query": "intersecion observer",
+      "expectedSlugs": [
+        "scroll-reveal",
+        "js-platform-observer-entry"
+      ]
+    },
+    {
+      "id": "h9-typo-027",
+      "kind": "typo",
+      "group": "en",
+      "query": "structuredClon",
+      "expectedSlugs": [
+        "js-structured-clone"
+      ]
+    },
+    {
+      "id": "h9-typo-028",
+      "kind": "typo",
+      "group": "en",
+      "query": "abortControler",
+      "expectedSlugs": [
+        "js-abort-controller"
+      ]
+    },
+    {
+      "id": "h9-typo-029",
+      "kind": "typo",
+      "group": "en",
+      "query": "placehoder",
+      "expectedSlugs": [
+        "html-placeholder-attribute",
+        "css-pseudo-placeholder",
+        "css-selector-placeholder-shown"
+      ]
+    },
+    {
+      "id": "h9-typo-030",
+      "kind": "typo",
+      "group": "en",
+      "query": "autocmplete",
+      "expectedSlugs": [
+        "html-autocomplete",
+        "term-input-purpose-autofill"
+      ]
+    },
+    {
+      "id": "h9-typo-031",
+      "kind": "typo",
+      "group": "ja",
+      "query": "アコディオン",
+      "expectedSlugs": [
+        "accordion",
+        "html-details"
+      ]
+    },
+    {
+      "id": "h9-typo-032",
+      "kind": "typo",
+      "group": "ja",
+      "query": "モダール",
+      "expectedSlugs": [
+        "modal",
+        "html-dialog"
+      ]
+    },
+    {
+      "id": "h9-typo-033",
+      "kind": "typo",
+      "group": "ja",
+      "query": "カルセル",
+      "expectedSlugs": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "h9-typo-034",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ツルーチップ",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "h9-typo-035",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ハンバガーメニュー",
+      "expectedSlugs": [
+        "hamburger"
+      ]
+    },
+    {
+      "id": "h9-typo-036",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ペジネーション",
+      "expectedSlugs": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "h9-typo-037",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ぱんくずりす",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "h9-typo-038",
+      "kind": "typo",
+      "group": "ja",
+      "query": "スケルントン",
+      "expectedSlugs": [
+        "skeleton"
+      ]
+    },
+    {
+      "id": "h9-typo-039",
+      "kind": "typo",
+      "group": "ja",
+      "query": "トグルスイチ",
+      "expectedSlugs": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "h9-typo-040",
+      "kind": "typo",
+      "group": "ja",
+      "query": "どろわーめぬー",
+      "expectedSlugs": [
+        "drawer"
+      ]
+    },
+    {
+      "id": "h9-typo-041",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ふろーてぃぐボタン",
+      "expectedSlugs": [
+        "floating"
+      ]
+    },
+    {
+      "id": "h9-typo-042",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ぱすわど入力",
+      "expectedSlugs": [
+        "password",
+        "html-input-password"
+      ]
+    },
+    {
+      "id": "h9-typo-043",
+      "kind": "typo",
+      "group": "ja",
+      "query": "せれくとぼっく",
+      "expectedSlugs": [
+        "select"
+      ]
+    },
+    {
+      "id": "h9-typo-044",
+      "kind": "typo",
+      "group": "ja",
+      "query": "すくろる連動",
+      "expectedSlugs": [
+        "scroll-reveal",
+        "scroll-linked-page",
+        "js-practice-scrollspy",
+        "css-platform-scroll-animation-timeline"
+      ]
+    },
+    {
+      "id": "h9-typo-045",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ぐらでーしょ",
+      "expectedSlugs": [
+        "css-gradient",
+        "svg-linear-gradient",
+        "svg-radial-gradient"
+      ]
+    },
+    {
+      "id": "h9-typo-046",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ちゅおう揃え",
+      "expectedSlugs": [
+        "css-center",
+        "css-flex-center",
+        "css-margin-inline-auto"
+      ]
+    },
+    {
+      "id": "h9-typo-047",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ばりでしょん",
+      "expectedSlugs": [
+        "validation",
+        "recipe-contact-validation"
+      ]
+    },
+    {
+      "id": "h9-typo-048",
+      "kind": "typo",
+      "group": "ja",
+      "query": "くりっぷぼど",
+      "expectedSlugs": [
+        "term-clipboard"
+      ]
+    },
+    {
+      "id": "h9-typo-049",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ふれっくすぼっく",
+      "expectedSlugs": [
+        "css-flex-row",
+        "css-flex-center",
+        "css-flex-direction",
+        "css-flex-wrap"
+      ]
+    },
+    {
+      "id": "h9-typo-050",
+      "kind": "typo",
+      "group": "ja",
+      "query": "あくせしびりて",
+      "expectedSlugs": [
+        "term-accessibility"
+      ]
+    }
+  ]
+}
