@@ -151,12 +151,20 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
 
   // Keep the immutable posting data contiguous and release the construction arrays.
   const index = new Map<string, { start: number; end: number }>();
+  const prefixBuckets = new Map<string, string[]>();
   const postingCount = [...pending.values()].reduce((sum, postings) => sum + postings.length, 0);
   const docIds = new Uint32Array(postingCount);
   const scores = new Float32Array(postingCount);
   let offset = 0;
   for (const [key, postings] of pending) {
     index.set(key, { start: offset, end: offset + postings.length });
+    if (!key.startsWith("2:") && !key.startsWith("3:") && !key.startsWith("concept:") && key.length >= 2) {
+      for (const prefixKey of new Set([key[0], key.slice(0, 2)])) {
+        const list = prefixBuckets.get(prefixKey);
+        if (list) list.push(key);
+        else prefixBuckets.set(prefixKey, [key]);
+      }
+    }
     for (const { id, weight, inName } of postings) {
       docIds[offset] = id * 2 + Number(inName);
       scores[offset] = weight;
@@ -165,9 +173,54 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
   }
   pending.clear();
 
-  function calculateEvidence(rawQuery: string) {
+  function expandTrailingPrefix(rawQuery: string, words: Set<string>): { extraKeys: [string, number][]; trailingOov: Set<string> } {
+    const extraKeys: [string, number][] = [];
+    const trailingOov = new Set<string>();
+    const norm = normalize(normalizeDigits(rawQuery)).trim();
+    if (norm.length < 2) return { extraKeys, trailingOov };
+    const tailMatch = /([\p{Script=Han}\p{Script=Hiragana}a-z0-9_-]{1,8})$/u.exec(norm);
+    const tail = tailMatch?.[1] ?? "";
+    if (!tail) return { extraKeys, trailingOov };
+    // Try completing an unfinished trailing token (or trailing 1-3 char fragment of a compound like 画面遷 -> 画面 + 遷移)
+    const candidates: string[] = [];
+    if (!index.has(tail)) {
+      candidates.push(tail);
+      if (words.has(tail)) trailingOov.add(tail);
+    }
+    for (const splitLen of [1, 2, 3]) {
+      if (tail.length > splitLen) {
+        const head = tail.slice(0, tail.length - splitLen);
+        const frag = tail.slice(tail.length - splitLen);
+        if (head.length >= 2 && index.has(head) && !index.has(frag)) {
+          if (!words.has(head)) extraKeys.push([head, 1.0]);
+          candidates.push(frag);
+          if (words.has(tail)) trailingOov.add(tail);
+          break;
+        }
+      }
+    }
+    const seen = new Set<string>(words);
+    for (const frag of candidates) {
+      const bucketKey = frag.length >= 2 ? frag.slice(0, 2) : frag[0];
+      const matches = (prefixBuckets.get(bucketKey) ?? [])
+        .filter((word) => word.length > frag.length && word.length <= frag.length + 6 && word.startsWith(frag) && !seen.has(word))
+        .sort((a, b) => a.length - b.length || ((index.get(b)?.end ?? 0) - (index.get(b)?.start ?? 0)) - ((index.get(a)?.end ?? 0) - (index.get(a)?.start ?? 0)))
+        .slice(0, 6);
+      if (matches.length) {
+        const weightFactor = 0.72 / Math.sqrt(matches.length);
+        for (const word of matches) {
+          seen.add(word);
+          extraKeys.push([word, weightFactor]);
+        }
+      }
+    }
+    return { extraKeys, trailingOov };
+  }
+
+  function calculateEvidence(rawQuery: string, partial = false) {
     const { words, grams, concepts: labels } = features(rawQuery);
     const normQuery = normalize(normalizeDigits(rawQuery));
+    const { extraKeys, trailingOov } = partial ? expandTrailingPrefix(rawQuery, words) : { extraKeys: [], trailingOov: new Set<string>() };
     const evidence = new Map<number, {
       raw: number; strong: number; trigrams: number; names: number;
       wordMatches: number; conceptMatches: number; text: string[];
@@ -177,23 +230,29 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
     let knownWords = 0;
     let totalWords = 0;
     let oovWords = 0;
-    for (const key of [...words, ...grams, ...labels]) {
+    const allTerms: [string, number][] = [
+      ...[...words, ...grams, ...labels].map((k): [string, number] => [k, 1.0]),
+      ...extraKeys,
+    ];
+    for (const [key, scale] of allTerms) {
       const { start, end } = index.get(key) ?? { start: 0, end: 0 };
       const frequency = end - start;
       const gram = key.startsWith("2:") || key.startsWith("3:");
       const trigram = key.startsWith("3:");
       const concept = key.startsWith("concept:");
-      if (!gram && !concept) {
+      if (!gram && !concept && scale === 1.0) {
         totalWords++;
         if (frequency > 0) knownWords++;
-        else oovWords++;
+        else if (!trailingOov.has(key)) oovWords++;
       }
       const idf = Math.log1p((documents.length - frequency + .5) / (frequency + .5));
-      const baseWeight = gram ? (trigram ? 0.38 : 0.14) : concept ? 0.88 : 1.0;
+      const baseWeight = (gram ? (trigram ? 0.38 : 0.14) : concept ? 0.88 : 1.0) * scale;
       const weight = baseWeight * Math.min(frequency ? 4.2 : 2.0, idf);
       // Do not heavily penalize queries that contain domain-neutral OOV nouns (e.g. "会員番号", "売上")
-      available += frequency ? weight : weight * (gram ? 0.12 : 0.25);
-      strictAvailable += weight * (gram && !frequency ? 0.50 : 1.5);
+      if (!(trailingOov.has(key) && frequency === 0)) {
+        available += frequency ? weight : weight * (gram ? 0.12 : 0.25);
+        strictAvailable += weight * (gram && !frequency ? 0.50 : 1.5);
+      }
       for (let position = start; position < end; position++) {
         const id = docIds[position] >>> 1;
         const inName = (docIds[position] & 1) !== 0;
@@ -266,12 +325,12 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
 
     return { evidence, available, strictAvailable, knownWords, totalWords, oovWords, wordCount: words.size, words, grams, concepts: labels };
   }
-  let previous: { query: string; evidence: ReturnType<typeof calculateEvidence> } | undefined;
-  function retrieve(query: string, rawQuery?: string) {
+  let previous: { query: string; partial: boolean; evidence: ReturnType<typeof calculateEvidence> } | undefined;
+  function retrieve(query: string, rawQuery?: string, partial = false) {
     const cacheKey = rawQuery ?? query;
-    if (previous?.query === cacheKey) return previous.evidence;
-    const evidence = calculateEvidence(rawQuery ?? query);
-    previous = { query: cacheKey, evidence };
+    if (previous?.query === cacheKey && previous.partial === partial) return previous.evidence;
+    const evidence = calculateEvidence(cacheKey, partial);
+    previous = { query: cacheKey, partial, evidence };
     return evidence;
   }
   return {

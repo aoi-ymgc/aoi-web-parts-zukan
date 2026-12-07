@@ -415,9 +415,9 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     return restrict(normalize(raw), raw);
   }
 
-  const compositeClauseSplit = /[。！？、，；;\n]+|(?<=しつつ|しながら|したあと|そのあと|その後|次に|さらに|加えて|かつ|一方で|同時に|それから|だけでなく|ではなく|ともに|と一緒に|別々に|それぞれ|ようにして|ようにし)(?=.{4,})/u;
+  const compositeClauseSplit = /[。！？、，；;\n]+|(?<=しつつ|しながら|したあと|たあと|たうえで|したうえで|そのあと|その後|次に|さらに|加えて|かつ|一方で|同時に|それから|だけでなく|ではなく|ともに|と一緒に|別々に|それぞれ|ようにして|ようにし)(?=.{4,})/u;
   const subClauseSplit = /(?<=して|閉じて|開いて|選んで|押して|動かして|変えて|付けて|出して|入れて|送って|読んで|書いて|見て|来て|って|んで|たら|ると|れば|のに|ので|よう)(?=.{5,})/u;
-  const compositeConnector = /[。！？、，；;]|つつ|ながら|かつ|同時|一方|さらに|加えて|それから|だけで|ではなく|別々|それぞれ|し、|て、|たら.{5,}|とき.{5,}(?:別|違|変|止|防|戻|出|隠|切|保|残)/u;
+  const compositeConnector = /[。！？、，；;]|つつ|ながら|たうえで|たあと|かつ|同時|一方|さらに|加えて|それから|だけで|ではなく|別々|それぞれ|し、|て、|たら.{5,}|とき.{5,}(?:別|違|変|止|防|戻|出|隠|切|保|残)/u;
   const sharedTopicPattern = /(?:スマホ|スマートフォン|モバイル|表|比較表|テーブル|フォーム|入力欄|画像|写真|ボタン|モーダル|ダイアログ|小窓|カード|メニュー|ナビ|タブ|一覧|配列|文字列|キー|マウス|スクロール|印刷|引用|縦書き|SVG|CSS|HTML|URL)/gu;
 
   let previousCombination: { query: string; deep: boolean; plan: ReturnType<typeof findSearchCombination> } | undefined;
@@ -426,11 +426,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (!useProfiles || restrict(query, raw)) return undefined;
     if (previousCombination?.query !== query || (deep && !previousCombination.deep)) {
       let plan = findSearchCombination(query, candidateOptions?.capabilities);
+      const majorClauses = raw.split(compositeClauseSplit).map((part) => part.trim()).filter((part) => part.length >= 5);
       const keepExistingPlan = Boolean(
         plan && ((plan.recipe && !plan.partial) || plan.summary.includes("特定できませんでした") || plan.steps.length >= 3),
       );
       if (deep && !keepExistingPlan && candidateOptions?.capabilities && !inClauseSearch && raw.length >= 16 && compositeConnector.test(raw)) {
-        const majorClauses = raw.split(compositeClauseSplit).map((part) => part.trim()).filter((part) => part.length >= 5);
         const rawClauses: string[] = [];
         for (const major of majorClauses) {
           rawClauses.push(major);
@@ -446,18 +446,18 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           const derivedSteps = new Map<string, string>(plan?.steps ?? []);
           inClauseSearch = true;
           try {
-            for (const clause of rawClauses.slice(0, 12)) {
+            for (const clause of rawClauses.slice(0, 14)) {
               const foundTopics = clause.match(sharedTopicPattern) ?? [];
               sharedTopicPattern.lastIndex = 0;
               if (foundTopics.length) activeTopics = [...new Set(foundTopics.slice(0, 2))];
               const enriched = !foundTopics.length && activeTopics.length ? activeTopics.join(" ") + " " + clause : clause;
               const clauseHits = search(enriched, allowed, 4);
               const best = clauseHits[0];
-              if (best && best.score >= 72 && !derivedSteps.has(best.slug)) {
+              if (best && best.score >= 70 && !derivedSteps.has(best.slug)) {
                 derivedSteps.set(best.slug, rows[ids.get(best.slug)!].doc.nameJa);
               }
               const second = clauseHits[1];
-              if (best && second && second.score >= 76 && best.score - second.score <= 12 && !derivedSteps.has(second.slug)) {
+              if (best && second && second.score >= 75 && best.score - second.score <= 14 && !derivedSteps.has(second.slug)) {
                 derivedSteps.set(second.slug, rows[ids.get(second.slug)!].doc.nameJa);
               }
             }
@@ -469,7 +469,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
             const exactRecipe = Boolean(plan?.recipe && !plan.partial &&
               [...derivedSteps.keys()].every((slug) => existingSteps.some(([covered]) => covered === slug)));
             plan = {
-              steps: [...derivedSteps].slice(0, 12),
+              steps: [...derivedSteps].slice(0, 14),
               ...(exactRecipe && plan?.recipe ? { recipe: plan.recipe } : {}),
               partial: !exactRecipe,
               summary: exactRecipe && plan ? plan.summary : "入力から読み取れた条件ごとに、実装で使える技術を確認できます。",
@@ -492,7 +492,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     return { ...combination, steps, recipe, filtered: steps.length !== combination.steps.length };
   }
 
-  function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace): Hit[] {
+  function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace, partial = false): Hit[] {
     const rawInput = input.slice(0, 160);
     const inputKey = normalize(rawInput);
     trace?.record("input", { input, normalized: inputKey });
@@ -537,6 +537,18 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
     }
+    if (rawInput.length >= 6) {
+      // Match inline camelCase/PascalCase Web API or code-alias identifiers inside Japanese prose (e.g. localStorage, DocumentFragment, updateCTA)
+      for (const match of rawInput.matchAll(/\b([a-z]+[A-Z][A-Za-z0-9]*|[A-Z][a-z]+[A-Z][A-Za-z0-9]*)\b/gu)) {
+        const key = normalize(match[1]);
+        const hitsForIdent = exact.get(key) ?? codeIndex.get(key);
+        if (hitsForIdent?.length && hitsForIdent.length <= 3) {
+          for (const hit of hitsForIdent) {
+            if (hit.score >= 132) offer(hit.id, 138, "コードの名称「" + match[1] + "」と一致");
+          }
+        }
+      }
+    }
     for (const hit of prefix.get(query.slice(0, 3)) ?? []) {
       if (normalize(hit.reason).startsWith(query)) offer(hit.id, hit.score + Math.min(query.length, 14), "「" + hit.reason + "」の先頭と一致");
     }
@@ -550,7 +562,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (route.cues.every((cue) => cue.test(query))) {
           const conflict = conceal && rows[route.id].meanings.has("show") && !rows[route.id].meanings.has("hide");
           if (!conflict && !(stopScroll && rows[route.id].doc.slug === "scroll-reveal")) {
-            offer(route.id, route.cues.length >= 4 ? 115 : route.cues.length === 3 ? 111 : 102, route.reason);
+            offer(route.id, route.cues.length >= 4 ? 107 : route.cues.length === 3 ? 102 : 94, route.reason);
           }
         }
       }
@@ -689,13 +701,13 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     }
     if (lexical && query.length >= 3 && /[\p{Script=Han}\p{Script=Hiragana}]/u.test(query)) {
       if (trace) trace.record("lexical-start", {});
-      const lexicalResult = lexical.retrieve(query, query === inputKey ? input.slice(0, 160) : query);
+      const lexicalResult = lexical.retrieve(query, query === inputKey ? input.slice(0, 160) : query, partial);
       trace?.record("lexical-features", { words: [...lexicalResult.words], grams: [...lexicalResult.grams], expansion: lexicalResult.concepts });
       trace?.record("retrieval", { field: "lexical", slugs: [...lexicalResult.evidence.keys()].map((id) => rows[id].doc.slug) });
       const oovRatio = lexicalResult.oovWords / Math.max(1, lexicalResult.totalWords);
-      const lowDomainQuery = lexicalResult.totalWords >= 2 && lexicalResult.concepts.length === 0 && oovRatio >= 0.4;
-      const heavyOovQuery = lexicalResult.totalWords >= 3 && oovRatio >= 0.34;
-      const plainNounPhrase = query.length <= 16 && lexicalResult.oovWords >= 1 &&
+      const lowDomainQuery = !partial && lexicalResult.totalWords >= 2 && lexicalResult.concepts.length === 0 && oovRatio >= 0.4;
+      const heavyOovQuery = !partial && lexicalResult.totalWords >= 3 && oovRatio >= 0.34;
+      const plainNounPhrase = !partial && query.length <= 16 && lexicalResult.oovWords >= 1 &&
         !/[a-z]{3,}|したい|する|できる|させる|変え|揃え|並べ|固定|表示|隠|消|開|閉|取得|設定|指定|確認|検証|防ぐ|直す|効かない|動かない|崩れ|読み|書き|送り|入れ|取り|戻|止め/u.test(query);
       const rankedLexical = [...lexicalResult.evidence.entries()]
         .filter(([id, hit]) => admitted(id) && (hits.get(id)?.score ?? 0) < 118 &&
@@ -734,7 +746,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const absConfidence = Math.min(1, hit.raw / 15);
         const evidenceBonus = Math.min(10, hit.strong * 2.2) + Math.min(6, hit.names * 2.5);
         const support = (hits.get(id)?.score ?? 0) >= 64 ? 4 : 0;
-        const score = Math.min(115, 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
+        const score = Math.min(116, 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
           (issue && row.doc.topics.includes("エラー・トラブル解決") ? 6 : 0) +
           (conditionMatch ? 6 : 0) + (subjectMatch ? 6 : 0) +
           (smallScreen && conceal && row.doc.slug === "css-mobile-hide" ? 10 : 0) -
@@ -931,14 +943,16 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       }
     }
     if (!collected.size && query.length >= 2) {
-      const ranked = !corrected && sameScopeResults ? sameScopeResults.slice(0, limit) : search(rawInput, allowed, limit);
+      const ranked = !corrected && sameScopeResults && query.length < 4
+        ? sameScopeResults.slice(0, limit)
+        : search(rawInput, allowed, limit, undefined, true);
       const best = ranked[0];
-      if (best && best.score >= 56) {
+      if (best && best.score >= 54) {
         const isLongPartial = query.length >= 6;
         const maxSuggest = isLongPartial ? 2 : 3;
-        const margin = isLongPartial ? 3.0 : 6.0;
-        const relFloor = isLongPartial ? 0.97 : 0.92;
-        const minSecond = isLongPartial ? 82 : 74;
+        const margin = isLongPartial ? 3.5 : 6.0;
+        const relFloor = isLongPartial ? 0.965 : 0.92;
+        const minSecond = isLongPartial ? 83 : 74;
         for (const hit of ranked.slice(0, maxSuggest)) {
           if (hit !== best && (hit.score < minSecond || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
           const doc = rows[ids.get(hit.slug)!].doc;

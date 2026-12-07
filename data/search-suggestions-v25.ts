@@ -7,9 +7,6 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["文字を一行に省略する", "css-ellipsis"],
     ["文字が長いときに改行する", "css-overflow-wrap"],
     ["文字の色を変える", "css-color"],
-    ["文字の間隔を調整する", "css-letter-spacing"],
-    ["段落の行間を調整する", "css-line-height"],
-    ["文字やリンクに下線を付ける", "css-text-decoration"],
   ] },
   { stems: ["折り返し", "おりかえし", "改行"], options: [
     ["長いURLや単語を枠内で折り返す", "css-overflow-wrap"],
@@ -29,7 +26,7 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["HTML標準のダイアログを開く", "html-dialog"],
     ["本文の手前に入力や詳細を表示する", "modal"],
     ["削除などを確定する前に確認する", "confirmation-dialog"],
-    ["ボタンの近くに補足を出す", "popover"],
+    ["独自関数から案内モーダルを開閉する", "js-practice-modal"],
   ] },
   { stems: ["必須", "ひっす", "未入力", "空欄"], options: [
     ["未入力のまま送れない欄にする", "html-required-attribute"],
@@ -60,10 +57,7 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["スクロール位置や量を取得する", "js-event-scroll"],
     ["見出しまでスクロールして移動する", "js-scroll-into-view"],
     ["スクロールで要素が見えた時に表示する", "scroll-reveal"],
-    ["表示中の章をナビに反映する", "js-practice-scrollspy"],
-    ["読んでいる章に合わせて背景色を変える", "js-practice-theme"],
-    ["ページ途中から案内ボタンを表示する", "js-practice-cta"],
-    ["スクロールが止まった時点を検知する", "js-event-scroll-end"],
+    ["項目ごとにピタッと止まるスクロールにする", "css-scroll-snap"],
   ] },
   { stems: ["色を変える", "色を変えたい", "配色"], options: [
     ["本文や見出しの色を変える", "css-color"],

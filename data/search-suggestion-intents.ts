@@ -189,7 +189,7 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["内容量が少なくても高さを確保する", "css-min-height"],
     ["画面の高さいっぱいに合わせる", "css-value-dvh-svh-lvh"],
   ] },
-  { stems: ["横", "よこ", "横並び"], options: [
+  { stems: ["横", "よこ", "横並び", "よこならび"], options: [
     ["複数の要素を横に並べる", "css-flex-row"],
     ["カード一覧を格子状に並べる", "css-grid-columns"],
     ["表だけを横にスクロールできるようにする", "css-overflow-inline"],
@@ -222,16 +222,21 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["ボタンが反応しない原因を調べる", "fix-click"],
   ] },
   { stems: ["配列", "はいれつ"], options: [
-    ["条件に合う要素だけを配列から抽出する", "js-filter"],
+    ["配列の基本と要素の扱い", "js-array"],
     ["配列の各要素を変換して新しい配列を作る", "js-map"],
-    ["配列の要素を並べ替える", "js-sort"],
-    ["配列に指定の値が含まれるか調べる", "js-array-includes"],
+    ["条件に合う要素だけを配列から抽出する", "js-filter"],
+    ["配列の要素を1つの値へ集計する", "js-reduce"],
   ] },
-  { stems: ["日付", "ひづけ", "カレンダー"], options: [
+  { stems: ["日付", "ひづけ"], options: [
     ["カレンダーから日付を選択するピッカー", "date-picker"],
-    ["ブラウザ標準の日時入力欄を作る", "html-input-datetime-local"],
     ["開始日と終了日の期間を選ぶ", "date-range-picker"],
     ["日付を見やすい形式に整える", "js-datetimeformat"],
+    ["日付オブジェクトを作成して扱う", "js-date-constructor"],
+  ] },
+  { stems: ["カレンダー", "かれんだー"], options: [
+    ["月間の予定や日付を一覧表示するカレンダー", "calendar-view"],
+    ["カレンダーから日付を選択するピッカー", "date-picker"],
+    ["開始日と終了日の期間を選ぶ", "date-range-picker"],
   ] },
   { stems: ["ボーダー", "ぼーだー"], options: [
     ["要素の境界線を描く", "css-border"],
@@ -301,7 +306,7 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["標準HTMLだけで詳細を開閉する", "html-details"],
     ["注意事項やFAQの開閉を連動させる", "js-practice-accordion"],
   ] },
-  { stems: ["カルーセル", "かろーせる", "スライダー", "すらいだー"], options: [
+  { stems: ["カルーセル", "かるーせる", "スライダー", "すらいだー"], options: [
     ["複数の画像やバナーを横に送るカルーセル", "carousel"],
     ["つまみを動かして数値を調整するスライダー", "slider"],
     ["二つのつまみで範囲を指定するスライダー", "range-slider"],
@@ -341,5 +346,23 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["画面幅ごとにCSSの条件を切り替える", "css-media-width-range"],
     ["親要素の幅に合わせてレイアウトを変える", "css-container"],
     ["スマホで表だけを横にスクロールさせる", "css-overflow-inline"],
+  ] },
+  { stems: ["ページ内リンク", "ぺーじないりんく", "ページないりんく", "アンカーリンク"], options: [
+    ["同じページ内の見出しへ移動するリンク", "html-anchor-link"],
+    ["固定ヘッダーで見出しが隠れないページ内リンク", "recipe-anchor-header"],
+    ["移動先がヘッダーに隠れないよう余白を取る", "css-scroll-margin"],
+    ["ページ内移動をなめらかにスクロールする", "css-platform-scroll-behavior"],
+  ] },
+  { stems: ["入力チェック", "にゅうりょくちぇ", "入力ちぇ"], options: [
+    ["入力内容に応じてエラーや成功を伝えるUI", "validation"],
+    ["問い合わせフォームの入力を検証する", "recipe-contact-validation"],
+    ["未入力のまま送れない必須欄にする", "html-required-attribute"],
+    ["ブラウザ標準の検証状態を読み取る", "js-platform-form-validity-state"],
+  ] },
+  { stems: ["スマホ画面幅", "画面幅", "がめんはば", "ブレイクポイント"], options: [
+    ["スマホのときだけ要素を隠す", "css-mobile-hide"],
+    ["モバイル端末での表示幅を正しく設定する", "html-viewport"],
+    ["viewport未指定でメディアクエリが効かない原因を調べる", "fix-media-missing-viewport"],
+    ["レイアウトを切り替える画面幅の目安", "term-breakpoint"],
   ] },
 ];

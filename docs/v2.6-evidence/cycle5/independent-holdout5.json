@@ -1,0 +1,1270 @@
+{
+  "method": {
+    "v26-holdout5-natural.json": "synthetic-manual-by-independent-agent",
+    "v26-holdout5-supplement.json": "synthetic-manual-by-independent-agent",
+    "v26-holdout5-typo.json": "synthetic-manual-by-independent-agent"
+  },
+  "protocol": "independent",
+  "digest": {
+    "v26-holdout5-natural.json": "76929987b7ea50c79cd26c1e6a5a55bb6211f1d02cf52fe8b18cede354c3b8b6",
+    "v26-holdout5-supplement.json": "d1eacacad35606772d9c43339c90af09ce5653866fa7354cdcf14a386548a0d1",
+    "v26-holdout5-typo.json": "7c503c2f9c07919bd81f7f7fbb79e29316a0e579446878623e86b3376525b09e"
+  },
+  "authored": {
+    "natural": 240,
+    "suggest": 48,
+    "composite": 24,
+    "absent": 30,
+    "typo": 25
+  },
+  "excluded": [
+    "h5-suggest-001",
+    "h5-suggest-002",
+    "h5-suggest-003",
+    "h5-suggest-004",
+    "h5-suggest-005",
+    "h5-suggest-006",
+    "h5-suggest-007",
+    "h5-suggest-010",
+    "h5-suggest-022",
+    "h5-typo-009",
+    "h5-typo-013",
+    "h5-typo-014",
+    "h5-typo-016",
+    "h5-typo-017",
+    "h5-typo-019",
+    "h5-typo-020",
+    "h5-typo-021",
+    "h5-typo-023"
+  ],
+  "commonCatalog": 294,
+  "reports": [
+    {
+      "label": "production-record",
+      "articles": 294,
+      "indexMs": 36.5,
+      "formal": {
+        "pass": 838,
+        "all": 838,
+        "percent": 100
+      },
+      "natural": {
+        "top1": {
+          "pass": 79,
+          "all": 240,
+          "percent": 32.92
+        },
+        "top3": {
+          "pass": 87,
+          "all": 240,
+          "percent": 36.25
+        },
+        "top5": {
+          "pass": 87,
+          "all": 240,
+          "percent": 36.25
+        },
+        "mrr": 0.3458,
+        "nDcgAt5": 0.2931,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 46,
+          "all": 240,
+          "percent": 19.17
+        }
+      },
+      "common294": {
+        "top1": {
+          "pass": 79,
+          "all": 137,
+          "percent": 57.66
+        },
+        "top3": {
+          "pass": 87,
+          "all": 137,
+          "percent": 63.5
+        },
+        "top5": {
+          "pass": 87,
+          "all": 137,
+          "percent": 63.5
+        },
+        "mrr": 0.6058,
+        "nDcgAt5": 0.5815,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 14,
+          "all": 137,
+          "percent": 10.22
+        }
+      },
+      "commonBaseline": {
+        "top1": {
+          "pass": 79,
+          "all": 228,
+          "percent": 34.65
+        },
+        "top3": {
+          "pass": 87,
+          "all": 228,
+          "percent": 38.16
+        },
+        "top5": {
+          "pass": 87,
+          "all": 228,
+          "percent": 38.16
+        },
+        "mrr": 0.364,
+        "nDcgAt5": 0.3103,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 43,
+          "all": 228,
+          "percent": 18.86
+        }
+      },
+      "categories": {
+        "CSS": {
+          "top1": {
+            "pass": 17,
+            "all": 40,
+            "percent": 42.5
+          },
+          "top3": {
+            "pass": 19,
+            "all": 40,
+            "percent": 47.5
+          },
+          "top5": {
+            "pass": 19,
+            "all": 40,
+            "percent": 47.5
+          },
+          "mrr": 0.4458,
+          "nDcgAt5": 0.3886,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 5,
+            "all": 40,
+            "percent": 12.5
+          }
+        },
+        "HTML": {
+          "top1": {
+            "pass": 8,
+            "all": 40,
+            "percent": 20
+          },
+          "top3": {
+            "pass": 11,
+            "all": 40,
+            "percent": 27.5
+          },
+          "top5": {
+            "pass": 11,
+            "all": 40,
+            "percent": 27.5
+          },
+          "mrr": 0.2375,
+          "nDcgAt5": 0.2376,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 8,
+            "all": 40,
+            "percent": 20
+          }
+        },
+        "JavaScript": {
+          "top1": {
+            "pass": 13,
+            "all": 40,
+            "percent": 32.5
+          },
+          "top3": {
+            "pass": 13,
+            "all": 40,
+            "percent": 32.5
+          },
+          "top5": {
+            "pass": 13,
+            "all": 40,
+            "percent": 32.5
+          },
+          "mrr": 0.325,
+          "nDcgAt5": 0.296,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 9,
+            "all": 40,
+            "percent": 22.5
+          }
+        },
+        "UI・Webパーツ": {
+          "top1": {
+            "pass": 15,
+            "all": 40,
+            "percent": 37.5
+          },
+          "top3": {
+            "pass": 16,
+            "all": 40,
+            "percent": 40
+          },
+          "top5": {
+            "pass": 16,
+            "all": 40,
+            "percent": 40
+          },
+          "mrr": 0.3917,
+          "nDcgAt5": 0.3449,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 5,
+            "all": 40,
+            "percent": 12.5
+          }
+        },
+        "実務向けレシピ": {
+          "top1": {
+            "pass": 15,
+            "all": 40,
+            "percent": 37.5
+          },
+          "top3": {
+            "pass": 16,
+            "all": 40,
+            "percent": 40
+          },
+          "top5": {
+            "pass": 16,
+            "all": 40,
+            "percent": 40
+          },
+          "mrr": 0.3875,
+          "nDcgAt5": 0.2493,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 11,
+            "all": 40,
+            "percent": 27.5
+          }
+        },
+        "トラブル解決": {
+          "top1": {
+            "pass": 11,
+            "all": 40,
+            "percent": 27.5
+          },
+          "top3": {
+            "pass": 12,
+            "all": 40,
+            "percent": 30
+          },
+          "top5": {
+            "pass": 12,
+            "all": 40,
+            "percent": 30
+          },
+          "mrr": 0.2875,
+          "nDcgAt5": 0.2424,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 8,
+            "all": 40,
+            "percent": 20
+          }
+        }
+      },
+      "typoTop5": {
+        "pass": 15,
+        "all": 16,
+        "percent": 93.75
+      },
+      "falseResultsForAbsent": {
+        "pass": 13,
+        "all": 30,
+        "percent": 43.33
+      },
+      "compositesAllRoles": {
+        "pass": 4,
+        "all": 24,
+        "percent": 16.67
+      },
+      "compositesCompleteAtOne": {
+        "pass": 0,
+        "all": 24,
+        "percent": 0
+      },
+      "suggestionUseful": {
+        "pass": 31,
+        "all": 35,
+        "percent": 88.57
+      },
+      "suggestionInputSuccess": {
+        "pass": 23,
+        "all": 39,
+        "percent": 58.97
+      },
+      "searchTiming": {
+        "p50": 2.278,
+        "p95": 3.211,
+        "max": 6.367
+      },
+      "suggestionTiming": {
+        "p50": 0.044,
+        "p95": 1.157,
+        "max": 1.95
+      }
+    },
+    {
+      "label": "V2.5",
+      "articles": 1000,
+      "indexMs": 697.1,
+      "formal": {
+        "pass": 2956,
+        "all": 2956,
+        "percent": 100
+      },
+      "natural": {
+        "top1": {
+          "pass": 151,
+          "all": 240,
+          "percent": 62.92
+        },
+        "top3": {
+          "pass": 198,
+          "all": 240,
+          "percent": 82.5
+        },
+        "top5": {
+          "pass": 205,
+          "all": 240,
+          "percent": 85.42
+        },
+        "mrr": 0.7287,
+        "nDcgAt5": 0.698,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 14,
+          "all": 240,
+          "percent": 5.83
+        }
+      },
+      "common294": {
+        "top1": {
+          "pass": 97,
+          "all": 137,
+          "percent": 70.8
+        },
+        "top3": {
+          "pass": 120,
+          "all": 137,
+          "percent": 87.59
+        },
+        "top5": {
+          "pass": 122,
+          "all": 137,
+          "percent": 89.05
+        },
+        "mrr": 0.7928,
+        "nDcgAt5": 0.7829,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 11,
+          "all": 137,
+          "percent": 8.03
+        }
+      },
+      "commonBaseline": {
+        "top1": {
+          "pass": 151,
+          "all": 228,
+          "percent": 66.23
+        },
+        "top3": {
+          "pass": 198,
+          "all": 228,
+          "percent": 86.84
+        },
+        "top5": {
+          "pass": 205,
+          "all": 228,
+          "percent": 89.91
+        },
+        "mrr": 0.767,
+        "nDcgAt5": 0.737,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 14,
+          "all": 228,
+          "percent": 6.14
+        }
+      },
+      "categories": {
+        "CSS": {
+          "top1": {
+            "pass": 27,
+            "all": 40,
+            "percent": 67.5
+          },
+          "top3": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "top5": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "mrr": 0.75,
+          "nDcgAt5": 0.6929,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 5,
+            "all": 40,
+            "percent": 12.5
+          }
+        },
+        "HTML": {
+          "top1": {
+            "pass": 22,
+            "all": 40,
+            "percent": 55
+          },
+          "top3": {
+            "pass": 33,
+            "all": 40,
+            "percent": 82.5
+          },
+          "top5": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "mrr": 0.7071,
+          "nDcgAt5": 0.7368,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 2,
+            "all": 40,
+            "percent": 5
+          }
+        },
+        "JavaScript": {
+          "top1": {
+            "pass": 31,
+            "all": 40,
+            "percent": 77.5
+          },
+          "top3": {
+            "pass": 35,
+            "all": 40,
+            "percent": 87.5
+          },
+          "top5": {
+            "pass": 35,
+            "all": 40,
+            "percent": 87.5
+          },
+          "mrr": 0.825,
+          "nDcgAt5": 0.7943,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 1,
+            "all": 40,
+            "percent": 2.5
+          }
+        },
+        "UI・Webパーツ": {
+          "top1": {
+            "pass": 24,
+            "all": 40,
+            "percent": 60
+          },
+          "top3": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "top5": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "mrr": 0.7202,
+          "nDcgAt5": 0.6801,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 4,
+            "all": 40,
+            "percent": 10
+          }
+        },
+        "実務向けレシピ": {
+          "top1": {
+            "pass": 21,
+            "all": 40,
+            "percent": 52.5
+          },
+          "top3": {
+            "pass": 30,
+            "all": 40,
+            "percent": 75
+          },
+          "top5": {
+            "pass": 30,
+            "all": 40,
+            "percent": 75
+          },
+          "mrr": 0.6314,
+          "nDcgAt5": 0.5717,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 1,
+            "all": 40,
+            "percent": 2.5
+          }
+        },
+        "トラブル解決": {
+          "top1": {
+            "pass": 26,
+            "all": 40,
+            "percent": 65
+          },
+          "top3": {
+            "pass": 32,
+            "all": 40,
+            "percent": 80
+          },
+          "top5": {
+            "pass": 35,
+            "all": 40,
+            "percent": 87.5
+          },
+          "mrr": 0.7383,
+          "nDcgAt5": 0.7119,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 1,
+            "all": 40,
+            "percent": 2.5
+          }
+        }
+      },
+      "typoTop5": {
+        "pass": 16,
+        "all": 16,
+        "percent": 100
+      },
+      "falseResultsForAbsent": {
+        "pass": 7,
+        "all": 30,
+        "percent": 23.33
+      },
+      "compositesAllRoles": {
+        "pass": 9,
+        "all": 24,
+        "percent": 37.5
+      },
+      "compositesCompleteAtOne": {
+        "pass": 0,
+        "all": 24,
+        "percent": 0
+      },
+      "suggestionUseful": {
+        "pass": 48,
+        "all": 51,
+        "percent": 94.12
+      },
+      "suggestionInputSuccess": {
+        "pass": 28,
+        "all": 39,
+        "percent": 71.79
+      },
+      "searchTiming": {
+        "p50": 1.301,
+        "p95": 2.102,
+        "max": 8.22
+      },
+      "suggestionTiming": {
+        "p50": 0.191,
+        "p95": 0.84,
+        "max": 1.306
+      }
+    },
+    {
+      "label": "V2.6-d6c1507",
+      "articles": 1043,
+      "indexMs": 542.4,
+      "formal": {
+        "pass": 3084,
+        "all": 3084,
+        "percent": 100
+      },
+      "natural": {
+        "top1": {
+          "pass": 170,
+          "all": 240,
+          "percent": 70.83
+        },
+        "top3": {
+          "pass": 220,
+          "all": 240,
+          "percent": 91.67
+        },
+        "top5": {
+          "pass": 230,
+          "all": 240,
+          "percent": 95.83
+        },
+        "mrr": 0.8136,
+        "nDcgAt5": 0.7956,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 4,
+          "all": 240,
+          "percent": 1.67
+        }
+      },
+      "common294": {
+        "top1": {
+          "pass": 108,
+          "all": 137,
+          "percent": 78.83
+        },
+        "top3": {
+          "pass": 129,
+          "all": 137,
+          "percent": 94.16
+        },
+        "top5": {
+          "pass": 131,
+          "all": 137,
+          "percent": 95.62
+        },
+        "mrr": 0.8622,
+        "nDcgAt5": 0.8597,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 2,
+          "all": 137,
+          "percent": 1.46
+        }
+      },
+      "commonBaseline": {
+        "top1": {
+          "pass": 158,
+          "all": 228,
+          "percent": 69.3
+        },
+        "top3": {
+          "pass": 208,
+          "all": 228,
+          "percent": 91.23
+        },
+        "top5": {
+          "pass": 217,
+          "all": 228,
+          "percent": 95.18
+        },
+        "mrr": 0.8034,
+        "nDcgAt5": 0.7883,
+        "rankAdmission": null,
+        "candidateRecall": null,
+        "zeroResults": {
+          "pass": 4,
+          "all": 228,
+          "percent": 1.75
+        }
+      },
+      "categories": {
+        "CSS": {
+          "top1": {
+            "pass": 25,
+            "all": 40,
+            "percent": 62.5
+          },
+          "top3": {
+            "pass": 35,
+            "all": 40,
+            "percent": 87.5
+          },
+          "top5": {
+            "pass": 36,
+            "all": 40,
+            "percent": 90
+          },
+          "mrr": 0.7521,
+          "nDcgAt5": 0.711,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 3,
+            "all": 40,
+            "percent": 7.5
+          }
+        },
+        "HTML": {
+          "top1": {
+            "pass": 23,
+            "all": 40,
+            "percent": 57.5
+          },
+          "top3": {
+            "pass": 35,
+            "all": 40,
+            "percent": 87.5
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.7425,
+          "nDcgAt5": 0.7761,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "JavaScript": {
+          "top1": {
+            "pass": 30,
+            "all": 40,
+            "percent": 75
+          },
+          "top3": {
+            "pass": 36,
+            "all": 40,
+            "percent": 90
+          },
+          "top5": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "mrr": 0.8271,
+          "nDcgAt5": 0.8247,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "UI・Webパーツ": {
+          "top1": {
+            "pass": 31,
+            "all": 40,
+            "percent": 77.5
+          },
+          "top3": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "top5": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "mrr": 0.8439,
+          "nDcgAt5": 0.8131,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 1,
+            "all": 40,
+            "percent": 2.5
+          }
+        },
+        "実務向けレシピ": {
+          "top1": {
+            "pass": 32,
+            "all": 40,
+            "percent": 80
+          },
+          "top3": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.8875,
+          "nDcgAt5": 0.8398,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "トラブル解決": {
+          "top1": {
+            "pass": 29,
+            "all": 40,
+            "percent": 72.5
+          },
+          "top3": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.8287,
+          "nDcgAt5": 0.8091,
+          "rankAdmission": null,
+          "candidateRecall": null,
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        }
+      },
+      "typoTop5": {
+        "pass": 16,
+        "all": 16,
+        "percent": 100
+      },
+      "falseResultsForAbsent": {
+        "pass": 7,
+        "all": 30,
+        "percent": 23.33
+      },
+      "compositesAllRoles": {
+        "pass": 15,
+        "all": 24,
+        "percent": 62.5
+      },
+      "compositesCompleteAtOne": {
+        "pass": 2,
+        "all": 24,
+        "percent": 8.33
+      },
+      "suggestionUseful": {
+        "pass": 53,
+        "all": 66,
+        "percent": 80.3
+      },
+      "suggestionInputSuccess": {
+        "pass": 31,
+        "all": 39,
+        "percent": 79.49
+      },
+      "searchTiming": {
+        "p50": 1.517,
+        "p95": 2.514,
+        "max": 5.171
+      },
+      "suggestionTiming": {
+        "p50": 0.394,
+        "p95": 1.325,
+        "max": 2.049
+      }
+    },
+    {
+      "label": "V2.6",
+      "articles": 1043,
+      "indexMs": 1222.2,
+      "formal": {
+        "pass": 3084,
+        "all": 3084,
+        "percent": 100
+      },
+      "natural": {
+        "top1": {
+          "pass": 205,
+          "all": 240,
+          "percent": 85.42
+        },
+        "top3": {
+          "pass": 234,
+          "all": 240,
+          "percent": 97.5
+        },
+        "top5": {
+          "pass": 237,
+          "all": 240,
+          "percent": 98.75
+        },
+        "mrr": 0.9164,
+        "nDcgAt5": 0.8874,
+        "rankAdmission": {
+          "pass": 240,
+          "all": 240,
+          "percent": 100
+        },
+        "candidateRecall": {
+          "pass": 240,
+          "all": 240,
+          "percent": 100
+        },
+        "zeroResults": {
+          "pass": 0,
+          "all": 240,
+          "percent": 0
+        }
+      },
+      "common294": {
+        "top1": {
+          "pass": 122,
+          "all": 137,
+          "percent": 89.05
+        },
+        "top3": {
+          "pass": 136,
+          "all": 137,
+          "percent": 99.27
+        },
+        "top5": {
+          "pass": 136,
+          "all": 137,
+          "percent": 99.27
+        },
+        "mrr": 0.9378,
+        "nDcgAt5": 0.9353,
+        "rankAdmission": {
+          "pass": 137,
+          "all": 137,
+          "percent": 100
+        },
+        "candidateRecall": {
+          "pass": 137,
+          "all": 137,
+          "percent": 100
+        },
+        "zeroResults": {
+          "pass": 0,
+          "all": 137,
+          "percent": 0
+        }
+      },
+      "commonBaseline": {
+        "top1": {
+          "pass": 194,
+          "all": 228,
+          "percent": 85.09
+        },
+        "top3": {
+          "pass": 221,
+          "all": 228,
+          "percent": 96.93
+        },
+        "top5": {
+          "pass": 224,
+          "all": 228,
+          "percent": 98.25
+        },
+        "mrr": 0.914,
+        "nDcgAt5": 0.8862,
+        "rankAdmission": {
+          "pass": 228,
+          "all": 228,
+          "percent": 100
+        },
+        "candidateRecall": {
+          "pass": 228,
+          "all": 228,
+          "percent": 100
+        },
+        "zeroResults": {
+          "pass": 0,
+          "all": 228,
+          "percent": 0
+        }
+      },
+      "categories": {
+        "CSS": {
+          "top1": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "top3": {
+            "pass": 39,
+            "all": 40,
+            "percent": 97.5
+          },
+          "top5": {
+            "pass": 39,
+            "all": 40,
+            "percent": 97.5
+          },
+          "mrr": 0.9125,
+          "nDcgAt5": 0.8731,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "HTML": {
+          "top1": {
+            "pass": 34,
+            "all": 40,
+            "percent": 85
+          },
+          "top3": {
+            "pass": 38,
+            "all": 40,
+            "percent": 95
+          },
+          "top5": {
+            "pass": 39,
+            "all": 40,
+            "percent": 97.5
+          },
+          "mrr": 0.908,
+          "nDcgAt5": 0.8883,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "JavaScript": {
+          "top1": {
+            "pass": 31,
+            "all": 40,
+            "percent": 77.5
+          },
+          "top3": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "top5": {
+            "pass": 39,
+            "all": 40,
+            "percent": 97.5
+          },
+          "mrr": 0.8573,
+          "nDcgAt5": 0.8536,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "UI・Webパーツ": {
+          "top1": {
+            "pass": 37,
+            "all": 40,
+            "percent": 92.5
+          },
+          "top3": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.9625,
+          "nDcgAt5": 0.9241,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "実務向けレシピ": {
+          "top1": {
+            "pass": 36,
+            "all": 40,
+            "percent": 90
+          },
+          "top3": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.9458,
+          "nDcgAt5": 0.9058,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        },
+        "トラブル解決": {
+          "top1": {
+            "pass": 33,
+            "all": 40,
+            "percent": 82.5
+          },
+          "top3": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "top5": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "mrr": 0.9125,
+          "nDcgAt5": 0.8792,
+          "rankAdmission": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "candidateRecall": {
+            "pass": 40,
+            "all": 40,
+            "percent": 100
+          },
+          "zeroResults": {
+            "pass": 0,
+            "all": 40,
+            "percent": 0
+          }
+        }
+      },
+      "typoTop5": {
+        "pass": 16,
+        "all": 16,
+        "percent": 100
+      },
+      "falseResultsForAbsent": {
+        "pass": 5,
+        "all": 30,
+        "percent": 16.67
+      },
+      "compositesAllRoles": {
+        "pass": 23,
+        "all": 24,
+        "percent": 95.83
+      },
+      "compositesCompleteAtOne": {
+        "pass": 2,
+        "all": 24,
+        "percent": 8.33
+      },
+      "suggestionUseful": {
+        "pass": 62,
+        "all": 69,
+        "percent": 89.86
+      },
+      "suggestionInputSuccess": {
+        "pass": 36,
+        "all": 39,
+        "percent": 92.31
+      },
+      "searchTiming": {
+        "p50": 2.114,
+        "p95": 3.212,
+        "max": 11.094
+      },
+      "suggestionTiming": {
+        "p50": 0.054,
+        "p95": 1.282,
+        "max": 2.214
+      }
+    }
+  ],
+  "gates": {
+    "independentNaturalTop3": true,
+    "independentNaturalTop5": true,
+    "formalTop1": true,
+    "suggestionUseful": false,
+    "suggestionInputSuccess": true,
+    "typoTop5": true,
+    "searchP95": true,
+    "improvedNaturalTop3": true,
+    "improvedCommon294Top5": true
+  }
+}
