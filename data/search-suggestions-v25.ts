@@ -7,6 +7,9 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["文字を一行に省略する", "css-ellipsis"],
     ["文字が長いときに改行する", "css-overflow-wrap"],
     ["文字の色を変える", "css-color"],
+    ["文字の間隔を調整する", "css-letter-spacing"],
+    ["段落の行間を調整する", "css-line-height"],
+    ["文字やリンクに下線を付ける", "css-text-decoration"],
   ] },
   { stems: ["折り返し", "おりかえし", "改行"], options: [
     ["長いURLや単語を枠内で折り返す", "css-overflow-wrap"],

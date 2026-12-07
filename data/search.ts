@@ -750,7 +750,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const absConfidence = Math.min(1, hit.raw / 15);
         const evidenceBonus = Math.min(10, hit.strong * 2.2) + Math.min(6, hit.names * 2.5);
         const support = (hits.get(id)?.score ?? 0) >= 64 ? 4 : 0;
-        const score = Math.min(116, 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
+        const score = Math.min(115, 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
           (issue && row.doc.topics.includes("エラー・トラブル解決") ? 6 : 0) +
           (conditionMatch ? 6 : 0) + (subjectMatch ? 6 : 0) +
           (smallScreen && conceal && row.doc.slug === "css-mobile-hide" ? 10 : 0) -
