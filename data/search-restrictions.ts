@@ -57,20 +57,22 @@ function explicitConflict(query: string) {
   if (/排他的/u.test(query) && /同時|同じ/u.test(query)) return true;
   if (/(?:同じ|同一|常に|同時|まったく同じ).{0,28}(\d+(?:px|em|rem|%|vw|vh)).{0,36}(\d+(?:px|em|rem|%|vw|vh))/u.test(query) &&
       !/(?:画面幅(?:に応じ|ごと|で変|によって)|ぶれいくぽいんと|狭い|広い|すまほ|pc|最小|最大|から|まで|切り替え|変える|変わ|のとき)/u.test(query)) return true;
-  if (/(?:javascript|js).{0,16}(?:禁止|使わず|なし|不可|無効)|静的htmlだけ/u.test(query) &&
-      /(?:動的dom|りあるたいむ計算|くらいあんと.{0,12}動的|jsで動か|外部でーたべーす.{0,12}(?:更新|書き込み|保存|直接))/u.test(query)) return true;
+  if (/(?:javascript|js).{0,16}(?:禁止|使わず|なし|不可|無効)|静的htmlだけ|htmlもcssもjavascriptも一切使わず/u.test(query) &&
+      /(?:動的dom|りあるたいむ計算|くらいあんと.{0,12}動的|jsで動か|外部でーたべーす.{0,12}(?:更新|書き込み|保存|直接)|ぶらうざ内で.{0,12}(?:動か|あぷり))/u.test(query)) return true;
+  if (/(?:接続を完全に遮断|完全おふらいん|おふらいんのまま)/u.test(query) &&
+      /(?:外部さーばー|外部でーたべーす).{0,24}(?:取得|通信|受信|更新|書き込み)/u.test(query)) return true;
   if (/(?:固定したまま|絶対固定)/u.test(query) && /(?:画面外へ流れ|一緒に流れ|通常どおり.{0,12}流れ)/u.test(query)) return true;
   if (/(?:1行に収め|折り返さない)/u.test(query) && /(?:複数行|(?:\d|三|二)行に折り返)/u.test(query) && /同時|同じ/u.test(query)) return true;
   // Look for an explicitly shared condition and the same UI state on both sides.
   // Temporal toggles and settings applied in different contexts remain valid.
   if (!/同じ|同時|常に|絶対|一切|ずっと|排他的/u.test(query) ||
       /(?:押|選|たっぷ|くりっく|入力|変[えわ]|確認)し?(?:たら|とき|てから)|場合|条件に応じ|ときだけ|先に|後から|最初は|代わり|比較/u.test(query)) return false;
-  const display = /非表示|表示しない|表示させない|隠[すし]|見せない|一切描画しない|display\s*:?\s*none|完全に.{0,8}消[しす]/u.test(query) &&
-    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|見せて|見せる|可視|操作できる|くりっくも?(?:できる|させ)/u.test(query);
+  const display = /非表示|表示しない|表示させない|隠[すし]|見せない|見えない状態|一切描画しない|display\s*:?\s*none|完全に.{0,8}消[しす]/u.test(query) &&
+    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|見せて|見せる|視認できる|可視|操作できる|くりっくも?(?:できる|させ)/u.test(query);
   const open = /開いたまま|開きっぱなし|常に開|開いてお/u.test(query) &&
     /開いている状態が.{0,8}存在しない|開かない|常に閉|開いていない/u.test(query);
-  const enable = /(?:無効|操作できない|押せない|入力できない|くりっく不可|くりっくできない)/u.test(query) &&
-    /(?:有効|操作できる|押せる|入力できる|送信できる|くりっく可能|くりっくできる|打ち込め)/u.test(query) &&
+  const enable = /(?:無効|操作できない|操作不能|押せない|入力できない|くりっく不可|くりっくできない)/u.test(query) &&
+    /(?:有効|操作できる|押せる|入力できる|送信できる|くりっく可能|くりっく実行可能|くりっくできる|打ち込め)/u.test(query) &&
     /(?:同時に|常に|同じ瞬間|同じ条件|両方|まま)/u.test(query);
   const successFail = /必ず.{0,10}成功/u.test(query) && /必ず.{0,10}失敗/u.test(query) && /同じ条件|同時/u.test(query);
   const scrollConflict = /すくろーる.{0,8}(?:できる|可能|させる|して.{0,10}(?:読め|見|動か))/u.test(query) &&

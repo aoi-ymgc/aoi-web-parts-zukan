@@ -297,7 +297,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   if (rankMode) {
     for (const [id, { slug }] of documents.entries()) {
       for (const phrase of articleEvidence[slug]?.phrases ?? []) {
-        addEvidence(exact, normalize(phrase), { id, score: 126, reason: phrase });
+        const normPhrase = normalize(phrase);
+        addEvidence(exact, normPhrase, { id, score: 126, reason: phrase });
+        for (const match of phrase.matchAll(/[ァ-ヶー]{4,}/gu)) {
+          const kanaTerm = normalize(match[0]);
+          if (kanaTerm.length >= 4) registerFuzzyKana(kanaTerm, { id, score: 120, reason: match[0] });
+        }
       }
     }
   }
@@ -341,7 +346,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const formal = rows[id].names.includes(label);
     const editorial = editorialPairs.has(label + "\0" + slug);
     const nonDiagnostic = !slug.startsWith("fix-") && !slug.startsWith("compare-") && !slug.startsWith("maintain-");
-    const core = nonDiagnostic && !slug.includes("-detail-") && !slug.includes("-platform-") && id < 450;
+    const core = nonDiagnostic && !slug.includes("-detail-") && !slug.includes("-platform-");
     const key = normalize(label);
     const stripped = formal ? key.replace(/^[<:@.]+/u, "") : key;
     const baseEntry = { label, slug, id, key, formal, editorial, core, nonDiagnostic, isBaseTech: formal && !key.includes(": ") };
@@ -519,7 +524,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const technicalName = /^[a-z][a-z\d_-]+$/u.test(query);
     const combination = combinationFor(query, allowed, rawInput);
     trace?.record("intent", { query, conditions, combination });
-    const issue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗/u.test(query);
+    const issue = /効か|動か|反応し|崩れ|壊れ|えらー|失敗|原因|直[すし]|防[ぐぎ]|はみ出|埋もれ|勝手/u.test(query);
     const admitted = (id: number) => (!allowed || allowed.has(rows[id].doc.slug)) &&
       (!noJavaScript || !rows[id].doc.javascriptRequired);
     const watched = trace?.watch;
@@ -782,13 +787,19 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       ...(twoWords ? [twoWords[1] + ": " + twoWords[2], hyphenJoined!] : []),
     ]);
     if (query.length >= 3 && query.length <= 36 && ![...hits.values()].some((hit) => hit.score >= 118)) {
+      const hasStrongSentenceMatch = query.length >= 16 && [...hits.values()].some((hit) => hit.score >= 108);
       // 1) Whole-query and inline katakana/long-hiragana fuzzy kana matching ONLY for misspellings (not already-valid terms)
       const kanaCandidates = new Set<string>();
-      if (/^[\p{Script=Hiragana}ー]{4,}$/u.test(query)) kanaCandidates.add(query);
-      if (query.length <= 24) {
+      if (/^[\p{Script=Hiragana}ー\s]{4,}$/u.test(query)) {
+        const joined = query.replace(/\s+/gu, "");
+        if (joined.length >= 4) kanaCandidates.add(joined);
+        for (const part of query.split(/\s+/u)) {
+          if (part.length >= 4) kanaCandidates.add(part);
+        }
+      }
+      if (query.length <= 24 && !hasStrongSentenceMatch) {
         for (const m of rawInput.matchAll(/[ァ-ヶー]{4,}/gu)) kanaCandidates.add(normalize(m[0]));
-        const leadKana = /^([\p{Script=Hiragana}ー]{5,})(?=\s|$|を|が|の|に|で|は|って何|とは)/u.exec(query)?.[1];
-        if (leadKana) kanaCandidates.add(leadKana);
+        for (const m of query.matchAll(/[\p{Script=Hiragana}ー]{4,}/gu)) kanaCandidates.add(m[0]);
       }
       for (const kana of kanaCandidates) {
         // Skip valid catalog terms so normal natural sentences are never hijacked by typo scores
@@ -798,12 +809,13 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const fkHits = fuzzyKanaIndex.get(fk);
         if (fkHits?.length) {
           const uniqueIds = new Set(fkHits.map((h) => h.id));
-          if (uniqueIds.size <= 3) {
+          if (uniqueIds.size <= 6) {
             for (const hit of fkHits) offer(hit.id, 117, "「" + hit.reason + "」に近い表記");
           }
           continue;
         }
         // 1-edit distance on normalized fuzzy kana (e.g. どろあめにゆ -> どろわめにゆ, おばすくる -> おばすくろる)
+        let matchedKana = false;
         if (fk.length >= 4 && fk.length <= 20) {
           for (let len = fk.length - 1; len <= fk.length + 1; len++) {
             for (const word of fuzzyKanaBuckets.get(len) ?? []) {
@@ -812,7 +824,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
               if (dist <= 1) {
                 const hitsForWord = fuzzyKanaIndex.get(word) ?? [];
                 const uniqueIds = new Set(hitsForWord.map((h) => h.id));
-                if (uniqueIds.size <= 3) {
+                if (uniqueIds.size <= 6) {
+                  matchedKana = true;
                   for (const hit of hitsForWord) {
                     offer(hit.id, 114, "「" + hit.reason + "」に近い表記");
                   }
@@ -821,14 +834,50 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
             }
           }
         }
+        // Compound kana split (e.g. すくろるすなぷ -> すくろる + すなぷ, どろあめにゆ -> どろあ(どろわ) + めにゆ)
+        if (!matchedKana && fk.length >= 6 && fk.length <= 20) {
+          const lookupFuzzyPart = (part: string): Set<number> => {
+            const out = new Set<number>();
+            for (const h of fuzzyKanaIndex.get(part) ?? []) out.add(h.id);
+            if (!out.size && part.length >= 3) {
+              for (let len = part.length - 1; len <= part.length + 1; len++) {
+                for (const word of fuzzyKanaBuckets.get(len) ?? []) {
+                  if (word[0] !== part[0] && word.at(-1) !== part.at(-1)) continue;
+                  if (typoDistance(part, word) <= 1) {
+                    for (const h of fuzzyKanaIndex.get(word) ?? []) out.add(h.id);
+                  }
+                }
+              }
+            }
+            return out;
+          };
+          for (let split = 3; split <= fk.length - 3; split++) {
+            const left = fk.slice(0, split);
+            const right = fk.slice(split);
+            const leftIds = lookupFuzzyPart(left);
+            const rightIds = lookupFuzzyPart(right);
+            if (!leftIds.size || !rightIds.size) continue;
+            const shared = [...leftIds].filter((id) => rightIds.has(id));
+            if (shared.length && shared.length <= 6) {
+              for (const id of shared) offer(id, 113, "複合カタカナ表記に近い候補");
+              break;
+            }
+            if (leftIds.size <= 3) {
+              for (const id of leftIds) offer(id, 108, "「" + left + "」に近い表記");
+            }
+            if (rightIds.size <= 3) {
+              for (const id of rightIds) offer(id, 108, "「" + right + "」に近い表記");
+            }
+          }
+        }
       }
 
       // 2) Whole-query and inline ASCII technical identifier typo matching
-      const inlineAscii = [...query.matchAll(/\b([a-z][a-z0-9_-]{4,35})\b/gu)]
+      const inlineAscii = [...query.matchAll(/\b([a-z][a-z0-9_-]{3,35})\b/gu)]
         .map((m) => m[1])
         .filter((tok) => !exact.has(tok) && !codeIndex.has(tok) && !catalogTechnicalTokens.has(tok));
       const allTypoKeys = new Set<string>([
-        ...(query.length <= 20 || !query.includes(" ") ? typoKeys : []),
+        ...(query.length <= 36 || !query.includes(" ") ? typoKeys : []),
         ...inlineAscii,
       ]);
       for (const key of allTypoKeys) {
@@ -953,8 +1002,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           ? (Number(b.nonDiagnostic) - Number(a.nonDiagnostic) ||
              Number(b.isBaseTech) - Number(a.isBaseTech) ||
              Number(b.core) - Number(a.core) ||
-             a.key.length - b.key.length ||
-             a.id - b.id)
+             a.id - b.id ||
+             a.key.length - b.key.length)
           : a.key.length - b.key.length));
       const prefixCap = !asciiPrefix && query.length >= 5 ? 2 : Math.min(limit, 3);
       for (const option of prefixMatches) {
@@ -972,7 +1021,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const best = ranked[0];
       if (best && best.score >= 54) {
         const isLongPartial = query.length >= 6;
-        const maxSuggest = isLongPartial ? 2 : 3;
+        const maxSuggest = query.length >= 8 && best.score >= 100 ? 1 : isLongPartial ? 2 : 3;
         const margin = isLongPartial ? 2.2 : 5.0;
         const relFloor = isLongPartial ? 0.975 : 0.93;
         const minSecond = isLongPartial ? 86 : 76;

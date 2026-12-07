@@ -17,7 +17,7 @@ export function lookupSuggestionGroup(query: string, useProfiles: boolean, expan
     ((oneCharacter || equivalentStem.length >= 2) && key.startsWith(equivalentStem) &&
       (!asciiOnly || /^[a-z0-9_.:<>@-]+$/u.test(key))) ||
     (useProfiles && key.length >= 2 && equivalentStem.startsWith(key) &&
-      (expanded ? /^(?:を|の|で|が|す|する|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(equivalentStem.slice(key.length))));
+      (expanded ? /^(?:を|の|で|が|に|す|する|すると|したら|して|した|したい)$/u : /^(?:を|す|する|した|したい)$/u).test(equivalentStem.slice(key.length))));
   const targeted = expanded && !/^(?:文字|文章|てきすと)を$/u.test(query) ? upgradedSuggestionGroups.filter(matchesGroup(true)) : [];
   const original = originalGroups.filter(matchesGroup(expanded));
   const exact = ({ stems }: { stems: readonly string[] }) => stems.includes(equivalentStem);

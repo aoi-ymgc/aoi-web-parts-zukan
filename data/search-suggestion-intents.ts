@@ -71,7 +71,7 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["要素が見えてから表示する", "scroll-reveal"],
     ["見えている章に連動させる", "scroll-linked-page"],
   ] },
-  { stems: ["文章が長い", "文が長い", "長すぎる文字", "長文の表示"], options: [
+  { stems: ["文章が長い", "文が長い", "長すぎる文字", "長文の表示", "長いテキスト", "長い文字", "長い文章"], options: [
     ["長い文字を一行で省略する", "css-ellipsis"],
     ["表示する行数を決めて以降を省く", "css-line-clamp"],
     ["枠からこぼれる単語を折り返す", "css-overflow-wrap"],
@@ -459,5 +459,11 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["読み込み失敗時のエラー画面と再試行UI", "error-state"],
     ["フォーム送信時のエラー要約と該当欄への移動", "recipe-error-summary"],
     ["処理中の例外をtry・catchで捕捉する", "js-try-catch"],
+  ] },
+  { stems: ["配置", "はいち", "レイアウト"], options: [
+    ["要素をどの基準で配置するか決める（position）", "css-position"],
+    ["要素や文字を縦と横の中央に揃える", "css-center"],
+    ["複数の要素を横に並べる（Flexbox）", "css-flex-row"],
+    ["カード一覧を格子状に並べる（Grid）", "css-grid-columns"],
   ] },
 ];

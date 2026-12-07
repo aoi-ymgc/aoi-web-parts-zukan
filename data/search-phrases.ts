@@ -42,7 +42,6 @@ export const suggestionGroups: readonly SuggestionGroup[] = [
     ["入力内容を確認して間違いを知らせる", "recipe-contact-validation"],
     ["入力に合わせてスマホのキーボードを選ぶ", "html-inputmode"],
     ["入力欄に住所などの補完を指定する", "html-autocomplete"],
-    ["入力欄を編集できない状態にする", "html-readonly"],
     ["複数行の文章を入力する", "textarea"],
   ] },
   { stems: ["重なる", "重なり", "かさなる", "かさねる", "重ねる"], options: [

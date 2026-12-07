@@ -296,7 +296,7 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
     const qCss = /\bcss\b|すたいる/u.test(normQuery) && !/\b(?:javascript|js)\b/u.test(normQuery);
     const qHtml = /\bhtml\b|まーくあっぷ|たぐ(?:で|を|の)/u.test(normQuery) && !/\b(?:javascript|js|css)\b/u.test(normQuery);
     const qJs = /\b(?:javascript|js)\b|配列|関数|いべんと|非同期/u.test(normQuery) && !/\bcss\b/u.test(normQuery);
-    const qFix = /効かない|動かない|反応しない|崩れ|壊れ|文字化け|二重に|原因|解決|防ぐ|押し出され/u.test(normQuery);
+    const qFix = /効か|動か|反応し|崩れ|壊れ|文字化け|二重に|原因|解決|防ぐ|押し出され|えらー|失敗|はみ出|埋もれ|勝手|できな|残る|直[すし]/u.test(normQuery);
     const qMax = /上限|最高値|最大|伸びない|超えない|広がりすぎ|頭打ち/u.test(normQuery) && !/下限|最小|最低/u.test(normQuery);
     const qMin = /下限|最小|最低値|確保|縮みすぎ|下回らない/u.test(normQuery) && !/上限|最大|最高/u.test(normQuery);
     const qMargin = /外側.{0,4}余白|要素の外|まーじん/u.test(normQuery) && !/内側|ぱでぃんぐ/u.test(normQuery);
@@ -322,7 +322,8 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
       if (qCss) factor *= ax.isCss ? 1.12 : ax.isJs && !ax.isUi ? 0.86 : 1.0;
       if (qHtml) factor *= ax.isHtml ? 1.12 : ax.isJs && !ax.isUi ? 0.88 : 1.0;
       if (qJs) factor *= ax.isJs ? 1.10 : ax.isCss && !ax.isUi ? 0.88 : 1.0;
-      if (qFix && ax.isFix) factor *= 1.14;
+      if (qFix && ax.isFix) factor *= 1.18;
+      else if (!qFix && ax.isFix) factor *= 0.84;
       if (qMax) factor *= ax.isMax ? 1.25 : ax.isMin ? 0.72 : 1.0;
       if (qMin) factor *= ax.isMin ? 1.25 : ax.isMax ? 0.72 : 1.0;
       if (qMargin) factor *= ax.isMargin ? 1.25 : ax.isPadding ? 0.72 : 1.0;
