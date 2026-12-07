@@ -186,9 +186,12 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
     if (!tail) return { extraKeys, trailingOov };
     // Try completing an unfinished trailing token (or trailing 1-3 char fragment of a compound like 画面遷 -> 画面 + 遷移)
     const candidates: string[] = [];
-    if (!index.has(tail)) {
+    const tailPosting = index.get(tail);
+    const tailDf = tailPosting ? tailPosting.end - tailPosting.start : 0;
+    const trailingKanaRaw = /[ァ-ヶー]{2,4}$/u.test(rawQuery.trim());
+    if (!tailPosting || (tail.length === 1 && /^\p{Script=Han}$/u.test(tail)) || (trailingKanaRaw && tailDf < 15)) {
       candidates.push(tail);
-      if (words.has(tail)) trailingOov.add(tail);
+      if (!tailPosting && words.has(tail)) trailingOov.add(tail);
     }
     if (lastPiece !== tail && !index.has(lastPiece)) {
       for (const splitLen of [1, 2, 3]) {
@@ -229,10 +232,18 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
         .sort((a, b) => ((index.get(b)?.end ?? 0) - (index.get(b)?.start ?? 0)) - ((index.get(a)?.end ?? 0) - (index.get(a)?.start ?? 0)) || a.length - b.length)
         .slice(0, 6);
       if (matches.length) {
-        const weightFactor = 0.85 / Math.sqrt(matches.length);
+        const weightFactor = 1.05 / Math.sqrt(matches.length);
         for (const word of matches) {
           seen.add(word);
           extraKeys.push([word, weightFactor]);
+          if (matches.length <= 4) {
+            for (const cKey of concepts.expand(word)) {
+              if (!seen.has(cKey)) {
+                seen.add(cKey);
+                extraKeys.push([cKey, 0.95 / Math.sqrt(matches.length)]);
+              }
+            }
+          }
         }
       }
     }

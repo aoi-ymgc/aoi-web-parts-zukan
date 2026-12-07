@@ -81,6 +81,68 @@ function keywords(text: string, keepScript = false) {
   return [...new Set(words.filter((word) => (word.length >= 2 || meaningfulCharacters.has(word)) && !ignore.has(word)))];
 }
 
+const romajiTable: Readonly<Record<string, string>> = {
+  sha: "しゃ", shi: "し", shu: "しゅ", she: "しぇ", sho: "しょ",
+  cha: "ちゃ", chi: "ち", chu: "ちゅ", che: "ちぇ", cho: "ちょ",
+  tsu: "つ",
+  kya: "きゃ", kyu: "きゅ", kyo: "きょ", gya: "ぎゃ", gyu: "ぎゅ", gyo: "ぎょ",
+  sya: "しゃ", syu: "しゅ", syo: "しょ", zya: "じゃ", zyu: "じゅ", zyo: "じょ",
+  ja: "じゃ", ji: "じ", ju: "じゅ", je: "じぇ", jo: "じょ",
+  jya: "じゃ", jyu: "じゅ", jyo: "じょ",
+  tya: "ちゃ", tyu: "ちゅ", tyo: "ちょ", dya: "ぢゃ", dyu: "ぢゅ", dyo: "ぢょ",
+  nya: "にゃ", nyu: "にゅ", nyo: "にょ",
+  hya: "ひゃ", hyu: "ひゅ", hyo: "ひょ", bya: "びゃ", byu: "びゅ", byo: "びょ", pya: "ぴゃ", pyu: "ぴゅ", pyo: "ぴょ",
+  mya: "みゃ", myu: "みゅ", myo: "みょ", rya: "りゃ", ryu: "りゅ", ryo: "りょ",
+  fa: "ふぁ", fi: "ふぃ", fe: "ふぇ", fo: "ふぉ",
+  ka: "か", ki: "き", ku: "く", ke: "け", ko: "こ",
+  ga: "が", gi: "ぎ", gu: "ぐ", ge: "げ", go: "ご",
+  sa: "さ", si: "し", su: "す", se: "せ", so: "そ",
+  za: "ざ", zi: "じ", zu: "ず", ze: "ぜ", zo: "ぞ",
+  ta: "た", ti: "ち", tu: "つ", te: "て", to: "と",
+  da: "だ", di: "ぢ", du: "づ", de: "で", do: "ど",
+  na: "な", ni: "に", nu: "ぬ", ne: "ね", no: "の",
+  ha: "は", hi: "ひ", fu: "ふ", hu: "ふ", he: "へ", ho: "ほ",
+  ba: "ば", bi: "び", bu: "ぶ", be: "べ", bo: "ぼ",
+  pa: "ぱ", pi: "ぴ", pu: "ぷ", pe: "ぺ", po: "ぽ",
+  ma: "ま", mi: "み", mu: "む", me: "め", mo: "も",
+  ya: "や", yu: "ゆ", yo: "よ",
+  ra: "ら", ri: "り", ru: "る", re: "れ", ro: "ろ",
+  wa: "わ", wo: "を", nn: "ん",
+  a: "あ", i: "い", u: "う", e: "え", o: "お",
+};
+
+function romajiToHiragana(token: string): string | undefined {
+  if (!/^[a-z]{3,24}$/u.test(token)) return undefined;
+  let i = 0;
+  let out = "";
+  while (i < token.length) {
+    if (token[i] === "n") {
+      if (i + 1 === token.length) { out += "ん"; i++; continue; }
+      const next = token[i + 1];
+      if (next === "n") { out += "ん"; i += 2; continue; }
+      if (!/[aiueoy]/u.test(next)) { out += "ん"; i++; continue; }
+    }
+    if (i + 1 < token.length && token[i] === token[i + 1] && /[bcdfghjklmpqrstvwxyz]/u.test(token[i])) {
+      out += "っ";
+      i++;
+      continue;
+    }
+    let matched = false;
+    for (const len of [3, 2, 1]) {
+      const slice = token.slice(i, i + len);
+      const kana = romajiTable[slice];
+      if (kana) {
+        out += kana;
+        i += len;
+        matched = true;
+        break;
+      }
+    }
+    if (!matched) return undefined;
+  }
+  return out.length >= 2 ? out : undefined;
+}
+
 // Technical fragments are used as lookup keys. Pasted text is never evaluated.
 function codeKeys(text: string) {
   const keys = new Set<string>();
@@ -541,7 +603,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     return { ...combination, steps, recipe, filtered: steps.length !== combination.steps.length };
   }
 
-  function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace, partial = false): Hit[] {
+  function search(input: string, allowed?: ReadonlySet<string>, limit = 96, trace?: SearchTrace, partial = false, rewritten = false): Hit[] {
     const rawInput = input.slice(0, 160);
     const inputKey = normalize(rawInput);
     trace?.record("input", { input, normalized: inputKey });
@@ -975,6 +1037,31 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const ranked = useSupplementary ? supplementary.rank(input.slice(0, 160), query, baseline, admitted, rankMode) : undefined;
     const ordered = ranked?.ordered ?? baseline;
     const highest = ordered[0]?.score ?? 0;
+    if (!partial && !rewritten && highest < 95 && query.length <= 40) {
+      let alt = rawInput;
+      // 1) Replace misspelled high-frequency katakana tokens (e.g. フオーカス -> フォーカス) with canonical catalog spelling
+      alt = alt.replace(/[ァ-ヶー]{3,}/gu, (tok) => {
+        const nk = normalize(tok);
+        if (exact.has(nk) || termIndex.has(nk)) return tok;
+        const fk = fuzzyKanaKey(nk);
+        const fkHits = fuzzyKanaIndex.get(fk);
+        if (!fkHits?.length || fkHits.some((h) => normalize(h.reason) === nk)) return tok;
+        const counts = new Map<string, number>();
+        for (const h of fkHits) counts.set(h.reason, (counts.get(h.reason) ?? 0) + 1);
+        const bestReason = [...counts.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        return bestReason ?? tok;
+      });
+      // 2) Convert non-technical romaji tokens (e.g. "sticky kikanai" -> "sticky きかない") to hiragana
+      alt = alt.replace(/\b([a-z]{3,24})\b/giu, (tok) => {
+        const lower = tok.toLowerCase();
+        if (exact.has(lower) || codeIndex.has(lower) || catalogTechnicalTokens.has(lower) || Object.hasOwn(knownTypos, lower)) return tok;
+        return romajiToHiragana(lower) ?? tok;
+      });
+      if (alt !== rawInput) {
+        const altResults = search(alt, allowed, limit, trace, partial, true);
+        if (altResults.length && altResults[0].score > highest) return altResults;
+      }
+    }
     const threshold = highest >= 118 ? 76 : Math.max(56, highest * 0.55);
     trace?.record("ranking", { threshold, scored: ordered.map(({ id, score, reason }) => ({ slug: rows[id].doc.slug, score, reason })) });
     const results = ordered.filter((hit) => hit.score >= threshold).slice(0, limit)
