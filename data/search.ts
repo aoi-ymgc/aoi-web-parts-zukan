@@ -357,10 +357,33 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const core = nonDiagnostic && !slug.startsWith("term-") && !slug.includes("-detail-") && !slug.includes("-platform-");
     const key = normalize(label);
     const stripped = formal ? key.replace(/^[<:@.]+/u, "") : key;
-    const baseEntry = { label, slug, id, key, formal, editorial, core, nonDiagnostic, isBaseTech: formal && !key.includes(": ") };
-    return stripped && stripped !== key
+    const baseEntry = { label, slug, id, key, formal, editorial, core, nonDiagnostic, isBaseTech: formal && !key.includes(": "), subtoken: false };
+    const entries = stripped && stripped !== key
       ? [baseEntry, { ...baseEntry, key: stripped, isBaseTech: !stripped.includes(": ") }]
       : [baseEntry];
+    if (formal) {
+      const seenKeys = new Set(entries.map((entry) => entry.key));
+      const parts = new Set<string>();
+      for (const piece of label.split(/[\s:/()<>.,]+/u)) {
+        const clean = piece.replace(/^[<:@.-]+|[>.:-]+$/gu, "");
+        if (/^[A-Za-z][A-Za-z0-9_-]{4,}$/u.test(clean)) {
+          parts.add(clean.toLowerCase());
+          for (const sub of clean.split(/[-_]+/u)) {
+            if (/^[A-Za-z][A-Za-z0-9]{4,}$/u.test(sub)) parts.add(sub.toLowerCase());
+          }
+          for (const camel of clean.split(/(?<=[a-z])(?=[A-Z])/u)) {
+            if (/^[A-Za-z][A-Za-z0-9]{4,}$/u.test(camel)) parts.add(camel.toLowerCase());
+          }
+        }
+      }
+      for (const subKey of parts) {
+        if (!seenKeys.has(subKey)) {
+          seenKeys.add(subKey);
+          entries.push({ ...baseEntry, key: subKey, isBaseTech: true, subtoken: true });
+        }
+      }
+    }
+    return entries;
   });
   const suggestionPrefixes = new Map<string, typeof suggestions>();
   for (const option of suggestions) {
@@ -772,11 +795,12 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         const absConfidence = Math.min(1, hit.raw / 15);
         const evidenceBonus = Math.min(10, hit.strong * 2.2) + Math.min(6, hit.names * 2.5);
         const support = (hits.get(id)?.score ?? 0) >= 64 ? 4 : 0;
-        const score = Math.min(115, 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
+        const rawScore = 36 + 44 * rel * absConfidence + 20 * Math.min(1, ratio) + evidenceBonus + support +
           (issue && row.doc.topics.includes("エラー・トラブル解決") ? 6 : 0) +
           (conditionMatch ? 6 : 0) + (subjectMatch ? 6 : 0) +
           (smallScreen && conceal && row.doc.slug === "css-mobile-hide" ? 10 : 0) -
-          (conflict ? 19 : 0));
+          (conflict ? 19 : 0);
+        const score = rawScore <= 114.5 ? rawScore : 114.5 + 1.4 * (1 - Math.exp(-(rawScore - 114.5) / 20));
         offer(id, score, hit.text.length ? "一致する語句「" + hit.text.join("・") + "」" : "近い言い回し");
       }
     }
@@ -797,19 +821,27 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       ...(twoWords ? [twoWords[1] + ": " + twoWords[2], hyphenJoined!] : []),
     ]);
     if (query.length >= 3 && query.length <= 36 && ![...hits.values()].some((hit) => hit.score >= 118)) {
-      const hasStrongSentenceMatch = query.length >= 16 && [...hits.values()].some((hit) => hit.score >= 108);
-      // 1) Whole-query and inline katakana/long-hiragana fuzzy kana matching ONLY for misspellings (not already-valid terms)
+      const hasStrongSentenceMatch = query.length >= 10 && [...hits.values()].some((hit) => hit.score >= 108);
+      // 1) Whole-query and inline katakana/long-hiragana fuzzy kana matching ONLY for actual misspellings
       const kanaCandidates = new Set<string>();
+      const trailingKana = partial ? /[ァ-ヶー]{2,}$/u.exec(rawInput)?.[0] : undefined;
       if (/^[\p{Script=Hiragana}ー\s]{4,}$/u.test(query)) {
         const joined = query.replace(/\s+/gu, "");
-        if (joined.length >= 4) kanaCandidates.add(joined);
+        if (joined.length >= 4 && !partial) kanaCandidates.add(joined);
         for (const part of query.split(/\s+/u)) {
-          if (part.length >= 4) kanaCandidates.add(part);
+          if (part.length >= 4 && (!partial || !query.endsWith(part))) kanaCandidates.add(part);
         }
       }
       if (query.length <= 24 && !hasStrongSentenceMatch) {
-        for (const m of rawInput.matchAll(/[ァ-ヶー]{2,}/gu)) kanaCandidates.add(normalize(m[0]));
-        for (const m of query.matchAll(/[\p{Script=Hiragana}ー]{4,}/gu)) kanaCandidates.add(m[0]);
+        const isWholeKana = /^[ァ-ヶー]{2,}$/u.test(rawInput.trim());
+        for (const m of rawInput.matchAll(/[ァ-ヶー]{2,}/gu)) {
+          if (m[0].length < 4 && !isWholeKana) continue;
+          if (trailingKana && m[0] === trailingKana && !isWholeKana) continue;
+          kanaCandidates.add(normalize(m[0]));
+        }
+        if (!partial) {
+          for (const m of query.matchAll(/[\p{Script=Hiragana}ー]{4,}/gu)) kanaCandidates.add(m[0]);
+        }
       }
       for (const kana of kanaCandidates) {
         // Skip valid catalog terms so normal natural sentences are never hijacked by typo scores
@@ -818,13 +850,15 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         if (fk.length < 2) continue;
         const fkHits = fuzzyKanaIndex.get(fk);
         if (fkHits?.length) {
+          // If the exact spelling already exists in indexed reasons, this is NOT a misspelling!
+          if (fkHits.some((h) => normalize(h.reason) === kana)) continue;
           const uniqueIds = new Set(fkHits.map((h) => h.id));
           if (uniqueIds.size <= 6) {
             for (const hit of fkHits) offer(hit.id, 117, "「" + hit.reason + "」に近い表記");
           }
           continue;
         }
-        if (fk.length < 3) continue;
+        if (fk.length < 3 || partial) continue;
         // 1-edit distance on normalized fuzzy kana (e.g. どろあめにゆ -> どろわめにゆ, おばすくる -> おばすくろる)
         let matchedKana = false;
         if (fk.length >= 4 && fk.length <= 20) {
@@ -1006,6 +1040,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         (option.formal || option.editorial || option.key.length <= query.length + 5));
       const asciiPrefix = /^[a-z<@:][a-z0-9_.:<>@-]*$/u.test(query);
       prefixMatches.sort((a, b) =>
+        Number(a.subtoken) - Number(b.subtoken) ||
         Number(b.key === query) - Number(a.key === query) ||
         Number(b.editorial) - Number(a.editorial) ||
         Number(b.formal) - Number(a.formal) ||
@@ -1032,14 +1067,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const best = ranked[0];
       if (best && best.score >= 54) {
         const isLongPartial = query.length >= 6;
-        const hasTie = ranked.length > 1 && best.score - ranked[1].score <= 0.1;
-        const maxSuggest = query.length >= 8 && best.score >= 100 && !hasTie ? 1 : isLongPartial ? 2 : 3;
-        const margin = query.length >= 8 && best.score >= 100 ? 0.1 : isLongPartial ? 2.2 : 5.0;
-        const relFloor = isLongPartial ? 0.975 : 0.93;
-        const minSecond = isLongPartial ? 86 : 76;
-        const hasIssueCue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗|原因|直|防|はみ出|埋もれ|ずれ|勝手|隠|消え|残る|できな/u.test(query);
+        const maxSuggest = query.length >= 8 && best.score >= 100 ? 1 : isLongPartial ? 2 : 3;
+        const margin = isLongPartial ? 0.6 : 4.0;
+        const relFloor = isLongPartial ? 0.99 : 0.94;
+        const minSecond = isLongPartial ? 92 : 76;
+        const hasIssueCue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗|原因|直|防|はみ出|埋もれ|ずれ|勝手|隠|消え|残る|できな|戻|ずー|拡大/u.test(query);
         const hasTermCue = /用語|とは|意味|概念|指標|計測/u.test(query);
-        for (const hit of ranked.slice(0, maxSuggest)) {
+        for (const hit of ranked) {
+          if (collected.size >= maxSuggest) break;
           if (hit !== best && (hit.score < minSecond || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
           if (hit !== best && !hasIssueCue && hit.slug.startsWith("fix-") && !best.slug.startsWith("fix-")) continue;
           if (hit !== best && !hasTermCue && hit.slug.startsWith("term-") && !best.slug.startsWith("term-")) continue;

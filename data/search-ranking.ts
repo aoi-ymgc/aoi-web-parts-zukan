@@ -173,7 +173,11 @@ export function createSupplementaryRanking(documents: readonly RankedDocument[],
         (corrected.includes(phrase) || (corrected.length >= 8 && phrase.includes(corrected))));
       if (anchored) directPhrase.add(id);
       if (anchored || evidence && coverage >= .29 || evidence && coverage >= .22 && legacy.has(id)) {
-        raw.set(id, { id, score: anchored ? 114 : Math.min(111, 49 + 83 * coverage + Math.min(5, match.specific)) });
+        const baseText = 49 + 83 * coverage + Math.min(5, match.specific);
+        const textScore = anchored
+          ? 113 + 1.5 * Math.min(1, coverage) + 0.3 * Math.min(1, match.specific / 3)
+          : (baseText <= 110 ? baseText : 110 + 1.8 * (1 - Math.exp(-(baseText - 110) / 15)));
+        raw.set(id, { id, score: textScore });
       }
       if (match.concepts >= 2 || (meaning.get(id) ?? 0) > 0) {
         const density = Math.sqrt(Math.max(2, conceptsByDoc.get(id) ?? 0));
@@ -208,7 +212,8 @@ export function createSupplementaryRanking(documents: readonly RankedDocument[],
       const consensus = mode === "fusion" ?
         (text > 0 && oldScore > 0 ? rankCredit(textOrder.get(id)) + rankCredit(legacyOrder.get(id)) : 0) +
         (text > 0 ? rankCredit(semanticOrder.get(id)) / 2 : 0) : 0;
-      const score = Math.min(117, component + consensus + Math.min(0, cues));
+      const rawFinal = component + consensus + Math.min(0, cues);
+      const score = rawFinal <= 115.5 ? rawFinal : 115.5 + 2.3 * (1 - Math.exp(-(rawFinal - 115.5) / 10));
       const reason = cues > 0 && component > Math.max(text, oldScore) ? "対象と目的、条件が一致"
         : directPhrase.has(id) && text >= oldScore ? "目的の表現が一致"
         : semanticFallback > Math.max(oldScore, text) ? "関連する目的の候補"
