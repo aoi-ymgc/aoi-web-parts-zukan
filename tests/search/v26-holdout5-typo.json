@@ -1,0 +1,180 @@
+{
+  "method": "synthetic-manual-by-independent-agent",
+  "cases": [
+    {
+      "id": "h5-typo-001",
+      "kind": "typo",
+      "group": "en",
+      "query": "acordion",
+      "expectedSlugs": ["accordion", "js-practice-accordion"]
+    },
+    {
+      "id": "h5-typo-002",
+      "kind": "typo",
+      "group": "en",
+      "query": "carosel",
+      "expectedSlugs": ["carousel"]
+    },
+    {
+      "id": "h5-typo-003",
+      "kind": "typo",
+      "group": "en",
+      "query": "breadcrum",
+      "expectedSlugs": ["breadcrumb"]
+    },
+    {
+      "id": "h5-typo-004",
+      "kind": "typo",
+      "group": "en",
+      "query": "paginaton",
+      "expectedSlugs": ["pagination"]
+    },
+    {
+      "id": "h5-typo-005",
+      "kind": "typo",
+      "group": "en",
+      "query": "skelaton",
+      "expectedSlugs": ["skeleton"]
+    },
+    {
+      "id": "h5-typo-006",
+      "kind": "typo",
+      "group": "en",
+      "query": "borderradius",
+      "expectedSlugs": ["css-border-radius", "css-round-image"]
+    },
+    {
+      "id": "h5-typo-007",
+      "kind": "typo",
+      "group": "en",
+      "query": "boxshadow",
+      "expectedSlugs": ["css-shadow", "css-value-inset-box-shadow"]
+    },
+    {
+      "id": "h5-typo-008",
+      "kind": "typo",
+      "group": "en",
+      "query": "text-overflw",
+      "expectedSlugs": ["css-ellipsis"]
+    },
+    {
+      "id": "h5-typo-009",
+      "kind": "typo",
+      "group": "en",
+      "query": "objet-fit",
+      "expectedSlugs": ["css-object-fit", "css-object-fit-values", "compare-object-fit"]
+    },
+    {
+      "id": "h5-typo-010",
+      "kind": "typo",
+      "group": "en",
+      "query": "zindex",
+      "expectedSlugs": ["css-z-index", "fix-stacking"]
+    },
+    {
+      "id": "h5-typo-011",
+      "kind": "typo",
+      "group": "en",
+      "query": "backdropfilter",
+      "expectedSlugs": ["css-value-backdrop-filter"]
+    },
+    {
+      "id": "h5-typo-012",
+      "kind": "typo",
+      "group": "en",
+      "query": "justfy-content",
+      "expectedSlugs": ["css-justify-content", "css-flex-center", "compare-justify-content"]
+    },
+    {
+      "id": "h5-typo-013",
+      "kind": "typo",
+      "group": "en",
+      "query": "addEventListner",
+      "expectedSlugs": ["js-event-listener"]
+    },
+    {
+      "id": "h5-typo-014",
+      "kind": "typo",
+      "group": "en",
+      "query": "querySelctor",
+      "expectedSlugs": ["js-query-selector", "js-query-all"]
+    },
+    {
+      "id": "h5-typo-015",
+      "kind": "typo",
+      "group": "en",
+      "query": "localStroage",
+      "expectedSlugs": ["term-local-storage"]
+    },
+    {
+      "id": "h5-typo-016",
+      "kind": "typo",
+      "group": "en",
+      "query": "structuredCloen",
+      "expectedSlugs": ["js-structured-clone"]
+    },
+    {
+      "id": "h5-typo-017",
+      "kind": "typo",
+      "group": "ja",
+      "query": "アコーデオン",
+      "expectedSlugs": ["accordion", "js-practice-accordion"]
+    },
+    {
+      "id": "h5-typo-018",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ハンバーガメニュー",
+      "expectedSlugs": ["hamburger"]
+    },
+    {
+      "id": "h5-typo-019",
+      "kind": "typo",
+      "group": "ja",
+      "query": "カルセル",
+      "expectedSlugs": ["carousel"]
+    },
+    {
+      "id": "h5-typo-020",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ツルーチップ",
+      "expectedSlugs": ["tooltip"]
+    },
+    {
+      "id": "h5-typo-021",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ページネーショん",
+      "expectedSlugs": ["pagination"]
+    },
+    {
+      "id": "h5-typo-022",
+      "kind": "typo",
+      "group": "ja",
+      "query": "スケルトUI",
+      "expectedSlugs": ["skeleton"]
+    },
+    {
+      "id": "h5-typo-023",
+      "kind": "typo",
+      "group": "ja",
+      "query": "モーダる",
+      "expectedSlugs": ["modal", "html-dialog"]
+    },
+    {
+      "id": "h5-typo-024",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ドローワ",
+      "expectedSlugs": ["drawer"]
+    },
+    {
+      "id": "h5-typo-025",
+      "kind": "typo",
+      "group": "ja",
+      "query": "パンくずリトス",
+      "expectedSlugs": ["breadcrumb"]
+    }
+  ]
+}
