@@ -265,13 +265,21 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
       addEvidence(exact, word, hit);
-      if (word.length >= 4 && /^[\p{Script=Hiragana}ー]+$/u.test(word)) {
-        registerFuzzyKana(word, hit);
+      const registerShortKana = (word: string, hit: Evidence) => {
+        const fk = fuzzyKanaKey(word);
+        if (fk.length >= 2 && fk.length <= 3 && word.includes("ー")) {
+          addEvidence(fuzzyKanaIndex, fk, hit);
+        }
+      };
+      if (word.length >= 2 && /^[\p{Script=Hiragana}ー]+$/u.test(word)) {
+        if (word.length >= 4) registerFuzzyKana(word, hit);
+        else registerShortKana(word, hit);
       }
       // Also index standalone katakana technical terms inside fields for kana typo matching
-      for (const match of raw.matchAll(/[ァ-ヶー]{4,}/gu)) {
+      for (const match of raw.matchAll(/[ァ-ヶー]{3,}/gu)) {
         const kanaTerm = normalize(match[0]);
         if (kanaTerm.length >= 4) registerFuzzyKana(kanaTerm, { id, score: Math.min(score, 126), reason: match[0] });
+        else registerShortKana(kanaTerm, { id, score: Math.min(score, 126), reason: match[0] });
       }
       if (offset < row.names.length) {
         for (const key of codeKeys(word)) {
@@ -346,7 +354,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     const formal = rows[id].names.includes(label);
     const editorial = editorialPairs.has(label + "\0" + slug);
     const nonDiagnostic = !slug.startsWith("fix-") && !slug.startsWith("compare-") && !slug.startsWith("maintain-");
-    const core = nonDiagnostic && !slug.includes("-detail-") && !slug.includes("-platform-");
+    const core = nonDiagnostic && !slug.startsWith("term-") && !slug.includes("-detail-") && !slug.includes("-platform-");
     const key = normalize(label);
     const stripped = formal ? key.replace(/^[<:@.]+/u, "") : key;
     const baseEntry = { label, slug, id, key, formal, editorial, core, nonDiagnostic, isBaseTech: formal && !key.includes(": ") };
@@ -392,6 +400,8 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     for (const match of source.matchAll(/\b([a-z][a-z0-9_-]{2,})\b/giu)) {
       addTech(match[1].toLowerCase());
     }
+    const slugTail = /^(?:js|css|html|svg)-([a-z]{5,})$/u.exec(row.doc.slug)?.[1];
+    if (slugTail) addTech(slugTail);
   }
 
   function indexedTechnicalKey(key: string) {
@@ -798,14 +808,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
         }
       }
       if (query.length <= 24 && !hasStrongSentenceMatch) {
-        for (const m of rawInput.matchAll(/[ァ-ヶー]{4,}/gu)) kanaCandidates.add(normalize(m[0]));
+        for (const m of rawInput.matchAll(/[ァ-ヶー]{2,}/gu)) kanaCandidates.add(normalize(m[0]));
         for (const m of query.matchAll(/[\p{Script=Hiragana}ー]{4,}/gu)) kanaCandidates.add(m[0]);
       }
       for (const kana of kanaCandidates) {
         // Skip valid catalog terms so normal natural sentences are never hijacked by typo scores
         if (exact.has(kana) || termIndex.has(kana)) continue;
         const fk = fuzzyKanaKey(kana);
-        if (fk.length < 3) continue;
+        if (fk.length < 2) continue;
         const fkHits = fuzzyKanaIndex.get(fk);
         if (fkHits?.length) {
           const uniqueIds = new Set(fkHits.map((h) => h.id));
@@ -814,6 +824,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
           }
           continue;
         }
+        if (fk.length < 3) continue;
         // 1-edit distance on normalized fuzzy kana (e.g. どろあめにゆ -> どろわめにゆ, おばすくる -> おばすくろる)
         let matchedKana = false;
         if (fk.length >= 4 && fk.length <= 20) {
@@ -1021,14 +1032,17 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const best = ranked[0];
       if (best && best.score >= 54) {
         const isLongPartial = query.length >= 6;
-        const maxSuggest = query.length >= 8 && best.score >= 100 ? 1 : isLongPartial ? 2 : 3;
-        const margin = isLongPartial ? 2.2 : 5.0;
+        const hasTie = ranked.length > 1 && best.score - ranked[1].score <= 0.1;
+        const maxSuggest = query.length >= 8 && best.score >= 100 && !hasTie ? 1 : isLongPartial ? 2 : 3;
+        const margin = query.length >= 8 && best.score >= 100 ? 0.1 : isLongPartial ? 2.2 : 5.0;
         const relFloor = isLongPartial ? 0.975 : 0.93;
         const minSecond = isLongPartial ? 86 : 76;
         const hasIssueCue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗|原因|直|防|はみ出|埋もれ|ずれ|勝手|隠|消え|残る|できな/u.test(query);
+        const hasTermCue = /用語|とは|意味|概念|指標|計測/u.test(query);
         for (const hit of ranked.slice(0, maxSuggest)) {
           if (hit !== best && (hit.score < minSecond || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
           if (hit !== best && !hasIssueCue && hit.slug.startsWith("fix-") && !best.slug.startsWith("fix-")) continue;
+          if (hit !== best && !hasTermCue && hit.slug.startsWith("term-") && !best.slug.startsWith("term-")) continue;
           const doc = rows[ids.get(hit.slug)!].doc;
           add(doc.nameJa, doc.slug);
         }

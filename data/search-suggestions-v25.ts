@@ -21,7 +21,6 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["並んだ部品の間だけに余白を付ける", "css-gap"],
     ["箱の外側に余白を付ける", "css-margin"],
     ["枠から文字までの内側に余白を付ける", "css-padding"],
-    ["本文の行間を広げる", "css-line-height"],
   ] },
   { stems: ["ダイアログ", "だいあろぐ", "モーダル", "もーだる", "確認窓"], options: [
     ["HTML標準のダイアログを開く", "html-dialog"],
@@ -58,10 +57,9 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["スクロールで要素が見えた時に表示する", "scroll-reveal"],
     ["項目ごとにピタッと止まるスクロールにする", "css-scroll-snap"],
   ] },
-  { stems: ["色を変える", "色を変えたい", "配色"], options: [
+  { stems: ["色", "色を変える", "色を変えたい", "配色"], options: [
     ["本文や見出しの色を変える", "css-color"],
     ["箱やページの背景色を変える", "css-background-color"],
-    ["選んだ状態に合わせて配色を変える", "js-practice-theme"],
     ["好きな色を選べる入力欄にする", "color-picker"],
   ] },
   { stems: ["読み上げ", "読み上げを", "よみあげ"], options: [
