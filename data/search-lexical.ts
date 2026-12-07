@@ -279,7 +279,8 @@ export function createLexicalSearch(documents: readonly LexicalDocument[], norma
         else if (!trailingOov.has(key)) oovWords++;
       }
       const idf = Math.log1p((documents.length - frequency + .5) / (frequency + .5));
-      const baseWeight = (gram ? (trigram ? 0.38 : 0.14) : concept ? 0.88 : 1.0) * scale;
+      const rareTechBoost = !gram && !concept && frequency > 0 && frequency <= 20 && /^[a-z][a-z0-9_-]{2,}$/u.test(key) ? 1.45 : 1.0;
+      const baseWeight = (gram ? (trigram ? 0.38 : 0.14) : concept ? 0.88 : rareTechBoost) * scale;
       const weight = baseWeight * Math.min(frequency ? 4.2 : 2.0, idf);
       // Do not heavily penalize queries that contain domain-neutral OOV nouns (e.g. "会員番号", "売上")
       if (!(trailingOov.has(key) && frequency === 0)) {

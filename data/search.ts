@@ -426,7 +426,7 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
     if (formal) {
       const seenKeys = new Set(entries.map((entry) => entry.key));
       const parts = new Set<string>();
-      for (const piece of label.split(/[\s:/()<>.,]+/u)) {
+      for (const piece of label.split(/[\s:/()<>.,="'[\]]+/u)) {
         const clean = piece.replace(/^[<:@.-]+|[>.:-]+$/gu, "");
         if (/^[A-Za-z][A-Za-z0-9_-]{4,}$/u.test(clean)) {
           parts.add(clean.toLowerCase());
