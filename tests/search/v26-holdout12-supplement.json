@@ -1,0 +1,1347 @@
+{
+  "method": "synthetic-manual-by-independent-agent",
+  "cases": [
+    {
+      "id": "h12-suggest-001",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "縦書",
+      "expectedSlugs": ["css-writing-mode", "css-text-orientation", "css-value-text-combine-upright", "css-value-text-underline-position"]
+    },
+    {
+      "id": "h12-suggest-002",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "印刷",
+      "expectedSlugs": ["css-media-print", "css-value-page", "css-value-print-color-adjust", "css-value-break-inside-avoid"]
+    },
+    {
+      "id": "h12-suggest-003",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ぼか",
+      "expectedSlugs": ["css-value-blur", "css-value-backdrop-filter", "css-filter"]
+    },
+    {
+      "id": "h12-suggest-004",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ふりが",
+      "expectedSlugs": ["html-ruby", "html-detail-ruby-pronunciation"]
+    },
+    {
+      "id": "h12-suggest-005",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "傍点",
+      "expectedSlugs": ["css-value-text-emphasis"]
+    },
+    {
+      "id": "h12-suggest-006",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "字幕",
+      "expectedSlugs": ["html-video-tracks"]
+    },
+    {
+      "id": "h12-suggest-007",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "パンく",
+      "expectedSlugs": ["breadcrumb"]
+    },
+    {
+      "id": "h12-suggest-008",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "スケル",
+      "expectedSlugs": ["skeleton"]
+    },
+    {
+      "id": "h12-suggest-009",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "トース",
+      "expectedSlugs": ["toast", "snackbar"]
+    },
+    {
+      "id": "h12-suggest-010",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ドロワ",
+      "expectedSlugs": ["drawer"]
+    },
+    {
+      "id": "h12-suggest-011",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "カンバ",
+      "expectedSlugs": ["kanban-board"]
+    },
+    {
+      "id": "h12-suggest-012",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "アコー",
+      "expectedSlugs": ["accordion", "html-details", "html-detail-details-name-group", "js-practice-accordion"]
+    },
+    {
+      "id": "h12-suggest-013",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "カルー",
+      "expectedSlugs": ["carousel"]
+    },
+    {
+      "id": "h12-suggest-014",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ツール",
+      "expectedSlugs": ["tooltip"]
+    },
+    {
+      "id": "h12-suggest-015",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ページ",
+      "expectedSlugs": ["pagination", "back-to-top", "html-anchor-link", "table-of-contents", "css-value-page", "scroll-linked-page"]
+    },
+    {
+      "id": "h12-suggest-016",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "省略",
+      "expectedSlugs": ["css-ellipsis", "css-line-clamp", "read-more", "html-abbr"]
+    },
+    {
+      "id": "h12-suggest-017",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "丸め",
+      "expectedSlugs": ["css-border-radius", "css-round-image", "js-round", "js-math-round", "js-math-floor", "js-math-ceil", "js-math-trunc", "css-value-round"]
+    },
+    {
+      "id": "h12-suggest-018",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "コピー",
+      "expectedSlugs": ["term-clipboard", "code-block", "js-structured-clone", "js-array-slice", "js-spread-object", "js-spread-array"]
+    },
+    {
+      "id": "h12-suggest-019",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "重複",
+      "expectedSlugs": ["js-set", "js-set-union", "html-canonical"]
+    },
+    {
+      "id": "h12-suggest-020",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "ゼロ埋",
+      "expectedSlugs": ["js-string-pad-start"]
+    },
+    {
+      "id": "h12-suggest-021",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "矢印",
+      "expectedSlugs": ["svg-marker-end", "js-arrow"]
+    },
+    {
+      "id": "h12-suggest-022",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "横スク",
+      "expectedSlugs": ["fix-horizontal-overflow", "css-scroll-snap", "recipe-plan-comparison", "css-overflow-inline", "term-scroll-container-keyboard"]
+    },
+    {
+      "id": "h12-suggest-023",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "詳細度",
+      "expectedSlugs": ["fix-specificity", "css-selector-where", "css-cascade-layer"]
+    },
+    {
+      "id": "h12-suggest-024",
+      "kind": "suggest",
+      "group": "short-ja",
+      "query": "遅延読",
+      "expectedSlugs": ["html-img-loading", "js-dynamic-import"]
+    },
+    {
+      "id": "h12-suggest-025",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "backdr",
+      "expectedSlugs": ["css-value-backdrop-filter"]
+    },
+    {
+      "id": "h12-suggest-026",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "subgr",
+      "expectedSlugs": ["css-grid-subgrid"]
+    },
+    {
+      "id": "h12-suggest-027",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "oklch",
+      "expectedSlugs": ["css-value-oklch"]
+    },
+    {
+      "id": "h12-suggest-028",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "clamp",
+      "expectedSlugs": ["css-clamp", "css-line-clamp"]
+    },
+    {
+      "id": "h12-suggest-029",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "accen",
+      "expectedSlugs": ["css-accent-color"]
+    },
+    {
+      "id": "h12-suggest-030",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "oversc",
+      "expectedSlugs": ["css-overscroll-behavior"]
+    },
+    {
+      "id": "h12-suggest-031",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "@laye",
+      "expectedSlugs": ["css-cascade-layer"]
+    },
+    {
+      "id": "h12-suggest-032",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "@start",
+      "expectedSlugs": ["css-platform-starting-style"]
+    },
+    {
+      "id": "h12-suggest-033",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "inert",
+      "expectedSlugs": ["html-inert", "js-platform-element-inert"]
+    },
+    {
+      "id": "h12-suggest-034",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "popov",
+      "expectedSlugs": ["popover", "html-detail-popover-native"]
+    },
+    {
+      "id": "h12-suggest-035",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "datali",
+      "expectedSlugs": ["html-datalist"]
+    },
+    {
+      "id": "h12-suggest-036",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "srcse",
+      "expectedSlugs": ["html-img-srcset", "term-image-density-srcset"]
+    },
+    {
+      "id": "h12-suggest-037",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "viewBo",
+      "expectedSlugs": ["svg-viewbox"]
+    },
+    {
+      "id": "h12-suggest-038",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "dashar",
+      "expectedSlugs": ["svg-stroke-dasharray"]
+    },
+    {
+      "id": "h12-suggest-039",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "abort",
+      "expectedSlugs": ["js-abort-controller"]
+    },
+    {
+      "id": "h12-suggest-040",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "struc",
+      "expectedSlugs": ["js-structured-clone"]
+    },
+    {
+      "id": "h12-suggest-041",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "closes",
+      "expectedSlugs": ["js-element-closest"]
+    },
+    {
+      "id": "h12-suggest-042",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "groupB",
+      "expectedSlugs": ["js-object-group-by"]
+    },
+    {
+      "id": "h12-suggest-043",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "toSort",
+      "expectedSlugs": ["js-sort", "js-array-to-sorted"]
+    },
+    {
+      "id": "h12-suggest-044",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "flatM",
+      "expectedSlugs": ["js-array-flat-map"]
+    },
+    {
+      "id": "h12-suggest-045",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "matchM",
+      "expectedSlugs": ["js-media-match"]
+    },
+    {
+      "id": "h12-suggest-046",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "isComp",
+      "expectedSlugs": ["js-event-is-composing"]
+    },
+    {
+      "id": "h12-suggest-047",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "weakM",
+      "expectedSlugs": ["js-weak-map"]
+    },
+    {
+      "id": "h12-suggest-048",
+      "kind": "suggest",
+      "group": "ascii-prefix",
+      "query": "noopen",
+      "expectedSlugs": ["html-detail-page-noopener"]
+    },
+    {
+      "id": "h12-suggest-049",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "画像の下に謎の余白",
+      "expectedSlugs": ["fix-image-gap", "css-vertical-align"]
+    },
+    {
+      "id": "h12-suggest-050",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "スマホで横スクロールが",
+      "expectedSlugs": ["fix-horizontal-overflow"]
+    },
+    {
+      "id": "h12-suggest-051",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "z-indexが効か",
+      "expectedSlugs": ["fix-stacking", "css-z-index", "css-isolation"]
+    },
+    {
+      "id": "h12-suggest-052",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "stickyが効かな",
+      "expectedSlugs": ["fix-sticky", "fix-sticky-no-scroll"]
+    },
+    {
+      "id": "h12-suggest-053",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "固定ヘッダーに見出しが",
+      "expectedSlugs": ["css-scroll-margin", "css-scroll-padding", "recipe-anchor-header", "css-value-scroll-margin-block"]
+    },
+    {
+      "id": "h12-suggest-054",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "長い文字を三点リーダー",
+      "expectedSlugs": ["css-ellipsis", "css-line-clamp"]
+    },
+    {
+      "id": "h12-suggest-055",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "複数行を省略して",
+      "expectedSlugs": ["css-line-clamp", "read-more"]
+    },
+    {
+      "id": "h12-suggest-056",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "上下左右に中央揃え",
+      "expectedSlugs": ["css-center", "css-flex-center"]
+    },
+    {
+      "id": "h12-suggest-057",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "画像を丸く切り抜",
+      "expectedSlugs": ["css-round-image", "css-border-radius", "css-clip-path"]
+    },
+    {
+      "id": "h12-suggest-058",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "縦横比を保ったまま",
+      "expectedSlugs": ["css-aspect-ratio", "css-object-fit", "css-object-fit-values"]
+    },
+    {
+      "id": "h12-suggest-059",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "ダークモードに対応",
+      "expectedSlugs": ["css-media-color-scheme", "css-color-scheme", "css-value-light-dark"]
+    },
+    {
+      "id": "h12-suggest-060",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "ホバーで画像を拡大",
+      "expectedSlugs": ["css-hover-scale"]
+    },
+    {
+      "id": "h12-suggest-061",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "スクロールでふわっと",
+      "expectedSlugs": ["scroll-reveal"]
+    },
+    {
+      "id": "h12-suggest-062",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "数値の幅を等幅で揃え",
+      "expectedSlugs": ["css-tabular-nums"]
+    },
+    {
+      "id": "h12-suggest-063",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "親要素の幅でレイアウト",
+      "expectedSlugs": ["css-container", "css-container-name", "css-value-cqi-unit"]
+    },
+    {
+      "id": "h12-suggest-064",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "フォームが勝手に送信",
+      "expectedSlugs": ["fix-submit", "html-button"]
+    },
+    {
+      "id": "h12-suggest-065",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "スマホで入力欄がズーム",
+      "expectedSlugs": ["fix-focus-input-zoom"]
+    },
+    {
+      "id": "h12-suggest-066",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "スマホで数字キーボード",
+      "expectedSlugs": ["html-inputmode", "html-input-tel"]
+    },
+    {
+      "id": "h12-suggest-067",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "JSなしでモーダルを",
+      "expectedSlugs": ["html-dialog", "modal"]
+    },
+    {
+      "id": "h12-suggest-068",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "JSなしで開閉する",
+      "expectedSlugs": ["html-details", "html-detail-details-name-group", "html-detail-popover-native"]
+    },
+    {
+      "id": "h12-suggest-069",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "別タブで安全に開く",
+      "expectedSlugs": ["html-detail-page-noopener", "html-link-target-blank"]
+    },
+    {
+      "id": "h12-suggest-070",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "翻訳させたくない文字",
+      "expectedSlugs": ["html-detail-translate-attribute"]
+    },
+    {
+      "id": "h12-suggest-071",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "読み上げで通知したい",
+      "expectedSlugs": ["html-aria-live", "term-status-message"]
+    },
+    {
+      "id": "h12-suggest-072",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "SVGの線をアニメーション",
+      "expectedSlugs": ["svg-line-draw", "svg-stroke-dasharray", "svg-path-length"]
+    },
+    {
+      "id": "h12-suggest-073",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "SVGアイコンの色を文字と",
+      "expectedSlugs": ["svg-stroke-currentcolor", "css-currentcolor"]
+    },
+    {
+      "id": "h12-suggest-074",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "配列の重複を取り除く",
+      "expectedSlugs": ["js-set"]
+    },
+    {
+      "id": "h12-suggest-075",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "元の配列を変えずに並べ",
+      "expectedSlugs": ["js-sort", "js-array-to-sorted"]
+    },
+    {
+      "id": "h12-suggest-076",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "文字列の前後の空白を消",
+      "expectedSlugs": ["js-trim", "js-string-trim"]
+    },
+    {
+      "id": "h12-suggest-077",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "金額にカンマ区切りを",
+      "expectedSlugs": ["js-intl-number"]
+    },
+    {
+      "id": "h12-suggest-078",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "日付を日本語で表示す",
+      "expectedSlugs": ["js-datetimeformat"]
+    },
+    {
+      "id": "h12-suggest-079",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "URLのクエリパラメータ",
+      "expectedSlugs": ["js-url-params", "js-url-params-update"]
+    },
+    {
+      "id": "h12-suggest-080",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "クリップボードにコピー",
+      "expectedSlugs": ["term-clipboard", "code-block"]
+    },
+    {
+      "id": "h12-suggest-081",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "変換中のEnterを無視",
+      "expectedSlugs": ["js-event-is-composing"]
+    },
+    {
+      "id": "h12-suggest-082",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "選んだ画像をプレビュー",
+      "expectedSlugs": ["js-platform-object-url", "file-upload"]
+    },
+    {
+      "id": "h12-suggest-083",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "数字を足すと文字がつな",
+      "expectedSlugs": ["fix-number-string", "js-number-conversion"]
+    },
+    {
+      "id": "h12-suggest-084",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "追加した行のボタンが押",
+      "expectedSlugs": ["fix-dynamic-children", "js-event-delegation"]
+    },
+    {
+      "id": "h12-suggest-085",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "404なのにfetchが成功",
+      "expectedSlugs": ["fix-fetch-status", "js-response-ok"]
+    },
+    {
+      "id": "h12-suggest-086",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "日付が一日前になる",
+      "expectedSlugs": ["fix-date-shift-utc"]
+    },
+    {
+      "id": "h12-suggest-087",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "ビフォーアフター比較",
+      "expectedSlugs": ["image-comparison"]
+    },
+    {
+      "id": "h12-suggest-088",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "認証コードを1桁ずつ",
+      "expectedSlugs": ["otp-input"]
+    },
+    {
+      "id": "h12-suggest-089",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "画面下から開くシート",
+      "expectedSlugs": ["bottom-sheet"]
+    },
+    {
+      "id": "h12-suggest-090",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "送信中にぐるぐる回る",
+      "expectedSlugs": ["loading-button", "spinner"]
+    },
+    {
+      "id": "h12-suggest-091",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "画面下に固定するCTA",
+      "expectedSlugs": ["recipe-sticky-cta", "sticky-cta-bar", "recipe-mobile-consultation"]
+    },
+    {
+      "id": "h12-suggest-092",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "比較表で違いだけ見せ",
+      "expectedSlugs": ["recipe-difference-table"]
+    },
+    {
+      "id": "h12-suggest-093",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "入力と確認と完了のフォ",
+      "expectedSlugs": ["recipe-form-review", "multi-step-application"]
+    },
+    {
+      "id": "h12-suggest-094",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "CORSエラーで取得でき",
+      "expectedSlugs": ["maintain-cross-origin-fetch"]
+    },
+    {
+      "id": "h12-suggest-095",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "使われていないCSSを調",
+      "expectedSlugs": ["maintain-style-coverage"]
+    },
+    {
+      "id": "h12-suggest-096",
+      "kind": "suggest",
+      "group": "partial-phrase",
+      "query": "WordPressでJSを",
+      "expectedSlugs": ["term-wordpress-enqueue", "maintain-theme-script-dependencies"]
+    },
+    {
+      "id": "h12-comp-001",
+      "kind": "composite",
+      "query": "カードを選ぶと詳細へ移動して、現在位置に応じて上部ナビ・右ナビ・背景テーマ・CTAボタンまで全部連動するLPを作りたい",
+      "expectedSlugs": ["style-selection-lp"],
+      "roles": [
+        {
+          "name": "状態管理とナビ同期",
+          "expectedSlugs": ["js-practice-state", "js-practice-sync", "js-practice-scrollspy"]
+        },
+        {
+          "name": "テーマ配色の切り替え",
+          "expectedSlugs": ["js-practice-theme", "css-variables"]
+        },
+        {
+          "name": "CTAの動的差し替え",
+          "expectedSlugs": ["js-practice-cta", "recipe-sticky-cta", "sticky-cta-bar"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-002",
+      "kind": "composite",
+      "query": "法人サービス紹介LPで、プラン比較表・よくある質問のアコーディオン・詳細確認モーダル・追従CTAをまとめて組み立てたい",
+      "expectedSlugs": ["service-introduction-lp"],
+      "roles": [
+        {
+          "name": "比較表",
+          "expectedSlugs": ["recipe-plan-comparison", "pricing-table", "table"]
+        },
+        {
+          "name": "FAQ開閉",
+          "expectedSlugs": ["recipe-consultation-faq", "accordion", "html-details"]
+        },
+        {
+          "name": "詳細モーダルと追従CTA",
+          "expectedSlugs": ["modal", "html-dialog", "js-practice-modal", "recipe-sticky-cta", "sticky-cta-bar"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-003",
+      "kind": "composite",
+      "query": "選択肢によって追加質問を出し分けながら、入力チェック・確認画面・完了画面の3段階で申し込めるフォームを作りたい",
+      "expectedSlugs": ["multi-step-application"],
+      "roles": [
+        {
+          "name": "ステップ進行と確認画面",
+          "expectedSlugs": ["recipe-form-review", "stepper"]
+        },
+        {
+          "name": "入力バリデーション",
+          "expectedSlugs": ["recipe-contact-validation", "validation", "recipe-error-summary"]
+        },
+        {
+          "name": "完了状態の案内",
+          "expectedSlugs": ["recipe-receipt-state", "success-state"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-004",
+      "kind": "composite",
+      "query": "長い解説ページでスクロール中の見出しを判定し、上部ナビと側面ナビの強調・セクション背景色・追従CTAを連動させたい",
+      "expectedSlugs": ["scroll-linked-page"],
+      "roles": [
+        {
+          "name": "スクロール連動ナビ",
+          "expectedSlugs": ["js-practice-scrollspy", "sticky-sidebar", "sticky-header"]
+        },
+        {
+          "name": "配色テーマ切り替え",
+          "expectedSlugs": ["js-practice-theme", "css-variables"]
+        },
+        {
+          "name": "追従CTA更新",
+          "expectedSlugs": ["js-practice-cta", "recipe-sticky-cta", "sticky-cta-bar"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-005",
+      "kind": "composite",
+      "query": "固定ヘッダーに隠れないページ内目次を作り、クリック時にスムーススクロールして到達見出しを強調したい",
+      "expectedSlugs": ["recipe-anchor-header"],
+      "roles": [
+        {
+          "name": "固定ヘッダーと余白調整",
+          "expectedSlugs": ["sticky-header", "css-scroll-margin", "css-scroll-padding"]
+        },
+        {
+          "name": "スムーススクロール移動",
+          "expectedSlugs": ["css-platform-scroll-behavior", "html-anchor-link", "js-scroll-into-view"]
+        },
+        {
+          "name": "到達先の強調",
+          "expectedSlugs": ["css-selector-target"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-006",
+      "kind": "composite",
+      "query": "検索ボックスの入力をデバウンスしてfetchし、前の通信はAbortControllerで中断して古い結果の上書きを防ぎたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "入力のデバウンス",
+          "expectedSlugs": ["js-debounce", "js-event-input", "search"]
+        },
+        {
+          "name": "古い通信のキャンセルと競合対策",
+          "expectedSlugs": ["js-abort-controller", "fix-stale-response"]
+        },
+        {
+          "name": "レスポンス判定とJSON読み取り",
+          "expectedSlugs": ["js-fetch", "js-response-ok", "fix-fetch-status"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-007",
+      "kind": "composite",
+      "query": "モーダルを開いている間は背面をinertで操作不可にして、閉じたら元のボタンへフォーカスを戻し、内側のスクロール連鎖も止めたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "モーダル開閉とフォーカス復帰",
+          "expectedSlugs": ["html-dialog", "js-practice-modal", "fix-focus-return", "js-element-focus"]
+        },
+        {
+          "name": "背面の操作無効化",
+          "expectedSlugs": ["html-inert", "js-platform-element-inert"]
+        },
+        {
+          "name": "スクロール連鎖の防止",
+          "expectedSlugs": ["css-overscroll-behavior"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-008",
+      "kind": "composite",
+      "query": "商品カード一覧を可変グリッドで並べて、カード内のボタン位置をsubgridで揃え、説明文は3行で省略したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "可変カラムグリッド",
+          "expectedSlugs": ["css-grid-columns", "recipe-service-grid", "card"]
+        },
+        {
+          "name": "カード内部の縦位置揃え",
+          "expectedSlugs": ["css-grid-subgrid"]
+        },
+        {
+          "name": "複数行テキスト省略",
+          "expectedSlugs": ["css-line-clamp"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-009",
+      "kind": "composite",
+      "query": "ダークモード対応の配色をCSS変数とlight-dark()で設計し、ユーザーが選んだテーマをlocalStorageに保存して次回も維持したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "テーマカラー定義",
+          "expectedSlugs": ["css-value-light-dark", "css-color-scheme", "css-variables", "css-media-color-scheme"]
+        },
+        {
+          "name": "設定の永続保存",
+          "expectedSlugs": ["term-local-storage"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-010",
+      "kind": "composite",
+      "query": "画像アップロード欄でPNG・JPEGに絞り込み、選択直後にObject URLでプレビュー表示して、フォームはmultipartで送信したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "ファイル選択と形式指定",
+          "expectedSlugs": ["file-upload", "html-input-accept"]
+        },
+        {
+          "name": "送信前プレビュー",
+          "expectedSlugs": ["js-platform-object-url"]
+        },
+        {
+          "name": "ファイル送信形式",
+          "expectedSlugs": ["html-multipart-form"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-011",
+      "kind": "composite",
+      "query": "コードブロックにコピーボタンを付けて、Clipboard APIでコピーできたらトースト通知を出し、スクリーンリーダーにもaria-liveで知らせたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "コード表示とコピー機能",
+          "expectedSlugs": ["code-block", "term-clipboard"]
+        },
+        {
+          "name": "視覚的な一時通知",
+          "expectedSlugs": ["toast", "snackbar"]
+        },
+        {
+          "name": "音声読み上げ通知",
+          "expectedSlugs": ["html-aria-live", "term-status-message"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-012",
+      "kind": "composite",
+      "query": "横スクロールカルーセルをscroll-snapで1枚ずつ止め、PCとスマホで構図の違う写真をpictureで出し分けたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "スナップ付き横スクロール",
+          "expectedSlugs": ["css-scroll-snap", "css-scroll-snap-align", "carousel"]
+        },
+        {
+          "name": "画面幅による画像構図の切り替え",
+          "expectedSlugs": ["html-picture", "term-art-direction-picture"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-013",
+      "kind": "composite",
+      "query": "料金比較表の金額を等幅数字で縦揃えにし、スマホで横スクロール時に左の見出し列を固定して重なり順も崩れないようにしたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "横スクロール比較表",
+          "expectedSlugs": ["recipe-plan-comparison", "pricing-table"]
+        },
+        {
+          "name": "数字の等幅揃え",
+          "expectedSlugs": ["css-tabular-nums"]
+        },
+        {
+          "name": "固定セルの重なり対策",
+          "expectedSlugs": ["fix-sticky-table-cell", "css-z-index"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-014",
+      "kind": "composite",
+      "query": "ファーストビューのヒーロー画像はfetchpriorityで優先読み込みしつつ、下の画像はloading=lazyにして縦横サイズも予約しCLSを防ぎたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "LCP画像の優先取得",
+          "expectedSlugs": ["html-fetchpriority-image", "term-lcp-element"]
+        },
+        {
+          "name": "画面外画像の遅延読み込み",
+          "expectedSlugs": ["html-img-loading"]
+        },
+        {
+          "name": "寸法予約とレイアウトシフト防止",
+          "expectedSlugs": ["html-image-intrinsic-size", "fix-picture-size", "term-cumulative-layout-shift"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-015",
+      "kind": "composite",
+      "query": "日本語の検索フィルターで全角・半角をnormalizeで揃えて、変換中EnterはisComposingで無視し、一致箇所をmarkでハイライトしたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "文字の正規化",
+          "expectedSlugs": ["js-string-normalize"]
+        },
+        {
+          "name": "IME変換中の誤発火防止",
+          "expectedSlugs": ["js-event-is-composing"]
+        },
+        {
+          "name": "一致語のハイライト",
+          "expectedSlugs": ["html-mark"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-016",
+      "kind": "composite",
+      "query": "配列データをカテゴリごとにgroupByでまとめ、元配列を壊さずtoSortedで並べ替えて、価格をIntl.NumberFormatで日本円表示したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "カテゴリごとのグループ化",
+          "expectedSlugs": ["js-object-group-by"]
+        },
+        {
+          "name": "非破壊ソート",
+          "expectedSlugs": ["js-sort", "js-array-to-sorted"]
+        },
+        {
+          "name": "通貨フォーマット",
+          "expectedSlugs": ["js-intl-number"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-017",
+      "kind": "composite",
+      "query": "Cmd+Kで開くコマンドパレットを作り、修飾キー判定とフォーカス移動を組み合わせて、閉じた後は元の要素へフォーカスを戻したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "コマンドパレットUI",
+          "expectedSlugs": ["command-palette"]
+        },
+        {
+          "name": "ショートカットキー判定",
+          "expectedSlugs": ["js-platform-keyboard-modifiers", "js-keyboard-event-key"]
+        },
+        {
+          "name": "フォーカス制御と復帰",
+          "expectedSlugs": ["js-element-focus", "js-document-active-element", "fix-focus-return"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-018",
+      "kind": "composite",
+      "query": "印刷ページ向けに@pageで余白を整え、背景色を維持しつつ、表や手順カードがページ境界で分割されないようにしたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "印刷用スタイルと余白",
+          "expectedSlugs": ["css-media-print", "css-value-page"]
+        },
+        {
+          "name": "背景色の保持",
+          "expectedSlugs": ["css-value-print-color-adjust"]
+        },
+        {
+          "name": "途中改ページの回避",
+          "expectedSlugs": ["css-value-break-inside-avoid"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-019",
+      "kind": "composite",
+      "query": "一覧テーブルに行選択チェックボックスを付け、一部選択時は全選択チェックをindeterminateにし、並べ替え列の昇降順はaria-sortで伝えたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "行選択と並べ替えテーブル",
+          "expectedSlugs": ["selectable-table", "sortable-table"]
+        },
+        {
+          "name": "一部選択の中間状態",
+          "expectedSlugs": ["js-input-indeterminate"]
+        },
+        {
+          "name": "並べ替え状態の支援技術通知",
+          "expectedSlugs": ["html-detail-aria-sort"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-020",
+      "kind": "composite",
+      "query": "スクロールで画面に入った要素をIntersection Observerで検知してふわっと表示し、OSの動きを減らす設定の人にはアニメを止めたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "スクロール連動の出現表示",
+          "expectedSlugs": ["scroll-reveal", "js-platform-observer-entry"]
+        },
+        {
+          "name": "動き軽減設定への対応",
+          "expectedSlugs": ["css-media-reduced-motion"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-021",
+      "kind": "composite",
+      "query": "インラインSVGアイコンをsymbolとuseで再利用し、文字色とcurrentColorで連動させつつ、装飾アイコンは支援技術から隠したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "SVGシンボルの再利用",
+          "expectedSlugs": ["svg-reuse-symbol", "svg-defs"]
+        },
+        {
+          "name": "文字色との連動",
+          "expectedSlugs": ["svg-stroke-currentcolor", "css-currentcolor"]
+        },
+        {
+          "name": "装飾アイコンの非読み上げ",
+          "expectedSlugs": ["svg-decorative", "html-aria-hidden"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-022",
+      "kind": "composite",
+      "query": "ネイティブdetailsで同時に1つしか開かないアコーディオンを作り、高さをautoまでCSSアニメーションで滑らかに開閉したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "排他開閉のネイティブdetails",
+          "expectedSlugs": ["html-detail-details-name-group", "html-details"]
+        },
+        {
+          "name": "autoサイズへの高さ補間",
+          "expectedSlugs": ["css-platform-interpolate-size"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-023",
+      "kind": "composite",
+      "query": "動的に追加されるリスト行の削除ボタンをイベント委譲で処理し、中のアイコンを押されてもclosestでボタン本体を取って要素を削除したい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "親要素でのイベント委譲",
+          "expectedSlugs": ["js-event-delegation", "fix-dynamic-children"]
+        },
+        {
+          "name": "子アイコン押下時の対象取得",
+          "expectedSlugs": ["js-element-closest", "fix-event-target-icon"]
+        },
+        {
+          "name": "DOM要素の削除",
+          "expectedSlugs": ["js-remove"]
+        }
+      ]
+    },
+    {
+      "id": "h12-comp-024",
+      "kind": "composite",
+      "query": "フォームの入力エラーを送信前にValidityStateで判定してカスタムエラー文を出し、下書き保存ボタンだけは検証を飛ばして別URLへ送りたい",
+      "expectedSlugs": [],
+      "roles": [
+        {
+          "name": "制約検証とカスタムエラーメッセージ",
+          "expectedSlugs": ["js-platform-form-validity-state", "js-input-set-custom-validity", "recipe-contact-validation"]
+        },
+        {
+          "name": "検証スキップと送信先切替",
+          "expectedSlugs": ["html-detail-form-no-validate", "html-detail-button-form-action"]
+        }
+      ]
+    },
+    {
+      "id": "h12-abs-001",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "PostgreSQLで複合インデックスを貼ってスロークエリをチューニングしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-002",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "Docker ComposeでマルチステージビルドのDockerfileサイズを小さくする方法",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-003",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "KubernetesのDeploymentでローリングアップデート時のダウンタイムをゼロにしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-004",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "SwiftUIのNavigationStackでiOSアプリの画面遷移とパス管理を実装する",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-005",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "KotlinとJetpack ComposeでAndroidのLazyColumnを最適化する書き方",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-006",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "PyTorchでLoRAファインチューニングの学習率スケジューラを設定したい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-007",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "Prisma ORMでN+1問題を解消するincludeとselectの書き分け",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-008",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "AWS Lambdaのコールドスタート時間をProvisioned Concurrencyで短縮したい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-009",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "TerraformのstateファイルをS3とDynamoDBでリモートロック管理する手順",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-010",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "StripeのWebhook署名をバックエンドのExpressサーバーで検証したい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-011",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "RustのTokioランタイムで非同期チャネルmpscを使ってワーカー並列処理を書く",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-012",
+      "kind": "absent",
+      "group": "out-of-scope",
+      "query": "Gitのリベースで過去3つのコミットをsquashして1つにまとめるコマンド",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-013",
+      "kind": "absent",
+      "group": "vague",
+      "query": "なんか今っぽくてセンスがいい感じにしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-014",
+      "kind": "absent",
+      "group": "vague",
+      "query": "全体的にプロが作ったみたいな雰囲気を出してほしい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-015",
+      "kind": "absent",
+      "group": "vague",
+      "query": "パッと見でテンションが上がるエモい演出ある？",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-016",
+      "kind": "absent",
+      "group": "vague",
+      "query": "いい感じにシュッとまとまってるやつが見たい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-017",
+      "kind": "absent",
+      "group": "vague",
+      "query": "ダサくならないための魔法のコツを教えて",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-018",
+      "kind": "absent",
+      "group": "vague",
+      "query": "クライアントに一発で褒められるすごいデザイン",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-019",
+      "kind": "absent",
+      "group": "vague",
+      "query": "なんとなく高級感があって洗練された印象にしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-020",
+      "kind": "absent",
+      "group": "vague",
+      "query": "サイト全体をもっとバズりやすく魅力的にするテクニック",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-021",
+      "kind": "absent",
+      "group": "vague",
+      "query": "とにかく使いやすい最強の画面を作りたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-022",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "display: noneでDOM描画から完全に消したままユーザーにクリック操作させたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-023",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "position: fixedで常に画面上端に張り付かせたまま通常のスクロールと一緒に上へ流れて消えるようにしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-024",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "Cache-Controlでブラウザへ完全に永久キャッシュさせつつ、毎回必ずネットワーク通信して最新データだけ取得したい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-025",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "constで再代入禁止の変数を宣言したまま、同じ変数名へ後から何度も別の数値を再代入したい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-026",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "inert属性で操作とフォーカスを完全に禁止した領域の中にあるボタンをTabキーで選んで押せるようにしたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-027",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "overflow: hiddenで枠外を完全に切り落としてスクロール禁止にしながら、はみ出た中身をスクロールバーで閲覧させたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-028",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "aria-hidden=\"true\"でスクリーンリーダーから完全に除外した要素を音声読み上げで詳しく案内させたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-029",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "JavaScriptを完全に無効化したブラウザ上でfetch APIを使って非同期JSON通信を行いたい",
+      "expectedSlugs": []
+    },
+    {
+      "id": "h12-abs-030",
+      "kind": "absent",
+      "group": "contradiction",
+      "query": "object-fit: coverで写真を一切トリミングせず全体を表示したまま、縦横比も崩さず異なる比率の枠を隙間なく埋めたい",
+      "expectedSlugs": []
+    }
+  ]
+}
