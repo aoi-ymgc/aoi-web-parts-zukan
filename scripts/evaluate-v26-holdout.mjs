@@ -36,6 +36,9 @@ const fixedDigests = {
   "v26-holdout7-natural.json": "7b6ecfe96c9872c7482ca3f1388a4b324b78be84c21ec3bca7559cf0ff3046a7",
   "v26-holdout7-supplement.json": "4badc1545efa9a962af66d1c923e1b5580290eabe804e17d63b4551e67f2a4af",
   "v26-holdout7-typo.json": "90873c8ff9ae1e043771b5de71017f067aa22560430f5a736d2d4ecfb76684af",
+  "v26-holdout8-natural.json": "dd7cc2d67f64b96822f97c229fdfc52d01f2b5606745c42e381e20f87b593dff",
+  "v26-holdout8-supplement.json": "dc66e2982d54fc0b49feddb0be1b8f756561726d873095d14f8f27639948648a",
+  "v26-holdout8-typo.json": "cd9706b509a2e2f3ef4fa39cebc2c776e1337d86de0aa5d2150e876df9733bf9",
 };
 const fixtures = fixtureNames.map((name) => {
   const fixture = readFileSync(new URL("../tests/search/" + name, import.meta.url));
@@ -62,7 +65,7 @@ const baselineLabel = args.find((arg) => arg.startsWith("--baseline-label="))?.s
 const comparisonLabel = args.find((arg) => arg.startsWith("--comparison-label="))?.slice(19) ?? "comparison";
 const labels = ["production-record", baselineLabel, ...(roots.length === 4 ? [comparisonLabel] : []), "V2.6"];
 const candidateIndex = roots.length - 1;
-const requireRecipeCoverage = fixtureNames.some((name) => /^v26-holdout[34567]-/u.test(name));
+const requireRecipeCoverage = fixtureNames.some((name) => /^v26-holdout[345678]-/u.test(name));
 const regression = args.includes("--regression");
 assert(!(regression && args.includes("--gate")), "Only independent evaluation can determine release eligibility");
 const versions = [];

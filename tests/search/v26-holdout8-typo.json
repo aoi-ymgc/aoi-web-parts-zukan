@@ -1,0 +1,302 @@
+{
+  "method": "synthetic-manual-by-independent-agent",
+  "cases": [
+    {
+      "id": "h8-typo-001",
+      "kind": "typo",
+      "group": "en",
+      "query": "acordion",
+      "expectedSlugs": [
+        "accordion",
+        "js-practice-accordion"
+      ]
+    },
+    {
+      "id": "h8-typo-002",
+      "kind": "typo",
+      "group": "en",
+      "query": "carosel",
+      "expectedSlugs": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "h8-typo-003",
+      "kind": "typo",
+      "group": "en",
+      "query": "paginaton",
+      "expectedSlugs": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "h8-typo-004",
+      "kind": "typo",
+      "group": "en",
+      "query": "bredcrumb",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "h8-typo-005",
+      "kind": "typo",
+      "group": "en",
+      "query": "tooltp",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "h8-typo-006",
+      "kind": "typo",
+      "group": "en",
+      "query": "skelaton",
+      "expectedSlugs": [
+        "skeleton"
+      ]
+    },
+    {
+      "id": "h8-typo-007",
+      "kind": "typo",
+      "group": "en",
+      "query": "flexbx",
+      "expectedSlugs": [
+        "css-flex-row",
+        "css-flex-center",
+        "css-flex-direction",
+        "css-flex-wrap",
+        "css-flex-shorthand"
+      ]
+    },
+    {
+      "id": "h8-typo-008",
+      "kind": "typo",
+      "group": "en",
+      "query": "positon sticky",
+      "expectedSlugs": [
+        "css-sticky",
+        "fix-sticky",
+        "fix-sticky-no-scroll"
+      ]
+    },
+    {
+      "id": "h8-typo-009",
+      "kind": "typo",
+      "group": "en",
+      "query": "z-inedx",
+      "expectedSlugs": [
+        "css-z-index",
+        "fix-stacking"
+      ]
+    },
+    {
+      "id": "h8-typo-010",
+      "kind": "typo",
+      "group": "en",
+      "query": "backgroud-color",
+      "expectedSlugs": [
+        "css-background-color"
+      ]
+    },
+    {
+      "id": "h8-typo-011",
+      "kind": "typo",
+      "group": "en",
+      "query": "border-raduis",
+      "expectedSlugs": [
+        "css-border-radius",
+        "css-round-image"
+      ]
+    },
+    {
+      "id": "h8-typo-012",
+      "kind": "typo",
+      "group": "en",
+      "query": "objet-fit",
+      "expectedSlugs": [
+        "css-object-fit",
+        "css-object-fit-values",
+        "compare-object-fit"
+      ]
+    },
+    {
+      "id": "h8-typo-013",
+      "kind": "typo",
+      "group": "en",
+      "query": "box-shaodw",
+      "expectedSlugs": [
+        "css-shadow",
+        "css-value-inset-box-shadow"
+      ]
+    },
+    {
+      "id": "h8-typo-014",
+      "kind": "typo",
+      "group": "en",
+      "query": "aspec-ratio",
+      "expectedSlugs": [
+        "css-aspect-ratio",
+        "svg-preserve-aspect-ratio"
+      ]
+    },
+    {
+      "id": "h8-typo-015",
+      "kind": "typo",
+      "group": "en",
+      "query": "qurySelector",
+      "expectedSlugs": [
+        "js-query-selector",
+        "js-query-all"
+      ]
+    },
+    {
+      "id": "h8-typo-016",
+      "kind": "typo",
+      "group": "en",
+      "query": "addEventListner",
+      "expectedSlugs": [
+        "js-event-listener",
+        "js-event-listener-once",
+        "js-event-listener-remove"
+      ]
+    },
+    {
+      "id": "h8-typo-017",
+      "kind": "typo",
+      "group": "en",
+      "query": "localStroage",
+      "expectedSlugs": [
+        "term-local-storage"
+      ]
+    },
+    {
+      "id": "h8-typo-018",
+      "kind": "typo",
+      "group": "en",
+      "query": "debouce",
+      "expectedSlugs": [
+        "js-debounce"
+      ]
+    },
+    {
+      "id": "h8-typo-019",
+      "kind": "typo",
+      "group": "ja",
+      "query": "アコディオン",
+      "expectedSlugs": [
+        "accordion",
+        "js-practice-accordion"
+      ]
+    },
+    {
+      "id": "h8-typo-020",
+      "kind": "typo",
+      "group": "ja",
+      "query": "モダール",
+      "expectedSlugs": [
+        "modal",
+        "html-dialog",
+        "confirmation-dialog",
+        "js-practice-modal"
+      ]
+    },
+    {
+      "id": "h8-typo-021",
+      "kind": "typo",
+      "group": "ja",
+      "query": "カルセル",
+      "expectedSlugs": [
+        "carousel"
+      ]
+    },
+    {
+      "id": "h8-typo-022",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ハンバガーメニュー",
+      "expectedSlugs": [
+        "hamburger"
+      ]
+    },
+    {
+      "id": "h8-typo-023",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ページネション",
+      "expectedSlugs": [
+        "pagination"
+      ]
+    },
+    {
+      "id": "h8-typo-024",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ドロップダン",
+      "expectedSlugs": [
+        "dropdown"
+      ]
+    },
+    {
+      "id": "h8-typo-025",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ツールチプ",
+      "expectedSlugs": [
+        "tooltip"
+      ]
+    },
+    {
+      "id": "h8-typo-026",
+      "kind": "typo",
+      "group": "ja",
+      "query": "パンくずリト",
+      "expectedSlugs": [
+        "breadcrumb"
+      ]
+    },
+    {
+      "id": "h8-typo-027",
+      "kind": "typo",
+      "group": "ja",
+      "query": "トグルスイチ",
+      "expectedSlugs": [
+        "toggle"
+      ]
+    },
+    {
+      "id": "h8-typo-028",
+      "kind": "typo",
+      "group": "ja",
+      "query": "スクロル固定",
+      "expectedSlugs": [
+        "css-sticky",
+        "sticky-header",
+        "sticky-sidebar",
+        "css-position-fixed",
+        "fix-sticky"
+      ]
+    },
+    {
+      "id": "h8-typo-029",
+      "kind": "typo",
+      "group": "ja",
+      "query": "チェックボクス",
+      "expectedSlugs": [
+        "checkbox"
+      ]
+    },
+    {
+      "id": "h8-typo-030",
+      "kind": "typo",
+      "group": "ja",
+      "query": "ホバ効果",
+      "expectedSlugs": [
+        "css-selector-hover",
+        "css-hover-scale",
+        "css-media-hover",
+        "fix-touch-hover"
+      ]
+    }
+  ]
+}
