@@ -13,14 +13,12 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["入りきらないボタンやカードを次の行へ送る", "css-flex-wrap"],
     ["長い単語の途中で改行する", "css-word-break"],
     ["書いた改行や空白を保って表示する", "css-white-space"],
-    ["折り返してよい位置をHTMLで指定する", "html-wbr"],
   ] },
   { stems: ["余白", "よはく", "すき間", "隙間", "間隔"], options: [
     ["並んだ部品の間だけに余白を付ける", "css-gap"],
     ["箱の外側に余白を付ける", "css-margin"],
     ["枠から文字までの内側に余白を付ける", "css-padding"],
     ["本文の行間を広げる", "css-line-height"],
-    ["移動先が固定ヘッダーに隠れないよう余白を取る", "css-scroll-margin"],
   ] },
   { stems: ["ダイアログ", "だいあろぐ", "モーダル", "もーだる", "確認窓"], options: [
     ["HTML標準のダイアログを開く", "html-dialog"],
@@ -44,14 +42,12 @@ export const additionalSuggestionGroups: readonly { stems: readonly string[]; op
     ["重要な警告を本文に残す", "alert"],
     ["取り消しボタン付きの通知を出す", "snackbar"],
     ["画面の更新を読み上げで知らせる", "html-aria-live"],
-    ["未読と過去のお知らせをまとめて見る", "notification-center"],
   ] },
   { stems: ["表", "ひょう", "テーブル"], options: [
     ["項目を行と列に並べて比較する", "table"],
     ["金額や日付で行を並べ替える", "sortable-table"],
     ["入力した条件で表の行を絞る", "filterable-table"],
     ["画面が狭い時に表だけ横にスクロールする", "recipe-plan-comparison"],
-    ["表で読み上げる行や列の見出しを指定する", "html-table-scope"],
   ] },
   { stems: ["スクロール", "すくろーる", "スクロールする", "スクロールに合わせ"], options: [
     ["スクロール位置や量を取得する", "js-event-scroll"],

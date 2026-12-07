@@ -3,11 +3,9 @@ type SuggestionGroup = { stems: readonly string[]; options: readonly (readonly [
 // The label describes the actual behavior in the linked article or example.
 export const suggestionGroups: readonly SuggestionGroup[] = [
   { stems: ["画", "画像", "がぞう", "写真", "しゃしん", "サムネイル"], options: [
-    ["画像を中央に置く", "css-center"],
     ["画像の比率を保って同じ枠に収める", "css-object-fit"],
     ["画像をクリックして拡大する", "lightbox"],
     ["画像の上に見出しを重ねる", "css-image-overlay"],
-    ["画像を横に送って切り替える", "carousel"],
     ["画面幅で読み込む画像を切り替える", "html-picture"],
   ] },
   { stems: ["文", "文字", "もじ", "テキスト", "文章"], options: [

@@ -330,7 +330,11 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
   const editorialPairs = new Set(preferredSuggestions.map(([label, slug]) => label + "\0" + slug));
   const suggestions = [
     ...preferredSuggestions,
-    ...rows.flatMap(({ doc }) => [doc.nameJa, ...doc.aliases, ...(rankMode ? articleEvidence[doc.slug]?.phrases ?? [] : []), doc.name].map((label) => [label, doc.slug] as const)),
+    ...rows.flatMap(({ doc }) => [
+      doc.nameJa,
+      doc.name,
+      ...doc.aliases.filter((alias) => normalize(alias).length <= 12),
+    ].map((label) => [label, doc.slug] as const)),
   ].flatMap(([label, slug]) => {
     const id = ids.get(slug);
     if (id === undefined || !label) return [];
@@ -931,13 +935,14 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       const candidates = variants.length ? [...new Set([query, ...variants].flatMap((key) =>
         suggestionPrefixes.get(key.slice(0, 3)) ?? []))] : editorOptions;
       const prefixMatches = candidates.filter((option) =>
-        (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug));
+        (option.key.startsWith(query) || variants.some((key) => option.key.startsWith(key))) && admitted(option.slug) &&
+        (option.formal || option.editorial || option.key.length <= query.length + 5));
       prefixMatches.sort((a, b) => Number(b.formal) - Number(a.formal) || Number(b.editorial) - Number(a.editorial) || a.key.length - b.key.length);
-      const prefixCap = query.length <= 3 ? Math.min(limit, 3) : Math.min(limit, 4);
+      const prefixCap = query.length <= 3 ? Math.min(limit, 3) : Math.min(limit, 3);
       for (const option of prefixMatches) {
         if (collected.size >= prefixCap) break;
         if (seenSlugs.has(option.slug) || (query.length === 1 && !option.formal)) continue;
-        if (collected.size > 0 && !option.formal && option.key.length > query.length + 7) continue;
+        if (collected.size > 0 && !option.formal && option.key.length > query.length + 5) continue;
         add(option.label, option.slug);
         seenSlugs.add(option.slug);
       }
@@ -950,11 +955,13 @@ export function createSearch(documents: readonly Document[], rules: readonly Rul
       if (best && best.score >= 54) {
         const isLongPartial = query.length >= 6;
         const maxSuggest = isLongPartial ? 2 : 3;
-        const margin = isLongPartial ? 3.5 : 6.0;
-        const relFloor = isLongPartial ? 0.965 : 0.92;
-        const minSecond = isLongPartial ? 83 : 74;
+        const margin = isLongPartial ? 2.2 : 5.0;
+        const relFloor = isLongPartial ? 0.975 : 0.93;
+        const minSecond = isLongPartial ? 86 : 76;
+        const hasIssueCue = /効かない|動かない|反応しない|崩れ|壊れ|えらー|失敗|原因|直|防|はみ出|埋もれ|ずれ|勝手|隠|消え|残る|できな/u.test(query);
         for (const hit of ranked.slice(0, maxSuggest)) {
           if (hit !== best && (hit.score < minSecond || hit.score < best.score * relFloor || best.score - hit.score > margin)) continue;
+          if (hit !== best && !hasIssueCue && hit.slug.startsWith("fix-") && !best.slug.startsWith("fix-")) continue;
           const doc = rows[ids.get(hit.slug)!].doc;
           add(doc.nameJa, doc.slug);
         }

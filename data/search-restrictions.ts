@@ -34,7 +34,7 @@ const indexedApiNames = new Set([
 ]);
 const mentionsPurpose = /(?:とは|使[いう]|やり方|書き方|ので|の|を|で|属性|めそっど|api|ぷろぱてぃ|関数|指定|取得|管理|あり|呼[ぶび]|読[むみ]|送[るり])/u;
 const vagueExact = /^(?:やつ|もの|これ|あれ|それ|何か|なにか|方法|やり方|どうする|いい感じ|いいかんじ|よくしたい|直したい|なんとかしたい|お願いします)[\s。?!]*$/u;
-const vagueSentence = /^(?:なんか|ちょっと|とりあえず|適当に|うまく|うまくなる|いい感じに|いいかんじに|なんか最初のところを|ここを|そこを|ページを|サイトを|画面を|全体を|最初(?:の|を)|ところを|あれを|これを|それを|違う|ちがう|別の|べつの|ああ|こう|そう|\s|の|を|に|が|で|へ|も|て|して|したい|したく|したいです|する|なる|よく|良く|きれい|綺麗|おしゃれ|オシャレ|かっこよく|格好良く|素敵|すてき|直[すし]|整え|いい感じ|いいかんじ|なんとか|どうにか|お願い|おねがい|教えて|おしえて|方法|やり方|やつ|もの|これ|あれ|それ|なにか|何か)+[。?!？]*$/u;
+const vagueSentence = /^(?:なんか|ちょっと|とりあえず|適当に|うまく|うまくなる|いかない|いかず|いかないので|だめ|困って|いい感じに|いいかんじに|なんか最初のところを|ここを|そこを|ページを|サイトを|画面を|全体を|最初(?:の|を)|ところを|あれを|これを|それを|違う|ちがう|別の|べつの|ああ|こう|そう|\s|の|を|に|が|で|へ|も|て|して|したい|したく|したいです|する|なる|よく|良く|きれい|綺麗|おしゃれ|オシャレ|かっこよく|格好良く|素敵|すてき|直[すし]|整え|いい感じ|いいかんじ|なんとか|どうにか|お願い|おねがい|教えて|おしえて|方法|やり方|やつ|もの|これ|あれ|それ|なにか|何か)+[。?!？]*$/u;
 const subjectiveVibe = /えも|洗練|ぷろっぽ|雰囲気|見栄え|おしゃれ|かっこよ|流行り|今っぽ|魔法|感動|せんす|いい感じ|いいかんじ|もだんっぽ|素敵|すてき|とにかく良く/u;
 const concreteWebTerm = /(?:html|css|js|javascript|svg|aria|dom|url|api|http|json|flex|grid|ぼたん|りんく|画像|写真|文字|てきすと|見出し|表|てーぶる|ふぉーむ|入力|送信|選択|もーだる|だいあろぐ|めにゅー|なび|へっだー|ふったー|たぶ|かーど|りすと|箇条書き|余白|幅|高さ|色|背景|枠線|角丸|影|ぼかし|透明|中央|横並び|縦並び|固定|追従|すくろーる|くりっく|ほばー|ふぉーかす|開閉|折り返し|改行|省略|回転|拡大|縮小|配列|関数|いべんと|非同期|通信|保存|履歴|印刷|だーく|すまほ|れすぽんしぶ|えらー|崩れ|効かない|動かない|あにめーしょん|ふぇーど|ふわ|とらんじしょん|読み上げ)/u;
 const commonBrandOrTerm = new Set([
@@ -48,24 +48,26 @@ function explicitConflict(query: string) {
   if (/(?:ほばー|まうすを(?:置|乗せ)).{0,35}(?:色を変[えわ]|色が変[えわ]).{1,35}(?:ほばー|まうすを(?:置|乗せ)).{0,15}(?:色を変えたくない|色を変えない)/u.test(query) ||
       /(?:押される|くりっくされる).{0,12}まで.{0,15}非表示.{0,20}(?:くりっく|押し).{0,10}反応せず.{0,24}他の条件(?:も|が)ない/u.test(query)) return true;
   if (/排他的/u.test(query) && /同時|同じ/u.test(query)) return true;
-  if (/(?:同じ|同一|常に|同時|まったく同じ).{0,24}(\d+(?:px|em|rem|%|vw|vh)).{0,36}(\d+(?:px|em|rem|%|vw|vh))/u.test(query) &&
-      !/(?:画面幅(?:に応じ|ごと|で変|によって)|ぶれいくぽいんと|狭い|広い|すまほ|pc|最小|最大|以上|以下|から|まで|切り替え|変える|変わ)/u.test(query)) return true;
+  if (/(?:同じ|同一|常に|同時|まったく同じ).{0,28}(\d+(?:px|em|rem|%|vw|vh)).{0,36}(\d+(?:px|em|rem|%|vw|vh))/u.test(query) &&
+      !/(?:画面幅(?:に応じ|ごと|で変|によって)|ぶれいくぽいんと|狭い|広い|すまほ|pc|最小|最大|から|まで|切り替え|変える|変わ|のとき)/u.test(query)) return true;
   if (/(?:javascript|js).{0,16}(?:禁止|使わず|なし|不可|無効)|静的htmlだけ/u.test(query) &&
       /(?:動的dom|りあるたいむ計算|くらいあんと.{0,12}動的|jsで動か)/u.test(query)) return true;
   // Look for an explicitly shared condition and the same UI state on both sides.
   // Temporal toggles and settings applied in different contexts remain valid.
   if (!/同じ|同時|常に|絶対|一切|ずっと|排他的/u.test(query) ||
       /(?:押|選|たっぷ|くりっく|入力|変[えわ]|確認)し?(?:たら|とき|てから)|場合|条件に応じ|ときだけ|先に|後から|最初は|代わり|比較/u.test(query)) return false;
-  const display = /非表示|表示しない|表示させない|隠[すし]|見せない/u.test(query) &&
-    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|可視|操作できる/u.test(query);
+  const display = /非表示|表示しない|表示させない|隠[すし]|見せない|display\s*:?\s*none|完全に.{0,8}消[しす]/u.test(query) &&
+    /通常表示|表示したい|表示する|表示し[、て]|表示してお|見えるよう|目に見え|可視|操作できる|くりっくも?できる/u.test(query);
   const open = /開いたまま|開きっぱなし|常に開|開いてお/u.test(query) &&
     /開いている状態が.{0,8}存在しない|開かない|常に閉|開いていない/u.test(query);
   const enable = /(?:無効|操作できない|押せない|入力できない|くりっく不可|くりっくできない)/u.test(query) &&
-    /(?:有効|操作できる|押せる|入力できる|送信できる|くりっく可能|くりっくできる)/u.test(query) &&
-    /(?:同時に|常に|同じ瞬間|同じ条件|両方)/u.test(query);
+    /(?:有効|操作できる|押せる|入力できる|送信できる|くりっく可能|くりっくできる|打ち込め)/u.test(query) &&
+    /(?:同時に|常に|同じ瞬間|同じ条件|両方|まま)/u.test(query);
   const successFail = /必ず.{0,10}成功/u.test(query) && /必ず.{0,10}失敗/u.test(query) && /同じ条件|同時/u.test(query);
-  const scrollConflict = /すくろーる.{0,6}(?:できる|可能|させる)/u.test(query) && /すくろーる.{0,6}(?:できない|禁止|させない|止める)/u.test(query) && /同じ|同時|常に/u.test(query);
-  const editConflict = /(?:編集|入力).{0,6}(?:できる|可能)/u.test(query) && /(?:編集|入力).{0,6}(?:できない|不可|禁止)/u.test(query) && /同じ|同時|常に/u.test(query);
+  const scrollConflict = /すくろーる.{0,8}(?:できる|可能|させる|して.{0,10}(?:読め|見|動か))/u.test(query) &&
+    /すくろーる.{0,10}(?:できない|禁止|させない|止める)/u.test(query) && /同じ|同時|常に|つつ|まま/u.test(query);
+  const editConflict = /(?:編集|入力|文字を).{0,10}(?:できる|可能|打ち込め|自由に)/u.test(query) &&
+    /(?:編集|入力).{0,10}(?:できない|不可|禁止|無効)/u.test(query) && /同じ|同時|常に|つつ|まま/u.test(query);
   return display || open || enable || successFail || scrollConflict || editConflict;
 }
 
@@ -76,10 +78,11 @@ export function readSearchRestriction(
   isNearIndexed?: (key: string) => boolean,
 ): SearchRestriction | undefined {
   if (isOutsideSearchScope(query)) return "outside";
-  if (vagueExact.test(query) || (query.length >= 4 && vagueSentence.test(query)) ||
-      (query.length >= 10 && subjectiveVibe.test(query) && !concreteWebTerm.test(query))) return "clarify";
+  if (vagueExact.test(query)) return "clarify";
   if (explicitConflict(query)) return "conflict";
   if (isIndexed(query)) return undefined;
+  if ((query.length >= 4 && vagueSentence.test(query)) ||
+      (query.length >= 10 && subjectiveVibe.test(query) && !concreteWebTerm.test(query))) return "clarify";
 
   const known = (token: string) => isIndexed(token) || Boolean(isNearIndexed?.(token));
 

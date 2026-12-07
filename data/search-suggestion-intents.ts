@@ -16,14 +16,12 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["子要素の行を外側のグリッドと揃える", "css-grid-subgrid"],
     ["グリッドの列に幅の上下限を設ける", "css-grid-minmax"],
     ["カードが少ないとき空の列を畳む", "css-grid-auto-fit-fill"],
-    ["領域に名前を付けてグリッドを組む", "css-grid-template-areas"],
   ] },
   { stems: ["メニュー", "めにゅー", "ナビメニュー"], options: [
     ["複数のカテゴリを大きいメニューで見渡す", "mega-menu"],
     ["画面の横からメニューを出す", "drawer"],
     ["三本線を押すとナビを開く", "hamburger"],
     ["ボタンの直下に選択肢を出す", "dropdown"],
-    ["画面全体にナビを開く", "fullscreen-menu"],
   ] },
   { stems: ["ふっと出す", "すっと出す", "すっと表示", "表示のアニメーション", "出すときの動き"], options: [
     ["ふわっと表示する動きを作る", "css-fade-in"],
@@ -189,11 +187,16 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["内容量が少なくても高さを確保する", "css-min-height"],
     ["画面の高さいっぱいに合わせる", "css-value-dvh-svh-lvh"],
   ] },
-  { stems: ["横", "よこ", "横並び", "よこならび"], options: [
+  { stems: ["横", "よこ"], options: [
     ["複数の要素を横に並べる", "css-flex-row"],
     ["カード一覧を格子状に並べる", "css-grid-columns"],
     ["表だけを横にスクロールできるようにする", "css-overflow-inline"],
     ["ページが横にはみ出す原因を調べる", "fix-horizontal-overflow"],
+  ] },
+  { stems: ["横並び", "横並", "よこならび"], options: [
+    ["複数の要素を横に並べる", "css-flex-row"],
+    ["カード一覧を格子状に並べる", "css-grid-columns"],
+    ["入りきらない横並び要素を折り返す", "css-flex-wrap"],
   ] },
   { stems: ["角", "角丸", "かどまる"], options: [
     ["要素や枠の角を丸める", "css-border-radius"],
@@ -306,10 +309,14 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["標準HTMLだけで詳細を開閉する", "html-details"],
     ["注意事項やFAQの開閉を連動させる", "js-practice-accordion"],
   ] },
-  { stems: ["カルーセル", "かるーせる", "スライダー", "すらいだー"], options: [
+  { stems: ["カルーセル", "かるーせる"], options: [
     ["複数の画像やバナーを横に送るカルーセル", "carousel"],
+    ["項目ごとにピタッと止まる横スクロール", "css-scroll-snap"],
+  ] },
+  { stems: ["スライダー", "すらいだー"], options: [
     ["つまみを動かして数値を調整するスライダー", "slider"],
     ["二つのつまみで範囲を指定するスライダー", "range-slider"],
+    ["複数の画像やバナーを横に送るカルーセル", "carousel"],
   ] },
   { stems: ["ツールチップ", "つーるちっぷ", "ポップオーバー", "ぽっぷおーばー"], options: [
     ["ホバーやフォーカス時に短い補足を表示する", "tooltip"],
@@ -364,5 +371,15 @@ export const practicalSuggestionFamilies: readonly SuggestionFamily[] = [
     ["モバイル端末での表示幅を正しく設定する", "html-viewport"],
     ["viewport未指定でメディアクエリが効かない原因を調べる", "fix-media-missing-viewport"],
     ["レイアウトを切り替える画面幅の目安", "term-breakpoint"],
+  ] },
+  { stems: ["ぼかし", "ぼかす", "すりガラス"], options: [
+    ["要素や画像をぼかす", "css-value-blur"],
+    ["背後の背景だけをすりガラス状にぼかす", "css-value-backdrop-filter"],
+    ["明るさやぼかしなど視覚フィルターをかける", "css-filter"],
+  ] },
+  { stems: ["コピー", "こぴー", "クリップボード"], options: [
+    ["コピーボタン付きのコード表示枠を作る", "code-block"],
+    ["ボタンを押して文字をクリップボードへコピーする", "term-clipboard"],
+    ["元データを壊さずにオブジェクトや配列を深く複製する", "js-structured-clone"],
   ] },
 ];
