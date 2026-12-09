@@ -1,7 +1,12 @@
 "use client";
 
-import { useEffect, useRef, useState, type KeyboardEvent } from "react";
+import { useEffect, useRef, useState, useSyncExternalStore, type KeyboardEvent } from "react";
 import type { Suggestion } from "../data/search";
+
+// Keep native input and submission inert until React can handle them.
+const subscribeToReadiness = () => () => {};
+const getClientReadiness = () => true;
+const getSsrReadiness = () => false;
 
 export function SearchBox({ query, suggestions, onQuery, onSearch }: {
   query: string;
@@ -9,6 +14,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
   onQuery: (query: string) => void;
   onSearch: () => void;
 }) {
+  const ready = useSyncExternalStore(subscribeToReadiness, getClientReadiness, getSsrReadiness);
   const input = useRef<HTMLInputElement>(null);
   const composing = useRef(false);
   const [draft, setDraft] = useState<string | null>(null);
@@ -69,6 +75,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
         <input
           id="catalog-query"
           ref={input}
+          disabled={!ready}
           value={draft ?? query}
           maxLength={160}
           autoComplete="off"
@@ -108,7 +115,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
           input.current?.focus();
         }}>×</button>}
         <kbd aria-hidden="true">/</kbd>
-        <button className="search-submit" type="submit">探す</button>
+        <button className="search-submit" type="submit" disabled={!ready}>探す</button>
       </div>
       <ul className="search-suggestions" id="catalog-suggestions" role="listbox" aria-label="検索候補" hidden={!open}>
         {suggestions.map((option, index) => (
