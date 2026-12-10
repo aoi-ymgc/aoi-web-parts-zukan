@@ -1984,3 +1984,12 @@ body { color: var(--catalog-text); }
 .practice-table caption { text-align: start; font-weight: 700; padding-block: .5rem; }
 .practice-table pre { margin: 0; white-space: pre-wrap; min-inline-size: 16rem; }
 .practice-table a { display: block; }
+
+.debug-flow section { margin-block: 2rem; }
+.debug-flow details { margin-block: .75rem; }
+.debug-flow summary { cursor: pointer; }
+.debug-flow pre { max-width: 100%; overflow-x: auto; }
+.debug-flow code { overflow-wrap: anywhere; }
+.debug-demo { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; margin-block: 1rem; }
+.debug-demo p { margin: 0; }
+.debug-demo button:disabled { opacity: .6; cursor: wait; }

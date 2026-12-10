@@ -18,6 +18,7 @@ import { v22Css } from "./v22-css.ts";
 import { v22Html } from "./v22-html.ts";
 import { v22Js } from "./v22-js.ts";
 import { v22LandingPage } from "./v22-lp.ts";
+import { debugGuides } from "./debug-guides.ts";
 import { practiceEvents } from "./v26-events.ts";
 import { practiceDiagnosticsV26, practiceGuidesV26, practiceRecipesV26 } from "./v26-practice.ts";
 import { v22Recipes } from "./v22-recipes.ts";
@@ -45,7 +46,7 @@ const recipeSlugs = new Set(["accordion", "tabs", "modal", "sticky-cta-bar", "re
 const animationSlugs = new Set(["carousel", "slider", "skeleton", "progress", "loading", "spinner", "image-comparison"]);
 const responsiveSlugs = new Set(["responsive-table", "hamburger", "drawer", "mobile-menu", "sticky-cta-bar", "bottom-sheet"]);
 
-export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries, ...practiceHtml, ...practiceCss, ...practiceJs, ...practiceRecipes, ...v22Recipes, ...v22LandingPage, ...v22Comparisons, ...v22Fixes, ...v22Guides, ...v22Platform, ...v22CssValues, ...v22HtmlDetails, ...v22Maintenance, ...v22Html, ...v22Css, ...v22Js, ...practiceEvents, ...practiceGuidesV26, ...practiceRecipesV26, ...practiceDiagnosticsV26];
+export const newEntries = [...htmlEntries, ...cssEntries, ...jsEntries, ...extraEntries, ...practiceHtml, ...practiceCss, ...practiceJs, ...practiceRecipes, ...v22Recipes, ...v22LandingPage, ...v22Comparisons, ...v22Fixes, ...v22Guides, ...v22Platform, ...v22CssValues, ...v22HtmlDetails, ...v22Maintenance, ...v22Html, ...v22Css, ...v22Js, ...practiceEvents, ...practiceGuidesV26, ...practiceRecipesV26, ...practiceDiagnosticsV26, ...debugGuides];
 export const partCatalog: CatalogPart[] = [
   ...legacyCatalog.map((part): CatalogPart => {
     const category = categoryOf(part);

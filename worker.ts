@@ -16,7 +16,7 @@ const contentPolicy = [
 ].join("; ");
 
 const managedHost = /^(?:[a-z0-9-]+-)?aoi-web-parts-zukan[.]aoiroymgc[.]workers[.]dev$/u;
-const publicAssets = new Set(["/favicon.svg", "/ogp.png", "/robots.txt", "/sitemap.xml"]);
+const publicAssets = new Set(["/favicon.svg", "/ogp.png", "/robots.txt", "/sitemap.xml", "/practice-debug.js"]);
 
 const worker = {
   async fetch(...args: Parameters<typeof app.fetch>) {

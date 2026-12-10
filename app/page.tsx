@@ -452,6 +452,7 @@ export default function Home() {
             <a href={listHash} onClick={(event) => { event.preventDefault(); setMobileOpen(false); goToResults(); }}>
               パーツを探す
             </a>
+            <a href="/debug">デバッグ練習</a>
             <a href="#learn" onClick={() => setMobileOpen(false)}>
               はじめての方へ
             </a>
