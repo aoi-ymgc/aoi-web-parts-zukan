@@ -26,7 +26,7 @@ export function EntryNotes({ entry }: { entry: Entry }) {
           </table>
         </div>
       </details>}
-      {["js-devtools-event-breakpoint", "js-devtools-breakpoint", "js-devtools-call-stack", "js-devtools-scope", "fix-double-event"].includes(entry.slug) &&
+      {["js-devtools-event-breakpoint", "js-devtools-breakpoint", "js-devtools-call-stack", "js-devtools-scope", "js-devtools-dom-attribute-breakpoint", "fix-double-event"].includes(entry.slug) &&
         <p><a href="/debug">実際に操作できるデバッグ練習へ</a></p>}
       <div className="entry-source">
         <h3>仕様・互換性</h3>

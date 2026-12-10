@@ -2,6 +2,16 @@ import { practiceIntents } from "./practice-intents.ts";
 
 /** Conjunctive cues are stored as reviewable rules. Each slot must match. */
 export const semanticRoutes = [
+  ["js-devtools-call-stack", "停止地点から呼び出し元を探す", [
+    "呼[びば]出[しす]|呼[ばび]れ|実行中|止まっ|停[止中]|関数|ふれーむ",
+    "呼[びば]出[しす]元|呼[びば]出[しす]た|呼ばれ|ひとつ前|一つ前|1つ前|親[の関]|元の関数|元の処理|発生元|[ど何]の関数から",
+    "調べ|探|たど|追|見|特定|誰|ど[このれ]|確認|知",
+  ]],
+  ["js-devtools-dom-attribute-breakpoint", "要素の属性を更新した処理で止める", [
+    "属性|くらす|class|aria-expanded|hidden|data-",
+    "書[きい]変|書[きい]換|変わ|変え|変更|外[すしれ]|追加|消え|付[くけい]|切り替",
+    "ど[こなの]|誰|行[で番]|止[めま]|特定|原因|追|調べ|ぶれーくぽいんと",
+  ]],
   [
     "accordion",
     "FAQの開閉",

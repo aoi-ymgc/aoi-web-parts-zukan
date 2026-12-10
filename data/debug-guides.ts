@@ -5,6 +5,19 @@ const common = { topics: ["JavaScript", "JavaScript実務パターン"] as const
 
 export const debugGuides: Entry[] = [
   {
+    kind: "concept", slug: "js-devtools-dom-attribute-breakpoint", name: "DevTools DOM attribute breakpoint", nameJa: "属性を書き換えたJavaScriptの行で止める",
+    ...common, topics: [...common.topics],
+    description: "指定した要素のclass、hidden、aria-expandedなどの属性が変わるとき、変更を行う処理で一時停止します。",
+    aliases: aliases("属性変更ブレークポイント|DOMブレークポイント|どのJSがクラスを書き換えたか|HTML属性が勝手に切り替わる原因|hiddenを外した処理を追う"),
+    example: "補足の表示や非表示が切り替わったとき、どの処理が表示状態を書き換えたかを調べます。",
+    change: "Elementsで変更される要素を右クリックし、Break on → Attribute modifications を選びます。操作を一度再現し、止まった行とCall Stackを確認します。",
+    caution: "選んだノードの属性が対象です。子要素の増減はSubtree modifications、表示に効いたCSSはComputedから調べます。",
+    snippet: "const panel = document.createElement('p');\npanel.textContent = '補足';\npanel.hidden = true;\nconst toggle = document.createElement('button');\ntoggle.textContent = '切り替える';\ntoggle.type = 'button';\ntoggle.addEventListener('click', () => { panel.hidden = !panel.hidden; });\ndocument.body.append(toggle, panel);",
+    expected: "追加されたp要素に属性の停止点を付けてボタンを押すと、hiddenを変更する行で止まります。",
+    explanation: [{ title: "Chrome・Edge", text: "Elements の右クリックの Break on を使います。表示名はブラウザの言語によって変わります。" }],
+    language: "JavaScript", reference: chrome + "breakpoints/#dom", related: ["js-devtools-call-stack", "js-devtools-event-breakpoint"],
+  },
+  {
     kind: "concept", slug: "js-devtools-call-stack", name: "DevTools Call Stack", nameJa: "どの関数から呼ばれたかをたどる",
     ...common, topics: [...common.topics],
     description: "Sources の Call Stack で、停止した関数から呼び出し元へ逆向きにたどります。",

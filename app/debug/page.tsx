@@ -57,9 +57,27 @@ export default function DebugPage() {
         <p><Link href="/#parts/fix-double-event" prefetch={false}>二重実行の修正例を図鑑で見る</Link></p>
       </section>
 
+      <section aria-labelledby="attribute-title">
+        <h2 id="attribute-title">3. 属性を書き換えた行を探す</h2>
+        <p>ボタンを押すと補足が開きます。補足の <code>hidden</code> 属性を外したJavaScriptの行を見つけてください。</p>
+        <button type="button" className="outline-button" id="attribute-toggle" aria-expanded="false" aria-controls="attribute-panel" disabled>補足を切り替える</button>
+        <p id="attribute-panel" hidden>補足：この枠の hidden 属性が切り替わります。</p>
+        <details>
+          <summary>ヒント：変更される要素を選ぶ</summary>
+          <p>Elements（要素）で <code>attribute-panel</code> を検索。ボタンではなく補足の <code>p</code> を右クリックして、Break on → Attribute modifications を選びます。</p>
+        </details>
+        <details>
+          <summary>解答と確認手順</summary>
+          <p>ボタンを押すと <code>practice-debug.js</code> の <code>applyPanelVisibility</code> で止まります。Call Stack で <code>toggleAttributePanel</code> が呼び出し元だと確認できます。再開したら補足から <code>hidden</code> が消えたことを確認し、停止点を外します。</p>
+          <p>属性が変わらずCSSだけで表示が切り替わるときは、Computed で効いているCSSから調べます。</p>
+        </details>
+        <p><Link href="/#parts/js-devtools-dom-attribute-breakpoint" prefetch={false}>属性の変更で止める手順を図鑑で見る</Link></p>
+      </section>
+
       <section aria-labelledby="record-title">
         <h2 id="record-title">調査メモのひな形</h2>
         <p>観察した事実と原因の仮説を分けて残すと、修正後に同じ条件で確認できます。</p>
+        <p><a href="/debug-checklist.tsv" download>Excel用の動作確認シート（TSV）をダウンロード</a>。列が分かれない場合は、テキストを取り込む際に区切りをタブに指定します。</p>
         <pre tabIndex={0} aria-label="コピーして使える調査メモ"><code>{`画面・確認環境：
 再現操作：
 期待した結果：

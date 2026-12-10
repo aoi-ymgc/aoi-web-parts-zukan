@@ -6,6 +6,9 @@
   const duplicateCount = document.getElementById("duplicate-count");
   const stable = document.getElementById("stable-add");
   const stableCount = document.getElementById("stable-count");
+  const attributeToggle = document.getElementById("attribute-toggle");
+  const attributePanel = document.getElementById("attribute-panel");
+  if (!attributeToggle || !attributePanel) return;
   if (!trace || !traceCount || !duplicate || !duplicateCount || !stable || !stableCount) return;
   if (trace.dataset.bound === "true") return;
   trace.dataset.bound = "true";
@@ -30,10 +33,20 @@
     stable.addEventListener("click", increaseStable);
   }
 
+  function applyPanelVisibility(shouldShow) {
+    attributePanel.hidden = !shouldShow;
+  }
+  function toggleAttributePanel() {
+    const shouldShow = attributePanel.hidden;
+    applyPanelVisibility(shouldShow);
+    attributeToggle.setAttribute("aria-expanded", String(shouldShow));
+  }
+
+  attributeToggle.addEventListener("click", toggleAttributePanel);
   trace.addEventListener("click", onQuantityClick);
   mountDuplicate();
   mountDuplicate();
   mountStable();
   mountStable();
-  for (const button of [trace, duplicate, stable]) button.disabled = false;
+  for (const button of [trace, duplicate, stable, attributeToggle]) button.disabled = false;
 })();
