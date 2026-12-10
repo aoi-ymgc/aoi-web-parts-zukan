@@ -37,7 +37,7 @@ export function EntryNotes({ entry }: { entry: Entry }) {
   );
 }
 
-export function StaticExample({ entry }: { entry: Exclude<Entry, { kind: "sample" }> }) {
+export function StaticExample({ entry, onCopy }: { entry: Exclude<Entry, { kind: "sample" }>; onCopy: (code: string) => void }) {
   if (entry.kind === "troubleshooting") return (
     <section className="static-example" aria-label="修正例">
       <h3>確認すること</h3><p>{entry.diagnosis}</p>
@@ -49,7 +49,7 @@ export function StaticExample({ entry }: { entry: Exclude<Entry, { kind: "sample
   );
   return (
     <section className="static-example" aria-label="入力と実行結果">
-      <h3>コード例 <small>{entry.language}</small></h3>
+      <div className="static-copy-heading"><h3>コード例 <small>{entry.language}</small></h3><button type="button" onClick={() => onCopy(entry.snippet)}>コード例をコピー</button></div>
       <pre tabIndex={0}><code>{entry.snippet}</code></pre>
       <h3>結果</h3><p>{entry.expected}</p>
     </section>

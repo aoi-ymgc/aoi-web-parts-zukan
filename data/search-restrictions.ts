@@ -7,6 +7,9 @@ const web = /(?:^|[^a-z])(?:javascript|js|css|html|svg|jquery|sass|scss|wordpres
 const htmlRubyContext = /^(?:ruby)$|るび|ふりがな|振り仮名|読み仮名|囲い文字|要素|たぐ|<ruby|\brp\b|\brt\b/u;
 
 export function isOutsideSearchScope(query: string) {
+  // The catalog covers only these read-only Git workflows, not arbitrary Git subcommands.
+  if (/^git\s+(?:status(?:\s+(?:--short|-s))?|diff(?:\s+--(?:staged|cached))?)$/u.test(query) ||
+      (/^git(?:で|の)/u.test(query) && /変更|差分/u.test(query) && /見る|見たい|確認|一覧|比較/u.test(query))) return false;
   if (/^ruby(?=$|[\s\p{Script=Han}\p{Script=Hiragana}])/u.test(query) && htmlRubyContext.test(query)) return false;
   return (!web.test(query) && nonWebStart.test(query)) ||
     (!web.test(query) && nonWebAnywhere.test(query)) ||

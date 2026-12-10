@@ -453,6 +453,7 @@ export default function Home() {
               パーツを探す
             </a>
             <a href="/debug">デバッグ練習</a>
+            <a href="#quickstart" onClick={() => setMobileOpen(false)}>コピペ実例</a>
             <a href="#learn" onClick={() => setMobileOpen(false)}>
               はじめての方へ
             </a>
@@ -719,7 +720,7 @@ export default function Home() {
               }}>{adjustment.options.map((value) => <option key={value}>{value}</option>)}</select></>}
             </div>}
             {selectedPart.entry && selectedPart.entry.kind !== "sample" ? (
-              <StaticExample entry={selectedPart.entry} />
+              <StaticExample entry={selectedPart.entry} onCopy={(code) => { void copyText(code, "コードをコピーしました"); }} />
             ) : <div className="sample-workspace">
             <div className="interactive-panel">
               <div className="panel-label preview-toolbar">
@@ -932,6 +933,17 @@ export default function Home() {
             </div>
               </>
             )}
+          </div>
+        </section>
+        <section id="quickstart" className="section soft-section" hidden={detailOpen}>
+          <div className="container">
+            <SectionTitle title="コピペで試せる実務の基本" text="何を貼るかだけでなく、どこに貼るか、どう動けば正解かも確認できます。" />
+            <ul className="learn-list">
+              {["git-status-short", "git-diff-working-tree", "beginner-details-faq", "beginner-form-button-type", "beginner-css-state-class", "beginner-js-class-toggle-state"].map(slug => {
+                const recipe = catalogBySlug.get(slug);
+                return recipe ? <li key={slug}><a href={"#parts/" + slug}>{recipe.nameJa}</a></li> : null;
+              })}
+            </ul>
           </div>
         </section>
         <section id="learn" className="section" hidden={detailOpen}>
