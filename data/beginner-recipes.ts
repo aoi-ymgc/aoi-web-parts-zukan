@@ -76,4 +76,48 @@ export const beginnerRecipes: Entry[] = [
     expected: "クリックまたはSpaceで押すたびに背景色と押下状態が切り替わります。",
     reference: "https://developer.mozilla.org/en-US/docs/Web/API/Element/classList", related: ["js-class-toggle", "css-class-selector", "beginner-css-state-class"],
   },
+  {
+    kind: "sample", slug: "beginner-css-class-match", name: "CSS class selector match", nameJa: "CSSでクラスを指定しても効かないときの確認",
+    topics: ["CSS", "HTML", "エラー・トラブル解決"], level: "初級",
+    description: "同じ段落を2つ並べて、クラスを付けた行だけに線が出るかを確かめます。HTMLでは notice、CSSでは先頭にドットを付けて .notice と書きます。",
+    aliases: aliases("クラス名を付けたのに色が変わらない|CSSでクラスを指定しても効かない|classにドットは必要？|CSSを書いたのにクラスが反映されない"),
+    example: "開発者ツールで対象の段落を選び、スタイル欄を見ます。.notice がなければ、HTMLのクラス名とCSSの綴りを照合します。別ファイルなら、ネットワーク欄で目的のCSSが読み込まれたかも確認します。",
+    change: "1行目の class=\"notice\" を2行目に移してみましょう。線と太字も2行目に移れば、クラス指定が届いています。",
+    caution: "スタイル欄で宣言に取り消し線があれば、同じプロパティを上書きしたルールを確認します。値に警告があれば単位や綴りを見直します。",
+    code: {
+      html: '<p class="notice">本日は午後から開館します。</p>\n<p>明日は通常どおり開館します。</p>',
+      css: ".notice {\n  border-left: 4px solid #075e53;\n  padding-left: .75em;\n  font-weight: 700;\n  color: #075e53;\n}",
+    },
+    expected: "「本日は」で始まる段落だけに左の線が付き、文字が太くなります。",
+    reference: "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Selectors/Class_selectors", related: ["fix-specificity", "css-class-selector", "html-link-stylesheet", "beginner-css-state-class"],
+  },
+  {
+    kind: "sample", slug: "beginner-js-id-match", name: "DOM ID lookup with and without #", nameJa: "JavaScriptでIDを指定したのに要素が取れないときの確認",
+    topics: ["JavaScript", "HTML", "エラー・トラブル解決"], level: "初級",
+    description: "getElementById にはIDそのものを、querySelector には # を付けたCSSセレクターを渡します。2通りの書き方で同じ段落が見つかるかを比べます。",
+    aliases: aliases("getElementByIdでnullになる|IDを指定したのに要素が取れない|IDにシャープを付けると見つからない|JavaScriptで要素を見つけられない|IDの前にシャープは必要？"),
+    example: "HTMLの後にスクリプトを置きます。片方だけ失敗したら # と大文字・小文字を確認し、両方で見つからなければ実行時点で対象のHTMLがあるかを確認します。",
+    change: "getElementById の引数だけを '#notice' に変えると、どちらの指定を見直すかが表示されます。'notice' に戻して結果を比べます。",
+    caution: "同じIDはページ内で一度だけ使います。後から追加する段落は、追加した後で取得します。",
+    code: {
+      html: '<p id="notice">本日開館</p>\n<output id="result"></output>',
+      javascript: `const byId = document.getElementById('notice');
+const bySelector = document.querySelector('#notice');
+const result = document.getElementById('result');
+
+if (!byId && !bySelector) {
+  result.textContent = 'IDと実行のタイミングを確認';
+} else if (!byId) {
+  result.textContent = 'getElementById の引数を確認';
+} else if (!bySelector) {
+  result.textContent = 'querySelector の指定を確認';
+} else if (byId === bySelector) {
+  result.textContent = '同じ段落を取得しました：' + byId.textContent;
+} else {
+  result.textContent = '別の要素を取得しています';
+}`,
+    },
+    expected: "「同じ段落を取得しました：本日開館」と表示されます。",
+    reference: "https://developer.mozilla.org/en-US/docs/Web/API/Document/getElementById", related: ["fix-null", "fix-script-order", "js-get-element-by-id", "js-query-selector"],
+  },
 ];

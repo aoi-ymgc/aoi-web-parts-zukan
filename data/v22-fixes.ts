@@ -181,7 +181,7 @@ export const v22Fixes: Entry[] = [
       "<head><script src='menu.js' defer></script></head>\n<body><button class='menu-open' type='button'>メニュー</button></body>",
       "複数ファイルに依存関係がある場合は宣言順や、混在しているasync付きのファイルを確認します。",
       "DOMを使うクラシックスクリプトは原則deferで読み込み、初期画面と該当パーツのない画面を確認します。",
-      htmlRef + "Elements/script", ["fix-null", "js-query-selector", "fix-click"]],
+      htmlRef + "Elements/script", ["beginner-js-id-match", "fix-null", "js-query-selector", "fix-click"]],
     ["js-undefined-result", "Undefined result from find", "探した値がなくundefinedで止まる",
       "Array.find()は条件を満たす項目がないとundefinedを返し、そのままプロパティを読むと例外になります。",
       "undefinedの中の値が読めない|findで見つからなかったときの処理|配列にないIDでエラーになる|Cannot read properties of undefined|見つからない場合の文言",

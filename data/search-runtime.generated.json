@@ -1050,5 +1050,7 @@
 "beginner-details-faq":{"kind":"recipe","context":["LPに、小さな質問・回答欄を追加するときに使えます","最初は回答が閉じています。質問をクリックするか、Tabで移動してEnterで開けます"],"detail":["summaryの質問文と、その後ろの回答文を差し替えます。質問を増やすなら details 全体を複製します"]},
 "beginner-form-button-type":{"kind":"reference","context":["入力フォームに「例を入れる」「パスワードを表示」などの補助ボタンを足すときに使います","「例を入れる」では入力欄だけが変わり、「送信」で初めて送信側の表示が出ます"],"detail":["補助ボタンは type=\"button\" のままにし、そのクリック処理だけを差し替えます"]},
 "beginner-css-state-class":{"kind":"recipe","context":["共通のメニューリンクのうち、今いるページの項目だけ色を変えます","同じ menu-link のうち is-current も持つ「概要」だけ太字になります。Tabで移動するとフォーカス枠が出ます"],"detail":["HTMLの class では menu-link is-current のように空白で区切り、CSSでは .menu-link.is-current と続けて書きます"]},
-"beginner-js-class-toggle-state":{"kind":"recipe","context":["表示オプションなど、押すたびに有効・無効が変わるボタンの見た目を切り替えます","クリックまたはSpaceで押すたびに背景色と押下状態が切り替わります"],"detail":["ボタンのラベルと .is-active の見た目を変更します。HTMLより後ろのscriptか、defer付きの外部JSで初期化します"]}
+"beginner-js-class-toggle-state":{"kind":"recipe","context":["表示オプションなど、押すたびに有効・無効が変わるボタンの見た目を切り替えます","クリックまたはSpaceで押すたびに背景色と押下状態が切り替わります"],"detail":["ボタンのラベルと .is-active の見た目を変更します。HTMLより後ろのscriptか、defer付きの外部JSで初期化します"]},
+"beginner-css-class-match":{"kind":"reference","context":["開発者ツールで対象の段落を選び、スタイル欄を見ます。.notice がなければ、HTMLのクラス名とCSSの綴りを照合します。別ファイルなら、ネットワーク欄で目的のCSSが読み込まれたかも確認します","「本日は」で始まる段落だけに左の線が付き、文字が太くなります"],"detail":["1行目の class=\"notice\" を2行目に移してみましょう。線と太字も2行目に移れば、クラス指定が届いています"]},
+"beginner-js-id-match":{"kind":"reference","context":["HTMLの後にスクリプトを置きます。片方だけ失敗したら # と大文字・小文字を確認し、両方で見つからなければ実行時点で対象のHTMLがあるかを確認します","「同じ段落を取得しました：本日開館」と表示されます"],"detail":["getElementById の引数だけを '#notice' に変えると、どちらの指定を見直すかが表示されます。'notice' に戻して結果を比べます"]}
 }
