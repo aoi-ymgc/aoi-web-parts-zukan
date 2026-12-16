@@ -66,6 +66,30 @@ function highlighted(code: string) {
   });
 }
 
+function ChevronIcon() {
+  return (
+    <svg className="icon-svg chevron-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  );
+}
+
+function StarIcon({ filled }: { filled: boolean }) {
+  return (
+    <svg className="icon-svg" width="18" height="18" viewBox="0 0 24 24" aria-hidden="true" fill={filled ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8">
+      <path d="M12 2.6l2.8 6.1 6.7.7-5 4.6 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.6 6.7-.7Z" />
+    </svg>
+  );
+}
+
+function ArrowRightIcon() {
+  return (
+    <svg className="icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
+}
+
 function SectionTitle({
   title,
   text,
@@ -116,6 +140,8 @@ export default function Home() {
   const [visibleCount, setVisibleCount] = useState(pageSize);
   const [routeReady, setRouteReady] = useState(false);
   const toastTimer = useRef<number>(0);
+  const menuButtonRef = useRef<HTMLButtonElement>(null);
+  const filterToggleRef = useRef<HTMLButtonElement>(null);
   const [mobileOpen, setMobileOpen] = useState(false);
   const [searchShortcut, setSearchShortcut] = useState(true);
   const [saveFavorites, setSaveFavorites] = useState(true);
@@ -198,6 +224,63 @@ export default function Home() {
   const restrictionMessage = restriction && restrictionMessages[restriction];
   const searchMatches = useMemo(() => new Map(results.map((result) => [result.slug, result])), [results]);
   const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
+  const [queryCountsCache, setQueryCountsCache] = useState<{ key: string; counts: Record<string, number> } | null>(null);
+  const queryScopeKey = `${query.trim()}\0${levelFilter}\0${javascriptFilter}\0${favoritesOnly ? 1 : 0}\0${favorites.length}`;
+  const displayCategoryCounts = useMemo<Record<string, number | undefined>>(() => {
+    const hasQuery = Boolean(query.trim()) && !favoriteSearch;
+    const hasSecondaryFilter = levelFilter !== "すべて" || javascriptFilter !== "すべて" || favoritesOnly || favoriteSearch;
+    if (!hasQuery && !hasSecondaryFilter) return categoryCounts;
+    if (hasQuery) {
+      if (category === "すべて") {
+        if (searchPending) return queryCountsCache?.key === queryScopeKey ? queryCountsCache.counts : {};
+        const counts: Record<string, number> = {};
+        for (const item of categoryList) {
+          counts[item] = item === "すべて" ? filtered.length : filtered.filter((part) => inCategory(part, item)).length;
+        }
+        return counts;
+      }
+      if (queryCountsCache?.key === queryScopeKey) {
+        return { ...queryCountsCache.counts, [category]: filtered.length };
+      }
+      return { [category]: filtered.length };
+    }
+    const baseList = partCatalog.filter((part) => (
+      (levelFilter === "すべて" || part.level === levelFilter) &&
+      (javascriptFilter === "すべて" || (javascriptFilter === "使用") === part.javascriptRequired) &&
+      (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
+    ));
+    const counts: Record<string, number> = {};
+    for (const item of categoryList) {
+      counts[item] = item === "すべて" ? baseList.length : baseList.filter((part) => inCategory(part, item)).length;
+    }
+    return counts;
+  }, [query, favoriteSearch, levelFilter, javascriptFilter, favoritesOnly, favorites, category, filtered, searchPending, queryCountsCache, queryScopeKey]);
+  const selectCategory = (item: string) => {
+    if (category === "すべて" && query.trim() && !favoriteSearch && !searchPending) {
+      const snapshot: Record<string, number> = {};
+      for (const cat of categoryList) {
+        snapshot[cat] = cat === "すべて" ? filtered.length : filtered.filter((part) => inCategory(part, cat)).length;
+      }
+      setQueryCountsCache({ key: queryScopeKey, counts: snapshot });
+    }
+    setCategory(item);
+    setVisibleCount(pageSize);
+  };
+  useEffect(() => {
+    if (!mobileOpen && !mobileFilters) return;
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      if (mobileOpen) {
+        setMobileOpen(false);
+        menuButtonRef.current?.focus();
+      } else if (mobileFilters) {
+        setMobileFilters(false);
+        filterToggleRef.current?.focus();
+      }
+    };
+    window.addEventListener("keydown", onKeyDown);
+    return () => window.removeEventListener("keydown", onKeyDown);
+  }, [mobileOpen, mobileFilters]);
   useEffect(() => {
     const restoreFavorites = () => {
       try {
@@ -347,7 +430,7 @@ export default function Home() {
       window.history.back();
       return;
     }
-    if (!/^#parts(?:\\?|$)/.test(window.location.hash)) window.history.pushState(null, "", hash);
+    if (!/^#parts(?:\?|$)/.test(window.location.hash)) window.history.pushState(null, "", hash);
     if (restore && lastListPosition.current) {
       pendingRestore.current = lastListPosition.current;
       setRestoreRequest((n) => n + 1);
@@ -504,6 +587,7 @@ export default function Home() {
             }} />
           </div>
           <button
+            ref={menuButtonRef}
             type="button" className="menu-button" aria-expanded={mobileOpen} aria-controls="site-nav"
             aria-label={mobileOpen ? "メニューを閉じる" : "メニューを開く"}
             onClick={() => setMobileOpen(!mobileOpen)}>
@@ -515,7 +599,7 @@ export default function Home() {
             <a href="#learn" onClick={() => setMobileOpen(false)}>はじめての方へ</a>
             <a href="#about" onClick={() => setMobileOpen(false)}>この図鑑について</a>
           </nav>
-          <a className="header-favorites" href="#parts?saved=1" onClick={(event) => {
+          <a className="header-favorites" data-has-saved={favorites.length > 0} href="#parts?saved=1" onClick={(event) => {
             if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
             event.preventDefault(); setFavoritesOnly(true); setVisibleCount(pageSize); goToResults(false, true);
           }}>お気に入り <span>{favorites.length}</span></a>
@@ -539,26 +623,29 @@ export default function Home() {
           <div className="container catalog-layout">
             <aside className="filter-panel" aria-label="カテゴリと絞り込み">
               <p className="catalog-sidebar-title">カテゴリ</p>
-              <button className="catalog-filter-toggle" type="button" aria-expanded={mobileFilters} aria-controls="catalog-filters" onClick={() => setMobileFilters((open) => !open)}>カテゴリと絞り込み{category === "すべて" ? "" : "（" + category + "）"}</button>
+              <button ref={filterToggleRef} className="catalog-filter-toggle" type="button" aria-expanded={mobileFilters} aria-controls="catalog-filters" onClick={() => setMobileFilters((open) => !open)}>
+                <span>カテゴリと絞り込み{category === "すべて" ? "" : "（" + category + "）"}</span>
+                <ChevronIcon />
+              </button>
               <div id="catalog-filters" className={mobileFilters ? "catalog-filters is-open" : "catalog-filters"}>
               <div className="filter-group topic-buttons" aria-label="技術カテゴリ">
                 {categoryList.map((item) => (
                   <button key={item} type="button" aria-pressed={category === item}
                     className={category === item ? "active" : ""}
-                    onClick={() => { setCategory(item); setVisibleCount(pageSize); }}>
-                    {item} <span aria-hidden="true">{categoryCounts[item]}</span>
+                    onClick={() => selectCategory(item)}>
+                    {item} {displayCategoryCounts[item] !== undefined && <span aria-hidden="true">{displayCategoryCounts[item]}</span>}
                   </button>
                 ))}
               </div>
               <button className="saved-filter" type="button" aria-pressed={favoritesOnly} onClick={() => { setFavoritesOnly((current) => !current); setVisibleCount(pageSize); }}>お気に入りのみ</button>
               <details className="catalog-refinements">
-                <summary>絞り込み</summary>
+                <summary><span>絞り込み</span><ChevronIcon /></summary>
                 <div className="filter-group">
                   <b>パーツの種類</b>
                   {additionalCategories.map((item) => (
                     <button key={item} type="button" aria-pressed={category === item}
                       className={category === item ? "active" : ""}
-                      onClick={() => { setCategory(item); setVisibleCount(pageSize); }}>{item}</button>
+                      onClick={() => selectCategory(item)}>{item}</button>
                   ))}
                 </div>
               <div className="filter-group">
@@ -667,7 +754,7 @@ export default function Home() {
                         type="button"
                         onClick={(event) => toggleFavorite(part.name, event.currentTarget)}
                       >
-                        {favorites.includes(part.name) ? "★" : "☆"}
+                        <StarIcon filled={favorites.includes(part.name)} />
                       </button>
                     </div>
                     <div className="card-copy">
@@ -696,7 +783,8 @@ export default function Home() {
                           showDetails(part.slug, "detail", event.currentTarget);
                         }}
                       >
-                        詳細を見る <b aria-hidden="true">→</b>
+                        <span className="code-link-label">詳細を見る</span>
+                        <ArrowRightIcon />
                       </a>
                     </div>
                   </article>
@@ -715,7 +803,7 @@ export default function Home() {
                 {(!(favoritesOnly || favoriteSearch) || favorites.length > 0) && <p>{restrictionMessage ? restrictionMessage[1] : "対象と動きを短く入力するか、絞り込みを解除してください。"}</p>}
                 {!favoritesOnly && !favoriteSearch && <div className="suggestion-links">
                   {alternatives.map((option) => (
-                    <button key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>
+                    <button type="button" key={option.slug + option.label} onClick={() => showDetails(option.slug)}>{option.name}</button>
                   ))}
                 </div>}
               </div>
@@ -738,10 +826,10 @@ export default function Home() {
                 <p>{selectedSummary.description}</p>
               </div>
               <div className="detail-actions">
-                <button className="share-link" type="button" aria-pressed={favorites.includes(selectedSummary.name)} onClick={() => toggleFavorite(selectedSummary.name)}>{favorites.includes(selectedSummary.name) ? "保存済み" : "お気に入りに追加"}</button>
                 <span className={`level level-${selectedSummary.level}`}>
                   {selectedSummary.level}
                 </span>
+                <button className="share-link" type="button" aria-pressed={favorites.includes(selectedSummary.name)} onClick={() => toggleFavorite(selectedSummary.name)}>{favorites.includes(selectedSummary.name) ? "保存済み" : "お気に入りに追加"}</button>
                 <button
                   className="share-link"
                   type="button"
@@ -824,6 +912,7 @@ export default function Home() {
                   </button>
                   <button
                     type="button"
+                    className="code-copy-primary"
                     onClick={() =>
                       copyText(
                         createStandaloneDocument(joinCode(activeCode), legacySample),
@@ -842,6 +931,7 @@ export default function Home() {
               >
                 {codeTabs.map((tab, index) => (
                   <button
+                    type="button"
                     key={tab}
                     id={`code-tab-${tab}`}
                     role="tab"
@@ -890,6 +980,7 @@ export default function Home() {
                 <button type="button" aria-pressed={wrapCode} onClick={() => setWrapCode((value) => !value)}>折り返し</button>
                 <button
                   type="button"
+                  className="code-copy-primary"
                   onClick={() =>
                     copyText(
                       activeCode[activeCodeTab],
@@ -979,7 +1070,7 @@ export default function Home() {
                     const part = catalogBySlug.get(slug);
                     return (
                       part && (
-                        <button key={slug} onClick={() => showDetails(slug)}>
+                        <button type="button" key={slug} onClick={() => showDetails(slug)}>
                           {part.name}
                           <small>{part.nameJa}</small>
                         </button>
@@ -1009,7 +1100,7 @@ export default function Home() {
             <ul className="learn-list">
               {["git-status-short", "git-diff-working-tree", "beginner-details-faq", "beginner-form-button-type", "beginner-css-state-class", "beginner-js-class-toggle-state"].map(slug => {
                 const recipe = catalogBySlug.get(slug);
-                return recipe ? <li key={slug}><a href={"#parts/" + slug}>{recipe.nameJa}</a></li> : null;
+                return recipe ? <li key={slug}><a href={"#parts/" + slug}><span>{recipe.nameJa}</span><ArrowRightIcon /></a></li> : null;
               })}
             </ul>
           </div>
@@ -1026,12 +1117,12 @@ export default function Home() {
                 return (
                   part && (
                     <li key={part.slug}>
-                      <button onClick={() => showDetails(part.slug)}>
+                      <button type="button" onClick={() => showDetails(part.slug)}>
                         <strong>{part.name}</strong>
                         <small>
                           {part.nameJa} / {part.description}
                         </small>
-                        <b>→</b>
+                        <b aria-hidden="true"><ArrowRightIcon /></b>
                       </button>
                     </li>
                   )
@@ -1088,9 +1179,11 @@ export default function Home() {
             <a href="#top" onClick={() => setMobileOpen(false)}>
               Webパーツ図鑑
             </a>
-            <nav>
+            <nav aria-label="フッターナビゲーション">
               <a href="#parts">パーツを探す</a>
+              <a href="/debug">実務デバッグ練習</a>
               <a href="#learn">はじめての方へ</a>
+              <a href="/policy">運営方針</a>
               {SHOW_PORTFOLIO_LINK && (
                 <a
                   href="https://aoiroa.chatgpt.site/"

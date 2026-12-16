@@ -269,3 +269,72 @@ for (const slug of ["fix-horizontal-overflow", "fix-flex-min-width"]) {
     await expectNoHorizontalPageScroll(page);
   });
 }
+
+test("Phase 3.6：全画面の紙色統一・動的件数・Escape閉鎖・比較ラボ二重下線なし・サブページ狭幅", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/");
+  await waitForApp(page);
+  const input = queryInput(page);
+  await input.fill("横スクロール");
+  await page.getByRole("button", { name: "探す" }).click();
+  await expect(page.locator(".parts-grid [data-part-slug]").first()).toBeVisible();
+  const styles = await page.evaluate(() => ({
+    bodyBg: getComputedStyle(document.body).backgroundColor,
+    partsBg: getComputedStyle(document.getElementById("parts")!).backgroundColor,
+    sidebarAll: document.querySelector(".topic-buttons button.active span")?.textContent?.trim(),
+  }));
+  expect(styles.bodyBg).toBe("rgb(250, 249, 245)");
+  expect(styles.partsBg).toBe("rgb(250, 249, 245)");
+  expect(Number(styles.sidebarAll)).toBeGreaterThan(0);
+  expect(Number(styles.sidebarAll)).toBeLessThan(100);
+
+  // Clicking a category during search must preserve the dynamic hit count for "すべて" (not revert to 1054)
+  await page.locator(".topic-buttons button", { hasText: "CSS" }).first().click();
+  const allAfterCatClick = await page.locator(".topic-buttons button", { hasText: "すべて" }).locator("span").textContent();
+  expect(Number(allAfterCatClick?.trim())).toBe(Number(styles.sidebarAll));
+
+  // Comparison lab: rapid toggle + hover active tab has no double underline and exact 0px match
+  await page.setViewportSize({ width: 390, height: 844 });
+  await openPart(page, "fix-horizontal-overflow");
+  const lab = page.locator(".detail-lab");
+  const btnAfter = lab.getByRole("button", { name: "修正後", exact: true });
+  const btnBefore = lab.getByRole("button", { name: "修正前", exact: true });
+  await btnAfter.click();
+  await btnBefore.click();
+  await btnAfter.click();
+  await btnAfter.hover();
+  await expect(lab).toHaveAttribute("data-overflow", "0");
+  await expect(lab.locator(".detail-lab-result")).toContainText("はみ出しなし");
+  await expect(lab.locator(".detail-lab-status-badge")).toHaveText("0px OK");
+  const deco = await btnAfter.evaluate((el) => getComputedStyle(el).textDecorationLine);
+  expect(deco).toBe("none");
+
+  // Mobile menu & filter drawer Escape handling + focus restore
+  await page.goto("/");
+  await waitForApp(page);
+  const menuBtn = page.locator(".menu-button");
+  await menuBtn.click();
+  await expect(menuBtn).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(menuBtn).toHaveAttribute("aria-expanded", "false");
+  await expect(menuBtn).toBeFocused();
+
+  const filterToggle = page.locator(".catalog-filter-toggle");
+  await filterToggle.click();
+  await expect(filterToggle).toHaveAttribute("aria-expanded", "true");
+  await page.keyboard.press("Escape");
+  await expect(filterToggle).toHaveAttribute("aria-expanded", "false");
+  await expect(filterToggle).toBeFocused();
+
+  // Subpage header layout check on 390px (brand must stay single-line and not overlap nav)
+  for (const path of ["/debug", "/policy"]) {
+    await page.goto(path);
+    const brandBox = await page.locator(".header-subpage .brand").boundingBox();
+    const navBox = await page.locator(".header-subpage .subpage-nav").boundingBox();
+    expect(brandBox).not.toBeNull();
+    expect(navBox).not.toBeNull();
+    expect(brandBox!.height).toBeLessThan(65);
+    expect(brandBox!.y + brandBox!.height).toBeLessThanOrEqual(navBox!.y + 2);
+    await expectNoHorizontalPageScroll(page);
+  }
+});

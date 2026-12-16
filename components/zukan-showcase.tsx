@@ -19,11 +19,36 @@ const coverCount = new Set(shelves.flatMap(({ slugs }) => [...slugs]).filter((sl
 type Slug = (typeof shelves)[number]["slugs"][number];
 type Summary = (typeof partCatalog)[number];
 type PreviewOrigin = "stage" | "try";
+
 function focusControl(target?: HTMLButtonElement | null) {
   if (!target) return;
   target.focus({ preventScroll: true });
   const rect = target.getBoundingClientRect();
   if (rect.top < 0 || rect.bottom > window.innerHeight) target.scrollIntoView({ block: "nearest", behavior: "instant" });
+}
+
+function ChevronDown() {
+  return (
+    <svg className="icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M4 6l4 4 4-4" />
+    </svg>
+  );
+}
+
+function ChevronRight() {
+  return (
+    <svg className="icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M6 4l4 4-4 4" />
+    </svg>
+  );
+}
+
+function ArrowRight() {
+  return (
+    <svg className="icon-svg" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <path d="M3 8h10M9 4l4 4-4 4" />
+    </svg>
+  );
 }
 
 type ShowcaseProps = {
@@ -37,21 +62,7 @@ type ShowcaseProps = {
   suspended?: boolean;
 };
 
-export function BrandMark() {
-  return (
-    <span className="zukan-brandmark">
-      <svg viewBox="0 0 48 42" width="43" height="38" aria-hidden="true" fill="currentColor">
-        <path d="M1 6h15q5 0 8 4 3-4 8-4h15v32H33q-6 0-9 3-3-3-9-3H1Z" />
-        <g stroke="currentColor" strokeWidth="2.5">
-          <path fill="var(--z-lime, #e0f454)" d="M4 3h11q5 0 8 3v29q-3-2-8-2H4Z" />
-          <path fill="var(--z-lavender, #c3b6f8)" d="M44 3H33q-5 0-8 3v29q3-2 8-2h11Z" />
-        </g>
-        <path d="M8 10h10v4H8Zm0 7h10v10H8Zm21-7 13 10-6 1 3 6-3 1.5-3-6-4 4Z" />
-      </svg>
-      <span>Webパーツ図鑑</span>
-    </span>
-  );
-}
+export { BrandMark } from "./brand-mark";
 
 // The poster is a single button, not an imitation form with nested controls.
 function Poster({ slug }: { slug: Slug }) {
@@ -65,7 +76,7 @@ function Poster({ slug }: { slug: Slug }) {
     case "toggle":
       return <b>通知を受け取る<span /></b>;
     case "dropdown":
-      return <><b>選択してください　⌄</b><span>デザイン<br />コーディング<br />学習</span></>;
+      return <><b>選択してください<ChevronDown /></b><span>デザイン<br />コーディング<br />学習</span></>;
     case "drawer":
       return <><b>絞り込み<span>×</span></b><span>デザイン　　 コード</span></>;
     case "toast":
@@ -73,9 +84,9 @@ function Poster({ slug }: { slug: Slug }) {
     case "beginner-details-faq":
       return <><b>見積もりは無料ですか？</b><span>はい。ご依頼の前に費用をご案内します。</span></>;
     case "html-details":
-      return <b>▸ 送料はいくら？</b>;
+      return <b><span><ChevronRight /> 送料はいくら？</span></b>;
     case "html-datalist":
-      return <><b>希望駅</b><span>東京　　　⌄</span></>;
+      return <><b>希望駅</b><span className="zs-paper-row"><span>東京</span><ChevronDown /></span></>;
   }
 }
 
@@ -84,7 +95,7 @@ function Poster({ slug }: { slug: Slug }) {
 const coverPaint = `<style>
   html body{display:grid;grid-template-columns:minmax(0,1fr);align-content:safe center;align-items:center;min-height:100%;height:auto;gap:6px;padding:8px;font:15px/1.55 system-ui,sans-serif;color:#212021}
   body :is(button,summary){min-height:44px;cursor:pointer}
-  body :is(button,input,summary):focus-visible{outline:3px solid #212021;outline-offset:2px;box-shadow:0 0 0 2px white}
+  body :is(button,input,summary):focus-visible{outline:2px solid #212021;outline-offset:2px;box-shadow:0 0 0 4px #e0f454}
   body :is(.accordion, .tabs, details, label, .menu-demo, .drawer, dialog){width:min(100%,370px);justify-self:center;background:white;color:#212021;border:2px solid #212021}
   body .accordion,body .accordion-trigger,body .accordion-panel,body .toast{background:#212021;color:white}
   body .accordion-trigger span{color:#e0f454}
@@ -191,7 +202,7 @@ function Specimen({
         </h2>
         <button type="button" className="zs-star" {...control("favorite")} aria-pressed={saved}
           aria-label={name + "をお気に入りに保存"} onClick={() => onFavorite(slug)}>
-          <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.7">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true" fill={saved ? "currentColor" : "none"} stroke="currentColor" strokeWidth="1.8">
             <path d="M12 2.6l2.8 6.1 6.7.7-5 4.6 1.4 6.6-5.9-3.4-5.9 3.4 1.4-6.6-5-4.6 6.7-.7Z" />
           </svg>
         </button>
@@ -204,8 +215,13 @@ function Specimen({
             動きを試す
           </button>
         )}
-        <button type="button" {...control("detail")} onClick={(event) => open(event.currentTarget, "detail")} aria-label={name + "の解説"}>解説</button>
-        <button type="button" {...control("code")} onClick={(event) => open(event.currentTarget, "code")} aria-label={name + "のコード"}>コード<span aria-hidden="true"> →</span></button>
+        <button type="button" {...control("detail")} onClick={(event) => open(event.currentTarget, "detail")} aria-label={name + "の解説"}>
+          <span className="zs-link-text">解説</span>
+        </button>
+        <button type="button" {...control("code")} onClick={(event) => open(event.currentTarget, "code")} aria-label={name + "のコード"}>
+          <span className="zs-link-text">コード</span>
+          <ArrowRight />
+        </button>
       </div>
     </article>
   );
@@ -230,8 +246,13 @@ export function Showcase({
       <div className="zs-top">
         <h1 id="zs-heading">動きの見本帳</h1>
         <div className="zs-counts">
-          <span>見本{coverCount}種</span>
-          {onList && <button type="button" className="zs-index" onClick={() => { setLive(null); onList("all"); }}>全記事{partCatalog.length.toLocaleString("ja-JP")}件<span aria-hidden="true"> →</span></button>}
+          <span>表紙の見本 {coverCount}種</span>
+          {onList && (
+            <button type="button" className="zs-index" onClick={() => { setLive(null); onList("all"); }}>
+              <span className="zs-link-text">全記事 {partCatalog.length.toLocaleString("ja-JP")}件</span>
+              <ArrowRight />
+            </button>
+          )}
         </div>
       </div>
       <div className="zs-pick">
@@ -249,7 +270,13 @@ export function Showcase({
         </div>
         <div className="zs-browse">
           <a href="#learn" onClick={() => setLive(null)}>はじめての方へ</a>
-          {onList && <button type="button" className="zs-index" onClick={() => { setLive(null); onList("preview"); }}>見本表示で一覧へ →</button>}
+          <a href="/debug" onClick={() => setLive(null)}>デバッグ練習</a>
+          {onList && (
+            <button type="button" className="zs-index" onClick={() => { setLive(null); onList("preview"); }}>
+              <span className="zs-link-text">見本表示で一覧へ</span>
+              <ArrowRight />
+            </button>
+          )}
         </div>
       </div>
       <span className="zs-status" role="status">{selected.label}の見本を{examples.length}件表示中</span>
@@ -261,7 +288,12 @@ export function Showcase({
             onStop={() => setLive(null)} />
         ))}
       </div>
-      {index === 5 && onList && <button className="zs-index zs-more" type="button" onClick={() => { setLive(null); onList("plain"); }}>JS不要の記事をすべて見る →</button>}
+      {index === 5 && onList && (
+        <button className="zs-index zs-more" type="button" onClick={() => { setLive(null); onList("plain"); }}>
+          <span className="zs-link-text">JS不要の記事をすべて見る</span>
+          <ArrowRight />
+        </button>
+      )}
     </section>
   );
 }

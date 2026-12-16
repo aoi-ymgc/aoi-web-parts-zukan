@@ -178,32 +178,46 @@ export function DetailGuide({ slug, editing, html, css, javascript, onShowCode, 
 function WidthLab({ flex }: { flex: boolean }) {
   const [width, setWidth] = useState(320);
   const [fixed, setFixed] = useState(false);
+  const [overflowPx, setOverflowPx] = useState<number | null>(null);
   const parent = useRef<HTMLDivElement>(null);
-  const output = useRef<HTMLOutputElement>(null);
   useLayoutEffect(() => {
     const device = parent.current;
     const plot = device?.parentElement;
-    const result = output.current;
-    if (!device || !plot || !result) return;
+    if (!device || !plot) return;
+    let active = true;
     const measure = () => {
-      // Measure at CSS pixel size, then scale only the illustration. Preserve
-      // the same visual scale between states so overflow is easy to compare.
+      if (!active) return;
+      // Measure real DOM overflow at CSS pixel size, then scale only the visual illustration.
       const extra = Math.max(0, device.scrollWidth - device.clientWidth);
       const canvas = Math.max(600, device.scrollWidth);
       const ratio = Math.min(1, Math.max(0, (plot.clientWidth - 24) / canvas));
       device.style.transform = `scale(${ratio})`;
       device.style.left = `${(plot.clientWidth - canvas * ratio) / 2}px`;
-      const message = `親幅 ${width}px　${extra ? "右に" + extra + "px はみ出し" : "はみ出しなし"}`;
-      if (result.textContent !== message) result.textContent = message;
+      setOverflowPx(extra);
     };
     measure();
+    const raf = window.requestAnimationFrame(measure);
     const observer = new ResizeObserver(measure);
     observer.observe(plot);
     observer.observe(device);
-    return () => observer.disconnect();
+    if (device.firstElementChild) observer.observe(device.firstElementChild);
+    window.addEventListener("resize", measure);
+    void document.fonts?.ready.then(measure);
+    return () => {
+      active = false;
+      window.cancelAnimationFrame(raf);
+      observer.disconnect();
+      window.removeEventListener("resize", measure);
+    };
   }, [width, fixed, flex]);
 
-  return <section className="detail-lab" aria-label="幅を変えて確認" data-fix={fixed ? "after" : "before"} data-width={width}>
+  const statusText = overflowPx === null
+    ? `親幅 ${width}px　計測中…`
+    : overflowPx > 0
+      ? `親幅 ${width}px　右に${overflowPx}px はみ出し`
+      : `親幅 ${width}px　はみ出しなし`;
+
+  return <section className="detail-lab" aria-label="幅を変えて確認" data-fix={fixed ? "after" : "before"} data-width={width} data-overflow={overflowPx ?? ""}>
     <h3>{flex ? "長いファイル名でボタンが押し出されるとき" : "固定幅が親の幅を超えるとき"}</h3>
     <div className="detail-lab-controls">
       <div role="group" aria-label="親要素の幅">
@@ -223,7 +237,14 @@ function WidthLab({ flex }: { flex: boolean }) {
       </div>
     </div>
     <div className="detail-lab-description">
-      <output className="detail-lab-result" ref={output} aria-live="polite" />
+      <output className="detail-lab-result" aria-live="polite">
+        <span>{statusText}</span>
+        {overflowPx !== null && (
+          <span className="detail-lab-status-badge" data-overflow={String(overflowPx)}>
+            {overflowPx > 0 ? `+${overflowPx}px` : "0px OK"}
+          </span>
+        )}
+      </output>
       <small>紫の破線は親要素の両端です（縮尺あり）。</small>
       <p>{flex
         ? "空白のない長いファイル名が右の「開く」を押し出します。修正後はファイル名の欄を縮め、文字列を途中で折り返します。"
