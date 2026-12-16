@@ -1,0 +1,425 @@
+@layer components {
+/* Avoid moving an iframe under the pointer during a hash-to-detail jump. */
+html:has(#preview:not([hidden])) {
+  scroll-behavior: auto;
+}
+
+/* Detail-only interactive lab and code-trace tools.
+   The dimensions inside .detail-lab-card / .detail-lab-record intentionally mirror
+   the real CSS taught in fix-horizontal-overflow and fix-flex-min-width. */
+.detail-lab,
+.detail-guide,
+.detail-concept {
+  --lab-ink: var(--z-ink, #212021);
+  --lab-stage: var(--z-paper-subtle, #f2efe7);
+  --lab-lime: var(--z-lime, #e0f454);
+  --lab-coral: var(--z-coral, #ff9475);
+  --lab-violet: var(--z-violet-ink, #593ca5);
+  min-width: 0;
+  color: var(--lab-ink);
+  overflow-wrap: anywhere;
+}
+
+.detail-lab,
+.detail-concept {
+  margin-block: 24px;
+  padding-block: 18px 24px;
+  border-block: 1.5px solid var(--lab-ink);
+}
+
+.detail-lab h3,
+.detail-trace h3,
+.detail-concept h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  line-height: 1.45;
+  text-wrap: balance;
+}
+
+.detail-lab-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.detail-lab-controls [role="group"] {
+  display: flex;
+  gap: 2px;
+  background: var(--lab-stage);
+  border: 1.5px solid var(--lab-ink);
+  padding: 2px;
+}
+
+.detail-lab-controls button,
+.detail-trace button,
+.detail-concept-demo button {
+  border: 0;
+  background: transparent;
+  border-radius: 0;
+  color: inherit;
+  min-height: 44px;
+  padding: 6px 16px;
+  font-family: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  line-height: 1.5;
+  cursor: pointer;
+}
+
+.detail-lab-controls [aria-pressed="true"],
+.detail-concept-demo button {
+  background: var(--lab-ink);
+  color: var(--z-surface, #ffffff);
+}
+
+.detail-lab-controls [role="group"]:last-child [aria-pressed="true"] {
+  background: var(--lab-coral);
+  color: var(--lab-ink);
+  box-shadow: inset 0 -3px 0 var(--lab-ink);
+}
+
+.detail-lab[data-fix="after"] .detail-lab-controls [role="group"]:last-child [aria-pressed="true"] {
+  background: var(--lab-lime);
+  color: var(--lab-ink);
+}
+
+.detail-lab-plot {
+  position: relative;
+  overflow: hidden;
+  min-width: 0;
+  min-height: 158px;
+  background: var(--lab-stage);
+  border: 1px solid var(--z-line, #d4cec3);
+}
+
+.detail-lab-parent {
+  position: absolute;
+  top: 50%;
+  translate: 0 -50%;
+  transform-origin: left center;
+  font: 16px/1.5 system-ui, sans-serif;
+  overflow-wrap: normal;
+  word-break: normal;
+  font-feature-settings: normal;
+}
+
+.detail-lab-parent::after {
+  content: "";
+  position: absolute;
+  inset: -16px 0;
+  border-inline: 3px dashed var(--lab-violet);
+  pointer-events: none;
+}
+
+.detail-lab-card {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px;
+  background: var(--z-surface, #ffffff);
+  outline: 2px solid var(--lab-ink);
+  outline-offset: -2px;
+  box-sizing: content-box;
+  width: 540px;
+  max-width: none;
+  padding: 24px;
+}
+
+.detail-lab[data-fix="after"] .detail-lab-card {
+  box-sizing: border-box;
+  width: min(100%, 540px);
+  overflow-wrap: anywhere;
+}
+
+.detail-lab-record {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  background: var(--z-surface, #ffffff);
+  outline: 1.5px solid var(--lab-ink);
+  outline-offset: -1.5px;
+}
+
+.detail-lab-record span {
+  flex: 1;
+  min-inline-size: auto;
+  padding-inline-start: 10px;
+  font: 16px/1.7 monospace;
+}
+
+.detail-lab-record b {
+  flex: none;
+  padding: 10px 14px;
+  background: var(--lab-ink);
+  color: var(--z-surface, #ffffff);
+}
+
+.detail-lab[data-fix="after"] .detail-lab-record span {
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.detail-lab-description {
+  display: grid;
+  gap: 6px;
+  align-content: center;
+  padding-block: 12px;
+}
+
+.detail-lab-result {
+  font-weight: 800;
+  font-size: 1.0625rem;
+  font-variant-numeric: tabular-nums;
+  font-feature-settings: normal;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.detail-lab-status-badge {
+  display: inline-flex;
+  align-items: center;
+  padding: 2px 8px;
+  font-size: 0.8125rem;
+  font-weight: 800;
+  border: 1px solid var(--lab-ink);
+  background: var(--lab-coral);
+  color: var(--lab-ink);
+}
+
+.detail-lab[data-fix="after"] .detail-lab-status-badge[data-overflow="0"],
+.detail-lab-status-badge[data-overflow="0"] {
+  background: var(--lab-lime);
+}
+
+.detail-lab-description small {
+  color: var(--lab-violet);
+  font-size: 0.875rem;
+  font-weight: 600;
+}
+
+.detail-lab-description p,
+.detail-guide p,
+.detail-concept p {
+  margin: 8px 0 0;
+  max-width: 48em;
+  font-size: 0.9375rem;
+  line-height: 1.75;
+}
+
+.detail-state,
+.detail-concept-demo {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  align-items: center;
+  justify-content: space-between;
+  background: var(--lab-stage);
+  border: 1px solid var(--z-line, #d4cec3);
+  padding: 12px 16px;
+}
+
+.sample-workspace .interactive-panel:has(.detail-guide[data-basic-accordion]) .playground-frame {
+  height: 188px;
+}
+
+.detail-state {
+  margin-top: 10px;
+  font-size: 0.9375rem;
+}
+
+.detail-state[data-on="true"] {
+  background: var(--lab-lime);
+  border-color: var(--lab-ink);
+}
+
+.detail-state code,
+.detail-concept-demo output {
+  font: 0.875rem/1.6 var(--font-mono, ui-monospace, monospace);
+}
+
+.detail-trace {
+  margin-top: 20px;
+  padding-top: 12px;
+  border-top: 2px solid var(--lab-ink);
+}
+
+.detail-trace h3 {
+  font-size: 1rem;
+  margin-bottom: 6px;
+}
+
+.detail-trace button {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 10px;
+  width: 100%;
+  padding: 8px 6px;
+  border-bottom: 1px solid var(--z-line, #d4cec3);
+  text-align: start;
+}
+
+.detail-trace b {
+  background: var(--z-coral-soft, #ffd6c9);
+  border: 1px solid var(--lab-ink);
+  color: var(--lab-ink);
+  padding: 2px 6px;
+  font: 700 0.78rem/1.4 var(--font-mono, ui-monospace, monospace);
+}
+
+.detail-trace button span:first-of-type {
+  text-wrap: balance;
+}
+
+.detail-section .detail-current-line:focus {
+  color: var(--z-surface, #ffffff);
+  background: var(--z-code-line-focus, #3d3352);
+  outline: 2px solid var(--z-lavender, #c3b6f8);
+  outline-offset: 1px;
+  scroll-margin: 1em;
+  box-decoration-break: clone;
+}
+
+.detail-section .detail-current-line:focus .line-number {
+  color: var(--lab-lime);
+  font-weight: 700;
+}
+
+.detail-concept-demo {
+  justify-content: center;
+  min-height: 124px;
+}
+
+.detail-concept-demo summary {
+  min-height: 44px;
+  padding: 10px 0;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.detail-concept-demo dialog {
+  margin: auto;
+  max-width: min(28rem, 92vw);
+  padding: 24px;
+  background: var(--z-surface, #ffffff);
+  color: var(--lab-ink);
+  border: 2px solid var(--lab-ink);
+  box-shadow: var(--shadow-elevated, 4px 5px 0 #212021);
+}
+
+.detail-concept-demo dialog button {
+  margin-top: 16px;
+}
+
+.detail-concept-demo dialog::backdrop {
+  background: rgba(33, 32, 33, 0.52);
+}
+
+.detail-section :is(.detail-lab-controls, .detail-trace, .detail-concept-demo) :is(button, summary):focus-visible {
+  outline: 2px solid var(--lab-ink);
+  outline-offset: 2px;
+  box-shadow: 0 0 0 4px var(--lab-lime);
+  position: relative;
+  z-index: 1;
+}
+
+@media (hover: hover) {
+  /* Never stack underline over an active segmented tab's bottom indicator (fixes double-underline bug) */
+  .detail-lab-controls button:not([aria-pressed="true"]):hover {
+    background: var(--z-surface, #ffffff);
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+
+  .detail-trace button:hover {
+    background: var(--lab-lime);
+  }
+
+  .detail-concept-demo button:hover {
+    background: var(--lab-lime);
+    color: var(--lab-ink);
+    box-shadow: inset 0 0 0 1.5px var(--lab-ink);
+  }
+}
+
+@media (min-width: 900px) {
+  .detail-lab {
+    display: grid;
+    grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+    gap: 14px 36px;
+  }
+
+  .detail-lab > h3,
+  .detail-lab-controls {
+    grid-column: 1 / -1;
+  }
+
+  .detail-lab-controls {
+    margin: 0;
+  }
+
+  .detail-lab-plot {
+    min-height: 185px;
+  }
+
+  .detail-concept {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px 32px;
+  }
+
+  .detail-concept .detail-trace {
+    grid-area: 1 / 2 / 3;
+    margin-top: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .detail-lab-controls {
+    gap: 6px;
+  }
+
+  .detail-lab-controls [role="group"] {
+    flex: 1;
+  }
+
+  .detail-lab-controls button {
+    flex: 1;
+    padding-inline: 6px;
+    font-size: 0.875rem;
+    white-space: nowrap;
+  }
+
+  .detail-lab-plot {
+    min-height: 126px;
+  }
+
+  .detail-trace button {
+    gap: 6px;
+    font-size: 0.875rem;
+  }
+
+  .detail-trace b {
+    font-size: 0.75rem;
+  }
+
+  .detail-state {
+    padding-inline: 10px;
+  }
+}
+
+@media (forced-colors: active) {
+  .detail-lab-controls [aria-pressed="true"] {
+    outline: 2px solid Highlight;
+    outline-offset: -4px;
+  }
+
+  .detail-lab-parent::after {
+    border-color: CanvasText;
+  }
+}
+}

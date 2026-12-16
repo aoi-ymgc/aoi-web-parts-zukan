@@ -50,7 +50,7 @@ export function StaticExample({ entry, onCopy }: { entry: Exclude<Entry, { kind:
   return (
     <section className="static-example" aria-label="入力と実行結果">
       <div className="static-copy-heading"><h3>コード例 <small>{entry.language}</small></h3><button type="button" onClick={() => onCopy(entry.snippet)}>コード例をコピー</button></div>
-      <pre tabIndex={0}><code>{entry.snippet}</code></pre>
+      <pre tabIndex={0}><code>{entry.snippet.split("\n").map((line, i, all) => <span className="detail-static-line" key={i}>{line}{i + 1 < all.length ? "\n" : ""}</span>)}</code></pre>
       <h3>結果</h3><p>{entry.expected}</p>
     </section>
   );

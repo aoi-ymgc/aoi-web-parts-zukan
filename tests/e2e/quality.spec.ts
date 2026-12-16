@@ -74,7 +74,7 @@ test("サイトタイトルとヘッダー・フッターの図鑑リンクは�
     "Accordion（アコーディオン）とは？｜Webパーツ図鑑",
   );
 
-  await page.getByRole("link", { name: /WEB PARTS/ }).click();
+  await page.locator(".site-header").getByRole("link", { name: "Webパーツ図鑑" }).click();
   await expect(page).toHaveURL(/#top$/);
   await expect(page).toHaveTitle("Webパーツ図鑑｜Web制作の逆引き辞典");
 

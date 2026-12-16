@@ -62,7 +62,7 @@ test("reduced motion時はアニメーションを短縮する", async ({ page }
   await page.emulateMedia({ reducedMotion: "reduce" });
   await page.goto("/");
   const duration = await page
-    .locator(".name-finder button")
+    .locator(".catalog-shortcuts button, #zukan-showcase .zs-shelves button")
     .first()
     .evaluate((element) => getComputedStyle(element).transitionDuration);
   expect(parseFloat(duration)).toBeLessThanOrEqual(0.01);
