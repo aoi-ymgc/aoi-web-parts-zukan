@@ -87,7 +87,7 @@ test("新規サンプルの読み込みとJavaScriptの出力を照合", async (
   for (const entry of newEntries) {
     if (entry.kind !== "sample") continue;
     await openPart(page, entry.slug);
-    await expect(page.locator(".detail-heading h2")).toContainText(entry.nameJa);
+    await expect(page.locator(".detail-heading h1")).toContainText(entry.nameJa);
     const frame = previewFrame(page, entry.name);
     await expect(frame.locator("body")).toBeAttached();
     if (entry.code.html?.includes("id='result'")) {

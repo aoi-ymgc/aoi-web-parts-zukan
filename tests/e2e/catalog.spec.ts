@@ -17,7 +17,7 @@ test("既存と新規すべての個別URLを表示できる", async ({ page }) 
   test.setTimeout(420_000);
   for (const part of partCatalog) {
     await openPart(page, part.slug);
-    await expect(page.locator(".detail-heading h2")).toContainText(part.name);
+    await expect(page.locator(".detail-heading h1")).toContainText(part.name);
     if (!part.entry || part.entry.kind === "sample") {
       await expect(page.locator(".interactive-panel iframe")).toBeVisible();
       await expect(page.getByRole("tablist", { name: "コードの種類" })).toBeVisible();

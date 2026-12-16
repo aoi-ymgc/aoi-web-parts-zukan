@@ -27,9 +27,9 @@ html:has(#preview:not([hidden])) {
   border-block: 1.5px solid var(--lab-ink);
 }
 
-.detail-lab h3,
-.detail-trace h3,
-.detail-concept h3 {
+.detail-lab h2,
+.detail-trace h2,
+.detail-concept h2 {
   margin: 0;
   font-size: 1.125rem;
   line-height: 1.45;
@@ -247,7 +247,7 @@ html:has(#preview:not([hidden])) {
   border-top: 2px solid var(--lab-ink);
 }
 
-.detail-trace h3 {
+.detail-trace h2 {
   font-size: 1rem;
   margin-bottom: 6px;
 }
@@ -353,7 +353,7 @@ html:has(#preview:not([hidden])) {
     gap: 14px 36px;
   }
 
-  .detail-lab > h3,
+  .detail-lab > h2,
   .detail-lab-controls {
     grid-column: 1 / -1;
   }

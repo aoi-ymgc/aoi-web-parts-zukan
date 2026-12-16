@@ -20,6 +20,9 @@ const SHOW_PORTFOLIO_LINK = false;
 const FAVORITES_STORAGE_KEY = "web-parts-zukan:favorites";
 const FAVORITES_PREFERENCE_KEY = "web-parts-zukan:save-favorites";
 const SEARCH_SHORTCUT_KEY = "web-parts-zukan:search-shortcut";
+const DEFAULT_PAGE_TITLE = "Webパーツ図鑑｜Web制作の逆引き辞典";
+const DEFAULT_PAGE_DESCRIPTION =
+  "作りたい見た目や動き、困っている症状から、HTML・CSS・JavaScriptと実装例を探すWeb制作の逆引き辞典。";
 
 const splitCode = (source: string) => {
   const css = [...source.matchAll(/<style[^>]*>([\s\S]*?)<\/style>/g)]
@@ -128,7 +131,8 @@ export default function Home() {
   const [activeCodeTab, setActiveCodeTab] = useState<
     "html" | "css" | "javascript"
   >("html");
-  const [codeSections, setCodeSections] = useState(emptyCode);
+  const [draft, setDraft] = useState<{ key: string; code: Code } | null>(null);
+  const [resetBackup, setResetBackup] = useState<{ key: string; tab: keyof Code; value: string } | null>(null);
   const [details, setDetails] = useState<Awaited<ReturnType<typeof loadDetails>>>();
   const [detailsFailed, setDetailsFailed] = useState(false);
   const [detailsAttempt, setDetailsAttempt] = useState(0);
@@ -166,7 +170,18 @@ export default function Home() {
     const variant = variants[selectedSlug]?.[variantIndex];
     return !part ? emptyCode : variant ? variantCode(variant, adjustmentValue) : getCode(part);
   }, [details, selectedSlug, variantIndex, adjustmentValue]);
-  const activeCode = editing ? codeSections : defaultCodeSections;
+  const currentCodeKey = `${selectedSlug}:${variantIndex}:${adjustmentValue}`;
+  const activeDraft = draft?.key === currentCodeKey ? draft.code : null;
+  const activeCode = activeDraft ?? defaultCodeSections;
+  const isDraftDirty = activeDraft !== null && (
+    activeDraft.html !== defaultCodeSections.html ||
+    activeDraft.css !== defaultCodeSections.css ||
+    activeDraft.javascript !== defaultCodeSections.javascript
+  );
+  const isCurrentTabDirty = activeDraft !== null && activeDraft[activeCodeTab] !== defaultCodeSections[activeCodeTab];
+  const currentTabCode = activeCode[activeCodeTab];
+  const hasCurrentTabCode = currentTabCode.trim().length > 0;
+  const canRestoreReset = resetBackup?.key === currentCodeKey && resetBackup.tab === activeCodeTab;
   const legacySample = selectedSummary.entryKind === "legacy" && !selectedVariant;
   const previewDocument = useMemo(
     () => detailOpen && selectedPart ? createSafePreviewDocument(joinCode(defaultCodeSections), legacySample) : undefined,
@@ -183,23 +198,17 @@ export default function Home() {
   }, [detailOpen, details, detailsAttempt]);
 
   useEffect(() => {
-    const updateMetadata = () => {
-      const isDetailRoute = /^#parts\/([a-z0-9-]+)$/i.test(
-        window.location.hash,
-      );
-      document.title = isDetailRoute
-        ? `${selectedSummary.name}（${selectedSummary.nameJa}）とは？｜Webパーツ図鑑`
-        : "Webパーツ図鑑｜Web制作の逆引き辞典";
-    };
-    updateMetadata();
-    window.addEventListener("hashchange", updateMetadata);
+    document.title = detailOpen
+      ? `${selectedSummary.name}（${selectedSummary.nameJa}）とは？｜Webパーツ図鑑`
+      : DEFAULT_PAGE_TITLE;
     const description = document.querySelector('meta[name="description"]');
     description?.setAttribute(
       "content",
-      `${selectedSummary.name}（${selectedSummary.nameJa}）の意味、使い方、デザイン例、HTML・CSS・JavaScriptコードを初心者向けに紹介します。`,
+      detailOpen
+        ? `${selectedSummary.name}（${selectedSummary.nameJa}）の意味、使い方、デザイン例、HTML・CSS・JavaScriptコードを初心者向けに紹介します。`
+        : DEFAULT_PAGE_DESCRIPTION,
     );
-    return () => window.removeEventListener("hashchange", updateMetadata);
-  }, [selectedSummary]);
+  }, [detailOpen, selectedSummary]);
   const favoriteSearch = isFavoriteQuery(query);
   const scoped = useMemo(() => partCatalog.filter((part) => (
     inCategory(part, category) &&
@@ -208,7 +217,7 @@ export default function Home() {
     (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
   )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
-  const { results, suggestions, alternatives, restriction, combination, pending: searchPending, failed: searchFailed } =
+  const { results, suggestions, alternatives, restriction, combination, pending: searchPending, failed: searchFailed, retry: retrySearch } =
     useCatalogSearch(favoriteSearch ? "" : query, scope);
   const completeRecipe = combination?.recipe ? catalogBySlug.get(combination.recipe) : undefined;
   const combinationParts = combination?.steps.flatMap(([slug, role]) => {
@@ -333,6 +342,8 @@ export default function Home() {
         setAdjustmentValue("");
         setActiveCodeTab("html");
         setEditing(false);
+        setDraft(null);
+        setResetBackup(null);
         setPreviewVersion((current) => current + 1);
         window.requestAnimationFrame(() => document.getElementById("preview")?.scrollIntoView({ block: "start", behavior: "instant" }));
       }
@@ -495,6 +506,8 @@ export default function Home() {
     setVariantIndex(-1);
     setAdjustmentValue("");
     setEditing(false);
+    setDraft(null);
+    setResetBackup(null);
     setActiveCodeTab("html");
     setPreviewVersion((current) => current + 1);
     window.history.pushState({ part: nextPart.slug, zukanEnteredFromList: fromList }, "", "#parts/" + nextPart.slug);
@@ -515,6 +528,11 @@ export default function Home() {
   };
   const copyText = async (text: string, message: string) => {
     window.clearTimeout(toastTimer.current);
+    if (!text.trim()) {
+      setToast("コピーするコードがありません。");
+      toastTimer.current = window.setTimeout(() => setToast(""), 2500);
+      return;
+    }
     try {
       if (!navigator.clipboard) throw new Error("Clipboard unavailable");
       await navigator.clipboard.writeText(text);
@@ -792,6 +810,12 @@ export default function Home() {
               })}
             </div>
             {visibleCount < filtered.length && <button type="button" className="load-more" onClick={() => setVisibleCount((count) => count + pageSize)}>さらに表示 <span>（残り {filtered.length - visibleCount} 件）</span></button>}
+            {searchFailed && !searchPending && (
+              <div className="empty-result search-error" role="alert">
+                <p>検索を実行できませんでした。通信やブラウザの状態を確認して、もう一度お試しください。</p>
+                <button type="button" className="share-link" onClick={retrySearch}>もう一度試す</button>
+              </div>
+            )}
             {filtered.length === 0 && !searchPending && !searchFailed && (
               <div className="empty-result">
                 <p>
@@ -819,10 +843,10 @@ export default function Home() {
             </p>
             <div className="detail-heading">
               <div>
-                <h2 id="detail-title" tabIndex={-1}>
+                <h1 id="detail-title" tabIndex={-1}>
                   {selectedSummary.nameJa}
                   {selectedSummary.nameJa !== selectedSummary.name && <span>{selectedSummary.name}</span>}
-                </h2>
+                </h1>
                 <p>{selectedSummary.description}</p>
               </div>
               <div className="detail-actions">
@@ -859,7 +883,11 @@ export default function Home() {
               <>
             {sampleVariants && <div className="variant-controls">
               <label htmlFor="sample-variant">サンプル</label><select id="sample-variant" value={variantIndex} onChange={(event) => {
-                setVariantIndex(Number(event.target.value));
+                const nextIndex = Number(event.target.value);
+                if (isDraftDirty && !window.confirm("編集中のコピー用下書きは破棄されます。サンプルを切り替えますか？")) return;
+                setDraft(null);
+                setResetBackup(null);
+                setVariantIndex(nextIndex);
                 setAdjustmentValue("");
                 setEditing(false);
                 setActiveCodeTab("html");
@@ -868,13 +896,17 @@ export default function Home() {
                 {sampleVariants.map((variant, index) => <option value={index} key={variant.label}>{variant.label}</option>)}
               </select>
               {adjustment && <><label htmlFor="sample-adjustment">{adjustment.label}</label><select id="sample-adjustment" value={adjustmentValue || adjustment.options[0]} onChange={(event) => {
-                setAdjustmentValue(event.target.value);
+                const nextValue = event.target.value;
+                if (isDraftDirty && !window.confirm("編集中のコピー用下書きは破棄されます。設定を切り替えますか？")) return;
+                setDraft(null);
+                setResetBackup(null);
+                setAdjustmentValue(nextValue);
                 setEditing(false);
               }}>{adjustment.options.map((value) => <option key={value}>{value}</option>)}</select></>}
             </div>}
             <DetailLab key={selectedSlug} slug={selectedSlug} snippet={selectedPart.entry?.kind === "concept" ? selectedPart.entry.snippet : undefined} />
             {selectedPart.entry && selectedPart.entry.kind !== "sample" ? (
-              <StaticExample entry={selectedPart.entry} onCopy={(code) => { void copyText(code, "コードをコピーしました"); }} />
+              <StaticExample entry={selectedPart.entry} onCopy={(code, message) => { void copyText(code, message ?? "コードをコピーしました"); }} />
             ) : <div className="sample-workspace">
             <div className="interactive-panel">
               <div className="panel-label preview-toolbar">
@@ -895,17 +927,16 @@ export default function Home() {
               {selectedPart.entry?.kind === "sample" && <p className="expected-result"><strong>確認できること</strong> {selectedPart.entry.expected}</p>}
             </div>
             <div className="code-preview">
-              <p className="sample-copy-note">この例は単体で使う基本形です。フォーム内や同じページに複数置く場合は、ボタンの種類とIDをご確認ください。</p>
+              <p className="sample-copy-note">コピー用下書きを編集できます。見本は元のサンプルのまま動作します（フォーム内や複数配置時はボタンの種類とIDをご確認ください）。</p>
               <div className="code-toolbar">
                 <span>{selectedPart.name} のサンプルコード</span>
                 <div>
                   <button type="button" aria-pressed={editing} onClick={() => {
-                    if (!editing) setCodeSections(defaultCodeSections);
-                    setEditing(!editing);
-                  }}>{editing ? "編集を終了" : "編集する"}</button>
+                    setEditing((open) => !open);
+                  }}>{editing ? "下書き編集を閉じる" : isDraftDirty ? "コピー用下書きを再開" : "コピー用下書きを編集"}</button>
                   <button
                     type="button"
-                    aria-label="プレビューを初期状態に戻す（編集したコードは残ります）"
+                    aria-label="プレビューを初期状態に戻す（編集したコピー用下書きは残ります）"
                     onClick={() => setPreviewVersion((current) => current + 1)}
                   >
                     プレビューをリセット
@@ -981,10 +1012,11 @@ export default function Home() {
                 <button
                   type="button"
                   className="code-copy-primary"
+                  disabled={!hasCurrentTabCode}
                   onClick={() =>
                     copyText(
-                      activeCode[activeCodeTab],
-                      `${activeCodeTab === "html" ? "HTML" : activeCodeTab === "css" ? "CSS" : "JavaScript"}をコピーしました`,
+                      currentTabCode,
+                      `${codeLanguage[activeCodeTab]}をコピーしました`,
                     )
                   }
                 >
@@ -992,23 +1024,41 @@ export default function Home() {
                 </button>
                 <button
                   type="button"
-                  disabled={!editing}
+                  disabled={!isCurrentTabDirty}
                   aria-label="編集中のコードを初期コードへ戻す"
-                  className={
-                    codeSections[activeCodeTab] !==
-                    defaultCodeSections[activeCodeTab]
-                      ? "dirty"
-                      : ""
-                  }
-                  onClick={() =>
-                    setCodeSections((current) => ({
-                      ...current,
-                      [activeCodeTab]: defaultCodeSections[activeCodeTab],
-                    }))
-                  }
+                  className={isCurrentTabDirty ? "dirty" : ""}
+                  onClick={() => {
+                    setResetBackup({ key: currentCodeKey, tab: activeCodeTab, value: currentTabCode });
+                    setDraft((current) => {
+                      if (!current || current.key !== currentCodeKey) return null;
+                      const nextCode = { ...current.code, [activeCodeTab]: defaultCodeSections[activeCodeTab] };
+                      const stillDirty = nextCode.html !== defaultCodeSections.html ||
+                        nextCode.css !== defaultCodeSections.css ||
+                        nextCode.javascript !== defaultCodeSections.javascript;
+                      return stillDirty ? { key: currentCodeKey, code: nextCode } : null;
+                    });
+                    window.clearTimeout(toastTimer.current);
+                    setToast(`${codeLanguage[activeCodeTab]}の下書きを初期コードへ戻しました`);
+                    toastTimer.current = window.setTimeout(() => setToast(""), 2500);
+                  }}
                 >
                   このコードを戻す
                 </button>
+                {canRestoreReset && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (!resetBackup) return;
+                      setDraft((current) => {
+                        const base = current?.key === currentCodeKey ? current.code : defaultCodeSections;
+                        return { key: currentCodeKey, code: { ...base, [resetBackup.tab]: resetBackup.value } };
+                      });
+                      setResetBackup(null);
+                    }}
+                  >
+                    戻した下書きを復元
+                  </button>
+                )}
               </div>
               <div
                 id="code-panel"
@@ -1017,16 +1067,25 @@ export default function Home() {
               >
                 {editing ? <>
                   <label className="code-editor-label" htmlFor="code-editor">
-                    {codeLanguage[activeCodeTab]}のコピー用下書き。画面を離れると消去されます。
+                    {codeLanguage[activeCodeTab]}のコピー用下書き。見本は元のサンプルのままです（ページを離れると消去されます）。
                   </label>
-                  <textarea id="code-editor" className="code-editor" value={codeSections[activeCodeTab]}
-                    onChange={(event) => setCodeSections((current) => ({ ...current, [activeCodeTab]: event.target.value }))}
+                  <textarea id="code-editor" className="code-editor" value={currentTabCode}
+                    onChange={(event) => {
+                      const nextValue = event.target.value;
+                      setResetBackup(null);
+                      setDraft((current) => {
+                        const base = current?.key === currentCodeKey ? current.code : defaultCodeSections;
+                        return { key: currentCodeKey, code: { ...base, [activeCodeTab]: nextValue } };
+                      });
+                    }}
                     spellCheck={false} wrap="off" />
                 </> : <p className="code-editor-label">
-                  {activeCodeTab === "html" ? "HTMLファイルの body に記述します。" : activeCodeTab === "css" ? "スタイルシートまたは style 要素に記述します。共通の表示設定付きで使う場合は「すべてコピー」を選びます。" : "デモのHTMLより後ろ、または defer 付きの外部ファイルに記述します。"}
+                  {isDraftDirty
+                    ? "コピー用下書きを保持中です（見本は元のサンプルのままです）。再編集またはコピーに使えます。"
+                    : activeCodeTab === "html" ? "HTMLファイルの body に記述します。" : activeCodeTab === "css" ? "スタイルシートまたは style 要素に記述します。共通の表示設定付きで使う場合は「すべてコピー」を選びます。" : "デモのHTMLより後ろ、または defer 付きの外部ファイルに記述します。"}
                 </p>}
                 <pre className={wrapCode ? "syntax-preview code-wrapped" : "syntax-preview"} aria-label="シンタックスハイライト表示" tabIndex={0}><code>
-                  {activeCode[activeCodeTab] ? activeCode[activeCodeTab].split("\n").map((line, index) => <span className="code-line" key={index}><span aria-hidden="true" className="line-number">{index + 1}</span><span>{highlighted(line)}</span></span>) : "この例では " + codeLanguage[activeCodeTab] + " を使用しません。"}
+                  {currentTabCode ? currentTabCode.split("\n").map((line, index) => <span className="code-line" key={index}><span aria-hidden="true" className="line-number">{index + 1}</span><span>{highlighted(line)}</span></span>) : "この例では " + codeLanguage[activeCodeTab] + " を使用しません。"}
                 </code></pre>
               </div>
             </div>
@@ -1035,13 +1094,13 @@ export default function Home() {
             <MethodComparison slug={selectedPart.slug} onOpen={showDetails} />
             <div className="detail-learning-grid">
               {!selectedPart.entry && <div>
-                <h3>どんなパーツ？</h3>
+                <h2>どんなパーツ？</h2>
                 <p>{selectedPart.description}</p>
-                <h3>実装で気を付けること</h3>
+                <h2>実装で気を付けること</h2>
                 <p>{selectedPart.reason}</p>
               </div>}
               {selectedPart.accessibility.length > 0 && <div>
-                <h3>アクセシビリティ</h3>
+                <h2>アクセシビリティ</h2>
                 <ul>
                   {selectedPart.accessibility.map((note) => (
                     <li key={note}>{note}</li>
@@ -1062,9 +1121,9 @@ export default function Home() {
                 )}
               </div>}
               <div>
-                <h3>検索できる言葉</h3>
+                <h2>検索できる言葉</h2>
                 <p>{selectedPart.aliases.slice(0, 8).join(" / ")}</p>
-                {selectedPart.related.length > 0 && <h3>関連技術</h3>}
+                {selectedPart.related.length > 0 && <h2>関連技術</h2>}
                 <div className="related-parts">
                   {selectedPart.related.map((slug) => {
                     const part = catalogBySlug.get(slug);
@@ -1080,7 +1139,7 @@ export default function Home() {
                 </div>
                 {usingRecipes.length > 0 && (
                   <>
-                    <h3>この技術を使うレシピ</h3>
+                    <h2>この技術を使うレシピ</h2>
                     <ul className="using-recipes">
                       {usingRecipes.map((recipe) => (
                         <li key={recipe.slug}><a href={"#parts/" + recipe.slug}>{recipe.nameJa}</a></li>

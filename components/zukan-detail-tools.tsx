@@ -112,7 +112,7 @@ function Trace({ steps, source, showCode }: {
     </button>;
   });
   return links.some(Boolean) ? <div className="detail-trace" ref={group}>
-    <h3>コードの読み方</h3>{links}
+    <h2>コードの読み方</h2>{links}
   </div> : null;
 }
 
@@ -218,7 +218,7 @@ function WidthLab({ flex }: { flex: boolean }) {
       : `親幅 ${width}px　はみ出しなし`;
 
   return <section className="detail-lab" aria-label="幅を変えて確認" data-fix={fixed ? "after" : "before"} data-width={width} data-overflow={overflowPx ?? ""}>
-    <h3>{flex ? "長いファイル名でボタンが押し出されるとき" : "固定幅が親の幅を超えるとき"}</h3>
+    <h2>{flex ? "長いファイル名でボタンが押し出されるとき" : "固定幅が親の幅を超えるとき"}</h2>
     <div className="detail-lab-controls">
       <div role="group" aria-label="親要素の幅">
         {[320, 600].map(size => <button key={size} type="button" aria-pressed={width === size}
@@ -298,7 +298,7 @@ function ConceptLesson({ slug, snippet }: { slug: string; snippet: string }) {
       </> : <>
         <button type="button" ref={trigger} onClick={() => dialog.current?.showModal()}>案内を開く</button>
         <dialog ref={dialog} aria-label="ご利用案内" onClose={() => trigger.current?.focus()}>
-          <h3>ご利用案内</h3><p>閉じると元のボタンに戻ります。</p>
+          <h2>ご利用案内</h2><p>閉じると元のボタンに戻ります。</p>
           <button type="button" onClick={() => dialog.current?.close()}>閉じる</button>
         </dialog>
       </>}

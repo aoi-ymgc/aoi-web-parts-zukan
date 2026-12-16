@@ -21,7 +21,7 @@ test("通常操作でConsole Error・HTTP失敗・未公開Portfolio導線を残
   await page.goto("/#parts/accordion");
   await waitForApp(page);
   await page.getByRole("button", { name: "リンクをコピー" }).click();
-  await expect(page.locator(".detail-heading h2")).toContainText("Accordion");
+  await expect(page.locator(".detail-heading h1")).toContainText("Accordion");
   await expect(page.getByRole("link", { name: /Portfolio/i })).toHaveCount(0);
   expect(consoleErrors).toEqual([]);
   expect(failedResponses).toEqual([]);
@@ -33,7 +33,7 @@ test("関連パーツは空ではなく、詳細表示へ移動できる", async
   await expect(related).toHaveCount(3);
   await related.first().click();
   await expect(page).toHaveURL(/#parts\//);
-  await expect(page.locator(".detail-heading h2")).toBeVisible();
+  await expect(page.locator(".detail-heading h1")).toBeVisible();
 });
 
 test("学習導線からWebワイヤーフレームメーカーを開ける", async ({

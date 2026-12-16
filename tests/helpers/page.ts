@@ -8,7 +8,7 @@ export async function openPart(page: Page, slug: string) {
   await page.goto(`/#parts/${slug}`);
   await waitForApp(page);
   await expect(page.locator("#preview")).toHaveAttribute("data-detail-slug", slug);
-  await expect(page.locator(".detail-heading h2")).toBeVisible();
+  await expect(page.locator(".detail-heading h1")).toBeVisible();
 }
 
 export async function expectNoHorizontalPageScroll(page: Page) {

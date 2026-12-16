@@ -26,7 +26,7 @@ test("実務の困り事から各記事とコードにたどり着ける", async
     await expect(first).toHaveAttribute("data-part-slug", slug);
     await first.getByRole("link", { name: "詳細を見る" }).click();
     await expect(page.locator("#preview")).toHaveAttribute("data-detail-slug", slug);
-    await expect(page.locator(".detail-heading h2")).toBeVisible();
+    await expect(page.locator(".detail-heading h1")).toBeVisible();
     if (slug.startsWith("fix-")) {
       await expect(page.locator("#preview").getByText(/原因/).first()).toBeVisible();
     } else {
