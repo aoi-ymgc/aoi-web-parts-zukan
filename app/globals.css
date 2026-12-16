@@ -26,6 +26,7 @@
     --z-code-header: #161518;
     --z-code-surface: #29272c;
     --z-code-border: #423f47;
+    --z-code-control-border: #827d8b;
     --z-code-text: #f5f3ee;
     --z-code-muted: #b6b1ba;
     --z-code-line-num: #a6a0ad;
@@ -126,6 +127,14 @@
     outline-offset: 2px;
     box-shadow: 0 0 0 4px var(--z-lime);
   }
+
+  #parts-title:focus-visible,
+  #detail-title:focus-visible {
+    outline: 2px solid var(--z-ink);
+    outline-offset: 4px;
+    box-shadow: none;
+    border-radius: var(--radius-sm);
+  }
 }
 
 @layer base {
@@ -217,7 +226,7 @@
     align-items: center;
     gap: 0.36em;
     color: var(--z-ink);
-    font: 900 clamp(1.2rem, 1.9vw, 1.5rem)/1.2 var(--font-display);
+    font: 900 clamp(1.2rem, 1.05rem + 0.65vw, 1.5rem)/1.2 var(--font-display);
     letter-spacing: -0.055em;
     white-space: nowrap;
   }
@@ -418,7 +427,9 @@
   }
 
   .search-shell .search-box:focus-within {
-    box-shadow: 0 0 0 3px var(--z-lime);
+    outline: 2px solid var(--z-ink);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 2px var(--z-lime);
   }
 
   .search-shell .search-box > span {
@@ -526,6 +537,11 @@
   .search-suggestions li[aria-selected="true"] {
     background: var(--z-lime);
     color: var(--z-ink);
+  }
+
+  .search-suggestions li[aria-selected="true"] {
+    box-shadow: inset 4px 0 0 var(--z-ink);
+    font-weight: 700;
   }
 
   .search-suggestions small {
@@ -768,7 +784,7 @@
 
   .catalog-heading h2 {
     margin: 0;
-    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
     line-height: 1.35;
     letter-spacing: -0.03em;
     color: var(--z-ink);
@@ -1316,7 +1332,7 @@
 
   .detail-heading h1 {
     color: var(--z-ink);
-    font-size: clamp(1.75rem, 3vw, 2.5rem);
+    font-size: clamp(1.75rem, 1.6rem + 1vw, 2.5rem);
     font-weight: 850;
     line-height: 1.25;
     letter-spacing: -0.03em;
@@ -1426,9 +1442,17 @@
 
   .preview-toolbar {
     display: flex;
+    flex-wrap: wrap;
     align-items: center;
     justify-content: space-between;
     gap: 8px;
+  }
+
+  .preview-toolbar-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 6px;
   }
 
   .preview-toolbar button {
@@ -1564,12 +1588,19 @@
 
   .code-tab-actions {
     background: var(--z-code-bg);
-    justify-content: flex-start;
+    align-items: center;
+    justify-content: space-between;
     padding: 10px 14px 0;
   }
 
+  .code-tab-utilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 7px;
+  }
+
   .code-preview :is(.code-toolbar, .code-tab-actions) button {
-    border: 1.5px solid var(--z-code-border);
+    border: 1.5px solid var(--z-code-control-border);
     border-radius: var(--radius-sm);
     font-size: 0.8125rem;
     font-weight: 700;
@@ -1580,7 +1611,7 @@
 
   .code-preview :is(.code-toolbar, .code-tab-actions) button:not(:disabled) {
     background: var(--z-code-surface);
-    border-color: var(--z-code-border);
+    border-color: var(--z-code-control-border);
     color: var(--z-code-text);
   }
 
@@ -1612,6 +1643,7 @@
     color: var(--z-code-muted);
     background: var(--z-code-surface);
     border-color: var(--z-code-border);
+    opacity: 0.55;
     cursor: not-allowed;
   }
 
@@ -1787,6 +1819,13 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 14px;
+  }
+
+  .comparison-code > div > h3 {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    margin: 0 0 10px;
   }
 
   /* Entry Notes, Method Comparison, Detail Learning Grid */
@@ -2027,7 +2066,7 @@
 
   .section-heading h2 {
     color: var(--z-ink);
-    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
     font-weight: 850;
     letter-spacing: -0.03em;
     line-height: 1.35;
@@ -2168,7 +2207,7 @@
   }
 
   .about-band h2 {
-    font-size: clamp(1.5rem, 2.5vw, 1.875rem);
+    font-size: clamp(1.5rem, 1.35rem + 0.65vw, 1.875rem);
     font-weight: 850;
     letter-spacing: -0.03em;
     line-height: 1.35;
@@ -2267,7 +2306,7 @@
   }
 
   .policy-flow h1 {
-    font-size: clamp(1.625rem, 3.2vw, 2.375rem);
+    font-size: clamp(1.625rem, 1.45rem + 1vw, 2.375rem);
     font-weight: 850;
     letter-spacing: -0.035em;
     line-height: 1.3;
@@ -2752,7 +2791,9 @@
     .view-toggle[aria-pressed="true"],
     .catalog-live-toggle[aria-pressed="true"],
     .saved-filter[aria-pressed="true"],
-    .share-link[aria-pressed="true"] {
+    .share-link[aria-pressed="true"],
+    .preview-toolbar button[aria-pressed="true"],
+    .search-suggestions li[aria-selected="true"] {
       outline: 2px solid Highlight;
       outline-offset: -3px;
     }

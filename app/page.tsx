@@ -911,7 +911,16 @@ export default function Home() {
             <div className="interactive-panel">
               <div className="panel-label preview-toolbar">
                 <span>動作サンプル</span>
-                <button type="button" aria-pressed={narrowPreview} onClick={() => setNarrowPreview((value) => !value)}>狭い画面</button>
+                <div className="preview-toolbar-actions">
+                  <button type="button" aria-pressed={narrowPreview} onClick={() => setNarrowPreview((value) => !value)}>狭い画面</button>
+                  <button
+                    type="button"
+                    aria-label="プレビューを初期状態に戻す（編集したコピー用下書きは残ります）"
+                    onClick={() => setPreviewVersion((current) => current + 1)}
+                  >
+                    プレビューをリセット
+                  </button>
+                </div>
               </div>
               <iframe
                 key={`${selectedSlug}-${previewVersion}`}
@@ -934,13 +943,6 @@ export default function Home() {
                   <button type="button" aria-pressed={editing} onClick={() => {
                     setEditing((open) => !open);
                   }}>{editing ? "下書き編集を閉じる" : isDraftDirty ? "コピー用下書きを再開" : "コピー用下書きを編集"}</button>
-                  <button
-                    type="button"
-                    aria-label="プレビューを初期状態に戻す（編集したコピー用下書きは残ります）"
-                    onClick={() => setPreviewVersion((current) => current + 1)}
-                  >
-                    プレビューをリセット
-                  </button>
                   <button
                     type="button"
                     className="code-copy-primary"
@@ -1008,7 +1010,6 @@ export default function Home() {
                 ))}
               </div>
               <div className="code-tab-actions">
-                <button type="button" aria-pressed={wrapCode} onClick={() => setWrapCode((value) => !value)}>折り返し</button>
                 <button
                   type="button"
                   className="code-copy-primary"
@@ -1022,43 +1023,46 @@ export default function Home() {
                 >
                   コピー
                 </button>
-                <button
-                  type="button"
-                  disabled={!isCurrentTabDirty}
-                  aria-label="編集中のコードを初期コードへ戻す"
-                  className={isCurrentTabDirty ? "dirty" : ""}
-                  onClick={() => {
-                    setResetBackup({ key: currentCodeKey, tab: activeCodeTab, value: currentTabCode });
-                    setDraft((current) => {
-                      if (!current || current.key !== currentCodeKey) return null;
-                      const nextCode = { ...current.code, [activeCodeTab]: defaultCodeSections[activeCodeTab] };
-                      const stillDirty = nextCode.html !== defaultCodeSections.html ||
-                        nextCode.css !== defaultCodeSections.css ||
-                        nextCode.javascript !== defaultCodeSections.javascript;
-                      return stillDirty ? { key: currentCodeKey, code: nextCode } : null;
-                    });
-                    window.clearTimeout(toastTimer.current);
-                    setToast(`${codeLanguage[activeCodeTab]}の下書きを初期コードへ戻しました`);
-                    toastTimer.current = window.setTimeout(() => setToast(""), 2500);
-                  }}
-                >
-                  このコードを戻す
-                </button>
-                {canRestoreReset && (
+                <div className="code-tab-utilities">
+                  <button type="button" aria-pressed={wrapCode} onClick={() => setWrapCode((value) => !value)}>折り返し</button>
                   <button
                     type="button"
+                    disabled={!isCurrentTabDirty}
+                    aria-label="編集中のコードを初期コードへ戻す"
+                    className={isCurrentTabDirty ? "dirty" : ""}
                     onClick={() => {
-                      if (!resetBackup) return;
+                      setResetBackup({ key: currentCodeKey, tab: activeCodeTab, value: currentTabCode });
                       setDraft((current) => {
-                        const base = current?.key === currentCodeKey ? current.code : defaultCodeSections;
-                        return { key: currentCodeKey, code: { ...base, [resetBackup.tab]: resetBackup.value } };
+                        if (!current || current.key !== currentCodeKey) return null;
+                        const nextCode = { ...current.code, [activeCodeTab]: defaultCodeSections[activeCodeTab] };
+                        const stillDirty = nextCode.html !== defaultCodeSections.html ||
+                          nextCode.css !== defaultCodeSections.css ||
+                          nextCode.javascript !== defaultCodeSections.javascript;
+                        return stillDirty ? { key: currentCodeKey, code: nextCode } : null;
                       });
-                      setResetBackup(null);
+                      window.clearTimeout(toastTimer.current);
+                      setToast(`${codeLanguage[activeCodeTab]}の下書きを初期コードへ戻しました`);
+                      toastTimer.current = window.setTimeout(() => setToast(""), 2500);
                     }}
                   >
-                    戻した下書きを復元
+                    このコードを戻す
                   </button>
-                )}
+                  {canRestoreReset && (
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (!resetBackup) return;
+                        setDraft((current) => {
+                          const base = current?.key === currentCodeKey ? current.code : defaultCodeSections;
+                          return { key: currentCodeKey, code: { ...base, [resetBackup.tab]: resetBackup.value } };
+                        });
+                        setResetBackup(null);
+                      }}
+                    >
+                      戻した下書きを復元
+                    </button>
+                  )}
+                </div>
               </div>
               <div
                 id="code-panel"

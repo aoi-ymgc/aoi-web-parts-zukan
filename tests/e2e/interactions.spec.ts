@@ -11,7 +11,7 @@ test.describe("主要Interactive Preview", () => {
     await expect(button).toHaveText("送信しました ✓");
     await expect(button).toBeDisabled();
     await page
-      .locator(".code-preview")
+      .locator(".interactive-panel")
       .getByRole("button", { name: /プレビューを初期状態に戻す/ })
       .click();
     await expect(

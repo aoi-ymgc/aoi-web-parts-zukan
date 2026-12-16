@@ -283,3 +283,97 @@ test.describe("Phase 4.1 見出し・動的メタ・404・サイトマップ", (
     expect(sitemap).not.toContain("#");
   });
 });
+
+test.describe("Phase 4.1 第2便 UI整理・代表見本・フォーカス・200%拡大と強制カラー", () => {
+  test("プレビューリセットはプレビュー側、単体コピーはコード直上にあり、代表3見本が調和して監視コードを混ぜない", async ({ page, context }) => {
+    await context.grantPermissions(["clipboard-read", "clipboard-write"]);
+    await openPart(page, "accordion");
+
+    // Preview reset lives in preview toolbar; copy lives first in code-tab-actions
+    await expect(page.locator(".preview-toolbar").getByRole("button", { name: /プレビューを初期状態に戻す/ })).toBeVisible();
+    await expect(page.locator(".code-toolbar").getByRole("button", { name: /プレビューを初期状態に戻す/ })).toHaveCount(0);
+    await expect(page.locator(".code-tab-actions > button").first()).toHaveText("コピー");
+
+    // Representative 3 previews use harmonized editorial ink/lime rather than legacy navy/orange
+    const accTrigger = page.frameLocator(".playground-frame").locator(".accordion-trigger");
+    await expect(accTrigger).toHaveCSS("color", "rgb(33, 32, 33)");
+    await accTrigger.click();
+    await expect(accTrigger).toHaveCSS("background-color", "rgb(224, 244, 84)");
+
+    await openPart(page, "tabs");
+    const activeTab = page.frameLocator(".playground-frame").locator('[role="tab"][aria-selected="true"]');
+    await expect(activeTab).toHaveCSS("background-color", "rgb(224, 244, 84)");
+    await expect(activeTab).toHaveCSS("color", "rgb(33, 32, 33)");
+
+    await openPart(page, "modal");
+    const openBtn = page.frameLocator(".playground-frame").locator("#open-modal");
+    await expect(openBtn).toHaveCSS("border-color", "rgb(33, 32, 33)");
+    await openBtn.click();
+    const saveBtn = page.frameLocator(".playground-frame").locator("dialog .button");
+    await expect(saveBtn).toHaveCSS("background-color", "rgb(33, 32, 33)");
+
+    // Copied standalone code on harmonized representative samples must not contain preview/observer scaffolding
+    for (const slug of ["accordion", "tabs", "modal"]) {
+      await openPart(page, slug);
+      await page.getByRole("button", { name: "すべてコピー", exact: true }).click();
+      const copied = await page.evaluate(() => navigator.clipboard.readText());
+      expect(copied).toMatch(/^<!doctype html>/);
+      expect(copied).not.toMatch(/postMessage|MutationObserver|preview-error|data-showcase-action|detail-guide/);
+    }
+  });
+
+  test("検索Enter後の見出しフォーカスは墨中心で次のTab順序が自然、検索欄フォーカスは色のみ依存せず件数通知は単一", async ({ page }) => {
+    await page.goto("/");
+    await waitForApp(page);
+
+    const input = page.getByRole("combobox", { name: "Webパーツを検索" });
+    await input.focus();
+    const boxOutline = await page.locator(".search-box").evaluate((el) => getComputedStyle(el).outlineStyle);
+    expect(boxOutline).toBe("solid");
+
+    await input.fill("なんか横にはみ出る");
+    await input.press("Enter");
+    const partsTitle = page.locator("#parts-title");
+    await expect(partsTitle).toBeFocused();
+    await expect(page.locator(".result-count")).toContainText("件");
+    await expect(page.locator('#parts [aria-live="polite"].result-count')).toHaveCount(1);
+
+    const headingFocus = await partsTitle.evaluate((el) => {
+      const s = getComputedStyle(el);
+      return { outlineStyle: s.outlineStyle, outlineColor: s.outlineColor, boxShadow: s.boxShadow };
+    });
+    expect(headingFocus.outlineStyle).toBe("solid");
+    expect(headingFocus.outlineColor).toBe("rgb(33, 32, 33)");
+    expect(headingFocus.boxShadow).toBe("none");
+
+    // Next Tab moves naturally into catalog interactive controls (active filter chip / first result)
+    await page.keyboard.press("Tab");
+    const nextInCatalog = await page.evaluate(() => Boolean(document.activeElement?.closest("#parts .catalog-main")));
+    expect(nextInCatalog).toBe(true);
+  });
+
+  test("200%文字拡大・320pxリフロー・強制カラー・低モーションで読めて押せて戻れる", async ({ page }) => {
+    // 200% text resize on 1440px: verify fluid heading visibly grows and no horizontal overflow
+    await page.setViewportSize({ width: 1440, height: 900 });
+    await page.goto("/");
+    await waitForApp(page);
+    const h1Before = await page.locator("#zukan-showcase h1").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    await page.addStyleTag({ content: "html { font-size: 200% !important; }" });
+    const h1After = await page.locator("#zukan-showcase h1").evaluate((el) => parseFloat(getComputedStyle(el).fontSize));
+    expect(h1After).toBeGreaterThan(h1Before * 1.4);
+    const overflow200Desktop = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    expect(overflow200Desktop).toBe(true);
+
+    // 320px CSS reflow + forced-colors + reduced motion
+    await page.emulateMedia({ forcedColors: "active", reducedMotion: "reduce" });
+    await page.setViewportSize({ width: 320, height: 568 });
+    await page.goto("/");
+    await waitForApp(page);
+    const overflow320 = await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth);
+    expect(overflow320).toBe(true);
+    await page.locator('#zukan-showcase article[data-showcase-slug="accordion"] [data-showcase-action="title"]').click();
+    await expect(page.locator("#detail-title")).toBeVisible();
+    await page.locator(".detail-breadcrumb a").click();
+    await expect(page.locator("#zukan-showcase")).toBeVisible();
+  });
+});
