@@ -1,5 +1,13 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { BrandMark } from "../components/brand-mark";
+
+export const metadata: Metadata = {
+  title: "ページが見つかりませんでした｜Webパーツ図鑑",
+  description: "指定されたページは見つかりませんでした。トップページや検索から目的のWebパーツを探せます。",
+  alternates: { canonical: null },
+  robots: { index: false, follow: true },
+};
 
 export default function NotFound() {
   return (

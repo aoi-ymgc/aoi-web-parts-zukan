@@ -32,7 +32,7 @@ export function MethodComparison({ slug, onOpen }: { slug: string; onOpen: (slug
   if (!comparison) return null;
   return (
     <section className="method-comparison" aria-label={comparison.title}>
-      <h3>{comparison.title}</h3>
+      <h2>{comparison.title}</h2>
       <div className="method-scroll" role="region" aria-label="実装方法の比較表" tabIndex={0}>
         <table>
           <thead><tr><th scope="col">方法</th><th scope="col">難易度</th><th scope="col">依存</th><th scope="col">選ぶ目安</th></tr></thead>

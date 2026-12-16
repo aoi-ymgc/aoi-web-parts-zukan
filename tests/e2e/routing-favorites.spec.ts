@@ -7,9 +7,9 @@ test.describe("詳細URL・共有・お気に入り", () => {
     test(`${slug} を直接URLと再読み込みで表示できる`, async ({ page }) => {
       await openPart(page, slug);
       await expect(page).toHaveURL(new RegExp(`#parts/${slug}$`));
-      const title = await page.locator(".detail-heading h2").textContent();
+      const title = await page.locator(".detail-heading h1").textContent();
       await page.reload();
-      await expect(page.locator(".detail-heading h2")).toHaveText(title!);
+      await expect(page.locator(".detail-heading h1")).toHaveText(title!);
     });
   }
 
@@ -32,9 +32,9 @@ test.describe("詳細URL・共有・お気に入り", () => {
     await openPart(page, "accordion");
     await openPart(page, "modal");
     await page.goBack();
-    await expect(page.locator(".detail-heading h2")).toContainText("Accordion");
+    await expect(page.locator(".detail-heading h1")).toContainText("Accordion");
     await page.goForward();
-    await expect(page.locator(".detail-heading h2")).toContainText("Modal");
+    await expect(page.locator(".detail-heading h1")).toContainText("Modal");
   });
 
   test("お気に入りは再読み込み後も保持し、絞り込みと解除ができる", async ({

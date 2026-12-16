@@ -7,7 +7,7 @@ test("下書きをコピー・リセットでき、登録済みプレビュー�
   const preview = previewFrame(page, "Accordion");
   const iframe = page.locator(".interactive-panel iframe");
   const originalSource = await iframe.getAttribute("srcdoc");
-  await page.getByRole("button", { name: "編集する", exact: true }).click();
+  await page.getByRole("button", { name: "コピー用下書きを編集", exact: true }).click();
   const editor = page.locator("#code-editor");
   await editor.fill("<p>コピー用の下書き</p>");
   await expect(iframe).toHaveAttribute("srcdoc", originalSource!);
