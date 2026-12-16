@@ -8,11 +8,12 @@ const subscribeToReadiness = () => () => {};
 const getClientReadiness = () => true;
 const getSsrReadiness = () => false;
 
-export function SearchBox({ query, suggestions, onQuery, onSearch }: {
+export function SearchBox({ query, suggestions, onQuery, onSearch, shortcut = true }: {
   query: string;
   suggestions: Suggestion[];
   onQuery: (query: string) => void;
-  onSearch: () => void;
+  onSearch: (query: string) => void;
+  shortcut?: boolean;
 }) {
   const ready = useSyncExternalStore(subscribeToReadiness, getClientReadiness, getSsrReadiness);
   const input = useRef<HTMLInputElement>(null);
@@ -25,21 +26,22 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
   const current = open ? suggestions[active] : undefined;
 
   useEffect(() => {
-    const shortcut = (event: globalThis.KeyboardEvent) => {
+    if (!shortcut) return;
+    const onShortcut = (event: globalThis.KeyboardEvent) => {
       if (event.isComposing || event.key !== "/" || event.metaKey || event.ctrlKey || event.altKey ||
         (event.target instanceof HTMLElement && event.target.closest("input, textarea, select, [contenteditable]"))) return;
       event.preventDefault();
       input.current?.focus();
     };
-    window.addEventListener("keydown", shortcut);
-    return () => window.removeEventListener("keydown", shortcut);
-  }, []);
+    window.addEventListener("keydown", onShortcut);
+    return () => window.removeEventListener("keydown", onShortcut);
+  }, [shortcut]);
 
   const submit = (selected?: Suggestion) => {
     if (selected) onQuery(selected.label);
     setDismissed(true);
     setActive(-1);
-    onSearch();
+    onSearch(selected?.label ?? query);
   };
 
   const keyDown = (event: KeyboardEvent<HTMLInputElement>) => {
@@ -86,7 +88,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
           aria-controls="catalog-suggestions"
           aria-expanded={open}
           aria-activedescendant={current ? "catalog-suggestion-" + active : undefined}
-          placeholder="例：質問を押すと答えが出る、display: flex"
+          placeholder="名前・動き・症状で検索"
           onFocus={() => { setFocused(true); setDismissed(false); }}
           onBlur={() => { setFocused(false); setActive(-1); }}
           onCompositionStart={(event) => {
@@ -114,7 +116,7 @@ export function SearchBox({ query, suggestions, onQuery, onSearch }: {
           onQuery("");
           input.current?.focus();
         }}>×</button>}
-        <kbd aria-hidden="true">/</kbd>
+        {shortcut && <kbd aria-hidden="true">/</kbd>}
         <button className="search-submit" type="submit" disabled={!ready}>探す</button>
       </div>
       <ul className="search-suggestions" id="catalog-suggestions" role="listbox" aria-label="検索候補" hidden={!open}>
