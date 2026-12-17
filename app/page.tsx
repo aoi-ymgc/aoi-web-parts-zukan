@@ -248,7 +248,9 @@ export default function Home() {
     [hasQuery, results, scoped],
   );
   const [queryCountsCache, setQueryCountsCache] = useState<{ key: string; counts: Record<string, number> } | null>(null);
-  const queryScopeKey = `${query.trim()}\0${levelFilter}\0${javascriptFilter}\0${favoritesOnly ? 1 : 0}\0${favorites.length}`;
+  // A different saved set can have the same size after a cross-tab update.
+  const favoriteScopeKey = favoritesOnly ? JSON.stringify(favorites) : String(favorites.length);
+  const queryScopeKey = `${query.trim()}\0${levelFilter}\0${javascriptFilter}\0${favoritesOnly ? 1 : 0}\0${favoriteScopeKey}`;
   const displayCategoryCounts = useMemo<Record<string, number | undefined>>(() => {
     if (!hasQuery) return hasSecondaryFilter ? countCatalogCategories(baseList) : categoryCounts;
     const cached = queryCountsCache?.key === queryScopeKey ? queryCountsCache.counts : undefined;
