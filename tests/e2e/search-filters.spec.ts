@@ -87,3 +87,24 @@ test.describe("自然語検索とフィルター", () => {
     await expect(page.locator(".result-count")).toContainText(EXPECTED_PART_COUNT.toLocaleString("ja-JP"));
   });
 });
+
+test("同じ件数でお気に入りが別タブから変わると、検索カテゴリの旧件数を残さない", async ({ page, context }) => {
+  const savedKey = "web-parts-zukan:favorites";
+  const other = await context.newPage();
+  await other.goto("/");
+  await waitForApp(other);
+  await other.evaluate((key) => localStorage.setItem(key, JSON.stringify(["Accordion"])), savedKey);
+  await page.goto("/#parts?saved=1&q=Accordion");
+  await waitForApp(page);
+  await expect(page.getByRole("button", { name: "お気に入りのみ", exact: true })).toHaveAttribute("aria-pressed", "true");
+  await expect(page.locator(".parts-grid h3").first()).toContainText("Accordion", { ignoreCase: true });
+  // Use the existing topic container: its aria-label does not add a generic group role.
+  const allBadge = page.locator(".topic-buttons").getByRole("button", { name: "すべて", exact: true }).locator("span");
+  await expect(allBadge).toHaveText("1");
+  await page.getByRole("button", { name: "HTML", exact: true }).click();
+  await expect(allBadge).toHaveText("1");
+  await other.evaluate((key) => localStorage.setItem(key, JSON.stringify(["Header"])), savedKey);
+  await expect(page.locator(".result-count b")).toHaveText("0");
+  await expect(allBadge).toHaveCount(0);
+  await other.close();
+});

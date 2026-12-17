@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useMemo, useRef, useState } from "react";
-import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, inCategory } from "../data/catalog-summary";
+import { partCatalog, catalogBySlug, categoryList, categoryCounts, additionalCategories, inCategory, countCatalogCategories } from "../data/catalog-summary";
 import type { CatalogPart } from "../data/catalog";
 import { getLegacySample } from "../samples/legacy";
 import { createSafePreviewDocument, createStandaloneDocument } from "../samples/preview";
@@ -210,12 +210,22 @@ export default function Home() {
     );
   }, [detailOpen, selectedSummary]);
   const favoriteSearch = isFavoriteQuery(query);
-  const scoped = useMemo(() => partCatalog.filter((part) => (
-    inCategory(part, category) &&
-    (levelFilter === "すべて" || part.level === levelFilter) &&
-    (javascriptFilter === "すべて" || (javascriptFilter === "使用") === part.javascriptRequired) &&
-    (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
-  )).sort((a, b) => category === "すべて" ? 0 : Number(b.category === category) - Number(a.category === category)), [category, levelFilter, javascriptFilter, favoritesOnly, favorites, favoriteSearch]);
+  const hasSecondaryFilter = levelFilter !== "すべて" || javascriptFilter !== "すべて" || favoritesOnly || favoriteSearch;
+  const baseList = useMemo(() => {
+    if (!hasSecondaryFilter) return partCatalog;
+    const saved = favoritesOnly || favoriteSearch ? new Set(favorites) : null;
+    return partCatalog.filter((part) => (
+      (levelFilter === "すべて" || part.level === levelFilter) &&
+      (javascriptFilter === "すべて" || (javascriptFilter === "使用") === part.javascriptRequired) &&
+      (!saved || saved.has(part.name))
+    ));
+  }, [hasSecondaryFilter, levelFilter, javascriptFilter, favoritesOnly, favoriteSearch, favorites]);
+  const scoped = useMemo(() => {
+    if (category === "すべて") return baseList;
+    // Among matches, keep the primary category first and preserve catalog order within each group.
+    return baseList.filter((part) => inCategory(part, category))
+      .sort((a, b) => Number(b.category === category) - Number(a.category === category));
+  }, [baseList, category]);
   const scope = useMemo(() => new Set(scoped.map((part) => part.slug)), [scoped]);
   const { results, suggestions, alternatives, restriction, combination, pending: searchPending, failed: searchFailed, retry: retrySearch } =
     useCatalogSearch(favoriteSearch ? "" : query, scope);
@@ -232,45 +242,27 @@ export default function Home() {
   };
   const restrictionMessage = restriction && restrictionMessages[restriction];
   const searchMatches = useMemo(() => new Map(results.map((result) => [result.slug, result])), [results]);
-  const filtered = query.trim() && !favoriteSearch ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped;
+  const hasQuery = Boolean(query.trim()) && !favoriteSearch;
+  const filtered = useMemo(
+    () => hasQuery ? results.map((result) => catalogBySlug.get(result.slug)!) : scoped,
+    [hasQuery, results, scoped],
+  );
   const [queryCountsCache, setQueryCountsCache] = useState<{ key: string; counts: Record<string, number> } | null>(null);
-  const queryScopeKey = `${query.trim()}\0${levelFilter}\0${javascriptFilter}\0${favoritesOnly ? 1 : 0}\0${favorites.length}`;
+  // A different saved set can have the same size after a cross-tab update.
+  const favoriteScopeKey = favoritesOnly ? JSON.stringify(favorites) : String(favorites.length);
+  const queryScopeKey = `${query.trim()}\0${levelFilter}\0${javascriptFilter}\0${favoritesOnly ? 1 : 0}\0${favoriteScopeKey}`;
   const displayCategoryCounts = useMemo<Record<string, number | undefined>>(() => {
-    const hasQuery = Boolean(query.trim()) && !favoriteSearch;
-    const hasSecondaryFilter = levelFilter !== "すべて" || javascriptFilter !== "すべて" || favoritesOnly || favoriteSearch;
-    if (!hasQuery && !hasSecondaryFilter) return categoryCounts;
-    if (hasQuery) {
-      if (category === "すべて") {
-        if (searchPending) return queryCountsCache?.key === queryScopeKey ? queryCountsCache.counts : {};
-        const counts: Record<string, number> = {};
-        for (const item of categoryList) {
-          counts[item] = item === "すべて" ? filtered.length : filtered.filter((part) => inCategory(part, item)).length;
-        }
-        return counts;
-      }
-      if (queryCountsCache?.key === queryScopeKey) {
-        return { ...queryCountsCache.counts, [category]: filtered.length };
-      }
-      return { [category]: filtered.length };
+    if (!hasQuery) return hasSecondaryFilter ? countCatalogCategories(baseList) : categoryCounts;
+    const cached = queryCountsCache?.key === queryScopeKey ? queryCountsCache.counts : undefined;
+    if (category === "すべて") {
+      return searchPending ? cached ?? {} : countCatalogCategories(filtered);
     }
-    const baseList = partCatalog.filter((part) => (
-      (levelFilter === "すべて" || part.level === levelFilter) &&
-      (javascriptFilter === "すべて" || (javascriptFilter === "使用") === part.javascriptRequired) &&
-      (!favoritesOnly && !favoriteSearch || favorites.includes(part.name))
-    ));
-    const counts: Record<string, number> = {};
-    for (const item of categoryList) {
-      counts[item] = item === "すべて" ? baseList.length : baseList.filter((part) => inCategory(part, item)).length;
-    }
-    return counts;
-  }, [query, favoriteSearch, levelFilter, javascriptFilter, favoritesOnly, favorites, category, filtered, searchPending, queryCountsCache, queryScopeKey]);
+    return { ...cached, [category]: filtered.length };
+  }, [hasQuery, hasSecondaryFilter, baseList, category, filtered, searchPending, queryCountsCache, queryScopeKey]);
   const selectCategory = (item: string) => {
-    if (category === "すべて" && query.trim() && !favoriteSearch && !searchPending) {
-      const snapshot: Record<string, number> = {};
-      for (const cat of categoryList) {
-        snapshot[cat] = cat === "すべて" ? filtered.length : filtered.filter((part) => inCategory(part, cat)).length;
-      }
-      setQueryCountsCache({ key: queryScopeKey, counts: snapshot });
+    if (category === "すべて" && hasQuery && !searchPending) {
+      // These counts describe the completed unscoped query, not the next category's results.
+      setQueryCountsCache({ key: queryScopeKey, counts: countCatalogCategories(filtered) });
     }
     setCategory(item);
     setVisibleCount(pageSize);

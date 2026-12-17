@@ -15,9 +15,19 @@ export const additionalCategories = legacyCategories.filter((category) => !categ
 export const inCategory = (part: Summary, category: string) =>
   category === "すべて" || part.category === category || part.topics.includes(category as Topic);
 
-export const categoryCounts = Object.fromEntries(categoryList.map((category) => [
-  category, partCatalog.filter((part) => inCategory(part, category)).length,
-]));
+export function countCatalogCategories(parts: readonly Pick<Summary, "category" | "topics">[]) {
+  const counts: Record<string, number> = Object.fromEntries(categoryList.map((category) => [category, 0]));
+  counts["すべて"] = parts.length;
+  for (const part of parts) {
+    // Count an entry once even when its primary category also occurs in its topics.
+    for (const category of new Set([part.category, ...part.topics])) {
+      if (category !== "すべて" && Object.hasOwn(counts, category)) counts[category]++;
+    }
+  }
+  return counts;
+}
+
+export const categoryCounts = countCatalogCategories(partCatalog);
 
 export const searchDocuments = partCatalog;
 export const legacySearchIntents = legacyIntents;
