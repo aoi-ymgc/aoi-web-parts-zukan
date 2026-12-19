@@ -27,7 +27,7 @@ const comparisons = [
   },
 ] as const;
 
-export function MethodComparison({ slug, onOpen }: { slug: string; onOpen: (slug: string) => void }) {
+export function MethodComparison({ slug, onOpen }: { slug: string; onOpen?: (slug: string) => void }) {
   const comparison = comparisons.find((group) => group.slugs.some((id) => id === slug));
   if (!comparison) return null;
   return (
@@ -38,11 +38,11 @@ export function MethodComparison({ slug, onOpen }: { slug: string; onOpen: (slug
           <thead><tr><th scope="col">方法</th><th scope="col">難易度</th><th scope="col">依存</th><th scope="col">選ぶ目安</th></tr></thead>
           <tbody>{comparison.methods.map(([name, id, difficulty, dependency, use]) => (
             <tr key={id}>
-              <th scope="row">{id === slug ? name : <a href={"#parts/" + id} onClick={(event) => {
+              <th scope="row">{id === slug ? name : onOpen ? <a href={"#parts/" + id} onClick={(event) => {
                 if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
                 event.preventDefault();
                 onOpen(id);
-              }}>{name}</a>}</th>
+              }}>{name}</a> : <a href={"/parts/" + id}>{name}</a>}</th>
               <td>{difficulty}</td><td>{dependency}</td><td>{use}</td>
             </tr>
           ))}</tbody>

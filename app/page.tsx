@@ -14,6 +14,7 @@ import { EntryNotes, StaticExample } from "../components/entry-notes";
 import type { Code } from "../data/schema";
 import { BrandMark, Showcase } from "../components/zukan-showcase";
 import { DetailGuide, DetailLab, withDetailState } from "../components/zukan-detail-tools";
+import { buildHomeJsonLd, categoryPath, partPath, seoCategories, serializeJsonLd } from "../data/seo";
 
 // 公開前のため外部Portfolioへの導線だけを一時停止しています。
 const SHOW_PORTFOLIO_LINK = false;
@@ -583,6 +584,7 @@ export default function Home() {
   ].filter((filter) => filter.value !== "すべて");
   return (
     <div className="zukan-shell">
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: serializeJsonLd(buildHomeJsonLd(partCatalog.length)) }} />
       <a href="#top" className="skip-link">本文へ移動</a>
       <header className="site-header">
         <div className="container header-inner">
@@ -858,6 +860,9 @@ export default function Home() {
                 >
                   リンクをコピー
                 </button>
+                <a className="share-link" href={partPath(selectedSummary.slug)}>
+                  個別ページ
+                </a>
               </div>
             </div>
             {detailOpen && !selectedPart && (
@@ -1206,6 +1211,29 @@ export default function Home() {
             </aside>
           </div>
         </section>
+        <section id="directory" className="section soft-section" hidden={detailOpen} aria-labelledby="directory-title">
+          <div className="container">
+            <div className="section-heading">
+              <h2 id="directory-title">カテゴリ・目的別ガイド</h2>
+              <span>IT初心者〜中級者の学習と実務にそのまま使える13分野</span>
+            </div>
+            <div className="seo-directory-lead">
+              <p>「Webパーツの名前がわからない」「JavaScriptがわからない・動かない」ときは、まず学習ガイドやカテゴリ一覧から探せます。</p>
+              <a href="/guide" className="seo-action-primary">初心者・実務ガイドを開く →</a>
+            </div>
+            <ul className="seo-category-grid">
+              {seoCategories.map((item) => (
+                <li key={item.slug}>
+                  <a href={categoryPath(item.slug)}>
+                    <strong>{item.topic}</strong>
+                    <small>{(categoryCounts[item.topic] ?? 0).toLocaleString("ja-JP")} 件</small>
+                    <span>{item.shortNote}</span>
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
         <section id="about" className="about-band" hidden={detailOpen}>
           <div className="container">
             <h2>この図鑑について</h2>
@@ -1236,6 +1264,7 @@ export default function Home() {
             </a>
             <nav aria-label="フッターナビゲーション">
               <a href="#parts">パーツを探す</a>
+              <a href="/guide">初心者・実務ガイド</a>
               <a href="/debug">実務デバッグ練習</a>
               <a href="#learn">はじめての方へ</a>
               <a href="/policy">運営方針</a>
