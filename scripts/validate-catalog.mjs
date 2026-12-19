@@ -2,6 +2,7 @@ import { strict as assert } from "node:assert";
 import { Script } from "node:vm";
 import { categoryCounts, partCatalog, newEntries, legacySearchIntents } from "../data/catalog.ts";
 import { topics } from "../data/schema.ts";
+import { buildPartSeo, seoCategories } from "../data/seo.ts";
 import { intentGroups, preferredSuggestions } from "../data/dictionary.ts";
 import { codeAliases, compileSearchCue, normalize } from "../data/search.ts";
 import { beginnerPhrases, suggestionGroups } from "../data/search-phrases.ts";
@@ -119,5 +120,29 @@ for (const [id, reason, cues] of semanticRoutes) {
   try { cues.forEach(compileSearchCue); } catch { issues.push("Invalid intent pattern: " + id); }
 }
 const sharedTerms = new Set(Object.values(intentGroups).flat().map(normalize));
+const seoCategorySlugs = new Set();
+const seoCategoryTopics = new Set();
+for (const item of seoCategories) {
+  check(/^[a-z\d]+(?:-[a-z\d]+)*$/.test(item.slug), "Invalid SEO category slug: " + item.slug);
+  check(!seoCategorySlugs.has(item.slug), "Duplicate SEO category slug: " + item.slug);
+  seoCategorySlugs.add(item.slug);
+  check(topics.includes(item.topic) && !seoCategoryTopics.has(item.topic), "Invalid or duplicate SEO category topic: " + item.topic);
+  seoCategoryTopics.add(item.topic);
+  for (const starterSlug of item.starterSlugs) {
+    check(ids.has(starterSlug), "Invalid SEO category starterSlug: " + item.slug + " -> " + starterSlug);
+  }
+}
+for (const topic of topics) {
+  check(seoCategoryTopics.has(topic), "Missing SEO category for topic: " + topic);
+}
+const seoTitles = new Map();
+const seoDescriptions = new Map();
+for (const part of partCatalog) {
+  const seo = buildPartSeo(part);
+  check(!seoTitles.has(seo.title), "Duplicate SEO title: " + part.slug + " & " + seoTitles.get(seo.title));
+  seoTitles.set(seo.title, part.slug);
+  check(!seoDescriptions.has(seo.description), "Duplicate SEO description: " + part.slug + " & " + seoDescriptions.get(seo.description));
+  seoDescriptions.set(seo.description, part.slug);
+}
 console.log(JSON.stringify({ entries: ids.size, added: newEntries.length, registeredPhrases, uniquePhrases: aliases.size, sharedEntryPhrases: [...phraseCollisions.values()].filter((targets) => targets.size > 1).length, sharedTerms: sharedTerms.size, semanticRules: semanticRoutes.length, searchProfiles: profileIds.size, referenceUrls: links, javascriptSyntaxChecks: scripts, categoryCounts, issues }, null, 2));
 assert.deepEqual(issues, []);

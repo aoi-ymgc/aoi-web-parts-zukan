@@ -40,7 +40,7 @@ test("practice and searchable DevTools entries link both ways", async ({ page })
   await page.getByRole("navigation").getByRole("link", { name: "デバッグ練習", exact: true }).click();
   await expect(page).toHaveURL(/\/debug$/);
   await page.getByRole("link", { name: "Call Stack の読み方" }).click();
-  await expect(page).toHaveURL(/#parts\/js-devtools-call-stack$/);
+  await expect(page).toHaveURL(/\/parts\/js-devtools-call-stack$/);
   await expect(page.getByRole("heading", { name: /どの関数から呼ばれたかをたどる.*DevTools Call Stack/ })).toBeVisible();
   await page.getByRole("link", { name: "実際に操作できるデバッグ練習へ" }).click();
   await expect(page).toHaveURL(/\/debug$/);

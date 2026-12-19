@@ -1,6 +1,6 @@
 import type { Entry } from "../data/schema";
 
-export function EntryNotes({ entry }: { entry: Entry }) {
+export function EntryNotes({ entry, linkPrefix = "#parts/" }: { entry: Entry; linkPrefix?: string }) {
   return (
     <div className="entry-notes">
       <div><h2>使う場面</h2><p>{entry.example}</p></div>
@@ -21,7 +21,7 @@ export function EntryNotes({ entry }: { entry: Entry }) {
               <td>{index + 1}</td><th scope="row">{feature.name}</th><td>{feature.target}</td><td>{feature.trigger}</td>
               <td>{feature.condition}</td><td>{feature.action}</td><td>{feature.api}</td><td>{feature.handler}</td>
               <td><code>{feature.html}</code></td><td><code>{feature.css}</code></td><td><pre><code>{feature.code}</code></pre></td>
-              <td>{feature.related.map((slug) => <a key={slug} href={"#parts/" + slug}>{slug}</a>)}</td>
+              <td>{feature.related.map((slug) => <a key={slug} href={linkPrefix + slug}>{slug}</a>)}</td>
             </tr>)}</tbody>
           </table>
         </div>
